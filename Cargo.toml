@@ -17,3 +17,5 @@ png = "0.18"
 rusqlite = { version = "0.43", features = ["bundled"] }
 uuid = { version = "1.29", features = ["v7"] }
 dirs = "7"
+# Official FSRS implementation (also used by Anki). BSD-3-Clause.
+fsrs = "7"

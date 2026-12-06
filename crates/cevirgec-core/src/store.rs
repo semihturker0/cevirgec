@@ -3,12 +3,14 @@
 //! One `Store` owns one database connection. It is not shared between
 //! threads: the UI keeps it on its own thread and calls it directly.
 
+use std::collections::HashMap;
 use std::fmt;
 use std::path::Path;
 
 use rusqlite::{Connection, OptionalExtension, Row, params};
 
 use crate::card::{Card, NewCard, Timestamp, lemma_key};
+use crate::review::{Rating, ReviewEvent, Schedule, Scheduler};
 
 /// Schema changes, in order. Each entry runs once; `PRAGMA user_version`
 /// remembers how many have run. Never edit an entry that has shipped:
@@ -32,6 +34,15 @@ const MIGRATIONS: &[&str] = &[
     CREATE UNIQUE INDEX cards_one_per_lemma
         ON cards (source_lang, target_lang, lemma_key)
         WHERE deleted_at IS NULL;",
+    // 2: review history. Append-only: rows are never updated or deleted,
+    // because a card's schedule is replayed from them (see review.rs).
+    "CREATE TABLE reviews (
+        id          TEXT PRIMARY KEY,
+        card_id     TEXT NOT NULL REFERENCES cards (id),
+        rating      INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 4),
+        reviewed_at INTEGER NOT NULL
+    );
+    CREATE INDEX reviews_by_card ON reviews (card_id, reviewed_at);",
 ];
 
 #[derive(Debug)]
@@ -81,6 +92,9 @@ impl Store {
         // WAL: readers never block the writer, and a crash cannot leave a
         // half-written page behind.
         conn.pragma_update(None, "journal_mode", "WAL")?;
+        // SQLite ignores REFERENCES unless asked: without this a review
+        // could point at a card that does not exist.
+        conn.pragma_update(None, "foreign_keys", "ON")?;
         let mut store = Store { conn };
         store.migrate()?;
         Ok(store)
@@ -187,6 +201,76 @@ impl Store {
         )?;
         Ok(changed == 1)
     }
+
+    /// Records one answer. Fails if the card does not exist.
+    pub fn add_review(&self, card_id: &str, rating: Rating, now: Timestamp) -> Result<()> {
+        self.conn.execute(
+            "INSERT INTO reviews (id, card_id, rating, reviewed_at) VALUES (?1, ?2, ?3, ?4)",
+            params![new_id(now), card_id, rating.number(), now],
+        )?;
+        Ok(())
+    }
+
+    /// One card's answers, oldest first.
+    pub fn reviews_for(&self, card_id: &str) -> Result<Vec<ReviewEvent>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT rating, reviewed_at FROM reviews WHERE card_id = ?1 ORDER BY reviewed_at",
+        )?;
+        let rows = stmt.query_map([card_id], review_from_row)?;
+        Ok(rows
+            .filter_map(|r| r.transpose())
+            .collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Live cards whose schedule says "now or earlier", most overdue first.
+    ///
+    /// Schedules are replayed from the review history on every call. That is
+    /// cheap for thousands of cards; a cache can come later if it is not.
+    pub fn due_cards(
+        &self,
+        scheduler: &Scheduler,
+        now: Timestamp,
+    ) -> Result<Vec<(Card, Schedule)>> {
+        let mut history: HashMap<String, Vec<ReviewEvent>> = HashMap::new();
+        let mut stmt = self.conn.prepare(
+            "SELECT r.card_id, r.rating, r.reviewed_at
+             FROM reviews r JOIN cards c ON c.id = r.card_id
+             WHERE c.deleted_at IS NULL",
+        )?;
+        let mut rows = stmt.query([])?;
+        while let Some(row) = rows.next()? {
+            let card_id: String = row.get(0)?;
+            let rating: i64 = row.get(1)?;
+            let at: Timestamp = row.get(2)?;
+            if let Some(rating) = Rating::from_number(rating) {
+                history
+                    .entry(card_id)
+                    .or_default()
+                    .push(ReviewEvent { rating, at });
+            }
+        }
+
+        let mut due: Vec<(Card, Schedule)> = self
+            .list_cards()?
+            .into_iter()
+            .map(|card| {
+                let events = history.get(&card.id).map(Vec::as_slice).unwrap_or(&[]);
+                let schedule = scheduler.replay(card.created_at, events);
+                (card, schedule)
+            })
+            .filter(|(_, schedule)| schedule.is_due(now))
+            .collect();
+        due.sort_by_key(|(card, schedule)| (schedule.due, card.created_at));
+        Ok(due)
+    }
+}
+
+/// A stored answer, or `None` if its rating is not one we know (the CHECK
+/// constraint makes that impossible today; a future version might add one).
+fn review_from_row(row: &Row<'_>) -> rusqlite::Result<Option<ReviewEvent>> {
+    let rating: i64 = row.get(0)?;
+    let at: Timestamp = row.get(1)?;
+    Ok(Rating::from_number(rating).map(|rating| ReviewEvent { rating, at }))
 }
 
 const CARD_COLUMNS: &str =
@@ -329,6 +413,58 @@ mod tests {
 
         drop(reopened);
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn new_cards_are_due_and_answered_ones_wait() {
+        use crate::review::DAY;
+
+        let mut store = Store::open_in_memory().unwrap();
+        let scheduler = Scheduler::default();
+        let quorum = created(store.add_card(&new_card("quorum", "quorum"), NOW).unwrap());
+        created(
+            store
+                .add_card(&new_card("leader", "leader"), NOW + 1)
+                .unwrap(),
+        );
+        assert_eq!(store.due_cards(&scheduler, NOW + 2).unwrap().len(), 2);
+
+        store
+            .add_review(&quorum.id, Rating::Good, NOW + 10)
+            .unwrap();
+        let due_now: Vec<_> = store
+            .due_cards(&scheduler, NOW + 20)
+            .unwrap()
+            .into_iter()
+            .map(|(card, _)| card.lemma)
+            .collect();
+        assert_eq!(due_now, ["leader"]);
+
+        // Weeks later both are due again.
+        assert_eq!(
+            store.due_cards(&scheduler, NOW + 30 * DAY).unwrap().len(),
+            2
+        );
+        assert_eq!(store.reviews_for(&quorum.id).unwrap().len(), 1);
+    }
+
+    #[test]
+    fn review_needs_an_existing_card() {
+        let store = Store::open_in_memory().unwrap();
+        assert!(store.add_review("no-such-card", Rating::Good, NOW).is_err());
+    }
+
+    #[test]
+    fn deleted_cards_are_never_due() {
+        let mut store = Store::open_in_memory().unwrap();
+        let card = created(store.add_card(&new_card("term", "term"), NOW).unwrap());
+        store.delete_card(&card.id, NOW + 1).unwrap();
+        assert!(
+            store
+                .due_cards(&Scheduler::default(), NOW + 2)
+                .unwrap()
+                .is_empty()
+        );
     }
 
     #[test]

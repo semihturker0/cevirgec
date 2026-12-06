@@ -5,5 +5,6 @@
 //! (desktop, Android, a future web build) share exactly the same logic.
 
 pub mod card;
+pub mod review;
 pub mod store;
 pub mod text;

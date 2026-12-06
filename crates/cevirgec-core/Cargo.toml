@@ -9,3 +9,4 @@ license.workspace = true
 unicode-segmentation.workspace = true
 rusqlite.workspace = true
 uuid.workspace = true
+fsrs.workspace = true

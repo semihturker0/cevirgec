@@ -42,7 +42,11 @@ pub struct Card {
 /// "i", while Rust's `to_lowercase` always follows the English rule.
 pub fn lemma_key(lemma: &str, lang: &str) -> String {
     if lang == "tr" {
-        lemma.trim().replace('I', "ı").replace('İ', "i").to_lowercase()
+        lemma
+            .trim()
+            .replace('I', "ı")
+            .replace('İ', "i")
+            .to_lowercase()
     } else {
         lemma.trim().to_lowercase()
     }
