@@ -1,0 +1,48 @@
+# Publishes a GitHub Release when a version tag is pushed:
+#
+#   git tag -a v0.1.0 -m "First preview"
+#   git push origin v0.1.0
+#
+# Builds the Windows app and attaches a zip with the exe and the licenses.
+# Tags with a "-" (v0.2.0-rc1) and all 0.x versions are marked pre-release.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # needed to create the release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -p cevirgec-app --bin cevirgec
+
+      # The fonts are built into the exe; their license (OFL) asks that its
+      # text travel with them, so it goes in the zip next to ours.
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "cevirgec-${{ github.ref_name }}-windows-x64"
+          New-Item -ItemType Directory $name | Out-Null
+          Copy-Item target/release/cevirgec.exe, LICENSE, README.md $name
+          Copy-Item crates/cevirgec-app/ui/fonts/*-OFL.txt $name
+          Compress-Archive -Path $name -DestinationPath "$name.zip"
+
+      # `gh` is preinstalled on GitHub's runners: no third-party action needed.
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          # An array, not a string: an empty string would reach gh as an
+          # empty argument and be taken for a file name.
+          $flags = @('--title', "cevirgec $tag", '--generate-notes')
+          if ($tag -match '-' -or $tag -like 'v0.*') { $flags += '--prerelease' }
+          gh release create $tag "cevirgec-$tag-windows-x64.zip" @flags
