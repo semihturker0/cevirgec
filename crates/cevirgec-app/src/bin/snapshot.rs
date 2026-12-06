@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -37,6 +37,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let word = arg_value(&args, "--word").unwrap_or_else(|| "consensus".into());
     let out = arg_value(&args, "--out").unwrap_or_else(|| "snapshot.png".into());
     let add = args.iter().any(|a| a == "--add");
+    let review = args.iter().any(|a| a == "--review");
+    let reveal = args.iter().any(|a| a == "--reveal");
 
     let window = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
     slint::platform::set_platform(Box::new(Headless(window.clone())))?;
@@ -48,12 +50,27 @@ fn main() -> Result<(), Box<dyn Error>> {
     window.set_size(slint::PhysicalSize::new(WIDTH, HEIGHT));
     ui.show()?;
 
-    // Simulate a click inside the chosen word, then optionally "Add to cards".
-    if let Some(at) = ui.get_document_text().find(word.as_str()) {
-        ui.invoke_select_word_at((at + 1) as i32);
-        if add {
-            ui.invoke_add_selection_to_cards();
+    // Simulate a click inside a word, then optionally "Add to cards".
+    let click = |word: &str, add: bool| {
+        if let Some(at) = ui.get_document_text().find(word) {
+            ui.invoke_select_word_at((at + 1) as i32);
+            if add {
+                ui.invoke_add_selection_to_cards();
+            }
         }
+    };
+
+    if review {
+        // Collect a few cards the way a user would, then open the review page.
+        for word in ["consensus", "committed", "election"] {
+            click(word, true);
+        }
+        ui.invoke_open_review();
+        if reveal {
+            ui.invoke_reveal();
+        }
+    } else {
+        click(&word, add);
     }
 
     slint::platform::update_timers_and_animations();

@@ -32,6 +32,8 @@ export global Theme {
     out property <color> reading-ink: dark ? #D9D6CF : #24282D;
     out property <color> tag-bg: dark ? #262A32 : #F1EEE7;
     out property <color> source-bg: dark ? #262A32 : #EEF5F3;
+    // Used sparingly: the "Again" answer only.
+    out property <color> danger: dark ? #E08A7E : #A4443B;
 }
 
 // A byte range in a string; start = -1 means "nothing".
@@ -60,6 +62,24 @@ export global Logic {
     callback analyze(text: string, start: int, end: int) -> Analysis;
     // Saves the selection as a card and returns the updated analysis.
     callback add-card(text: string, start: int, end: int) -> Analysis;
+    // Loads the next due card into AppWindow.review-card (or clears it).
+    callback start-review();
+    // Records an answer (1 = again ... 4 = easy), then loads the next card.
+    callback rate(card-id: string, rating: int);
+}
+
+// The card on the review screen. The four *-secs say how long until the card
+// would come back for each answer.
+export struct ReviewCard {
+    id: string,
+    term: string,
+    lemma: string,
+    meaning: string,
+    context: string,
+    again-secs: int,
+    hard-secs: int,
+    good-secs: int,
+    easy-secs: int,
 }
 
 component Icon inherits Path {
@@ -205,6 +225,48 @@ component SectionLabel inherits Text {
     color: Theme.muted;
 }
 
+// One of the four answer buttons: the answer, and when the card comes back.
+component RateButton inherits Rectangle {
+    in property <string> label;
+    in property <string> when;
+    in property <string> key;
+    in property <color> tone: Theme.ink;
+    in property <bool> emphasis;
+    callback clicked;
+
+    height: 64px;
+    // Same preferred width for all four, so the layout splits the row
+    // evenly instead of by label length.
+    preferred-width: 120px;
+    horizontal-stretch: 1;
+    border-radius: 12px;
+    background: emphasis ? Theme.accent : touch.has-hover ? Theme.nav-hover : Theme.surface;
+    border-width: emphasis ? 0 : 1px;
+    border-color: Theme.border;
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        Text {
+            text: root.label;
+            horizontal-alignment: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: emphasis ? Theme.on-accent : root.tone;
+        }
+        Text {
+            text: root.when + "  ·  " + root.key;
+            horizontal-alignment: center;
+            font-size: 12px;
+            color: emphasis ? Theme.on-accent : Theme.muted;
+        }
+    }
+}
+
 export component AppWindow inherits Window {
     title: "cevirgec";
     preferred-width: 1280px;
@@ -220,9 +282,61 @@ export component AppWindow inherits Window {
     in-out property <Analysis> analysis;
     in property <int> card-count;
 
+    // 0 = reading, 1 = review.
+    in-out property <int> page: 0;
+
+    // Review screen state. Rust fills review-card and due-count.
+    in property <int> due-count;
+    in property <ReviewCard> review-card;
+    in property <bool> has-review-card;
+    in-out property <bool> revealed;
+
     // The selected byte range in document-text; -1 when nothing is selected.
     property <int> sel-start: -1;
     property <int> sel-end: -1;
+
+    public function open-review() {
+        root.page = 1;
+        root.revealed = false;
+        Logic.start-review();
+        review-keys.focus();
+    }
+
+    public function reveal() {
+        if (root.has-review-card) {
+            root.revealed = true;
+        }
+    }
+
+    public function rate(rating: int) {
+        if (root.has-review-card && root.revealed) {
+            root.revealed = false;
+            Logic.rate(root.review-card.id, rating);
+        }
+    }
+
+    // "10 min", "5 h", "4 days", "3 mo", "2 y". Rounded: this is a hint,
+    // not a promise.
+    pure function format-interval(secs: int) -> string {
+        if (secs < 3600) {
+            let n = max(1, round(secs / 60));
+            return @tr("{n} min" | "{n} min" % n);
+        }
+        if (secs < 86400) {
+            let n = round(secs / 3600);
+            return @tr("{n} h" | "{n} h" % n);
+        }
+        if (secs < 30 * 86400) {
+            let n = round(secs / 86400);
+            return @tr("{n} day" | "{n} days" % n);
+        }
+        if (secs < 365 * 86400) {
+            let n = round(secs / (30 * 86400));
+            return @tr("{n} mo" | "{n} mo" % n);
+        }
+        let n = round(secs / (365 * 86400));
+        return @tr("{n} y" | "{n} y" % n);
+    }
 
     // A plain click puts the caret somewhere in a word: grow it to the whole
     // word. A drag already selected a phrase: analyse it as it is.
@@ -278,7 +392,8 @@ export component AppWindow inherits Window {
                 NavItem {
                     label: @tr("Reading");
                     icon: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5";
-                    active: true;
+                    active: root.page == 0;
+                    clicked => { root.page = 0; }
                 }
                 NavItem {
                     label: @tr("Cards");
@@ -288,7 +403,9 @@ export component AppWindow inherits Window {
                 NavItem {
                     label: @tr("Review");
                     icon: "M3 12a9 9 0 0 1 15.5-6.3L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-15.5 6.3L3 16 M3 21v-5h5";
-                    badge: "18";
+                    badge: root.due-count > 0 ? "\{root.due-count}" : "";
+                    active: root.page == 1;
+                    clicked => { root.open-review(); }
                 }
                 NavItem {
                     label: @tr("Term packs");
@@ -309,199 +426,396 @@ export component AppWindow inherits Window {
             }
         }
 
-        // ── Reading area ───────────────────────────────────────────
-        VerticalLayout {
-            horizontal-stretch: 1;
-            padding-top: 36px;
-            padding-bottom: 32px;
-            padding-left: 56px;
-            padding-right: 56px;
-            spacing: 28px;
-
-            HorizontalLayout {
-                spacing: 12px;
-                VerticalLayout {
-                    horizontal-stretch: 1;
-                    spacing: 6px;
-                    Text {
-                        text: root.document-eyebrow;
-                        font-size: 12px;
-                        color: Theme.muted;
-                    }
-                    Text {
-                        text: root.document-title;
-                        font-family: "Literata";
-                        font-size: 30px;
-                        font-weight: 500;
-                        color: Theme.ink;
-                    }
-                }
-                VerticalLayout {
-                    alignment: center;
-                    Chip { text: @tr("Software"); filled: true; }
-                }
-                VerticalLayout {
-                    alignment: center;
-                    Chip { text: "EN → TR"; }
-                }
-            }
-
-            HorizontalLayout {
-                alignment: start;
-                vertical-stretch: 1;
-                reader := TextInput {
-                    // A cap, not a computed width: computing it from the
-                    // parent's width would make the layout depend on itself.
-                    max-width: 640px;
-                    horizontal-stretch: 1;
-                    text: root.document-text;
-                    read-only: true;
-                    single-line: false;
-                    wrap: word-wrap;
-                    font-family: "Literata";
-                    font-size: 19px;
-                    color: Theme.reading-ink;
-                    selection-background-color: Theme.highlight;
-                    selection-foreground-color: Theme.highlight-ink;
-                    cursor-position-changed => { root.on-caret-moved(); }
-                }
-            }
-
-            Text {
-                text: @tr("Click a word to look it up; drag to select a phrase.");
-                font-size: 13px;
-                color: Theme.muted;
-            }
-        }
-
-        // ── Analysis panel ─────────────────────────────────────────
+        // ── Main area: one page at a time ──────────────────────────
         Rectangle {
-            width: 352px;
-            background: Theme.surface;
+            horizontal-stretch: 1;
+
+            // Reading page. Hidden instead of removed with `if`, so the
+            // functions above can keep talking to `reader`.
             Rectangle {
-                x: 0;
-                width: 1px;
+                visible: root.page == 0;
+                width: parent.width;
                 height: parent.height;
-                background: Theme.border;
-            }
+                HorizontalLayout {
+                    // ── Reading area ───────────────────────────────────────────
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        padding-top: 36px;
+                        padding-bottom: 32px;
+                        padding-left: 56px;
+                        padding-right: 56px;
+                        spacing: 28px;
 
-            if root.analysis.word == "": VerticalLayout {
-                padding: 28px;
-                alignment: center;
-                Text {
-                    text: @tr("Click a word to see what it means here.");
-                    wrap: word-wrap;
-                    horizontal-alignment: center;
-                    font-size: 14px;
-                    color: Theme.muted;
-                }
-            }
-
-            if root.analysis.word != "": VerticalLayout {
-                padding: 28px;
-                padding-left: 24px;
-                padding-right: 24px;
-                spacing: 22px;
-
-                VerticalLayout {
-                    spacing: 8px;
-                    Text {
-                        text: root.analysis.word;
-                        wrap: word-wrap;
-                        font-family: "Literata";
-                        font-size: 28px;
-                        font-weight: 500;
-                        color: Theme.ink;
-                    }
-                    if root.analysis.pronunciation != "": Text {
-                        text: root.analysis.pronunciation;
-                        font-size: 14px;
-                        color: Theme.muted;
-                    }
-                    if root.analysis.found: HorizontalLayout {
-                        alignment: start;
-                        spacing: 8px;
-                        Tag { text: root.analysis.part-of-speech; }
-                        Tag { text: @tr("lemma: {}", root.analysis.lemma); }
-                    }
-                }
-
-                if root.analysis.found: VerticalLayout {
-                    spacing: 6px;
-                    SectionLabel { text: @tr("In this context"); }
-                    Text {
-                        text: root.analysis.meaning;
-                        wrap: word-wrap;
-                        font-size: 17px;
-                        font-weight: 600;
-                        color: Theme.ink;
-                    }
-                    Text {
-                        text: root.analysis.explanation;
-                        wrap: word-wrap;
-                        font-size: 14px;
-                        color: Theme.ink-soft;
-                    }
-                }
-
-                if root.analysis.found: VerticalLayout {
-                    spacing: 6px;
-                    SectionLabel { text: @tr("Example"); }
-                    Text {
-                        text: root.analysis.example;
-                        wrap: word-wrap;
-                        font-family: "Literata";
-                        font-size: 15px;
-                        color: Theme.ink-soft;
-                    }
-                }
-
-                if !root.analysis.found: Text {
-                    text: @tr("Not in the demo dictionary. In the real app this goes to your AI provider.");
-                    wrap: word-wrap;
-                    font-size: 14px;
-                    color: Theme.ink-soft;
-                }
-
-                if root.analysis.found: Rectangle {
-                    height: 40px;
-                    border-radius: 10px;
-                    background: Theme.source-bg;
-                    HorizontalLayout {
-                        padding-left: 12px;
-                        padding-right: 12px;
-                        spacing: 8px;
-                        VerticalLayout {
-                            alignment: center;
-                            Icon {
-                                width: 16px;
-                                height: 16px;
-                                commands: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
-                                stroke: Theme.accent-ink;
+                        HorizontalLayout {
+                            spacing: 12px;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 6px;
+                                Text {
+                                    text: root.document-eyebrow;
+                                    font-size: 12px;
+                                    color: Theme.muted;
+                                }
+                                Text {
+                                    text: root.document-title;
+                                    font-family: "Literata";
+                                    font-size: 30px;
+                                    font-weight: 500;
+                                    color: Theme.ink;
+                                }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Chip { text: @tr("Software"); filled: true; }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Chip { text: "EN → TR"; }
                             }
                         }
+
+                        HorizontalLayout {
+                            alignment: start;
+                            vertical-stretch: 1;
+                            reader := TextInput {
+                                // A cap, not a computed width: computing it from the
+                                // parent's width would make the layout depend on itself.
+                                max-width: 640px;
+                                horizontal-stretch: 1;
+                                text: root.document-text;
+                                read-only: true;
+                                single-line: false;
+                                wrap: word-wrap;
+                                font-family: "Literata";
+                                font-size: 19px;
+                                color: Theme.reading-ink;
+                                selection-background-color: Theme.highlight;
+                                selection-foreground-color: Theme.highlight-ink;
+                                cursor-position-changed => { root.on-caret-moved(); }
+                            }
+                        }
+
                         Text {
-                            text: root.analysis.source;
-                            vertical-alignment: center;
+                            text: @tr("Click a word to look it up; drag to select a phrase.");
                             font-size: 13px;
-                            color: Theme.accent-ink;
+                            color: Theme.muted;
+                        }
+                    }
+
+                    // ── Analysis panel ─────────────────────────────────────────
+                    Rectangle {
+                        width: 352px;
+                        background: Theme.surface;
+                        Rectangle {
+                            x: 0;
+                            width: 1px;
+                            height: parent.height;
+                            background: Theme.border;
+                        }
+
+                        if root.analysis.word == "": VerticalLayout {
+                            padding: 28px;
+                            alignment: center;
+                            Text {
+                                text: @tr("Click a word to see what it means here.");
+                                wrap: word-wrap;
+                                horizontal-alignment: center;
+                                font-size: 14px;
+                                color: Theme.muted;
+                            }
+                        }
+
+                        if root.analysis.word != "": VerticalLayout {
+                            padding: 28px;
+                            padding-left: 24px;
+                            padding-right: 24px;
+                            spacing: 22px;
+
+                            VerticalLayout {
+                                spacing: 8px;
+                                Text {
+                                    text: root.analysis.word;
+                                    wrap: word-wrap;
+                                    font-family: "Literata";
+                                    font-size: 28px;
+                                    font-weight: 500;
+                                    color: Theme.ink;
+                                }
+                                if root.analysis.pronunciation != "": Text {
+                                    text: root.analysis.pronunciation;
+                                    font-size: 14px;
+                                    color: Theme.muted;
+                                }
+                                if root.analysis.found: HorizontalLayout {
+                                    alignment: start;
+                                    spacing: 8px;
+                                    Tag { text: root.analysis.part-of-speech; }
+                                    Tag { text: @tr("lemma: {}", root.analysis.lemma); }
+                                }
+                            }
+
+                            if root.analysis.found: VerticalLayout {
+                                spacing: 6px;
+                                SectionLabel { text: @tr("In this context"); }
+                                Text {
+                                    text: root.analysis.meaning;
+                                    wrap: word-wrap;
+                                    font-size: 17px;
+                                    font-weight: 600;
+                                    color: Theme.ink;
+                                }
+                                Text {
+                                    text: root.analysis.explanation;
+                                    wrap: word-wrap;
+                                    font-size: 14px;
+                                    color: Theme.ink-soft;
+                                }
+                            }
+
+                            if root.analysis.found: VerticalLayout {
+                                spacing: 6px;
+                                SectionLabel { text: @tr("Example"); }
+                                Text {
+                                    text: root.analysis.example;
+                                    wrap: word-wrap;
+                                    font-family: "Literata";
+                                    font-size: 15px;
+                                    color: Theme.ink-soft;
+                                }
+                            }
+
+                            if !root.analysis.found: Text {
+                                text: @tr("Not in the demo dictionary. In the real app this goes to your AI provider.");
+                                wrap: word-wrap;
+                                font-size: 14px;
+                                color: Theme.ink-soft;
+                            }
+
+                            if root.analysis.found: Rectangle {
+                                height: 40px;
+                                border-radius: 10px;
+                                background: Theme.source-bg;
+                                HorizontalLayout {
+                                    padding-left: 12px;
+                                    padding-right: 12px;
+                                    spacing: 8px;
+                                    VerticalLayout {
+                                        alignment: center;
+                                        Icon {
+                                            width: 16px;
+                                            height: 16px;
+                                            commands: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
+                                            stroke: Theme.accent-ink;
+                                        }
+                                    }
+                                    Text {
+                                        text: root.analysis.source;
+                                        vertical-alignment: center;
+                                        font-size: 13px;
+                                        color: Theme.accent-ink;
+                                    }
+                                }
+                            }
+
+                            Rectangle { vertical-stretch: 1; }
+
+                            HorizontalLayout {
+                                spacing: 10px;
+                                Button {
+                                    text: root.analysis.saved ? @tr("In your cards") : @tr("Add to cards");
+                                    primary: true;
+                                    enabled: root.analysis.found && !root.analysis.saved;
+                                    clicked => { root.add-selection-to-cards(); }
+                                }
+                                Button { text: @tr("Translate sentence"); }
+                            }
+                        }
+                    }
+                } // reading page: HorizontalLayout
+            } // reading page: Rectangle
+
+            // ── Review page ────────────────────────────────────────────
+            review-keys := FocusScope {
+                visible: root.page == 1;
+                width: parent.width;
+                height: parent.height;
+
+                // Space shows the answer; 1-4 answer. Only while this page has
+                // focus, so typing elsewhere is never hijacked.
+                key-pressed(event) => {
+                    if (event.text == " ") {
+                        root.reveal();
+                        return accept;
+                    }
+                    if (event.text == "1") { root.rate(1); return accept; }
+                    if (event.text == "2") { root.rate(2); return accept; }
+                    if (event.text == "3") { root.rate(3); return accept; }
+                    if (event.text == "4") { root.rate(4); return accept; }
+                    return reject;
+                }
+
+                VerticalLayout {
+                    padding-top: 36px;
+                    padding-bottom: 32px;
+                    padding-left: 56px;
+                    padding-right: 56px;
+                    alignment: start;
+
+                    HorizontalLayout {
+                        alignment: center;
+                        VerticalLayout {
+                            max-width: 680px;
+                            horizontal-stretch: 1;
+                            spacing: 24px;
+
+                            HorizontalLayout {
+                                Text {
+                                    horizontal-stretch: 1;
+                                    text: @tr("Review");
+                                    font-family: "Literata";
+                                    font-size: 30px;
+                                    font-weight: 500;
+                                    color: Theme.ink;
+                                }
+                                if root.has-review-card: Text {
+                                    vertical-alignment: center;
+                                    text: @tr("{n} left" | "{n} left" % root.due-count);
+                                    font-size: 13px;
+                                    color: Theme.muted;
+                                }
+                            }
+
+                            if !root.has-review-card: Rectangle {
+                                height: 260px;
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                VerticalLayout {
+                                    alignment: center;
+                                    spacing: 10px;
+                                    padding: 32px;
+                                    Text {
+                                        text: @tr("Nothing to review right now.");
+                                        horizontal-alignment: center;
+                                        font-size: 18px;
+                                        font-weight: 600;
+                                        color: Theme.ink;
+                                    }
+                                    Text {
+                                        text: @tr("Cards you add while reading show up here when they are due.");
+                                        horizontal-alignment: center;
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.muted;
+                                    }
+                                    HorizontalLayout {
+                                        alignment: center;
+                                        padding-top: 10px;
+                                        Button {
+                                            text: @tr("Back to reading");
+                                            clicked => { root.page = 0; }
+                                        }
+                                    }
+                                }
+                            }
+
+                            if root.has-review-card: Rectangle {
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                VerticalLayout {
+                                    padding: 36px;
+                                    spacing: 18px;
+                                    Text {
+                                        text: root.review-card.term;
+                                        horizontal-alignment: center;
+                                        wrap: word-wrap;
+                                        font-family: "Literata";
+                                        font-size: 40px;
+                                        font-weight: 500;
+                                        color: Theme.ink;
+                                    }
+                                    if root.review-card.context != "": Text {
+                                        text: root.review-card.context;
+                                        horizontal-alignment: center;
+                                        wrap: word-wrap;
+                                        font-family: "Literata";
+                                        font-size: 17px;
+                                        color: Theme.ink-soft;
+                                    }
+                                    if root.revealed: Rectangle {
+                                        height: 1px;
+                                        background: Theme.border;
+                                    }
+                                    if root.revealed: VerticalLayout {
+                                        spacing: 8px;
+                                        Text {
+                                            text: root.review-card.meaning;
+                                            horizontal-alignment: center;
+                                            wrap: word-wrap;
+                                            font-size: 22px;
+                                            font-weight: 600;
+                                            color: Theme.accent-ink;
+                                        }
+                                        if root.review-card.lemma != root.review-card.term: Text {
+                                            text: @tr("lemma: {}", root.review-card.lemma);
+                                            horizontal-alignment: center;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                    }
+                                }
+                            }
+
+                            if root.has-review-card && !root.revealed: Button {
+                                height: 52px;
+                                text: @tr("Show answer");
+                                primary: true;
+                                clicked => { root.reveal(); }
+                            }
+
+                            if root.has-review-card && root.revealed: HorizontalLayout {
+                                spacing: 10px;
+                                RateButton {
+                                    label: @tr("Again");
+                                    when: root.format-interval(root.review-card.again-secs);
+                                    key: "1";
+                                    tone: Theme.danger;
+                                    clicked => { root.rate(1); }
+                                }
+                                RateButton {
+                                    label: @tr("Hard");
+                                    when: root.format-interval(root.review-card.hard-secs);
+                                    key: "2";
+                                    clicked => { root.rate(2); }
+                                }
+                                RateButton {
+                                    label: @tr("Good");
+                                    when: root.format-interval(root.review-card.good-secs);
+                                    key: "3";
+                                    emphasis: true;
+                                    clicked => { root.rate(3); }
+                                }
+                                RateButton {
+                                    label: @tr("Easy");
+                                    when: root.format-interval(root.review-card.easy-secs);
+                                    key: "4";
+                                    clicked => { root.rate(4); }
+                                }
+                            }
+
+                            if root.has-review-card: Text {
+                                text: @tr("Space: show answer · 1–4: answer");
+                                horizontal-alignment: center;
+                                font-size: 12px;
+                                color: Theme.muted;
+                            }
                         }
                     }
                 }
-
-                Rectangle { vertical-stretch: 1; }
-
-                HorizontalLayout {
-                    spacing: 10px;
-                    Button {
-                        text: root.analysis.saved ? @tr("In your cards") : @tr("Add to cards");
-                        primary: true;
-                        enabled: root.analysis.found && !root.analysis.saved;
-                        clicked => { root.add-selection-to-cards(); }
-                    }
-                    Button { text: @tr("Translate sentence"); }
-                }
             }
-        }
+        } // main area
     }
 }

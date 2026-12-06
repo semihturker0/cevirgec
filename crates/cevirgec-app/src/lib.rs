@@ -1,8 +1,9 @@
 //! Glue between the Slint UI and `cevirgec-core`.
 //!
 //! The `.slint` file declares *what* to show; this file answers the questions
-//! the UI asks (`Logic.word-at`, `Logic.analyze`, `Logic.add-card`). Keep real
-//! logic in the core crate: here we only convert types.
+//! the UI asks (`Logic.word-at`, `Logic.analyze`, `Logic.add-card`,
+//! `Logic.start-review`, `Logic.rate`). Keep real logic in the core crate:
+//! here we only convert types.
 
 slint::include_modules!();
 
@@ -13,6 +14,7 @@ use std::rc::Rc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use cevirgec_core::card::{NewCard, Timestamp};
+use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, Store};
 use cevirgec_core::text::{sentence_at, word_at};
 
@@ -39,9 +41,35 @@ pub fn build_ui(lang: &str, store: Store) -> Result<AppWindow, slint::PlatformEr
     // borrow it mutably at a time. Everything runs on the UI thread, so this
     // cheap single-thread pair is enough (no Mutex needed).
     let store = Rc::new(RefCell::new(store));
+    let scheduler = Rc::new(Scheduler::default());
     refresh_card_count(&ui, &store.borrow());
+    refresh_due(&ui, &store.borrow(), &scheduler);
 
     let logic = ui.global::<Logic>();
+
+    logic.on_start_review({
+        let (store, scheduler, ui_handle) = (store.clone(), scheduler.clone(), ui.as_weak());
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                refresh_due(&ui, &store.borrow(), &scheduler);
+            }
+        }
+    });
+
+    logic.on_rate({
+        let (store, scheduler, ui_handle) = (store.clone(), scheduler.clone(), ui.as_weak());
+        move |card_id, rating| {
+            let Some(rating) = Rating::from_number(rating.into()) else {
+                return;
+            };
+            if let Err(e) = store.borrow().add_review(&card_id, rating, now()) {
+                eprintln!("could not save review: {e}");
+            }
+            if let Some(ui) = ui_handle.upgrade() {
+                refresh_due(&ui, &store.borrow(), &scheduler);
+            }
+        }
+    });
 
     logic.on_word_at(|text, offset| {
         let found = to_usize(offset).and_then(|o| word_at(&text, o));
@@ -61,6 +89,7 @@ pub fn build_ui(lang: &str, store: Store) -> Result<AppWindow, slint::PlatformEr
 
     logic.on_add_card({
         let store = store.clone();
+        let scheduler = scheduler.clone();
         // A weak handle: the window owns its callbacks, so a strong one here
         // would keep the window alive forever (a reference cycle).
         let ui_handle = ui.as_weak();
@@ -85,6 +114,8 @@ pub fn build_ui(lang: &str, store: Store) -> Result<AppWindow, slint::PlatformEr
                 Ok(AddOutcome::Created(_) | AddOutcome::AlreadyExists(_)) => {
                     if let Some(ui) = ui_handle.upgrade() {
                         refresh_card_count(&ui, &store.borrow());
+                        // A new card is due at once: the review badge grows.
+                        refresh_due(&ui, &store.borrow(), &scheduler);
                     }
                     Analysis {
                         saved: true,
@@ -125,6 +156,45 @@ fn refresh_card_count(ui: &AppWindow, store: &Store) {
         Ok(cards) => ui.set_card_count(cards.len() as i32),
         Err(e) => eprintln!("could not count cards: {e}"),
     }
+}
+
+/// Updates the review badge and puts the most overdue card on the review
+/// screen (or tells it there is none). Asking the store each time, instead of
+/// keeping a queue, means a card answered "Again" simply reappears once it is
+/// due again.
+fn refresh_due(ui: &AppWindow, store: &Store, scheduler: &Scheduler) {
+    let now = now();
+    let due = match store.due_cards(scheduler, now) {
+        Ok(due) => due,
+        Err(e) => {
+            eprintln!("could not load due cards: {e}");
+            Vec::new()
+        }
+    };
+    ui.set_due_count(due.len() as i32);
+
+    match due.first() {
+        Some((card, schedule)) => {
+            let [again, hard, good, easy] = scheduler.preview(schedule, now);
+            ui.set_review_card(ReviewCard {
+                id: card.id.as_str().into(),
+                term: card.term.as_str().into(),
+                lemma: card.lemma.as_str().into(),
+                meaning: card.meaning.as_str().into(),
+                context: card.context.as_str().into(),
+                again_secs: clamp_i32(again),
+                hard_secs: clamp_i32(hard),
+                good_secs: clamp_i32(good),
+                easy_secs: clamp_i32(easy),
+            });
+            ui.set_has_review_card(true);
+        }
+        None => ui.set_has_review_card(false),
+    }
+}
+
+fn clamp_i32(n: i64) -> i32 {
+    n.clamp(0, i64::from(i32::MAX)) as i32
 }
 
 fn to_usize(n: i32) -> Option<usize> {

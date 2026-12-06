@@ -260,7 +260,11 @@ impl Store {
             })
             .filter(|(_, schedule)| schedule.is_due(now))
             .collect();
-        due.sort_by_key(|(card, schedule)| (schedule.due, card.created_at));
+        // The id breaks ties, so cards created in the same second always come
+        // in the same order on every device.
+        due.sort_by(|(a, sa), (b, sb)| {
+            (sa.due, a.created_at, &a.id).cmp(&(sb.due, b.created_at, &b.id))
+        });
         Ok(due)
     }
 }

@@ -71,3 +71,75 @@ msgstr "Kartlarında"
 msgctxt "AppWindow"
 msgid "Translate sentence"
 msgstr "Cümleyi çevir"
+
+msgctxt "AppWindow"
+msgid "Nothing to review right now."
+msgstr "Şu an tekrar edilecek kart yok."
+
+msgctxt "AppWindow"
+msgid "Cards you add while reading show up here when they are due."
+msgstr "Okurken eklediğin kartlar, zamanı gelince burada çıkar."
+
+msgctxt "AppWindow"
+msgid "Back to reading"
+msgstr "Okumaya dön"
+
+msgctxt "AppWindow"
+msgid "Show answer"
+msgstr "Cevabı göster"
+
+msgctxt "AppWindow"
+msgid "Again"
+msgstr "Unuttum"
+
+msgctxt "AppWindow"
+msgid "Hard"
+msgstr "Zor"
+
+msgctxt "AppWindow"
+msgid "Good"
+msgstr "İyi"
+
+msgctxt "AppWindow"
+msgid "Easy"
+msgstr "Kolay"
+
+msgctxt "AppWindow"
+msgid "Space: show answer · 1–4: answer"
+msgstr "Boşluk: cevabı göster · 1–4: cevap ver"
+
+msgctxt "AppWindow"
+msgid "{n} left"
+msgid_plural "{n} left"
+msgstr[0] "{n} kart kaldı"
+msgstr[1] "{n} kart kaldı"
+
+msgctxt "AppWindow"
+msgid "{n} min"
+msgid_plural "{n} min"
+msgstr[0] "{n} dk"
+msgstr[1] "{n} dk"
+
+msgctxt "AppWindow"
+msgid "{n} h"
+msgid_plural "{n} h"
+msgstr[0] "{n} sa"
+msgstr[1] "{n} sa"
+
+msgctxt "AppWindow"
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} gün"
+msgstr[1] "{n} gün"
+
+msgctxt "AppWindow"
+msgid "{n} mo"
+msgid_plural "{n} mo"
+msgstr[0] "{n} ay"
+msgstr[1] "{n} ay"
+
+msgctxt "AppWindow"
+msgid "{n} y"
+msgid_plural "{n} y"
+msgstr[0] "{n} yıl"
+msgstr[1] "{n} yıl"
