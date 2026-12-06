@@ -17,6 +17,7 @@ path = "src/bin/snapshot.rs"
 
 [dependencies]
 cevirgec-core.workspace = true
+cevirgec-ai.workspace = true
 slint = { workspace = true, features = ["renderer-software"] }
 png.workspace = true
 dirs.workspace = true

@@ -12,7 +12,15 @@ fn main() -> Result<(), Box<dyn Error>> {
     std::fs::create_dir_all(&dir)?;
     let store = Store::open(&dir.join("cevirgec.db"))?;
 
-    let ui = cevirgec_app::build_ui(&cevirgec_app::system_lang(), store)?;
+    // AI provider from environment variables until there is a settings
+    // screen; see cevirgec_ai::ProviderConfig::from_env.
+    let ai = cevirgec_ai::ProviderConfig::from_env();
+    match &ai {
+        Some(cfg) => eprintln!("AI provider: {} ({})", cfg.base_url, cfg.model),
+        None => eprintln!("AI provider: off (set CEVIRGEC_AI_MODEL to turn it on)"),
+    }
+
+    let ui = cevirgec_app::build_ui(&cevirgec_app::system_lang(), store, ai)?;
     ui.run()?;
     Ok(())
 }

@@ -1,0 +1,17 @@
+[package]
+name = "cevirgec-ai"
+description = "Bring-your-own-key AI providers: prompts, requests, answer parsing."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ai-probe"
+path = "src/bin/probe.rs"
+
+[dependencies]
+cevirgec-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+rustls.workspace = true

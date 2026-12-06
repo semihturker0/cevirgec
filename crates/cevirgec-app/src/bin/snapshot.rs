@@ -1,27 +1,57 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
+//!
+//! `--ai` uses the provider from the CEVIRGEC_AI_* variables and waits (up to
+//! 60 s) for its answer before drawing. Without it, no network is used.
 
 use std::error::Error;
 use std::fs::File;
 use std::io::BufWriter;
 use std::rc::Rc;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferType};
-use slint::platform::{Platform, WindowAdapter};
-use slint::{ComponentHandle, Rgb8Pixel};
+use slint::platform::{EventLoopProxy, Platform, WindowAdapter};
+use slint::{ComponentHandle, EventLoopError, Rgb8Pixel};
 
 const WIDTH: u32 = 1280;
 const HEIGHT: u32 = 820;
 
-struct Headless(Rc<MinimalSoftwareWindow>);
+/// Work that background threads hand to the UI thread
+/// (`slint::invoke_from_event_loop`). A real event loop runs it; here `main`
+/// drains it by hand.
+type Queue = Arc<Mutex<Vec<Box<dyn FnOnce() + Send>>>>;
+
+struct Headless {
+    window: Rc<MinimalSoftwareWindow>,
+    queue: Queue,
+}
 
 impl Platform for Headless {
     fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
-        Ok(self.0.clone())
+        Ok(self.window.clone())
+    }
+
+    fn new_event_loop_proxy(&self) -> Option<Box<dyn EventLoopProxy>> {
+        Some(Box::new(QueueProxy(self.queue.clone())))
+    }
+}
+
+struct QueueProxy(Queue);
+
+impl EventLoopProxy for QueueProxy {
+    fn quit_event_loop(&self) -> Result<(), EventLoopError> {
+        Ok(())
+    }
+
+    fn invoke_from_event_loop(&self, f: Box<dyn FnOnce() + Send>) -> Result<(), EventLoopError> {
+        self.0.lock().expect("queue lock").push(f);
+        Ok(())
     }
 }
 
@@ -39,13 +69,23 @@ fn main() -> Result<(), Box<dyn Error>> {
     let add = args.iter().any(|a| a == "--add");
     let review = args.iter().any(|a| a == "--review");
     let reveal = args.iter().any(|a| a == "--reveal");
+    let use_ai = args.iter().any(|a| a == "--ai");
 
     let window = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
-    slint::platform::set_platform(Box::new(Headless(window.clone())))?;
+    let queue: Queue = Arc::default();
+    slint::platform::set_platform(Box::new(Headless {
+        window: window.clone(),
+        queue: queue.clone(),
+    }))?;
 
     // In memory: a snapshot never touches the user's real cards.
     let store = cevirgec_core::store::Store::open_in_memory()?;
-    let ui = cevirgec_app::build_ui(&lang, store)?;
+    let ai = if use_ai {
+        Some(cevirgec_ai::ProviderConfig::from_env().ok_or("--ai needs CEVIRGEC_AI_MODEL")?)
+    } else {
+        None
+    };
+    let ui = cevirgec_app::build_ui(&lang, store, ai)?;
     ui.global::<cevirgec_app::Theme>().set_dark(dark);
     window.set_size(slint::PhysicalSize::new(WIDTH, HEIGHT));
     ui.show()?;
@@ -70,7 +110,21 @@ fn main() -> Result<(), Box<dyn Error>> {
             ui.invoke_reveal();
         }
     } else {
-        click(&word, add);
+        // With a provider the answer is not there yet: add after waiting.
+        click(&word, add && !use_ai);
+    }
+
+    // Wait for a provider answer, running what its thread sends back.
+    let deadline = Instant::now() + Duration::from_secs(60);
+    while ui.get_analysis().loading && Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(50));
+        let jobs: Vec<_> = std::mem::take(&mut *queue.lock().expect("queue lock"));
+        for job in jobs {
+            job();
+        }
+    }
+    if use_ai && add {
+        ui.invoke_add_selection_to_cards();
     }
 
     slint::platform::update_timers_and_animations();

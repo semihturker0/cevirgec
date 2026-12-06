@@ -9,6 +9,7 @@ license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
 cevirgec-core = { path = "crates/cevirgec-core" }
+cevirgec-ai = { path = "crates/cevirgec-ai" }
 slint = "1.19"
 slint-build = "1.19"
 unicode-segmentation = "1.13"
@@ -19,3 +20,9 @@ uuid = { version = "1.29", features = ["v7"] }
 dirs = "7"
 # Official FSRS implementation (also used by Anki). BSD-3-Clause.
 fsrs = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# HTTP client. Uses rustls with the `ring` crypto provider instead of the
+# default aws-lc, which needs extra C tooling on Windows and Android.
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }

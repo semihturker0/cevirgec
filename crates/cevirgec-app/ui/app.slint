@@ -51,7 +51,17 @@ export struct Analysis {
     meaning: string,
     explanation: string,
     example: string,
-    source: string,
+    // Where the answer came from: "pack" (term pack), "cache" (asked
+    // before) or "ai" (just asked the provider).
+    origin: string,
+    model: string,
+    // Tokens the provider charged; 0 when unknown or free.
+    tokens: int,
+    // A provider request is on its way.
+    loading: bool,
+    // Why there is no answer: "no_provider", "auth", "rate_limited",
+    // "network", "http" or "bad_output". Empty when all is well.
+    error: string,
     // A live card with this lemma already exists.
     saved: bool,
 }
@@ -66,6 +76,9 @@ export global Logic {
     callback start-review();
     // Records an answer (1 = again ... 4 = easy), then loads the next card.
     callback rate(card-id: string, rating: int);
+    // Internal: a background provider request finished. Rust both invokes
+    // and handles it; it exists to get back onto the UI thread.
+    callback ai-finished(request-id: int, result: Analysis);
 }
 
 // The card on the review screen. The four *-secs say how long until the card
@@ -315,6 +328,37 @@ export component AppWindow inherits Window {
         }
     }
 
+    // The line under an analysis: where it came from and what it cost.
+    pure function source-label(a: Analysis) -> string {
+        if (a.origin == "pack") {
+            return @tr("From term pack · 0 tokens");
+        }
+        if (a.origin == "cache") {
+            return @tr("Asked before · {} · 0 tokens", a.model);
+        }
+        if (a.tokens > 0) {
+            return @tr("AI · {} · {} tokens", a.model, a.tokens);
+        }
+        return @tr("AI · {}", a.model);
+    }
+
+    // What to tell the user when there is no answer, and what to do next.
+    pure function error-message(code: string) -> string {
+        if (code == "auth") {
+            return @tr("Your AI provider rejected the API key. Check the key and that it may use this model.");
+        }
+        if (code == "rate_limited") {
+            return @tr("Your AI provider's limit was reached. Wait a moment, or check your credit.");
+        }
+        if (code == "network") {
+            return @tr("Could not reach your AI provider. Check the connection and try again.");
+        }
+        if (code == "http" || code == "bad_output") {
+            return @tr("The AI answer could not be used. Try again, or choose another model.");
+        }
+        return @tr("Not in the term pack. Set up an AI provider to look up any word.");
+    }
+
     // "10 min", "5 h", "4 days", "3 mo", "2 y". Rounded: this is a hint,
     // not a promise.
     pure function format-interval(secs: int) -> string {
@@ -342,9 +386,17 @@ export component AppWindow inherits Window {
     // word. A drag already selected a phrase: analyse it as it is.
     function on-caret-moved() {
         if (reader.anchor-position-byte-offset != reader.cursor-position-byte-offset) {
-            root.sel-start = min(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
-            root.sel-end = max(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
-            root.analysis = Logic.analyze(root.document-text, root.sel-start, root.sel-end);
+            let start = min(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
+            let end = max(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
+            // select-word-at moves the selection itself, which lands here
+            // again. Same range: already analysed. Without this check every
+            // click asked the AI provider twice (and paid twice).
+            if (start == root.sel-start && end == root.sel-end) {
+                return;
+            }
+            root.sel-start = start;
+            root.sel-end = end;
+            root.analysis = Logic.analyze(root.document-text, start, end);
         } else {
             root.select-word-at(reader.cursor-position-byte-offset);
         }
@@ -584,8 +636,15 @@ export component AppWindow inherits Window {
                                 }
                             }
 
-                            if !root.analysis.found: Text {
-                                text: @tr("Not in the demo dictionary. In the real app this goes to your AI provider.");
+                            if root.analysis.loading: Text {
+                                text: @tr("Asking your AI provider…");
+                                wrap: word-wrap;
+                                font-size: 14px;
+                                color: Theme.muted;
+                            }
+
+                            if !root.analysis.found && !root.analysis.loading: Text {
+                                text: root.error-message(root.analysis.error);
                                 wrap: word-wrap;
                                 font-size: 14px;
                                 color: Theme.ink-soft;
@@ -609,7 +668,7 @@ export component AppWindow inherits Window {
                                         }
                                     }
                                     Text {
-                                        text: root.analysis.source;
+                                        text: root.source-label(root.analysis);
                                         vertical-alignment: center;
                                         font-size: 13px;
                                         color: Theme.accent-ink;

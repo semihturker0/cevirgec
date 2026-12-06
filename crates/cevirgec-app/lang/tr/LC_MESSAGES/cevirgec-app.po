@@ -57,10 +57,6 @@ msgid "Example"
 msgstr "Örnek"
 
 msgctxt "AppWindow"
-msgid "Not in the demo dictionary. In the real app this goes to your AI provider."
-msgstr "Demo sözlükte yok. Gerçek uygulamada bu istek senin yapay zekâ sağlayıcına gider."
-
-msgctxt "AppWindow"
 msgid "Add to cards"
 msgstr "Karta ekle"
 
@@ -143,3 +139,43 @@ msgid "{n} y"
 msgid_plural "{n} y"
 msgstr[0] "{n} yıl"
 msgstr[1] "{n} yıl"
+
+msgctxt "AppWindow"
+msgid "Asking your AI provider…"
+msgstr "Yapay zekâ sağlayıcına soruluyor…"
+
+msgctxt "AppWindow"
+msgid "From term pack · 0 tokens"
+msgstr "Terim paketinden · 0 token"
+
+msgctxt "AppWindow"
+msgid "Asked before · {} · 0 tokens"
+msgstr "Daha önce soruldu · {} · 0 token"
+
+msgctxt "AppWindow"
+msgid "AI · {} · {} tokens"
+msgstr "Yapay zekâ · {} · {} token"
+
+msgctxt "AppWindow"
+msgid "AI · {}"
+msgstr "Yapay zekâ · {}"
+
+msgctxt "AppWindow"
+msgid "Your AI provider rejected the API key. Check the key and that it may use this model."
+msgstr "Yapay zekâ sağlayıcın API anahtarını reddetti. Anahtarı ve bu modeli kullanma iznini kontrol et."
+
+msgctxt "AppWindow"
+msgid "Your AI provider's limit was reached. Wait a moment, or check your credit."
+msgstr "Sağlayıcının kullanım sınırına ulaşıldı. Biraz bekle ya da kredini kontrol et."
+
+msgctxt "AppWindow"
+msgid "Could not reach your AI provider. Check the connection and try again."
+msgstr "Yapay zekâ sağlayıcına ulaşılamadı. Bağlantını kontrol edip tekrar dene."
+
+msgctxt "AppWindow"
+msgid "The AI answer could not be used. Try again, or choose another model."
+msgstr "Yapay zekânın cevabı kullanılamadı. Tekrar dene ya da başka bir model seç."
+
+msgctxt "AppWindow"
+msgid "Not in the term pack. Set up an AI provider to look up any word."
+msgstr "Terim paketinde yok. Her kelimeye bakabilmek için bir yapay zekâ sağlayıcısı ayarla."

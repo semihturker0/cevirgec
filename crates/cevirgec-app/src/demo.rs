@@ -3,7 +3,8 @@
 
 use crate::Analysis;
 
-pub fn analyze(piece: &str) -> Analysis {
+/// The demo "term pack": `None` when the word is not in it.
+pub fn analyze(piece: &str) -> Option<Analysis> {
     let key = piece.trim().to_lowercase();
     let entry = match key.as_str() {
         "consensus" => Some((
@@ -41,8 +42,8 @@ pub fn analyze(piece: &str) -> Analysis {
         _ => None,
     };
 
-    match entry {
-        Some((pronunciation, pos, lemma, meaning, explanation, example)) => Analysis {
+    entry.map(
+        |(pronunciation, pos, lemma, meaning, explanation, example)| Analysis {
             found: true,
             word: piece.into(),
             lemma: lemma.into(),
@@ -51,13 +52,8 @@ pub fn analyze(piece: &str) -> Analysis {
             meaning: meaning.into(),
             explanation: explanation.into(),
             example: example.into(),
-            source: "Terim paketinden · Yazılım (demo) · 0 token".into(),
-            saved: false, // the caller checks the store and sets this
+            origin: "pack".into(),
+            ..Default::default() // `saved` is set by the caller from the store
         },
-        None => Analysis {
-            found: false,
-            word: piece.into(),
-            ..Default::default()
-        },
-    }
+    )
 }

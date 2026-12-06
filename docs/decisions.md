@@ -162,5 +162,9 @@ inside the text, under the tapped sentence.
 - Rich text: Slint's `TextInput` has no line-height or per-word styling (for
   example, underlining words that already have a card). A custom text layout
   may be needed.
+- TLS crypto provider: `ring` today (builds everywhere with only a C
+  compiler). rustls now marks it deprecated because it has no post-quantum
+  key exchange. Move to aws-lc once Windows and Android builds are set up and
+  it is known to build there.
 - Term-pack format and dictionary source. Wiktionary data is CC BY-SA, so
   its license compatibility has to be checked.

@@ -9,6 +9,7 @@ use std::path::Path;
 
 use rusqlite::{Connection, OptionalExtension, Row, params};
 
+use crate::analysis::WordAnalysis;
 use crate::card::{Card, NewCard, Timestamp, lemma_key};
 use crate::review::{Rating, ReviewEvent, Schedule, Scheduler};
 
@@ -43,7 +44,30 @@ const MIGRATIONS: &[&str] = &[
         reviewed_at INTEGER NOT NULL
     );
     CREATE INDEX reviews_by_card ON reviews (card_id, reviewed_at);",
+    // 3: answers from the AI provider, so the same question is never paid
+    // for twice. Safe to empty at any time: it is only a cache.
+    "CREATE TABLE analysis_cache (
+        key            TEXT PRIMARY KEY,
+        lemma          TEXT NOT NULL,
+        part_of_speech TEXT NOT NULL,
+        pronunciation  TEXT NOT NULL,
+        meaning        TEXT NOT NULL,
+        explanation    TEXT NOT NULL,
+        example        TEXT NOT NULL,
+        model          TEXT NOT NULL,
+        tokens         INTEGER,
+        created_at     INTEGER NOT NULL
+    );",
 ];
+
+/// An answer from the cache, with where it came from.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CachedAnalysis {
+    pub analysis: WordAnalysis,
+    pub model: String,
+    /// What the original request cost, if the provider said.
+    pub tokens: Option<u32>,
+}
 
 #[derive(Debug)]
 pub struct StoreError(rusqlite::Error);
@@ -267,6 +291,66 @@ impl Store {
         });
         Ok(due)
     }
+
+    /// A cached answer for this key (see `AnalysisRequest::cache_key`).
+    pub fn cached_analysis(&self, key: &str) -> Result<Option<CachedAnalysis>> {
+        let found = self
+            .conn
+            .query_row(
+                "SELECT lemma, part_of_speech, pronunciation, meaning, explanation, example,
+                        model, tokens
+                 FROM analysis_cache WHERE key = ?1",
+                [key],
+                |row| {
+                    let tokens: Option<i64> = row.get(7)?;
+                    Ok(CachedAnalysis {
+                        analysis: WordAnalysis {
+                            lemma: row.get(0)?,
+                            part_of_speech: row.get(1)?,
+                            pronunciation: row.get(2)?,
+                            meaning: row.get(3)?,
+                            explanation: row.get(4)?,
+                            example: row.get(5)?,
+                        },
+                        model: row.get(6)?,
+                        tokens: tokens.and_then(|t| u32::try_from(t).ok()),
+                    })
+                },
+            )
+            .optional()?;
+        Ok(found)
+    }
+
+    /// Remembers an answer. A second answer for the same key replaces the
+    /// first (for example after the user asked again with another model).
+    pub fn save_analysis(
+        &self,
+        key: &str,
+        analysis: &WordAnalysis,
+        model: &str,
+        tokens: Option<u32>,
+        now: Timestamp,
+    ) -> Result<()> {
+        self.conn.execute(
+            "INSERT OR REPLACE INTO analysis_cache
+                (key, lemma, part_of_speech, pronunciation, meaning, explanation, example,
+                 model, tokens, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+            params![
+                key,
+                analysis.lemma,
+                analysis.part_of_speech,
+                analysis.pronunciation,
+                analysis.meaning,
+                analysis.explanation,
+                analysis.example,
+                model,
+                tokens.map(i64::from),
+                now,
+            ],
+        )?;
+        Ok(())
+    }
 }
 
 /// A stored answer, or `None` if its rating is not one we know (the CHECK
@@ -450,6 +534,34 @@ mod tests {
             2
         );
         assert_eq!(store.reviews_for(&quorum.id).unwrap().len(), 1);
+    }
+
+    #[test]
+    fn analysis_cache_round_trip() {
+        let store = Store::open_in_memory().unwrap();
+        assert_eq!(store.cached_analysis("k").unwrap(), None);
+
+        let analysis = WordAnalysis {
+            lemma: "consensus".into(),
+            meaning: "uzlaşı".into(),
+            ..Default::default()
+        };
+        store
+            .save_analysis("k", &analysis, "model-a", Some(212), NOW)
+            .unwrap();
+        let cached = store.cached_analysis("k").unwrap().unwrap();
+        assert_eq!(cached.analysis, analysis);
+        assert_eq!(cached.model, "model-a");
+        assert_eq!(cached.tokens, Some(212));
+
+        // Saving again under the same key replaces the old answer.
+        store
+            .save_analysis("k", &analysis, "model-b", None, NOW + 1)
+            .unwrap();
+        assert_eq!(
+            store.cached_analysis("k").unwrap().unwrap().model,
+            "model-b"
+        );
     }
 
     #[test]
