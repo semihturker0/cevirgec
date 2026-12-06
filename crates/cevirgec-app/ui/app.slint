@@ -99,6 +99,12 @@ export global Logic {
     // the query ("" = all). save-card changes only the meaning and tags
     // (tags as typed: space- or comma-separated) and returns false if it
     // could not. Both save-card and delete-card refresh the list.
+    // Fixing the open text's languages and field. edit-languages puts the
+    // current ones into AppWindow.lang-* and opens the panel; save-languages
+    // takes indexes into the language and domain lists and returns "" or a
+    // problem code ("same_language", "save_failed").
+    callback edit-languages();
+    callback save-languages(source: int, target: int, domain: int) -> string;
     callback search-cards(query: string);
     callback save-card(id: string, meaning: string, tags: string) -> bool;
     callback delete-card(id: string);
@@ -488,6 +494,14 @@ export component AppWindow inherits Window {
     // The open text's field ("general", "software"...) and language pair.
     in property <string> document-domain: "software";
     in property <string> document-pair: "EN → TR";
+    // The open text is a saved one (not the built-in sample), so its
+    // languages can be changed.
+    in property <bool> document-saved;
+    in-out property <bool> editing-languages;
+    in-out property <int> lang-source;
+    in-out property <int> lang-target;
+    in-out property <int> lang-domain;
+    in-out property <string> languages-status;
 
     // Same order as LANGUAGES in cevirgec_core::analysis, split for two rows.
     property <[string]> languages-first-row: [@tr("English"), @tr("Turkish"), @tr("Spanish"), @tr("Italian")];
@@ -582,8 +596,22 @@ export component AppWindow inherits Window {
         return @tr("Due in {}", root.format-interval(card.due-secs));
     }
 
+    public function save-languages() {
+        root.languages-status = Logic.save-languages(root.lang-source, root.lang-target, root.lang-domain);
+    }
+
+    // Rust calls this after the open text's languages changed: what was
+    // selected was looked up in the old ones.
+    public function languages-changed() {
+        root.editing-languages = false;
+        root.sel-start = -1;
+        root.sel-end = -1;
+        reader.clear-selection();
+    }
+
     // Rust calls this after putting a new text on the reading page.
     public function document-changed() {
+        root.editing-languages = false;
         root.sel-start = -1;
         root.sel-end = -1;
         reader.clear-selection();
@@ -872,6 +900,114 @@ export component AppWindow inherits Window {
                             VerticalLayout {
                                 alignment: center;
                                 Chip { text: root.document-pair; }
+                            }
+                            if root.document-saved: VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 32px;
+                                    height: 32px;
+                                    border-radius: 8px;
+                                    background: root.editing-languages || lang-touch.has-hover ? Theme.nav-hover : transparent;
+                                    Icon {
+                                        x: (parent.width - self.width) / 2;
+                                        y: (parent.height - self.height) / 2;
+                                        width: 16px;
+                                        height: 16px;
+                                        // A pencil.
+                                        commands: "M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4";
+                                        stroke: Theme.muted;
+                                    }
+                                    lang-touch := TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            if (root.editing-languages) {
+                                                root.editing-languages = false;
+                                            } else {
+                                                root.languages-status = "";
+                                                Logic.edit-languages();
+                                            }
+                                        }
+                                    }
+                                    accessible-role: button;
+                                    accessible-label: @tr("Change language and field");
+                                }
+                            }
+                        }
+
+                        // Correcting the languages or field chosen on import.
+                        if root.editing-languages: Rectangle {
+                            border-radius: 16px;
+                            background: Theme.surface;
+                            border-width: 1px;
+                            border-color: Theme.border;
+                            VerticalLayout {
+                                padding: 24px;
+                                spacing: 16px;
+                                Text {
+                                    text: @tr("Language and field of this text");
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    color: Theme.ink;
+                                }
+                                VerticalLayout {
+                                    spacing: 8px;
+                                    SectionLabel { text: @tr("Language of the text"); }
+                                    ChipGroup {
+                                        options: root.languages-first-row;
+                                        selected <=> root.lang-source;
+                                    }
+                                    ChipGroup {
+                                        options: root.languages-second-row;
+                                        offset: 4;
+                                        selected <=> root.lang-source;
+                                    }
+                                }
+                                VerticalLayout {
+                                    spacing: 8px;
+                                    SectionLabel { text: @tr("Explain words in"); }
+                                    ChipGroup {
+                                        options: root.languages-first-row;
+                                        selected <=> root.lang-target;
+                                    }
+                                    ChipGroup {
+                                        options: root.languages-second-row;
+                                        offset: 4;
+                                        selected <=> root.lang-target;
+                                    }
+                                }
+                                VerticalLayout {
+                                    spacing: 8px;
+                                    SectionLabel { text: @tr("Field"); }
+                                    ChipGroup {
+                                        options: root.domain-names;
+                                        selected <=> root.lang-domain;
+                                    }
+                                }
+                                Text {
+                                    text: @tr("Cards you already saved from this text keep their languages.");
+                                    wrap: word-wrap;
+                                    font-size: 12px;
+                                    color: Theme.muted;
+                                }
+                                HorizontalLayout {
+                                    spacing: 10px;
+                                    alignment: start;
+                                    Button {
+                                        text: @tr("Save");
+                                        primary: true;
+                                        clicked => { root.save-languages(); }
+                                    }
+                                    Button {
+                                        text: @tr("Cancel");
+                                        clicked => { root.editing-languages = false; }
+                                    }
+                                }
+                                if root.import-message(root.languages-status) != "": Text {
+                                    text: root.import-message(root.languages-status);
+                                    wrap: word-wrap;
+                                    font-size: 14px;
+                                    color: Theme.danger;
+                                }
                             }
                         }
 

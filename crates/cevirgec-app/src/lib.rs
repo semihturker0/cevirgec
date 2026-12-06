@@ -313,8 +313,38 @@ pub fn build_ui(
                     ui.invoke_open_library(); // stay on the list
                     return;
                 }
+                // Nothing left to open: the text stays on screen, but it is
+                // no longer saved anywhere to change.
+                ui.set_document_saved(false);
             }
             refresh_documents(&ui, &app);
+        }
+    });
+
+    logic.on_edit_languages({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            let languages = app.languages.borrow();
+            let index = |list: &[&str], value: &str| {
+                list.iter().position(|v| *v == value).unwrap_or(0) as i32
+            };
+            ui.set_lang_source(index(&LANGUAGES, &languages.source));
+            ui.set_lang_target(index(&LANGUAGES, &languages.target));
+            ui.set_lang_domain(index(&DOMAINS, &languages.domain));
+            ui.set_editing_languages(true);
+        }
+    });
+
+    logic.on_save_languages({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |source, target, domain| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return SharedString::new();
+            };
+            save_languages(&ui, &app, source, target, domain).into()
         }
     });
 
@@ -814,6 +844,52 @@ fn finish_import(
     }
 }
 
+/// Changes the open text's languages and field; returns "" or a problem code.
+fn save_languages(
+    ui: &AppWindow,
+    app: &App,
+    source: i32,
+    target: i32,
+    domain: i32,
+) -> &'static str {
+    let (Some(source), Some(target), Some(domain)) = (
+        to_usize(source).and_then(|i| LANGUAGES.get(i)),
+        to_usize(target).and_then(|i| LANGUAGES.get(i)),
+        to_usize(domain).and_then(|i| DOMAINS.get(i)),
+    ) else {
+        return "save_failed";
+    };
+    if source == target {
+        return "same_language";
+    }
+    let Some(id) = app.current_doc.borrow().clone() else {
+        return "save_failed"; // the built-in sample is not saved anywhere
+    };
+    let saved = app
+        .store
+        .borrow()
+        .set_document_languages(&id, source, target, domain);
+    match saved {
+        Ok(true) => {
+            app.languages.replace(Languages {
+                source: source.to_string(),
+                target: target.to_string(),
+                domain: domain.to_string(),
+            });
+            show_languages(ui, &app.languages.borrow());
+            // The answer on screen was for the old languages.
+            ui.set_analysis(Analysis::default());
+            ui.invoke_languages_changed();
+            ""
+        }
+        Ok(false) => "save_failed",
+        Err(e) => {
+            report!("could not change the text's languages: {e}");
+            "save_failed"
+        }
+    }
+}
+
 /// Puts a text on the reading page and makes it the current one.
 fn open_document(ui: &AppWindow, app: &App, doc: Document) {
     if let Err(e) = app.store.borrow().mark_opened(&doc.id, now()) {
@@ -825,6 +901,7 @@ fn open_document(ui: &AppWindow, app: &App, doc: Document) {
         domain: doc.domain,
     });
     app.current_doc.replace(Some(doc.id));
+    ui.set_document_saved(true);
     show_languages(ui, &app.languages.borrow());
     ui.set_document_eyebrow("".into());
     ui.set_document_title(doc.title.into());

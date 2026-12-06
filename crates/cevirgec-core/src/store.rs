@@ -565,6 +565,25 @@ impl Store {
         Ok(())
     }
 
+    /// Changes a document's language pair and field, for when the wrong ones
+    /// were picked on import. Cards already made from it keep their own
+    /// pair: each card carries its sentence and languages. Returns false if
+    /// there is no such live document.
+    pub fn set_document_languages(
+        &self,
+        id: &str,
+        source_lang: &str,
+        target_lang: &str,
+        domain: &str,
+    ) -> Result<bool> {
+        let changed = self.conn.execute(
+            "UPDATE documents SET source_lang = ?2, target_lang = ?3, domain = ?4
+             WHERE id = ?1 AND deleted_at IS NULL",
+            params![id, source_lang, target_lang, domain],
+        )?;
+        Ok(changed == 1)
+    }
+
     /// Hides a document (never removed; see `delete_card`). Cards made from
     /// it stay: they carry their own sentence.
     pub fn delete_document(&self, id: &str, now: Timestamp) -> Result<bool> {
@@ -891,6 +910,33 @@ mod tests {
         assert_eq!(
             store.document(&second.id).unwrap().unwrap().text,
             "four five"
+        );
+    }
+
+    #[test]
+    fn document_languages_can_be_corrected() {
+        let store = Store::open_in_memory().unwrap();
+        let doc = store
+            .add_document(&new_document("Texto", "uno dos"), NOW)
+            .unwrap();
+        assert!(
+            store
+                .set_document_languages(&doc.id, "es", "tr", "medicine")
+                .unwrap()
+        );
+        let fixed = store.document(&doc.id).unwrap().unwrap();
+        assert_eq!(
+            (fixed.source_lang.as_str(), fixed.target_lang.as_str()),
+            ("es", "tr")
+        );
+        assert_eq!(fixed.domain, "medicine");
+        assert_eq!(fixed.text, "uno dos");
+
+        store.delete_document(&doc.id, NOW + 1).unwrap();
+        assert!(
+            !store
+                .set_document_languages(&doc.id, "en", "tr", "")
+                .unwrap()
         );
     }
 

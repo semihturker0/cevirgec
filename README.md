@@ -39,6 +39,8 @@ Open **Texts** to paste a text or open a file (`.txt`, `.md`, `.srt`,
 field: general / academic, software, medicine or law. Subtitles lose their numbers, timestamps and tags and become
 paragraphs; lines broken mid-sentence (as when copying from a PDF) are
 joined. Files must be UTF-8. The last text you read opens on start.
+Picked the wrong language or field? The pencil next to them above the text
+changes them; cards already saved from the text keep theirs.
 
 ## Cards
 

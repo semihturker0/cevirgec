@@ -483,3 +483,15 @@ msgid "{n} card"
 msgid_plural "{n} cards"
 msgstr[0] "{n} kart"
 msgstr[1] "{n} kart"
+
+msgctxt "AppWindow"
+msgid "Change language and field"
+msgstr "Dili ve alanı değiştir"
+
+msgctxt "AppWindow"
+msgid "Language and field of this text"
+msgstr "Bu metnin dili ve alanı"
+
+msgctxt "AppWindow"
+msgid "Cards you already saved from this text keep their languages."
+msgstr "Bu metinden daha önce kaydettiğin kartların dili değişmez."

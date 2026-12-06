@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -128,6 +128,29 @@ fn main() -> Result<(), Box<dyn Error>> {
             if !last_status.is_empty() {
                 eprintln!("import {path}: {last_status}");
             }
+        }
+    }
+
+    // Fix the open text's languages the way the panel does: --edit-languages
+    // opens it, --relang source:target:domain picks new ones and saves.
+    if args.iter().any(|a| a == "--edit-languages") {
+        ui.global::<cevirgec_app::Logic>().invoke_edit_languages();
+    }
+    if let Some(spec) = arg_value(&args, "--relang") {
+        let parts: Vec<String> = spec.split(':').map(str::to_owned).collect();
+        let pick = |list: &[&str], i: usize| {
+            parts
+                .get(i)
+                .and_then(|v| index(list, v.clone()))
+                .unwrap_or(0)
+        };
+        ui.set_lang_source(pick(&LANGUAGES, 0));
+        ui.set_lang_target(pick(&LANGUAGES, 1));
+        ui.set_lang_domain(pick(&DOMAINS, 2));
+        ui.invoke_save_languages();
+        let status = ui.get_languages_status();
+        if !status.is_empty() {
+            eprintln!("relang: {status}");
         }
     }
 
