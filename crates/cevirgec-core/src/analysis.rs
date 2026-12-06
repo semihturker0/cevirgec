@@ -3,6 +3,25 @@
 //! Provider-independent: the AI crate fills these in, the store caches them,
 //! the UI shows them.
 
+/// Languages offered for texts and translations (BCP 47 codes), in the
+/// order the UI shows them. More are added gradually (docs/decisions.md, D3).
+pub const LANGUAGES: [&str; 8] = ["en", "tr", "es", "it", "ru", "zh", "ja", "de"];
+
+/// Fields a text can belong to. "general" is everyday and academic language;
+/// the others make the AI prefer that profession's established terminology.
+pub const DOMAINS: [&str; 4] = ["general", "software", "medicine", "law"];
+
+/// How a domain is named to the AI. Empty for general texts: no
+/// terminology hint at all, rather than a vague one.
+pub fn domain_for_prompt(domain: &str) -> &'static str {
+    match domain {
+        "software" => "software engineering",
+        "medicine" => "medicine",
+        "law" => "law",
+        _ => "",
+    }
+}
+
 /// "What does `term` mean in `sentence`?"
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AnalysisRequest {
@@ -13,7 +32,8 @@ pub struct AnalysisRequest {
     /// BCP 47 codes, e.g. "en" and "tr".
     pub source_lang: String,
     pub target_lang: String,
-    /// Field of the text ("software", "medicine", ...); empty for general.
+    /// Field of the text as named to the AI (see `domain_for_prompt`);
+    /// empty for general texts.
     pub domain: String,
 }
 
@@ -64,6 +84,16 @@ mod tests {
             source_lang: "en".into(),
             target_lang: "tr".into(),
             domain: "software".into(),
+        }
+    }
+
+    #[test]
+    fn general_texts_get_no_terminology_hint() {
+        assert_eq!(domain_for_prompt("general"), "");
+        assert_eq!(domain_for_prompt("software"), "software engineering");
+        assert_eq!(domain_for_prompt("unknown"), "");
+        for domain in DOMAINS {
+            assert_eq!(domain_for_prompt(domain).is_empty(), domain == "general");
         }
     }
 

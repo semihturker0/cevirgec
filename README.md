@@ -23,7 +23,8 @@ cargo test --workspace
 ## Texts
 
 Open **Texts** to paste a text or open a file (`.txt`, `.md`, `.srt`,
-`.vtt`). Subtitles lose their numbers, timestamps and tags and become
+`.vtt`), and choose its language, the language to explain words in, and its
+field: general / academic, software, medicine or law. Subtitles lose their numbers, timestamps and tags and become
 paragraphs; lines broken mid-sentence (as when copying from a PDF) are
 joined. Files must be UTF-8. The last text you read opens on start.
 

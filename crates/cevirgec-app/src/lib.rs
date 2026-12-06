@@ -15,7 +15,9 @@ use std::rc::Rc;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use cevirgec_ai::{JsonMode, PROMPT_VERSION, ProviderConfig, check_base_url};
-use cevirgec_core::analysis::{AnalysisRequest, WordAnalysis};
+use cevirgec_core::analysis::{
+    AnalysisRequest, DOMAINS, LANGUAGES, WordAnalysis, domain_for_prompt,
+};
 use cevirgec_core::card::{NewCard, Timestamp};
 use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
 use cevirgec_core::review::{Rating, Scheduler};
@@ -25,10 +27,16 @@ use slint::{ModelRc, VecModel};
 
 use crate::secrets::Secrets;
 
-// For new texts until there is a per-text language picker.
+// The built-in sample text (shown until the first text is imported) and the
+// provider test are an English software lecture explained in Turkish.
 const DEFAULT_SOURCE_LANG: &str = "en";
 const DEFAULT_TARGET_LANG: &str = "tr";
 const DEFAULT_DOMAIN: &str = "software";
+
+// The choices last used for a new text, so the next one starts from them.
+const SET_IMPORT_SOURCE: &str = "import.source_lang";
+const SET_IMPORT_TARGET: &str = "import.target_lang";
+const SET_IMPORT_DOMAIN: &str = "import.domain";
 
 // Setting names in the store. The API key is not one of them: it lives in
 // the OS keychain (see secrets.rs).
@@ -110,6 +118,8 @@ pub fn build_ui(
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
     ui.set_can_open_files(cfg!(not(any(target_os = "android", target_os = "ios"))));
+    fill_import_choices(&ui, &app);
+    show_languages(&ui, &app.languages.borrow());
     // Reopen the last text; with none yet, the built-in sample stays.
     let last = app.store.borrow().last_opened_document();
     match last {
@@ -397,7 +407,12 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
         return Lookup::Ready(Analysis::default());
     };
 
-    if let Some(mut analysis) = demo::analyze(piece) {
+    // The demo term pack is English software terms explained in Turkish.
+    let is_en_tr = {
+        let languages = app.languages.borrow();
+        languages.source == "en" && languages.target == "tr"
+    };
+    if is_en_tr && let Some(mut analysis) = demo::analyze(piece) {
         analysis.saved = has_card(app, &analysis.lemma);
         return Lookup::Ready(analysis);
     }
@@ -419,7 +434,7 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
             .to_owned(),
         source_lang: app.languages.borrow().source.clone(),
         target_lang: app.languages.borrow().target.clone(),
-        domain: app.languages.borrow().domain.clone(),
+        domain: domain_for_prompt(&app.languages.borrow().domain).to_owned(),
     };
     let key = request.cache_key(&cfg.model, PROMPT_VERSION);
     match app.store.borrow().cached_analysis(&key) {
@@ -607,7 +622,7 @@ fn test_provider(
             sentence: "Only then is the entry considered committed.".into(),
             source_lang: DEFAULT_SOURCE_LANG.into(),
             target_lang: DEFAULT_TARGET_LANG.into(),
-            domain: DEFAULT_DOMAIN.into(),
+            domain: domain_for_prompt(DEFAULT_DOMAIN).into(),
         };
         let started = Instant::now();
         let result = cevirgec_ai::analyze(&cfg, &request);
@@ -703,13 +718,38 @@ fn finish_import(
         Ok(imported) => imported,
         Err(e) => return e.code(),
     };
-    let languages = app.languages.borrow().clone();
+    let pick = |list: &[&str], index: i32| {
+        usize::try_from(index)
+            .ok()
+            .and_then(|i| list.get(i))
+            .unwrap_or(&list[0])
+            .to_string()
+    };
+    let source = pick(&LANGUAGES, ui.get_import_source());
+    let target = pick(&LANGUAGES, ui.get_import_target());
+    let domain = pick(&DOMAINS, ui.get_import_domain());
+    if source == target {
+        return "same_language";
+    }
+    {
+        // Remember the choice for the next text. Not worth failing over.
+        let store = app.store.borrow();
+        for (key, value) in [
+            (SET_IMPORT_SOURCE, &source),
+            (SET_IMPORT_TARGET, &target),
+            (SET_IMPORT_DOMAIN, &domain),
+        ] {
+            if let Err(e) = store.set_setting(key, value) {
+                eprintln!("could not remember the import choice: {e}");
+            }
+        }
+    }
     let new = NewDocument {
         title: imported.title,
         text: imported.text,
-        source_lang: languages.source,
-        target_lang: languages.target,
-        domain: languages.domain,
+        source_lang: source,
+        target_lang: target,
+        domain,
     };
     let saved = app.store.borrow().add_document(&new, now());
     match saved {
@@ -735,12 +775,40 @@ fn open_document(ui: &AppWindow, app: &App, doc: Document) {
         domain: doc.domain,
     });
     app.current_doc.replace(Some(doc.id));
+    show_languages(ui, &app.languages.borrow());
     ui.set_document_eyebrow("".into());
     ui.set_document_title(doc.title.into());
     ui.set_document_text(doc.text.into());
     ui.set_analysis(Analysis::default());
     ui.invoke_document_changed();
     refresh_documents(ui, app);
+}
+
+/// The open text's field and language pair, shown above it.
+fn show_languages(ui: &AppWindow, languages: &Languages) {
+    ui.set_document_domain(languages.domain.as_str().into());
+    ui.set_document_pair(
+        format!(
+            "{} → {}",
+            languages.source.to_uppercase(),
+            languages.target.to_uppercase()
+        )
+        .into(),
+    );
+}
+
+/// Starts the "new text" form from the choices used last time (English,
+/// Turkish, general the very first time).
+fn fill_import_choices(ui: &AppWindow, app: &App) {
+    let store = app.store.borrow();
+    let index_of = |list: &[&str], key: &str, default: &str| {
+        let value = store.setting(key).ok().flatten();
+        let value = value.as_deref().unwrap_or(default);
+        list.iter().position(|v| *v == value).unwrap_or(0) as i32
+    };
+    ui.set_import_source(index_of(&LANGUAGES, SET_IMPORT_SOURCE, "en"));
+    ui.set_import_target(index_of(&LANGUAGES, SET_IMPORT_TARGET, "tr"));
+    ui.set_import_domain(index_of(&DOMAINS, SET_IMPORT_DOMAIN, "general"));
 }
 
 /// Rebuilds the library list.

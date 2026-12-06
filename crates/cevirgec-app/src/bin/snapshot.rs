@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--import FILE]... [--library] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -100,6 +100,20 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
         }
     };
+
+    // Choices in the "new text" form, as codes.
+    use cevirgec_core::analysis::{DOMAINS, LANGUAGES};
+    let index =
+        |list: &[&str], value: String| list.iter().position(|v| *v == value).map(|i| i as i32);
+    if let Some(i) = arg_value(&args, "--source").and_then(|v| index(&LANGUAGES, v)) {
+        ui.set_import_source(i);
+    }
+    if let Some(i) = arg_value(&args, "--target").and_then(|v| index(&LANGUAGES, v)) {
+        ui.set_import_target(i);
+    }
+    if let Some(i) = arg_value(&args, "--domain").and_then(|v| index(&DOMAINS, v)) {
+        ui.set_import_domain(i);
+    }
 
     // Import files the way "Open a file…" does (repeat --import for more).
     let mut last_status = String::new();

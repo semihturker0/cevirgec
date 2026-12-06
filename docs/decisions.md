@@ -23,6 +23,10 @@ A use (a *domain*) is a configuration, not a separate app: a prompt, a term
 pack and tokenizer rules (for example, code identifiers in software texts
 are not clickable).
 
+Each text has a language, an explanation language and a domain, chosen when
+it is added. Domains today: **general / academic** (the default; no
+terminology hint to the AI), **software**, **medicine** and **law**.
+
 ## Principles
 
 - **Stability and speed first.** This kind of app has been built many times;
@@ -64,7 +68,9 @@ German**. More languages are added gradually.
   is required in the first release; German and Russian can follow.
 - UI strings are English in the source, wrapped in `@tr()`, and translated
   through gettext `.po` files embedded in the binary.
-- Fonts must be OFL-licensed and cover CJK.
+- Fonts must be OFL-licensed and cover CJK. Until a CJK font is bundled,
+  language names in the UI are written in the UI language ("Chinese"), not
+  natively ("中文"), so they never show as empty boxes.
 - Imported files must be UTF-8 (a BOM is fine). Guessing an 8-bit encoding
   wrongly would silently turn every "ş" into garbage; a clear "save it as
   UTF-8" message is better.

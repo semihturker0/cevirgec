@@ -341,3 +341,71 @@ msgstr "Dosya okunamadı."
 msgctxt "AppWindow"
 msgid "The text could not be saved."
 msgstr "Metin kaydedilemedi."
+
+msgctxt "AppWindow"
+msgid "English"
+msgstr "İngilizce"
+
+msgctxt "AppWindow"
+msgid "Turkish"
+msgstr "Türkçe"
+
+msgctxt "AppWindow"
+msgid "Spanish"
+msgstr "İspanyolca"
+
+msgctxt "AppWindow"
+msgid "Italian"
+msgstr "İtalyanca"
+
+msgctxt "AppWindow"
+msgid "Russian"
+msgstr "Rusça"
+
+msgctxt "AppWindow"
+msgid "Chinese"
+msgstr "Çince"
+
+msgctxt "AppWindow"
+msgid "Japanese"
+msgstr "Japonca"
+
+msgctxt "AppWindow"
+msgid "German"
+msgstr "Almanca"
+
+msgctxt "AppWindow"
+msgid "General / academic"
+msgstr "Genel / akademik"
+
+msgctxt "AppWindow"
+msgid "Medicine"
+msgstr "Tıp"
+
+msgctxt "AppWindow"
+msgid "Law"
+msgstr "Hukuk"
+
+msgctxt "AppWindow"
+msgid "Language of the text"
+msgstr "Metnin dili"
+
+msgctxt "AppWindow"
+msgid "Explain words in"
+msgstr "Kelimeleri şu dilde açıkla"
+
+msgctxt "AppWindow"
+msgid "Field"
+msgstr "Alan"
+
+msgctxt "AppWindow"
+msgid "Everyday and academic language."
+msgstr "Gündelik ve akademik dil."
+
+msgctxt "AppWindow"
+msgid "Words are explained with the field's established terms."
+msgstr "Kelimeler o alanın yerleşik terimleriyle açıklanır."
+
+msgctxt "AppWindow"
+msgid "Choose two different languages."
+msgstr "İki farklı dil seç."
