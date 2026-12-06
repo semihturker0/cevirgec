@@ -32,3 +32,8 @@ keyring = "4"
 # Native file picker (Windows, macOS; xdg-desktop-portal on Linux, so no
 # GTK needed). Not used on Android and iOS.
 rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+
+[profile.release]
+# Smaller, faster binaries for downloads. Debug symbols are not shipped.
+lto = "thin"
+strip = true
