@@ -10,7 +10,7 @@ use std::path::Path;
 use rusqlite::{Connection, OptionalExtension, Row, params};
 
 use crate::analysis::WordAnalysis;
-use crate::card::{Card, NewCard, Timestamp, lemma_key};
+use crate::card::{Card, NewCard, Timestamp, lemma_key, parse_tags};
 use crate::review::{Rating, ReviewEvent, Schedule, Scheduler};
 
 /// Schema changes, in order. Each entry runs once; `PRAGMA user_version`
@@ -79,6 +79,11 @@ const MIGRATIONS: &[&str] = &[
         deleted_at  INTEGER
     );
     CREATE INDEX documents_by_opened ON documents (opened_at) WHERE deleted_at IS NULL;",
+    // 6: the user's tags (space-separated; `parse_tags` never lets a tag hold
+    // a space) and the time of the last edit, for last-writer-wins sync.
+    "ALTER TABLE cards ADD COLUMN tags TEXT NOT NULL DEFAULT '';
+    ALTER TABLE cards ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0;
+    UPDATE cards SET updated_at = created_at;",
 ];
 
 /// A text in the library, with its content.
@@ -216,12 +221,14 @@ impl Store {
             context: new.context.trim().to_owned(),
             source_lang: new.source_lang.clone(),
             target_lang: new.target_lang.clone(),
+            tags: Vec::new(),
             created_at: now,
+            updated_at: now,
         };
         self.conn.execute(
             "INSERT INTO cards (id, term, lemma, lemma_key, meaning, context,
-                                source_lang, target_lang, created_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+                                source_lang, target_lang, created_at, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)",
             params![
                 card.id,
                 card.term,
@@ -259,16 +266,38 @@ impl Store {
         Ok(card)
     }
 
-    /// All live cards, newest first.
+    /// All live cards, newest first. Cards added in the same second come in
+    /// the order they were added (`rowid` grows with each insert); their ids
+    /// would order them at random, since the end of a UUIDv7 is random.
     pub fn list_cards(&self) -> Result<Vec<Card>> {
         let mut stmt = self.conn.prepare(&format!(
             "SELECT {CARD_COLUMNS} FROM cards WHERE deleted_at IS NULL
-             ORDER BY created_at DESC, id DESC"
+             ORDER BY created_at DESC, rowid DESC"
         ))?;
         let cards = stmt
             .query_map([], card_from_row)?
             .collect::<rusqlite::Result<_>>()?;
         Ok(cards)
+    }
+
+    /// Changes what the user may change on a card: its meaning and tags.
+    /// The term, lemma and sentence stay as they were saved. Sets
+    /// `updated_at` to `now`. Returns false if there is no such live card.
+    ///
+    /// `tags` is stored as one string, the tags joined with spaces.
+    pub fn update_card(
+        &self,
+        id: &str,
+        meaning: &str,
+        tags: &[String],
+        now: Timestamp,
+    ) -> Result<bool> {
+        let changed = self.conn.execute(
+            "UPDATE cards SET meaning = ?2, tags = ?3, updated_at = ?4
+             WHERE id = ?1 AND deleted_at IS NULL",
+            params![id, meaning.trim(), tags.join(" "), now],
+        )?;
+        Ok(changed == 1)
     }
 
     /// Hides a card. Rows are never removed: a mistaken delete can be undone,
@@ -303,14 +332,29 @@ impl Store {
     }
 
     /// Live cards whose schedule says "now or earlier", most overdue first.
-    ///
-    /// Schedules are replayed from the review history on every call. That is
-    /// cheap for thousands of cards; a cache can come later if it is not.
     pub fn due_cards(
         &self,
         scheduler: &Scheduler,
         now: Timestamp,
     ) -> Result<Vec<(Card, Schedule)>> {
+        let mut due: Vec<(Card, Schedule)> = self
+            .scheduled_cards(scheduler)?
+            .into_iter()
+            .filter(|(_, schedule)| schedule.is_due(now))
+            .collect();
+        // The id breaks ties, so cards created in the same second always come
+        // in the same order on every device.
+        due.sort_by(|(a, sa), (b, sb)| {
+            (sa.due, a.created_at, &a.id).cmp(&(sb.due, b.created_at, &b.id))
+        });
+        Ok(due)
+    }
+
+    /// All live cards with their schedules, newest first.
+    ///
+    /// Schedules are replayed from the review history on every call. That is
+    /// cheap for thousands of cards; a cache can come later if it is not.
+    pub fn scheduled_cards(&self, scheduler: &Scheduler) -> Result<Vec<(Card, Schedule)>> {
         let mut history: HashMap<String, Vec<ReviewEvent>> = HashMap::new();
         let mut stmt = self.conn.prepare(
             "SELECT r.card_id, r.rating, r.reviewed_at
@@ -330,7 +374,7 @@ impl Store {
             }
         }
 
-        let mut due: Vec<(Card, Schedule)> = self
+        Ok(self
             .list_cards()?
             .into_iter()
             .map(|card| {
@@ -338,14 +382,7 @@ impl Store {
                 let schedule = scheduler.replay(card.created_at, events);
                 (card, schedule)
             })
-            .filter(|(_, schedule)| schedule.is_due(now))
-            .collect();
-        // The id breaks ties, so cards created in the same second always come
-        // in the same order on every device.
-        due.sort_by(|(a, sa), (b, sb)| {
-            (sa.due, a.created_at, &a.id).cmp(&(sb.due, b.created_at, &b.id))
-        });
-        Ok(due)
+            .collect())
     }
 
     /// A cached answer for this key (see `AnalysisRequest::cache_key`).
@@ -564,7 +601,7 @@ fn review_from_row(row: &Row<'_>) -> rusqlite::Result<Option<ReviewEvent>> {
 }
 
 const CARD_COLUMNS: &str =
-    "id, term, lemma, meaning, context, source_lang, target_lang, created_at";
+    "id, term, lemma, meaning, context, source_lang, target_lang, tags, created_at, updated_at";
 
 fn card_from_row(row: &Row<'_>) -> rusqlite::Result<Card> {
     Ok(Card {
@@ -575,7 +612,9 @@ fn card_from_row(row: &Row<'_>) -> rusqlite::Result<Card> {
         context: row.get(4)?,
         source_lang: row.get(5)?,
         target_lang: row.get(6)?,
-        created_at: row.get(7)?,
+        tags: parse_tags(&row.get::<_, String>(7)?),
+        created_at: row.get(8)?,
+        updated_at: row.get(9)?,
     })
 }
 
@@ -681,6 +720,42 @@ mod tests {
                 .unwrap(),
         );
         assert_ne!(again.id, card.id);
+    }
+
+    #[test]
+    fn edit_changes_meaning_and_tags_only() {
+        let mut store = Store::open_in_memory().unwrap();
+        let card = created(store.add_card(&new_card("leader", "leader"), NOW).unwrap());
+        assert!(card.tags.is_empty());
+        assert_eq!(card.updated_at, NOW);
+
+        let tags = parse_tags("ielts politika");
+        assert!(
+            store
+                .update_card(&card.id, " lider ", &tags, NOW + 5)
+                .unwrap()
+        );
+
+        let edited = store.list_cards().unwrap().remove(0);
+        assert_eq!(edited.meaning, "lider"); // trimmed, like add_card
+        assert_eq!(edited.tags, ["ielts", "politika"]);
+        assert_eq!(edited.updated_at, NOW + 5);
+        assert_eq!(edited.term, card.term); // frozen fields untouched
+        assert_eq!(edited.context, card.context);
+        assert_eq!(edited.created_at, NOW);
+    }
+
+    #[test]
+    fn deleted_or_missing_cards_cannot_be_edited() {
+        let mut store = Store::open_in_memory().unwrap();
+        let card = created(store.add_card(&new_card("leader", "leader"), NOW).unwrap());
+        store.delete_card(&card.id, NOW + 1).unwrap();
+        assert!(!store.update_card(&card.id, "x", &[], NOW + 2).unwrap());
+        assert!(
+            !store
+                .update_card("no-such-card", "x", &[], NOW + 2)
+                .unwrap()
+        );
     }
 
     #[test]

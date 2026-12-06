@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -151,6 +151,30 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         if args.iter().any(|a| a == "--try") {
             ui.invoke_test_provider();
+        }
+    } else if args.iter().any(|a| a == "--cards") {
+        // A few cards, one of them tagged and reviewed, then the cards page.
+        for word in ["consensus", "committed", "election"] {
+            click(word, true);
+        }
+        let logic = ui.global::<cevirgec_app::Logic>();
+        ui.invoke_open_cards();
+        let rows = ui.get_cards();
+        use slint::Model;
+        if let Some(first) = rows.row_data(0) {
+            logic.invoke_save_card(first.id, first.meaning, "ielts, #raft week3".into());
+        }
+        if let Some(query) = arg_value(&args, "--search") {
+            ui.set_card_query(query.as_str().into());
+            logic.invoke_search_cards(query.into());
+        }
+        if args.iter().any(|a| a == "--open")
+            && let Some(first) = ui.get_cards().row_data(0)
+        {
+            ui.set_open_card(first.id.clone());
+            ui.set_edit_meaning(first.meaning.clone());
+            ui.set_edit_tags(first.tags.clone());
+            ui.set_confirm_delete(args.iter().any(|a| a == "--confirm"));
         }
     } else if review {
         // Collect a few cards the way a user would, then open the review page.

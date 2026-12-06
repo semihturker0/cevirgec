@@ -18,12 +18,12 @@ use cevirgec_ai::{JsonMode, PROMPT_VERSION, ProviderConfig, check_base_url};
 use cevirgec_core::analysis::{
     AnalysisRequest, DOMAINS, LANGUAGES, WordAnalysis, domain_for_prompt,
 };
-use cevirgec_core::card::{NewCard, Timestamp};
+use cevirgec_core::card::{NewCard, Timestamp, parse_tags};
 use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
-use slint::{ModelRc, VecModel};
+use slint::{ModelRc, SharedString, VecModel};
 
 use crate::secrets::Secrets;
 
@@ -312,6 +312,53 @@ pub fn build_ui(
                 }
             }
             refresh_documents(&ui, &app);
+        }
+    });
+
+    logic.on_search_cards({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |query| {
+            if let Some(ui) = ui_handle.upgrade() {
+                refresh_cards(&ui, &app, &query);
+            }
+        }
+    });
+
+    logic.on_save_card({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id, meaning, tags| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return false;
+            };
+            let saved = app
+                .store
+                .borrow()
+                .update_card(&id, &meaning, &parse_tags(&tags), now());
+            let ok = match saved {
+                Ok(found) => found, // false: deleted meanwhile
+                Err(e) => {
+                    eprintln!("could not save the card: {e}");
+                    false
+                }
+            };
+            refresh_cards(&ui, &app, &ui.get_card_query());
+            refresh_due(&ui, &app); // the review screen may show this card
+            ok
+        }
+    });
+
+    logic.on_delete_card({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            if let Err(e) = app.store.borrow().delete_card(&id, now()) {
+                eprintln!("could not delete the card: {e}");
+            }
+            refresh_card_count(&ui, &app);
+            refresh_due(&ui, &app);
+            refresh_cards(&ui, &app, &ui.get_card_query());
         }
     });
 
@@ -844,6 +891,37 @@ fn pick_file() -> Option<std::path::PathBuf> {
 #[cfg(any(target_os = "android", target_os = "ios"))]
 fn pick_file() -> Option<std::path::PathBuf> {
     None
+}
+
+/// Fills the cards page with the cards matching `query`, newest first.
+fn refresh_cards(ui: &AppWindow, app: &App, query: &str) {
+    let now = now();
+    let cards = match app.store.borrow().scheduled_cards(&app.scheduler) {
+        Ok(cards) => cards,
+        Err(e) => {
+            eprintln!("could not list cards: {e}");
+            Vec::new()
+        }
+    };
+    let rows: Vec<CardRow> = cards
+        .into_iter()
+        .filter(|(card, _)| card.matches(query))
+        .map(|(card, schedule)| {
+            let tag_list: Vec<SharedString> = card.tags.iter().map(SharedString::from).collect();
+            CardRow {
+                id: card.id.into(),
+                term: card.term.into(),
+                lemma: card.lemma.into(),
+                meaning: card.meaning.into(),
+                context: card.context.into(),
+                tags: card.tags.join(" ").into(),
+                tag_list: ModelRc::new(VecModel::from(tag_list)),
+                new: schedule.is_new(),
+                due_secs: clamp_i32(schedule.due - now),
+            }
+        })
+        .collect();
+    ui.set_cards(ModelRc::new(VecModel::from(rows)));
 }
 
 fn refresh_card_count(ui: &AppWindow, app: &App) {

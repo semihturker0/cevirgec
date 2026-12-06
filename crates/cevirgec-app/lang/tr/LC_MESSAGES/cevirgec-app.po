@@ -409,3 +409,77 @@ msgstr "Kelimeler o alanın yerleşik terimleriyle açıklanır."
 msgctxt "AppWindow"
 msgid "Choose two different languages."
 msgstr "İki farklı dil seç."
+
+msgctxt "AppWindow"
+msgid "New"
+msgstr "Yeni"
+
+msgctxt "AppWindow"
+msgid "Due now"
+msgstr "Şimdi"
+
+msgctxt "AppWindow"
+msgid "Due in {}"
+msgstr "{} sonra"
+
+msgctxt "AppWindow"
+msgid "Search"
+msgstr "Ara"
+
+msgctxt "AppWindow"
+msgid "A word, a meaning or a tag"
+msgstr "Kelime, anlam ya da etiket"
+
+msgctxt "AppWindow"
+msgid "No cards yet. Click a word while reading, then choose Add to cards."
+msgstr "Henüz kart yok. Okurken bir kelimeye tıkla, sonra Kartlara ekle'yi seç."
+
+msgctxt "AppWindow"
+msgid "No card matches “{}”."
+msgstr "“{}” ile eşleşen kart yok."
+
+msgctxt "AppWindow"
+msgid "Meaning"
+msgstr "Anlam"
+
+msgctxt "AppWindow"
+msgid "Tags"
+msgstr "Etiketler"
+
+msgctxt "AppWindow"
+msgid "e.g. ielts week3"
+msgstr "ör. ielts hafta3"
+
+msgctxt "AppWindow"
+msgid "Separate tags with spaces or commas."
+msgstr "Etiketleri boşluk ya da virgülle ayır."
+
+msgctxt "AppWindow"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "AppWindow"
+msgid "Delete card"
+msgstr "Kartı sil"
+
+msgctxt "AppWindow"
+msgid "Delete this card? It will no longer come up for review. You can add the word again later."
+msgstr "Bu kart silinsin mi? Artık tekrarda çıkmaz. Kelimeyi sonra yeniden ekleyebilirsin."
+
+msgctxt "AppWindow"
+msgid "Delete"
+msgstr "Sil"
+
+msgctxt "AppWindow"
+msgid "Keep"
+msgstr "Kalsın"
+
+msgctxt "AppWindow"
+msgid "The card could not be saved."
+msgstr "Kart kaydedilemedi."
+
+msgctxt "AppWindow"
+msgid "{n} card"
+msgid_plural "{n} cards"
+msgstr[0] "{n} kart"
+msgstr[1] "{n} kart"

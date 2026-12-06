@@ -95,6 +95,13 @@ export global Logic {
     callback open-file() -> string;
     callback open-document(id: string);
     callback delete-document(id: string);
+    // Cards page. search-cards fills AppWindow.cards with the cards matching
+    // the query ("" = all). save-card changes only the meaning and tags
+    // (tags as typed: space- or comma-separated) and returns false if it
+    // could not. Both save-card and delete-card refresh the list.
+    callback search-cards(query: string);
+    callback save-card(id: string, meaning: string, tags: string) -> bool;
+    callback delete-card(id: string);
 }
 
 // One entry in the library list.
@@ -118,6 +125,22 @@ export struct ReviewCard {
     hard-secs: int,
     good-secs: int,
     easy-secs: int,
+}
+
+// One card on the cards page.
+export struct CardRow {
+    id: string,
+    term: string,
+    lemma: string,
+    meaning: string,
+    context: string,
+    // The tags as one editable string, and as a list for display.
+    tags: string,
+    tag-list: [string],
+    // Never reviewed yet.
+    new: bool,
+    // Seconds until the card is due; 0 or less means due now.
+    due-secs: int,
 }
 
 component Icon inherits Path {
@@ -228,6 +251,8 @@ component Tag inherits Rectangle {
 component Button inherits Rectangle {
     in property <string> text;
     in property <bool> primary;
+    // For actions that throw something away; shown filled, in danger red.
+    in property <bool> danger;
     in property <bool> enabled: true;
     callback clicked;
 
@@ -235,9 +260,10 @@ component Button inherits Rectangle {
     min-width: 120px;
     border-radius: 10px;
     background: !enabled ? Theme.tag-bg
+        : danger ? (touch.pressed ? Theme.danger.darker(0.15) : Theme.danger)
         : primary ? (touch.pressed ? Theme.accent.darker(0.15) : Theme.accent)
         : Theme.surface;
-    border-width: primary || !enabled ? 0 : 1px;
+    border-width: primary || danger || !enabled ? 0 : 1px;
     border-color: Theme.border;
 
     touch := TouchArea {
@@ -253,7 +279,7 @@ component Button inherits Rectangle {
         vertical-alignment: center;
         font-size: 14px;
         font-weight: 500;
-        color: !enabled ? Theme.muted : primary ? Theme.on-accent : Theme.ink;
+        color: !enabled ? Theme.muted : primary || danger ? Theme.on-accent : Theme.ink;
     }
 }
 
@@ -270,6 +296,8 @@ component Field inherits VerticalLayout {
     in property <string> placeholder;
     in property <bool> secret;
     in-out property <string> text;
+    // The user changed the text (not called when the program sets it).
+    callback edited(string);
 
     spacing: 6px;
     Text {
@@ -289,6 +317,7 @@ component Field inherits VerticalLayout {
             padding-right: 12px;
             input := TextInput {
                 text <=> root.text;
+                edited => { root.edited(self.text); }
                 single-line: true;
                 input-type: root.secret ? InputType.password : InputType.text;
                 vertical-alignment: center;
@@ -440,7 +469,7 @@ export component AppWindow inherits Window {
     in-out property <Analysis> analysis;
     in property <int> card-count;
 
-    // 0 = reading, 1 = review, 2 = settings, 3 = library.
+    // 0 = reading, 1 = review, 2 = settings, 3 = library, 4 = cards.
     in-out property <int> page: 0;
 
     // Library page.
@@ -472,6 +501,16 @@ export component AppWindow inherits Window {
         if (code == "law") { return @tr("Law"); }
         return @tr("General / academic");
     }
+
+    // Cards page. One card at a time is open for editing (`open-card`, its
+    // id; "" = none); the edit-* properties hold its form.
+    in property <[CardRow]> cards;
+    in-out property <string> card-query;
+    in-out property <string> open-card;
+    in-out property <string> edit-meaning;
+    in-out property <string> edit-tags;
+    in-out property <bool> confirm-delete;
+    in-out property <bool> save-failed;
 
     // Settings page. Rust fills these from the saved settings.
     in-out property <string> settings-base-url;
@@ -508,6 +547,39 @@ export component AppWindow inherits Window {
     public function open-library() {
         root.page = 3;
         root.import-status = "";
+    }
+
+    public function open-cards() {
+        root.page = 4;
+        root.open-card = "";
+        Logic.search-cards(root.card-query);
+    }
+
+    // Opens a card's form, or closes it if it is the open one.
+    function toggle-card(card: CardRow) {
+        if (root.open-card == card.id) {
+            root.open-card = "";
+            return;
+        }
+        root.open-card = card.id;
+        root.edit-meaning = card.meaning;
+        root.edit-tags = card.tags;
+        root.confirm-delete = false;
+        root.save-failed = false;
+    }
+
+    public function save-open-card() {
+        if (Logic.save-card(root.open-card, root.edit-meaning, root.edit-tags)) {
+            root.open-card = "";
+        } else {
+            root.save-failed = true;
+        }
+    }
+
+    pure function due-label(card: CardRow) -> string {
+        if (card.new) { return @tr("New"); }
+        if (card.due-secs <= 0) { return @tr("Due now"); }
+        return @tr("Due in {}", root.format-interval(card.due-secs));
     }
 
     // Rust calls this after putting a new text on the reading page.
@@ -724,6 +796,8 @@ export component AppWindow inherits Window {
                     label: @tr("Cards");
                     icon: "M5 6h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M7 3h12a2 2 0 0 1 2 2v12";
                     badge: root.card-count > 0 ? "\{root.card-count}" : "";
+                    active: root.page == 4;
+                    clicked => { root.open-cards(); }
                 }
                 NavItem {
                     label: @tr("Review");
@@ -1503,6 +1577,220 @@ export component AppWindow inherits Window {
                                                         accessible-role: button;
                                                         accessible-label: @tr("Delete text");
                                                     }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // ── Cards page ─────────────────────────────────────────────
+            Rectangle {
+                visible: root.page == 4;
+                width: parent.width;
+                height: parent.height;
+
+                Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: card-page.preferred-height;
+
+                    card-page := VerticalLayout {
+                        width: parent.width;
+                        padding-top: 36px;
+                        padding-bottom: 32px;
+                        padding-left: 56px;
+                        padding-right: 56px;
+
+                        HorizontalLayout {
+                            alignment: center;
+                            VerticalLayout {
+                                preferred-width: 680px;
+                                max-width: 680px;
+                                spacing: 24px;
+
+                                HorizontalLayout {
+                                    Text {
+                                        horizontal-stretch: 1;
+                                        text: @tr("Cards");
+                                        font-family: "Literata";
+                                        font-size: 30px;
+                                        font-weight: 500;
+                                        color: Theme.ink;
+                                    }
+                                    Text {
+                                        text: @tr("{n} card" | "{n} cards" % root.card-count);
+                                        vertical-alignment: center;
+                                        font-size: 13px;
+                                        color: Theme.muted;
+                                    }
+                                }
+
+                                if root.card-count > 0: Field {
+                                    label: @tr("Search");
+                                    placeholder: @tr("A word, a meaning or a tag");
+                                    text <=> root.card-query;
+                                    edited(query) => {
+                                        root.open-card = "";
+                                        Logic.search-cards(query);
+                                    }
+                                }
+
+                                if root.card-count == 0: Text {
+                                    text: @tr("No cards yet. Click a word while reading, then choose Add to cards.");
+                                    wrap: word-wrap;
+                                    font-size: 15px;
+                                    color: Theme.muted;
+                                }
+                                if root.card-count > 0 && root.cards.length == 0: Text {
+                                    text: @tr("No card matches “{}”.", root.card-query);
+                                    wrap: word-wrap;
+                                    font-size: 15px;
+                                    color: Theme.muted;
+                                }
+
+                                if root.cards.length > 0: Rectangle {
+                                    border-radius: 16px;
+                                    background: Theme.surface;
+                                    border-width: 1px;
+                                    border-color: Theme.border;
+                                    VerticalLayout {
+                                        padding: 12px;
+                                        spacing: 2px;
+                                        for card in root.cards: VerticalLayout {
+                                            // The row: click to open or close the form.
+                                            Rectangle {
+                                                min-height: 60px;
+                                                border-radius: 10px;
+                                                background: root.open-card == card.id ? Theme.nav-active
+                                                    : card-touch.has-hover ? Theme.nav-hover : transparent;
+                                                card-touch := TouchArea {
+                                                    mouse-cursor: pointer;
+                                                    clicked => { root.toggle-card(card); }
+                                                }
+                                                HorizontalLayout {
+                                                    padding-left: 16px;
+                                                    padding-right: 16px;
+                                                    padding-top: 10px;
+                                                    padding-bottom: 10px;
+                                                    spacing: 12px;
+                                                    VerticalLayout {
+                                                        horizontal-stretch: 1;
+                                                        alignment: center;
+                                                        spacing: 4px;
+                                                        HorizontalLayout {
+                                                            spacing: 8px;
+                                                            alignment: start;
+                                                            Text {
+                                                                text: card.lemma;
+                                                                font-size: 15px;
+                                                                font-weight: 600;
+                                                                color: Theme.ink;
+                                                            }
+                                                            if card.term != card.lemma: Text {
+                                                                text: card.term;
+                                                                vertical-alignment: center;
+                                                                font-size: 13px;
+                                                                color: Theme.muted;
+                                                            }
+                                                        }
+                                                        if card.meaning != "": Text {
+                                                            text: card.meaning;
+                                                            overflow: elide;
+                                                            font-size: 14px;
+                                                            color: Theme.ink-soft;
+                                                        }
+                                                        if card.tag-list.length > 0: HorizontalLayout {
+                                                            spacing: 6px;
+                                                            alignment: start;
+                                                            for tag in card.tag-list: Tag {
+                                                                text: tag;
+                                                                // On the open row's colour the usual one disappears (dark theme).
+                                                                background: root.open-card == card.id ? Theme.surface : Theme.tag-bg;
+                                                            }
+                                                        }
+                                                    }
+                                                    Text {
+                                                        text: root.due-label(card);
+                                                        vertical-alignment: center;
+                                                        font-size: 12px;
+                                                        color: card.new || card.due-secs <= 0 ? Theme.accent-ink : Theme.muted;
+                                                    }
+                                                }
+                                            }
+
+                                            // The form, under the open row.
+                                            if root.open-card == card.id: VerticalLayout {
+                                                padding: 16px;
+                                                padding-bottom: 20px;
+                                                spacing: 16px;
+                                                if card.context != "": Text {
+                                                    text: card.context;
+                                                    wrap: word-wrap;
+                                                    font-family: "Literata";
+                                                    font-size: 14px;
+                                                    color: Theme.ink-soft;
+                                                }
+                                                Field {
+                                                    label: @tr("Meaning");
+                                                    text <=> root.edit-meaning;
+                                                }
+                                                Field {
+                                                    label: @tr("Tags");
+                                                    placeholder: @tr("e.g. ielts week3");
+                                                    hint: @tr("Separate tags with spaces or commas.");
+                                                    text <=> root.edit-tags;
+                                                }
+                                                if !root.confirm-delete: HorizontalLayout {
+                                                    spacing: 10px;
+                                                    Button {
+                                                        text: @tr("Save");
+                                                        primary: true;
+                                                        clicked => { root.save-open-card(); }
+                                                    }
+                                                    Button {
+                                                        text: @tr("Cancel");
+                                                        clicked => { root.open-card = ""; }
+                                                    }
+                                                    Rectangle { horizontal-stretch: 1; }
+                                                    Button {
+                                                        text: @tr("Delete card");
+                                                        clicked => { root.confirm-delete = true; }
+                                                    }
+                                                }
+                                                if root.confirm-delete: VerticalLayout {
+                                                    spacing: 10px;
+                                                    Text {
+                                                        text: @tr("Delete this card? It will no longer come up for review. You can add the word again later.");
+                                                        wrap: word-wrap;
+                                                        font-size: 14px;
+                                                        color: Theme.ink;
+                                                    }
+                                                    HorizontalLayout {
+                                                        spacing: 10px;
+                                                        alignment: start;
+                                                        Button {
+                                                            text: @tr("Delete");
+                                                            danger: true;
+                                                            clicked => {
+                                                                root.open-card = "";
+                                                                Logic.delete-card(card.id);
+                                                            }
+                                                        }
+                                                        Button {
+                                                            text: @tr("Keep");
+                                                            clicked => { root.confirm-delete = false; }
+                                                        }
+                                                    }
+                                                }
+                                                if root.save-failed: Text {
+                                                    text: @tr("The card could not be saved.");
+                                                    wrap: word-wrap;
+                                                    font-size: 14px;
+                                                    color: Theme.danger;
                                                 }
                                             }
                                         }
