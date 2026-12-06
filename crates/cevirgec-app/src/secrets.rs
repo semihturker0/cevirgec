@@ -39,7 +39,7 @@ impl Secrets {
         let storage = match keyring::Entry::store_status() {
             Ok(()) => KeyStorage::Secure,
             Err(e) => {
-                eprintln!("no OS keychain ({e}); the API key will be kept in memory only");
+                report!("no OS keychain ({e}); the API key will be kept in memory only");
                 KeyStorage::SessionOnly
             }
         };
@@ -78,8 +78,8 @@ impl Secrets {
                     *self.session_key.borrow_mut() = None;
                     return KeyStorage::Secure;
                 }
-                Some(Err(e)) => eprintln!("keychain refused the key ({e}); keeping it in memory"),
-                None => eprintln!("keychain unavailable; keeping the key in memory"),
+                Some(Err(e)) => report!("keychain refused the key ({e}); keeping it in memory"),
+                None => report!("keychain unavailable; keeping the key in memory"),
             }
         }
         *self.session_key.borrow_mut() = Some(key.to_owned());

@@ -12,6 +12,18 @@ and keep it with spaced repetition. Written entirely in Rust.
 
 > Status: early prototype. Nothing is stable yet.
 
+## Install
+
+Windows: download `cevirgec-<version>-windows-x64.zip` from
+[Releases](https://github.com/semihturker0/cevirgec/releases), unzip it and
+run `cevirgec.exe`. The app is not signed yet, so Windows SmartScreen may
+warn before the first start ("More info" → "Run anyway"). Other systems:
+build from source (below).
+
+If something goes wrong, the log is next to your data: `%APPDATA%\cevirgec\cevirgec.log`
+on Windows, `~/.local/share/cevirgec/cevirgec.log` on Linux. It holds no API
+keys; attach it to a bug report.
+
 ## Build
 
 ```bash
@@ -27,6 +39,13 @@ Open **Texts** to paste a text or open a file (`.txt`, `.md`, `.srt`,
 field: general / academic, software, medicine or law. Subtitles lose their numbers, timestamps and tags and become
 paragraphs; lines broken mid-sentence (as when copying from a PDF) are
 joined. Files must be UTF-8. The last text you read opens on start.
+
+## Cards
+
+**Cards** lists everything you saved, newest first, with when each card is
+due. Search by word, meaning or tag. Open a card to change its meaning or
+add tags (separated by spaces or commas), or to delete it. The word and its
+sentence stay as they were saved.
 
 ## AI provider
 

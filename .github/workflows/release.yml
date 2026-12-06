@@ -41,8 +41,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
+          # Shown above the generated list of changes. ASCII only: this
+          # script runs in Windows PowerShell's encoding world.
+          $notes = "**Windows:** download ``cevirgec-$tag-windows-x64.zip`` below, unzip it and run ``cevirgec.exe``. " +
+            "The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*."
           # An array, not a string: an empty string would reach gh as an
           # empty argument and be taken for a file name.
-          $flags = @('--title', "cevirgec $tag", '--generate-notes')
+          $flags = @('--title', "cevirgec $tag", '--notes', $notes, '--generate-notes')
           if ($tag -match '-' -or $tag -like 'v0.*') { $flags += '--prerelease' }
           gh release create $tag "cevirgec-$tag-windows-x64.zip" @flags

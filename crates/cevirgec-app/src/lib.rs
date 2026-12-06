@@ -6,6 +6,9 @@
 
 slint::include_modules!();
 
+// First, so `report!` can be used in the modules below.
+#[macro_use]
+pub mod log;
 mod demo;
 mod secrets;
 
@@ -99,7 +102,7 @@ pub fn build_ui(
     // Must run AFTER the window exists: before that there is no Slint
     // backend yet and the selection is silently lost (found the hard way).
     if let Err(e) = slint::select_bundled_translation(lang) {
-        eprintln!("translation '{lang}' not used: {e}");
+        report!("translation '{lang}' not used: {e}");
     }
 
     // `Rc`: every callback below holds a handle to the same `App`.
@@ -125,7 +128,7 @@ pub fn build_ui(
     match last {
         Ok(Some(doc)) => open_document(&ui, &app, doc),
         Ok(None) => refresh_documents(&ui, &app),
-        Err(e) => eprintln!("could not load the last text: {e}"),
+        Err(e) => report!("could not load the last text: {e}"),
     }
 
     let logic = ui.global::<Logic>();
@@ -166,7 +169,7 @@ pub fn build_ui(
                     now(),
                 );
                 if let Err(e) = saved {
-                    eprintln!("could not cache analysis: {e}");
+                    report!("could not cache analysis: {e}");
                 }
                 result.saved = has_card(&app, &result.lemma);
             }
@@ -231,7 +234,7 @@ pub fn build_ui(
                     }
                 }
                 Err(e) => {
-                    eprintln!("could not save card: {e}");
+                    report!("could not save card: {e}");
                     analysis
                 }
             }
@@ -287,7 +290,7 @@ pub fn build_ui(
             match doc {
                 Ok(Some(doc)) => open_document(&ui, &app, doc),
                 Ok(None) => refresh_documents(&ui, &app),
-                Err(e) => eprintln!("could not open the text: {e}"),
+                Err(e) => report!("could not open the text: {e}"),
             }
         }
     });
@@ -299,7 +302,7 @@ pub fn build_ui(
                 return;
             };
             if let Err(e) = app.store.borrow().delete_document(&id, now()) {
-                eprintln!("could not delete the text: {e}");
+                report!("could not delete the text: {e}");
             }
             // Deleted the open text: show the next most recent one.
             if app.current_doc.borrow().as_deref() == Some(id.as_str()) {
@@ -337,7 +340,7 @@ pub fn build_ui(
             let ok = match saved {
                 Ok(found) => found, // false: deleted meanwhile
                 Err(e) => {
-                    eprintln!("could not save the card: {e}");
+                    report!("could not save the card: {e}");
                     false
                 }
             };
@@ -354,7 +357,7 @@ pub fn build_ui(
                 return;
             };
             if let Err(e) = app.store.borrow().delete_card(&id, now()) {
-                eprintln!("could not delete the card: {e}");
+                report!("could not delete the card: {e}");
             }
             refresh_card_count(&ui, &app);
             refresh_due(&ui, &app);
@@ -426,7 +429,7 @@ pub fn build_ui(
                 return;
             };
             if let Err(e) = app.store.borrow().add_review(&card_id, rating, now()) {
-                eprintln!("could not save review: {e}");
+                report!("could not save review: {e}");
             }
             if let Some(ui) = ui_handle.upgrade() {
                 refresh_due(&ui, &app);
@@ -492,7 +495,7 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
         }
         Ok(None) => Lookup::AskProvider(request),
         Err(e) => {
-            eprintln!("could not read the analysis cache: {e}");
+            report!("could not read the analysis cache: {e}");
             Lookup::AskProvider(request)
         }
     }
@@ -533,7 +536,7 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
             Err(e) => {
                 // The error says what failed; it never contains the key or
                 // the text that was sent.
-                eprintln!("AI lookup failed: {e}");
+                report!("AI lookup failed: {e}");
                 Analysis {
                     word: request.term.as_str().into(),
                     error: e.code().into(),
@@ -612,7 +615,7 @@ fn save_settings(
         .and_then(|()| store.set_setting(SET_MODEL, model))
         .and_then(|()| store.set_setting(SET_JSON_MODE, json_mode.as_str()));
     if let Err(e) = saved {
-        eprintln!("could not save settings: {e}");
+        report!("could not save settings: {e}");
         return "save_failed";
     }
     if !key.is_empty() {
@@ -680,7 +683,7 @@ fn test_provider(
                 answer.tokens.map_or(0, |t| t.min(i32::MAX as u32) as i32),
             ),
             Err(e) => {
-                eprintln!("provider test failed: {e}");
+                report!("provider test failed: {e}");
                 (e.code().to_owned(), 0)
             }
         };
@@ -742,7 +745,7 @@ fn import_path(ui: &AppWindow, app: &App, path: &std::path::Path) -> &'static st
     let bytes = match std::fs::read(path) {
         Ok(bytes) => bytes,
         Err(e) => {
-            eprintln!("could not read {}: {e}", path.display());
+            report!("could not read {}: {e}", path.display());
             return "unreadable";
         }
     };
@@ -787,7 +790,7 @@ fn finish_import(
             (SET_IMPORT_DOMAIN, &domain),
         ] {
             if let Err(e) = store.set_setting(key, value) {
-                eprintln!("could not remember the import choice: {e}");
+                report!("could not remember the import choice: {e}");
             }
         }
     }
@@ -805,7 +808,7 @@ fn finish_import(
             ""
         }
         Err(e) => {
-            eprintln!("could not save the text: {e}");
+            report!("could not save the text: {e}");
             "save_failed"
         }
     }
@@ -814,7 +817,7 @@ fn finish_import(
 /// Puts a text on the reading page and makes it the current one.
 fn open_document(ui: &AppWindow, app: &App, doc: Document) {
     if let Err(e) = app.store.borrow().mark_opened(&doc.id, now()) {
-        eprintln!("could not update the library: {e}");
+        report!("could not update the library: {e}");
     }
     app.languages.replace(Languages {
         source: doc.source_lang,
@@ -872,7 +875,7 @@ fn refresh_documents(ui: &AppWindow, app: &App) {
             })
             .collect(),
         Err(e) => {
-            eprintln!("could not list texts: {e}");
+            report!("could not list texts: {e}");
             Vec::new()
         }
     };
@@ -899,7 +902,7 @@ fn refresh_cards(ui: &AppWindow, app: &App, query: &str) {
     let cards = match app.store.borrow().scheduled_cards(&app.scheduler) {
         Ok(cards) => cards,
         Err(e) => {
-            eprintln!("could not list cards: {e}");
+            report!("could not list cards: {e}");
             Vec::new()
         }
     };
@@ -927,7 +930,7 @@ fn refresh_cards(ui: &AppWindow, app: &App, query: &str) {
 fn refresh_card_count(ui: &AppWindow, app: &App) {
     match app.store.borrow().list_cards() {
         Ok(cards) => ui.set_card_count(cards.len() as i32),
-        Err(e) => eprintln!("could not count cards: {e}"),
+        Err(e) => report!("could not count cards: {e}"),
     }
 }
 
@@ -940,7 +943,7 @@ fn refresh_due(ui: &AppWindow, app: &App) {
     let due = match app.store.borrow().due_cards(&app.scheduler, now) {
         Ok(due) => due,
         Err(e) => {
-            eprintln!("could not load due cards: {e}");
+            report!("could not load due cards: {e}");
             Vec::new()
         }
     };
