@@ -1,0 +1,166 @@
+# Decisions
+
+What has been decided, and why. Read this before proposing an architectural
+change; if a decision here is wrong, change this file in the same pull
+request as the code.
+
+Status: early prototype (December 2026). The name `cevirgec` is a working
+name; the final name is chosen before the first public release.
+
+## What the app is
+
+A reading and vocabulary tool for any language pair. You open a text, tap a
+word or phrase, get its meaning *in this context*, and keep it as a card
+reviewed with spaced repetition.
+
+One engine, two uses:
+
+- **General / academic**: everyday and academic reading.
+- **Professional term packs**: field-specific vocabulary (software, medicine,
+  law, ...), where a precise, consistent translation matters more than prose.
+
+A use (a *domain*) is a configuration, not a separate app: a prompt, a term
+pack and tokenizer rules (for example, code identifiers in software texts
+are not clickable).
+
+## Principles
+
+- **Stability and speed first.** This kind of app has been built many times;
+  ours earns its place by being fast, reliable and open.
+- **No server of ours.** The project runs no backend and holds no user data.
+- **The user brings their own AI key** and pays their provider directly, or
+  runs a local model for free.
+- **Spend as few tokens as possible**, and show the user what each lookup
+  cost.
+- **Serious but soft UI.** No mascots, confetti or streak pressure; not cold
+  and bureaucratic either.
+
+## Decisions
+
+### D1. Rust everywhere, including the UI
+
+The whole application is Rust. No WebView, HTML or JavaScript at run time.
+
+The UI uses **Slint**: native rendering, a declarative `.slint` language that
+is compiled to Rust at build time, and support for desktop, Android and iOS.
+Slint is available under GPLv3, which fits our license.
+
+### D2. A UI-independent core
+
+`crates/cevirgec-core` holds all logic (text, cards, scheduling, sync) and
+knows nothing about windows or threads. Front ends are thin. This keeps the
+logic fast to test and shared by every platform.
+
+### D3. Languages
+
+First: **Turkish, English, Spanish, Italian, Russian, Chinese, Japanese,
+German**. More languages are added gradually.
+
+- Word segmentation is generic from day one: Unicode UAX #29 for languages
+  that separate words with spaces, and a dictionary segmenter (ICU4X) for
+  Chinese and Japanese.
+- **Lemmas.** The AI analysis also returns the word's lemma, and dictionary
+  lookup and duplicate-card checks use it. Turkish is agglutinative, so this
+  is required in the first release; German and Russian can follow.
+- UI strings are English in the source, wrapped in `@tr()`, and translated
+  through gettext `.po` files embedded in the binary.
+- Fonts must be OFL-licensed and cover CJK.
+
+### D4. AI: bring your own key
+
+- Providers: one OpenAI-compatible adapter (covers OpenRouter, Groq and local
+  servers such as Ollama or LM Studio), plus Anthropic and Gemini.
+- Keys are stored in the operating system's keychain and are never synced.
+- Model names live in configuration, never in code: providers rename and
+  retire models often.
+- The model that checks an answer must differ from the model that produced
+  it.
+- A saved analysis is frozen. Reviewing a card never calls the AI again, so
+  what the user memorised is what they review.
+
+### D5. Token economy
+
+In order:
+
+1. Term packs and dictionary data: zero tokens.
+2. Cache keyed by the word and a digest of its context.
+3. Batched requests, structured (schema-validated) JSON output.
+4. A cheap model first; a larger one only when needed.
+5. Prompt caching where the provider supports it.
+
+Term packs are versioned open data, and a natural place for community
+contributions.
+
+### D6. Storage and sync without a server
+
+- Each device keeps a local SQLite database.
+- Each device appends its changes to its own log file. Sync means reading the
+  other devices' logs and merging. Nobody overwrites anybody else's file, so
+  sync conflicts cannot happen at the file level.
+- Review history is append-only by nature, so a card's schedule is recomputed
+  from its review log. Card edits use last-writer-wins.
+- Backends: **WebDAV** first (works on every platform), and a **local folder**
+  (for Syncthing, Dropbox and similar). Cloud APIs that need OAuth app
+  registration come later.
+- Optional end-to-end encryption, since data sits on third-party storage.
+
+### D7. Spaced repetition
+
+FSRS. Card modes (flashcard, cloze, typing) are a presentation layer only:
+they never change which cards are due or when.
+
+### D8. Platforms and distribution
+
+Linux, Windows, macOS and Android, with installers (AppImage/Flatpak,
+exe/msi, dmg, apk) on GitHub Releases, plus Flathub and F-Droid. iOS builds
+are supported but not distributed for now: App Store terms conflict with
+the GPL.
+
+### D9. License and contributions
+
+**AGPL-3.0-or-later.** The app runs locally, so for users this is the same as
+the GPL. It also covers network use: anyone who offers a modified version as
+a service must publish its source. An optional web sharing service may come
+later, and the license has to be right before the first outside contribution.
+
+Contributions come through pull requests with a DCO sign-off
+(`git commit -s`).
+
+### D10. Visual direction
+
+Two themes that share one layout:
+
+| | Paper (light) | Night (dark) |
+|---|---|---|
+| Background | `#F7F5F0` | `#15171C` |
+| Surface | `#FFFFFF` | `#1E2128` |
+| Text | `#1F2328` | `#E7E5E0` |
+| Accent | `#2F6F6A` | `#E2A85B` |
+
+Reading text uses Literata (serif); the UI uses Inter. On wide screens the
+analysis sits in a side panel. On narrow screens and in focus mode it opens
+inside the text, under the tapped sentence.
+
+### D11. Not in the first release
+
+- Exam simulation (timed tests, band scores). It may return later as a
+  generic reading-practice mode.
+- Any hosted service.
+
+## First release (MVP)
+
+1. Linux and Windows desktop.
+2. Paste or import text → tap a word → AI analysis with your own key → card →
+   FSRS review.
+3. SQLite and one term-pack format.
+4. Then WebDAV sync, then Android.
+
+## Open questions
+
+- Final name.
+- Android build of the Slint prototype (not tried yet).
+- Rich text: Slint's `TextInput` has no line-height or per-word styling (for
+  example, underlining words that already have a card). A custom text layout
+  may be needed.
+- Term-pack format and dictionary source. Wiktionary data is CC BY-SA, so
+  its license compatibility has to be checked.

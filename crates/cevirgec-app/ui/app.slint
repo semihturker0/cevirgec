@@ -1,0 +1,481 @@
+// Main window. Visual direction: "Paper" (light) and "Night" (dark), see
+// the project's CLAUDE.md. Every colour comes from `Theme`, so switching
+// themes is one boolean.
+//
+// UI strings are English in the source and wrapped in @tr(); translations
+// live in lang/<locale>/LC_MESSAGES/cevirgec-app.po. Keep every @tr() inside
+// AppWindow: the component name is part of the translation key.
+
+import "fonts/Inter-Regular.ttf";
+import "fonts/Inter-Medium.ttf";
+import "fonts/Inter-SemiBold.ttf";
+import "fonts/Literata-Regular.ttf";
+import "fonts/Literata-Medium.ttf";
+
+export global Theme {
+    in-out property <bool> dark: false;
+
+    out property <color> bg: dark ? #15171C : #F7F5F0;
+    out property <color> surface: dark ? #1E2128 : #FFFFFF;
+    out property <color> nav-active: dark ? #262A32 : #EAE5DA;
+    out property <color> nav-hover: dark ? #1E2128 : #EFEBE3;
+    out property <color> ink: dark ? #E7E5E0 : #1F2328;
+    out property <color> ink-soft: dark ? #C4C7CC : #4A4F55;
+    out property <color> muted: dark ? #A3A8B0 : #5F6368;
+    out property <color> border: dark ? #2A2E37 : #E6E1D6;
+    out property <color> accent: dark ? #E2A85B : #2F6F6A;
+    out property <color> on-accent: dark ? #1A1712 : #FFFFFF;
+    out property <color> accent-soft: dark ? #3A2F1E : #DCE9E6;
+    out property <color> accent-ink: dark ? #F3D3A3 : #2F6F6A;
+    out property <color> highlight: dark ? #3A2F1E : #CFE3DF;
+    out property <color> highlight-ink: dark ? #F3D3A3 : #173F3B;
+    out property <color> reading-ink: dark ? #D9D6CF : #24282D;
+    out property <color> tag-bg: dark ? #262A32 : #F1EEE7;
+    out property <color> source-bg: dark ? #262A32 : #EEF5F3;
+}
+
+// A byte range in a string; start = -1 means "nothing".
+export struct Span {
+    start: int,
+    end: int,
+}
+
+export struct Analysis {
+    found: bool,
+    word: string,
+    lemma: string,
+    pronunciation: string,
+    part-of-speech: string,
+    meaning: string,
+    explanation: string,
+    example: string,
+    source: string,
+}
+
+// Implemented in Rust (src/lib.rs). The UI only asks; Rust decides.
+export global Logic {
+    callback word-at(text: string, offset: int) -> Span;
+    callback analyze(text: string, start: int, end: int) -> Analysis;
+}
+
+component Icon inherits Path {
+    width: 18px;
+    height: 18px;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    fill: transparent;
+    stroke-width: 1.7px;
+}
+
+component NavItem inherits Rectangle {
+    in property <string> label;
+    in property <string> icon;
+    in property <bool> active;
+    in property <string> badge;
+    callback clicked;
+
+    height: 42px;
+    border-radius: 10px;
+    background: active ? Theme.nav-active : touch.has-hover ? Theme.nav-hover : transparent;
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            Icon {
+                commands: root.icon;
+                stroke: active ? Theme.ink : Theme.ink-soft;
+            }
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: root.label;
+            vertical-alignment: center;
+            font-size: 14px;
+            font-weight: active ? 500 : 400;
+            color: active ? Theme.ink : Theme.ink-soft;
+        }
+        if root.badge != "": VerticalLayout {
+            alignment: center;
+            Rectangle {
+                height: 20px;
+                border-radius: 10px;
+                background: Theme.accent-soft;
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    Text {
+                        text: root.badge;
+                        vertical-alignment: center;
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: Theme.accent-ink;
+                    }
+                }
+            }
+        }
+    }
+}
+
+component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> filled;
+
+    height: 28px;
+    border-radius: 14px;
+    background: filled ? Theme.accent-soft : transparent;
+    border-width: filled ? 0 : 1px;
+    border-color: Theme.border;
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            font-size: 13px;
+            color: filled ? Theme.accent-ink : Theme.ink-soft;
+        }
+    }
+}
+
+component Tag inherits Rectangle {
+    in property <string> text;
+
+    height: 22px;
+    border-radius: 6px;
+    background: Theme.tag-bg;
+    HorizontalLayout {
+        padding-left: 9px;
+        padding-right: 9px;
+        Text {
+            text: root.text;
+            vertical-alignment: center;
+            font-size: 12px;
+            color: Theme.ink-soft;
+        }
+    }
+}
+
+component Button inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary;
+    callback clicked;
+
+    min-height: 44px;
+    min-width: 120px;
+    border-radius: 10px;
+    background: primary ? (touch.pressed ? Theme.accent.darker(0.15) : Theme.accent) : Theme.surface;
+    border-width: primary ? 0 : 1px;
+    border-color: Theme.border;
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.text;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        font-size: 14px;
+        font-weight: 500;
+        color: primary ? Theme.on-accent : Theme.ink;
+    }
+}
+
+component SectionLabel inherits Text {
+    font-size: 12px;
+    font-weight: 500;
+    color: Theme.muted;
+}
+
+export component AppWindow inherits Window {
+    title: "cevirgec";
+    preferred-width: 1280px;
+    preferred-height: 820px;
+    min-width: 960px;
+    min-height: 600px;
+    background: Theme.bg;
+    default-font-family: "Inter";
+
+    in-out property <string> document-eyebrow: "Lesson 4 · Distributed systems";
+    in-out property <string> document-title: "Agreeing on one value";
+    in-out property <string> document-text: "When several machines must act as one, they first need to agree. A cluster reaches consensus when a majority of its nodes accept the same value, even if some of them crash or the network drops messages.\n\nThe leader proposes an entry, followers acknowledge it, and only then is the entry considered committed. This small ritual is what keeps a replicated log from drifting apart.\n\nIf the leader goes silent, a follower waits for a randomized timeout and calls an election. Randomness keeps two candidates from splitting the vote forever.";
+    in-out property <Analysis> analysis;
+
+    // A plain click puts the caret somewhere in a word: grow it to the whole
+    // word. A drag already selected a phrase: analyse it as it is.
+    function on-caret-moved() {
+        if (reader.anchor-position-byte-offset != reader.cursor-position-byte-offset) {
+            root.analysis = Logic.analyze(
+                root.document-text,
+                min(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset),
+                max(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset));
+        } else {
+            root.select-word-at(reader.cursor-position-byte-offset);
+        }
+    }
+
+    public function select-word-at(offset: int) {
+        let span = Logic.word-at(root.document-text, offset);
+        if (span.start >= 0) {
+            reader.focus();
+            reader.set-selection-offsets(span.start, span.end);
+            root.analysis = Logic.analyze(root.document-text, span.start, span.end);
+        }
+    }
+
+    HorizontalLayout {
+        // ── Side menu ──────────────────────────────────────────────
+        Rectangle {
+            width: 228px;
+            Rectangle {
+                x: parent.width - 1px;
+                width: 1px;
+                height: parent.height;
+                background: Theme.border;
+            }
+            VerticalLayout {
+                padding: 18px;
+                padding-top: 28px;
+                spacing: 4px;
+                Text {
+                    text: "çevirgeç";
+                    font-family: "Literata";
+                    font-size: 24px;
+                    font-weight: 500;
+                    color: Theme.ink;
+                }
+                Rectangle { height: 20px; }
+                NavItem {
+                    label: @tr("Reading");
+                    icon: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5";
+                    active: true;
+                }
+                NavItem {
+                    label: @tr("Cards");
+                    icon: "M5 6h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M7 3h12a2 2 0 0 1 2 2v12";
+                }
+                NavItem {
+                    label: @tr("Review");
+                    icon: "M3 12a9 9 0 0 1 15.5-6.3L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-15.5 6.3L3 16 M3 21v-5h5";
+                    badge: "18";
+                }
+                NavItem {
+                    label: @tr("Term packs");
+                    icon: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
+                }
+                Rectangle { vertical-stretch: 1; }
+                NavItem {
+                    label: Theme.dark ? @tr("Paper theme") : @tr("Night theme");
+                    icon: Theme.dark
+                        ? "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"
+                        : "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z";
+                    clicked => { Theme.dark = !Theme.dark; }
+                }
+                NavItem {
+                    label: @tr("Settings");
+                    icon: "M4 6h10 M18 6h2 M14 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M4 12h4 M12 12h8 M8 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M4 18h12 M16 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0";
+                }
+            }
+        }
+
+        // ── Reading area ───────────────────────────────────────────
+        VerticalLayout {
+            horizontal-stretch: 1;
+            padding-top: 36px;
+            padding-bottom: 32px;
+            padding-left: 56px;
+            padding-right: 56px;
+            spacing: 28px;
+
+            HorizontalLayout {
+                spacing: 12px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 6px;
+                    Text {
+                        text: root.document-eyebrow;
+                        font-size: 12px;
+                        color: Theme.muted;
+                    }
+                    Text {
+                        text: root.document-title;
+                        font-family: "Literata";
+                        font-size: 30px;
+                        font-weight: 500;
+                        color: Theme.ink;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Chip { text: @tr("Software"); filled: true; }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Chip { text: "EN → TR"; }
+                }
+            }
+
+            HorizontalLayout {
+                alignment: start;
+                vertical-stretch: 1;
+                reader := TextInput {
+                    // A cap, not a computed width: computing it from the
+                    // parent's width would make the layout depend on itself.
+                    max-width: 640px;
+                    horizontal-stretch: 1;
+                    text: root.document-text;
+                    read-only: true;
+                    single-line: false;
+                    wrap: word-wrap;
+                    font-family: "Literata";
+                    font-size: 19px;
+                    color: Theme.reading-ink;
+                    selection-background-color: Theme.highlight;
+                    selection-foreground-color: Theme.highlight-ink;
+                    cursor-position-changed => { root.on-caret-moved(); }
+                }
+            }
+
+            Text {
+                text: @tr("Click a word to look it up; drag to select a phrase.");
+                font-size: 13px;
+                color: Theme.muted;
+            }
+        }
+
+        // ── Analysis panel ─────────────────────────────────────────
+        Rectangle {
+            width: 352px;
+            background: Theme.surface;
+            Rectangle {
+                x: 0;
+                width: 1px;
+                height: parent.height;
+                background: Theme.border;
+            }
+
+            if root.analysis.word == "": VerticalLayout {
+                padding: 28px;
+                alignment: center;
+                Text {
+                    text: @tr("Click a word to see what it means here.");
+                    wrap: word-wrap;
+                    horizontal-alignment: center;
+                    font-size: 14px;
+                    color: Theme.muted;
+                }
+            }
+
+            if root.analysis.word != "": VerticalLayout {
+                padding: 28px;
+                padding-left: 24px;
+                padding-right: 24px;
+                spacing: 22px;
+
+                VerticalLayout {
+                    spacing: 8px;
+                    Text {
+                        text: root.analysis.word;
+                        wrap: word-wrap;
+                        font-family: "Literata";
+                        font-size: 28px;
+                        font-weight: 500;
+                        color: Theme.ink;
+                    }
+                    if root.analysis.pronunciation != "": Text {
+                        text: root.analysis.pronunciation;
+                        font-size: 14px;
+                        color: Theme.muted;
+                    }
+                    if root.analysis.found: HorizontalLayout {
+                        alignment: start;
+                        spacing: 8px;
+                        Tag { text: root.analysis.part-of-speech; }
+                        Tag { text: @tr("lemma: {}", root.analysis.lemma); }
+                    }
+                }
+
+                if root.analysis.found: VerticalLayout {
+                    spacing: 6px;
+                    SectionLabel { text: @tr("In this context"); }
+                    Text {
+                        text: root.analysis.meaning;
+                        wrap: word-wrap;
+                        font-size: 17px;
+                        font-weight: 600;
+                        color: Theme.ink;
+                    }
+                    Text {
+                        text: root.analysis.explanation;
+                        wrap: word-wrap;
+                        font-size: 14px;
+                        color: Theme.ink-soft;
+                    }
+                }
+
+                if root.analysis.found: VerticalLayout {
+                    spacing: 6px;
+                    SectionLabel { text: @tr("Example"); }
+                    Text {
+                        text: root.analysis.example;
+                        wrap: word-wrap;
+                        font-family: "Literata";
+                        font-size: 15px;
+                        color: Theme.ink-soft;
+                    }
+                }
+
+                if !root.analysis.found: Text {
+                    text: @tr("Not in the demo dictionary. In the real app this goes to your AI provider.");
+                    wrap: word-wrap;
+                    font-size: 14px;
+                    color: Theme.ink-soft;
+                }
+
+                if root.analysis.found: Rectangle {
+                    height: 40px;
+                    border-radius: 10px;
+                    background: Theme.source-bg;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        spacing: 8px;
+                        VerticalLayout {
+                            alignment: center;
+                            Icon {
+                                width: 16px;
+                                height: 16px;
+                                commands: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
+                                stroke: Theme.accent-ink;
+                            }
+                        }
+                        Text {
+                            text: root.analysis.source;
+                            vertical-alignment: center;
+                            font-size: 13px;
+                            color: Theme.accent-ink;
+                        }
+                    }
+                }
+
+                Rectangle { vertical-stretch: 1; }
+
+                HorizontalLayout {
+                    spacing: 10px;
+                    Button { text: @tr("Add to cards"); primary: true; }
+                    Button { text: @tr("Translate sentence"); }
+                }
+            }
+        }
+    }
+}

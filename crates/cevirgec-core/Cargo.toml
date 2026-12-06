@@ -1,0 +1,9 @@
+[package]
+name = "cevirgec-core"
+description = "UI-independent core: text, cards, review scheduling."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+unicode-segmentation.workspace = true

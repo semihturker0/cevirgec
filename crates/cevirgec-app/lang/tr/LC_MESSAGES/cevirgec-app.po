@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "AppWindow"
+msgid "Reading"
+msgstr "Okuma"
+
+msgctxt "AppWindow"
+msgid "Cards"
+msgstr "Kartlar"
+
+msgctxt "AppWindow"
+msgid "Review"
+msgstr "Tekrar"
+
+msgctxt "AppWindow"
+msgid "Term packs"
+msgstr "Terim paketleri"
+
+msgctxt "AppWindow"
+msgid "Paper theme"
+msgstr "Kağıt teması"
+
+msgctxt "AppWindow"
+msgid "Night theme"
+msgstr "Gece teması"
+
+msgctxt "AppWindow"
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgctxt "AppWindow"
+msgid "Software"
+msgstr "Yazılım"
+
+msgctxt "AppWindow"
+msgid "Click a word to look it up; drag to select a phrase."
+msgstr "Bir kelimeye tıkla; öbek seçmek için sürükle."
+
+msgctxt "AppWindow"
+msgid "Click a word to see what it means here."
+msgstr "Bu metinde ne anlama geldiğini görmek için bir kelimeye tıkla."
+
+msgctxt "AppWindow"
+msgid "lemma: {}"
+msgstr "kök: {}"
+
+msgctxt "AppWindow"
+msgid "In this context"
+msgstr "Bu bağlamda"
+
+msgctxt "AppWindow"
+msgid "Example"
+msgstr "Örnek"
+
+msgctxt "AppWindow"
+msgid "Not in the demo dictionary. In the real app this goes to your AI provider."
+msgstr "Demo sözlükte yok. Gerçek uygulamada bu istek senin yapay zekâ sağlayıcına gider."
+
+msgctxt "AppWindow"
+msgid "Add to cards"
+msgstr "Karta ekle"
+
+msgctxt "AppWindow"
+msgid "Translate sentence"
+msgstr "Cümleyi çevir"

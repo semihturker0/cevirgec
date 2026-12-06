@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+cevirgec-core = { path = "crates/cevirgec-core" }
+slint = "1.19"
+slint-build = "1.19"
+unicode-segmentation = "1.13"
+png = "0.18"

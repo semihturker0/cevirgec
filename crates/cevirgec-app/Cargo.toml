@@ -1,0 +1,24 @@
+[package]
+name = "cevirgec-app"
+description = "Desktop and mobile front end (Slint)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "cevirgec"
+
+[[bin]]
+name = "cevirgec"
+path = "src/main.rs"
+
+# Renders the UI to a PNG without a screen (for development and CI).
+[[bin]]
+name = "snapshot"
+path = "src/bin/snapshot.rs"
+
+[dependencies]
+cevirgec-core.workspace = true
+slint = { workspace = true, features = ["renderer-software"] }
+png.workspace = true
+
+[build-dependencies]
+slint-build.workspace = true
