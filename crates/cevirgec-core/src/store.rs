@@ -58,6 +58,12 @@ const MIGRATIONS: &[&str] = &[
         tokens         INTEGER,
         created_at     INTEGER NOT NULL
     );",
+    // 4: this device's settings. Never synced, and never holds secrets: the
+    // API key lives in the operating system's keychain.
+    "CREATE TABLE settings (
+        key   TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+    );",
 ];
 
 /// An answer from the cache, with where it came from.
@@ -353,6 +359,33 @@ impl Store {
     }
 }
 
+impl Store {
+    /// A setting's value, if it has been set.
+    pub fn setting(&self, key: &str) -> Result<Option<String>> {
+        let value = self
+            .conn
+            .query_row("SELECT value FROM settings WHERE key = ?1", [key], |r| {
+                r.get(0)
+            })
+            .optional()?;
+        Ok(value)
+    }
+
+    /// Sets a setting; an empty value removes it.
+    pub fn set_setting(&self, key: &str, value: &str) -> Result<()> {
+        if value.is_empty() {
+            self.conn
+                .execute("DELETE FROM settings WHERE key = ?1", [key])?;
+        } else {
+            self.conn.execute(
+                "INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)",
+                params![key, value],
+            )?;
+        }
+        Ok(())
+    }
+}
+
 /// A stored answer, or `None` if its rating is not one we know (the CHECK
 /// constraint makes that impossible today; a future version might add one).
 fn review_from_row(row: &Row<'_>) -> rusqlite::Result<Option<ReviewEvent>> {
@@ -562,6 +595,19 @@ mod tests {
             store.cached_analysis("k").unwrap().unwrap().model,
             "model-b"
         );
+    }
+
+    #[test]
+    fn settings_round_trip_and_clear() {
+        let store = Store::open_in_memory().unwrap();
+        assert_eq!(store.setting("ai.model").unwrap(), None);
+        store.set_setting("ai.model", "some/model").unwrap();
+        assert_eq!(
+            store.setting("ai.model").unwrap().as_deref(),
+            Some("some/model")
+        );
+        store.set_setting("ai.model", "").unwrap();
+        assert_eq!(store.setting("ai.model").unwrap(), None);
     }
 
     #[test]

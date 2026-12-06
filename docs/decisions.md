@@ -71,6 +71,12 @@ German**. More languages are added gradually.
 - Providers: one OpenAI-compatible adapter (covers OpenRouter, Groq and local
   servers such as Ollama or LM Studio), plus Anthropic and Gemini.
 - Keys are stored in the operating system's keychain and are never synced.
+  Where no keychain exists (a server without a desktop session; Android until
+  its store is wired up), the key lives in memory for the session only. It is
+  never written to a file: a key in a plain file is one backup or sync away
+  from leaking.
+- With a key set, only `https://` provider addresses are accepted; plain
+  `http://` only for the same computer (local servers).
 - Model names live in configuration, never in code: providers rename and
   retire models often.
 - The model that checks an answer must differ from the model that produced

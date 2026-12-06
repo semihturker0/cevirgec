@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -70,6 +70,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let review = args.iter().any(|a| a == "--review");
     let reveal = args.iter().any(|a| a == "--reveal");
     let use_ai = args.iter().any(|a| a == "--ai");
+    let settings = args.iter().any(|a| a == "--settings");
 
     let window = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
     let queue: Queue = Arc::default();
@@ -100,7 +101,25 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     };
 
-    if review {
+    if settings {
+        ui.invoke_open_settings();
+        if let Some(base) = arg_value(&args, "--base") {
+            ui.set_settings_base_url(base.into());
+        }
+        if let Some(model) = arg_value(&args, "--model") {
+            ui.set_settings_model(model.into());
+        }
+        // For testing the form only: pass a made-up value, never a real key.
+        if let Some(key) = arg_value(&args, "--key") {
+            ui.set_settings_key(key.into());
+        }
+        if args.iter().any(|a| a == "--save") {
+            ui.invoke_save_settings();
+        }
+        if args.iter().any(|a| a == "--try") {
+            ui.invoke_test_provider();
+        }
+    } else if review {
         // Collect a few cards the way a user would, then open the review page.
         for word in ["consensus", "committed", "election"] {
             click(word, true);
@@ -116,7 +135,10 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     // Wait for a provider answer, running what its thread sends back.
     let deadline = Instant::now() + Duration::from_secs(60);
-    while ui.get_analysis().loading && Instant::now() < deadline {
+    let busy = |ui: &cevirgec_app::AppWindow| {
+        ui.get_analysis().loading || ui.get_test_state() == "running"
+    };
+    while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));
         let jobs: Vec<_> = std::mem::take(&mut *queue.lock().expect("queue lock"));
         for job in jobs {

@@ -179,3 +179,103 @@ msgstr "Yapay zekânın cevabı kullanılamadı. Tekrar dene ya da başka bir mo
 msgctxt "AppWindow"
 msgid "Not in the term pack. Set up an AI provider to look up any word."
 msgstr "Terim paketinde yok. Her kelimeye bakabilmek için bir yapay zekâ sağlayıcısı ayarla."
+
+msgctxt "AppWindow"
+msgid "AI provider"
+msgstr "Yapay zekâ sağlayıcısı"
+
+msgctxt "AppWindow"
+msgid "Words that are not in a term pack are sent here. Your provider bills you directly; this app has no server of its own."
+msgstr "Terim paketinde olmayan kelimeler buraya gönderilir. Ücreti sağlayıcın doğrudan senden alır; bu uygulamanın kendine ait bir sunucusu yok."
+
+msgctxt "AppWindow"
+msgid "Address"
+msgstr "Adres"
+
+msgctxt "AppWindow"
+msgid "Any OpenAI-compatible address: OpenRouter, Groq, Ollama, LM Studio…"
+msgstr "OpenAI uyumlu herhangi bir adres: OpenRouter, Groq, Ollama, LM Studio…"
+
+msgctxt "AppWindow"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "AppWindow"
+msgid "The model id as your provider lists it."
+msgstr "Sağlayıcının listesinde yazdığı model kimliği."
+
+msgctxt "AppWindow"
+msgid "API key"
+msgstr "API anahtarı"
+
+msgctxt "AppWindow"
+msgid "Saved. Type a new one to replace it."
+msgstr "Kayıtlı. Değiştirmek için yenisini yaz."
+
+msgctxt "AppWindow"
+msgid "Leave empty for a server on this computer."
+msgstr "Bu bilgisayardaki bir sunucu için boş bırak."
+
+msgctxt "AppWindow"
+msgid "Kept in this device's keychain. Never synced, never shown again."
+msgstr "Bu cihazın güvenli anahtar deposunda saklanır. Senkronize edilmez, bir daha gösterilmez."
+
+msgctxt "AppWindow"
+msgid "No keychain on this device: the key is kept in memory until the app closes, and never written to disk."
+msgstr "Bu cihazda güvenli anahtar deposu yok: anahtar uygulama kapanana kadar hafızada tutulur, diske hiç yazılmaz."
+
+msgctxt "AppWindow"
+msgid "My provider does not support JSON mode"
+msgstr "Sağlayıcım JSON modunu desteklemiyor"
+
+msgctxt "AppWindow"
+msgid "Save"
+msgstr "Kaydet"
+
+msgctxt "AppWindow"
+msgid "Try it"
+msgstr "Dene"
+
+msgctxt "AppWindow"
+msgid "Remove key"
+msgstr "Anahtarı sil"
+
+msgctxt "AppWindow"
+msgid "Saved."
+msgstr "Kaydedildi."
+
+msgctxt "AppWindow"
+msgid "Trying your provider…"
+msgstr "Sağlayıcın deneniyor…"
+
+msgctxt "AppWindow"
+msgid "It works: answered in {} s, {} tokens."
+msgstr "Çalışıyor: {} sn'de cevap verdi, {} token."
+
+msgctxt "AppWindow"
+msgid "It works: answered in {} s."
+msgstr "Çalışıyor: {} sn'de cevap verdi."
+
+msgctxt "AppWindow"
+msgid "Enter the model id from your provider."
+msgstr "Sağlayıcının model kimliğini yaz."
+
+msgctxt "AppWindow"
+msgid "The address must start with https:// (or http:// for a server on this computer)."
+msgstr "Adres https:// ile başlamalı (bu bilgisayardaki bir sunucu için http:// da olur)."
+
+msgctxt "AppWindow"
+msgid "With an API key, use https://: over plain http:// the key would travel unencrypted."
+msgstr "API anahtarıyla https:// kullan: düz http:// üzerinden anahtar şifresiz gider."
+
+msgctxt "AppWindow"
+msgid "The settings could not be saved."
+msgstr "Ayarlar kaydedilemedi."
+
+msgctxt "AppWindow"
+msgid "It works: answered in {} ms, {} tokens."
+msgstr "Çalışıyor: {} ms'de cevap verdi, {} token."
+
+msgctxt "AppWindow"
+msgid "It works: answered in {} ms."
+msgstr "Çalışıyor: {} ms'de cevap verdi."

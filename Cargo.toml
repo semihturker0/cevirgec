@@ -26,3 +26,6 @@ serde_json = "1"
 # default aws-lc, which needs extra C tooling on Windows and Android.
 ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+# The operating system's keychain (Windows Credential Manager, macOS
+# Keychain, Secret Service on Linux) for the AI provider's API key.
+keyring = "4"

@@ -21,6 +21,7 @@ cevirgec-ai.workspace = true
 slint = { workspace = true, features = ["renderer-software"] }
 png.workspace = true
 dirs.workspace = true
+keyring.workspace = true
 
 [build-dependencies]
 slint-build.workspace = true

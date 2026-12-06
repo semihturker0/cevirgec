@@ -67,12 +67,73 @@ impl ProviderConfig {
                 .unwrap_or_else(|| "https://openrouter.ai/api/v1".into()),
             model,
             api_key: var("CEVIRGEC_AI_KEY"),
-            json_mode: match var("CEVIRGEC_AI_JSON").as_deref() {
-                Some("none") => JsonMode::None,
-                _ => JsonMode::Object,
-            },
+            json_mode: JsonMode::parse(var("CEVIRGEC_AI_JSON").as_deref().unwrap_or_default()),
         })
     }
+}
+
+impl JsonMode {
+    /// How it is written in settings.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            JsonMode::Object => "object",
+            JsonMode::None => "none",
+        }
+    }
+
+    /// Anything unknown means the default, `Object`.
+    pub fn parse(s: &str) -> JsonMode {
+        if s == "none" {
+            JsonMode::None
+        } else {
+            JsonMode::Object
+        }
+    }
+}
+
+/// Why a provider address is refused.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UrlProblem {
+    /// Not an http(s) URL.
+    Invalid,
+    /// Plain http to another machine while an API key is set: the key would
+    /// cross the network unencrypted.
+    Insecure,
+}
+
+impl UrlProblem {
+    pub fn code(self) -> &'static str {
+        match self {
+            UrlProblem::Invalid => "bad_url",
+            UrlProblem::Insecure => "insecure_url",
+        }
+    }
+}
+
+/// Checks a provider address before it is saved or used.
+pub fn check_base_url(url: &str, has_key: bool) -> Result<(), UrlProblem> {
+    let url = url.trim();
+    let (secure, rest) = if let Some(rest) = url.strip_prefix("https://") {
+        (true, rest)
+    } else if let Some(rest) = url.strip_prefix("http://") {
+        (false, rest)
+    } else {
+        return Err(UrlProblem::Invalid);
+    };
+    let authority = rest.split('/').next().unwrap_or_default();
+    let host = if let Some(v6) = authority.strip_prefix('[') {
+        v6.split(']').next().unwrap_or_default()
+    } else {
+        authority.split(':').next().unwrap_or_default()
+    };
+    if host.is_empty() || host.contains(char::is_whitespace) {
+        return Err(UrlProblem::Invalid);
+    }
+    let local = matches!(host, "localhost" | "127.0.0.1" | "::1");
+    if !secure && has_key && !local {
+        return Err(UrlProblem::Insecure);
+    }
+    Ok(())
 }
 
 /// What can go wrong. The UI turns each kind into a sentence the user can
@@ -121,6 +182,49 @@ impl std::error::Error for AiError {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn accepts_https_and_local_http() {
+        assert_eq!(check_base_url("https://openrouter.ai/api/v1", true), Ok(()));
+        assert_eq!(check_base_url("http://localhost:11434/v1", false), Ok(()));
+        assert_eq!(check_base_url("http://127.0.0.1:1234/v1", true), Ok(()));
+        assert_eq!(check_base_url("http://[::1]:8080/v1", true), Ok(()));
+    }
+
+    #[test]
+    fn refuses_plain_http_to_another_machine_with_a_key() {
+        assert_eq!(
+            check_base_url("http://example.com/v1", true),
+            Err(UrlProblem::Insecure)
+        );
+        // Without a key nothing secret travels, so it is allowed.
+        assert_eq!(check_base_url("http://example.com/v1", false), Ok(()));
+    }
+
+    #[test]
+    fn refuses_things_that_are_not_urls() {
+        for bad in [
+            "",
+            "openrouter.ai",
+            "ftp://x",
+            "https://",
+            "https:// spaced",
+        ] {
+            assert_eq!(
+                check_base_url(bad, false),
+                Err(UrlProblem::Invalid),
+                "{bad:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn json_mode_round_trips() {
+        for mode in [JsonMode::Object, JsonMode::None] {
+            assert_eq!(JsonMode::parse(mode.as_str()), mode);
+        }
+        assert_eq!(JsonMode::parse("something else"), JsonMode::Object);
+    }
 
     #[test]
     fn debug_output_never_contains_the_key() {

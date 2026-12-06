@@ -23,24 +23,25 @@ cargo test --workspace
 ## AI provider
 
 Words that are not in a term pack go to your own OpenAI-compatible
-provider (OpenRouter, Groq, a local Ollama or LM Studio...). Until there is a
-settings screen, configure it with environment variables:
+provider (OpenRouter, Groq, a local Ollama or LM Studio...). Set it up in
+**Settings**: address, model id and API key, then **Try it**.
+
+- The key is kept in the operating system's keychain (Windows Credential
+  Manager, macOS Keychain, Secret Service on Linux). Where there is none, it
+  is held in memory until the app closes and is never written to disk.
+- With a key, the address must use `https://` (plain `http://` is allowed
+  only for a server on the same computer).
+- Answers are cached locally: the same word in the same sentence costs
+  nothing the second time.
+
+For development, environment variables override the saved settings:
 
 ```bash
 export CEVIRGEC_AI_MODEL="<model id from your provider>"
 export CEVIRGEC_AI_BASE_URL="https://openrouter.ai/api/v1"   # the default
 read -rs CEVIRGEC_AI_KEY && export CEVIRGEC_AI_KEY            # typed, not echoed or kept in history
-
-cargo run -p cevirgec-ai --bin ai-probe   # one real lookup: answer, tokens, time
-cargo run -p cevirgec-app
+cargo run -p cevirgec-ai --bin ai-probe                       # one real lookup: answer, tokens, time
 ```
-
-For a local server, leave `CEVIRGEC_AI_KEY` unset and point
-`CEVIRGEC_AI_BASE_URL` at it (e.g. `http://localhost:11434/v1`). If your
-model rejects `response_format`, set `CEVIRGEC_AI_JSON=none`.
-
-Answers are cached locally, so asking about the same word in the same
-sentence again costs nothing.
 
 ## Layout
 

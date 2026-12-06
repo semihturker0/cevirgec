@@ -7,30 +7,44 @@
 slint::include_modules!();
 
 mod demo;
+mod secrets;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
-use cevirgec_ai::{PROMPT_VERSION, ProviderConfig};
+use cevirgec_ai::{JsonMode, PROMPT_VERSION, ProviderConfig, check_base_url};
 use cevirgec_core::analysis::{AnalysisRequest, WordAnalysis};
 use cevirgec_core::card::{NewCard, Timestamp};
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Store};
 use cevirgec_core::text::{sentence_at, word_at};
 
+use crate::secrets::Secrets;
+
 // Fixed for the prototype; become per-document settings later.
 const SOURCE_LANG: &str = "en";
 const TARGET_LANG: &str = "tr";
 const DOMAIN: &str = "software";
+
+// Setting names in the store. The API key is not one of them: it lives in
+// the OS keychain (see secrets.rs).
+const SET_BASE_URL: &str = "ai.base_url";
+const SET_MODEL: &str = "ai.model";
+const SET_JSON_MODE: &str = "ai.json_mode";
+/// Suggested for new users; any OpenAI-compatible address works.
+const DEFAULT_BASE_URL: &str = "https://openrouter.ai/api/v1";
 
 /// Everything the callbacks share. It lives on the UI thread only, so plain
 /// `Cell`/`RefCell` are enough; background threads never touch it.
 struct App {
     store: RefCell<Store>,
     scheduler: Scheduler,
-    ai: Option<ProviderConfig>,
+    /// The provider in use; `None` = term pack only. Changes when the user
+    /// saves the settings, hence the `RefCell`.
+    ai: RefCell<Option<ProviderConfig>>,
+    secrets: Secrets,
     /// Ids for provider requests, so a late answer for a word the user has
     /// already left can be recognised.
     last_request_id: Cell<i32>,
@@ -41,12 +55,13 @@ struct App {
 /// Builds the main window with every callback connected.
 ///
 /// `lang` picks a bundled translation ("tr", "en", ...); unknown languages
-/// fall back to English. `store` is where cards are saved. `ai` is the
-/// user's provider, or `None` to use the term pack only.
+/// fall back to English. `store` is where cards and settings are kept.
+/// `ai_override` replaces the saved provider settings for this run (used by
+/// developers through CEVIRGEC_AI_* variables, and by tests).
 pub fn build_ui(
     lang: &str,
     store: Store,
-    ai: Option<ProviderConfig>,
+    ai_override: Option<ProviderConfig>,
 ) -> Result<AppWindow, slint::PlatformError> {
     let ui = AppWindow::new()?;
 
@@ -57,10 +72,13 @@ pub fn build_ui(
     }
 
     // `Rc`: every callback below holds a handle to the same `App`.
+    let secrets = Secrets::new();
+    let ai = ai_override.or_else(|| provider_from_settings(&store, &secrets));
     let app = Rc::new(App {
         store: RefCell::new(store),
         scheduler: Scheduler::default(),
-        ai,
+        ai: RefCell::new(ai),
+        secrets,
         last_request_id: Cell::new(0),
         pending: RefCell::new(HashMap::new()),
     });
@@ -177,6 +195,52 @@ pub fn build_ui(
         }
     });
 
+    logic.on_open_settings({
+        let app = app.clone();
+        let ui_handle = ui.as_weak();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                fill_settings(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_save_settings({
+        let app = app.clone();
+        let ui_handle = ui.as_weak();
+        move |base_url, model, key, json_none| {
+            let status = save_settings(&app, &base_url, &model, &key, json_none);
+            if status.is_empty()
+                && let Some(ui) = ui_handle.upgrade()
+            {
+                fill_settings(&ui, &app);
+            }
+            status.into()
+        }
+    });
+
+    logic.on_forget_key({
+        let app = app.clone();
+        let ui_handle = ui.as_weak();
+        move || {
+            app.secrets.forget();
+            let store = app.store.borrow();
+            *app.ai.borrow_mut() = provider_from_settings(&store, &app.secrets);
+            drop(store);
+            if let Some(ui) = ui_handle.upgrade() {
+                fill_settings(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_test_provider({
+        let app = app.clone();
+        let ui_handle = ui.as_weak();
+        move |base_url, model, key, json_none| {
+            test_provider(&app, &ui_handle, &base_url, &model, &key, json_none);
+        }
+    });
+
     logic.on_start_review({
         let app = app.clone();
         let ui_handle = ui.as_weak();
@@ -228,7 +292,8 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
         return Lookup::Ready(analysis);
     }
 
-    let Some(cfg) = &app.ai else {
+    let ai = app.ai.borrow();
+    let Some(cfg) = ai.as_ref() else {
         return Lookup::Ready(Analysis {
             word: piece.into(),
             error: "no_provider".into(),
@@ -264,7 +329,7 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
 /// Sends the request on a background thread and returns the "loading"
 /// state to show meanwhile. The answer comes back through `ai-finished`.
 fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisRequest) -> Analysis {
-    let Some(cfg) = app.ai.clone() else {
+    let Some(cfg) = app.ai.borrow().clone() else {
         return Analysis::default();
     };
     let id = app.last_request_id.get().wrapping_add(1);
@@ -313,6 +378,148 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
     });
 
     loading
+}
+
+/// The provider described by the saved settings and the stored key, or
+/// `None` if no model has been chosen yet.
+fn provider_from_settings(store: &Store, secrets: &Secrets) -> Option<ProviderConfig> {
+    let get = |key| store.setting(key).ok().flatten();
+    let model = get(SET_MODEL)?;
+    Some(ProviderConfig {
+        base_url: get(SET_BASE_URL).unwrap_or_else(|| DEFAULT_BASE_URL.into()),
+        model,
+        api_key: secrets.load(),
+        json_mode: JsonMode::parse(&get(SET_JSON_MODE).unwrap_or_default()),
+    })
+}
+
+/// Puts the saved settings into the settings page. The key itself is never
+/// sent back to the UI: the page only learns whether one is stored.
+fn fill_settings(ui: &AppWindow, app: &App) {
+    let store = app.store.borrow();
+    let get = |key| store.setting(key).ok().flatten().unwrap_or_default();
+    let base_url = get(SET_BASE_URL);
+    ui.set_settings_base_url(if base_url.is_empty() {
+        DEFAULT_BASE_URL.into()
+    } else {
+        base_url.into()
+    });
+    ui.set_settings_model(get(SET_MODEL).into());
+    ui.set_settings_json_none(JsonMode::parse(&get(SET_JSON_MODE)) == JsonMode::None);
+    ui.set_settings_key("".into());
+    ui.set_settings_has_key(app.secrets.load().is_some());
+    ui.set_key_storage(app.secrets.storage().code().into());
+}
+
+/// Validates and stores the form. Returns "" on success or a problem code
+/// the page turns into a sentence.
+fn save_settings(
+    app: &App,
+    base_url: &str,
+    model: &str,
+    key: &str,
+    json_none: bool,
+) -> &'static str {
+    let (base_url, model, key) = (base_url.trim(), model.trim(), key.trim());
+    if model.is_empty() {
+        return "no_model";
+    }
+    let has_key = !key.is_empty() || app.secrets.load().is_some();
+    if let Err(problem) = check_base_url(base_url, has_key) {
+        return problem.code();
+    }
+    let json_mode = if json_none {
+        JsonMode::None
+    } else {
+        JsonMode::Object
+    };
+
+    let store = app.store.borrow();
+    let saved = store
+        .set_setting(SET_BASE_URL, base_url)
+        .and_then(|()| store.set_setting(SET_MODEL, model))
+        .and_then(|()| store.set_setting(SET_JSON_MODE, json_mode.as_str()));
+    if let Err(e) = saved {
+        eprintln!("could not save settings: {e}");
+        return "save_failed";
+    }
+    if !key.is_empty() {
+        app.secrets.save(key);
+    }
+    *app.ai.borrow_mut() = provider_from_settings(&store, &app.secrets);
+    ""
+}
+
+/// Sends one real lookup with the values in the form (saved or not) and
+/// reports the outcome on the settings page.
+fn test_provider(
+    app: &App,
+    ui: &slint::Weak<AppWindow>,
+    base_url: &str,
+    model: &str,
+    key: &str,
+    json_none: bool,
+) {
+    let Some(window) = ui.upgrade() else {
+        return;
+    };
+    let key = Some(key.trim().to_owned())
+        .filter(|k| !k.is_empty())
+        .or_else(|| app.secrets.load());
+    let model = model.trim();
+    let problem = if model.is_empty() {
+        Some("no_model")
+    } else {
+        check_base_url(base_url, key.is_some())
+            .err()
+            .map(|p| p.code())
+    };
+    if let Some(code) = problem {
+        window.set_test_state(code.into());
+        return;
+    }
+    window.set_test_state("running".into());
+
+    let cfg = ProviderConfig {
+        base_url: base_url.trim().to_owned(),
+        model: model.to_owned(),
+        api_key: key,
+        json_mode: if json_none {
+            JsonMode::None
+        } else {
+            JsonMode::Object
+        },
+    };
+    let ui = ui.clone();
+    std::thread::spawn(move || {
+        let request = AnalysisRequest {
+            term: "committed".into(),
+            sentence: "Only then is the entry considered committed.".into(),
+            source_lang: SOURCE_LANG.into(),
+            target_lang: TARGET_LANG.into(),
+            domain: DOMAIN.into(),
+        };
+        let started = Instant::now();
+        let result = cevirgec_ai::analyze(&cfg, &request);
+        let millis = started.elapsed().as_millis().min(i32::MAX as u128) as i32;
+        let (state, tokens) = match result {
+            Ok(answer) => (
+                "ok".to_owned(),
+                answer.tokens.map_or(0, |t| t.min(i32::MAX as u32) as i32),
+            ),
+            Err(e) => {
+                eprintln!("provider test failed: {e}");
+                (e.code().to_owned(), 0)
+            }
+        };
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.set_test_millis(millis);
+                ui.set_test_tokens(tokens);
+                ui.set_test_state(state.into());
+            }
+        });
+    });
 }
 
 fn to_analysis(a: &WordAnalysis) -> Analysis {

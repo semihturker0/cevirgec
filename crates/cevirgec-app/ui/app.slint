@@ -79,6 +79,13 @@ export global Logic {
     // Internal: a background provider request finished. Rust both invokes
     // and handles it; it exists to get back onto the UI thread.
     callback ai-finished(request-id: int, result: Analysis);
+    // Settings page. The key typed into the form goes to Rust once and is
+    // never sent back: the page only learns whether a key is stored.
+    callback open-settings();
+    // Returns "" or a problem code ("no_model", "bad_url", ...).
+    callback save-settings(base-url: string, model: string, key: string, json-none: bool) -> string;
+    callback test-provider(base-url: string, model: string, key: string, json-none: bool);
+    callback forget-key();
 }
 
 // The card on the review screen. The four *-secs say how long until the card
@@ -238,6 +245,91 @@ component SectionLabel inherits Text {
     color: Theme.muted;
 }
 
+// A labelled one-line text field.
+component Field inherits VerticalLayout {
+    in property <string> label;
+    in property <string> hint;
+    in property <string> placeholder;
+    in property <bool> secret;
+    in-out property <string> text;
+
+    spacing: 6px;
+    Text {
+        text: root.label;
+        font-size: 13px;
+        font-weight: 500;
+        color: Theme.ink;
+    }
+    Rectangle {
+        height: 44px;
+        border-radius: 10px;
+        background: Theme.surface;
+        border-width: 1px;
+        border-color: input.has-focus ? Theme.accent : Theme.border;
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            input := TextInput {
+                text <=> root.text;
+                single-line: true;
+                input-type: root.secret ? InputType.password : InputType.text;
+                vertical-alignment: center;
+                font-size: 14px;
+                color: Theme.ink;
+            }
+        }
+        if root.text == "": Text {
+            x: 12px;
+            height: parent.height;
+            text: root.placeholder;
+            vertical-alignment: center;
+            font-size: 14px;
+            color: Theme.muted;
+        }
+    }
+    if root.hint != "": Text {
+        text: root.hint;
+        wrap: word-wrap;
+        font-size: 12px;
+        color: Theme.muted;
+    }
+}
+
+// An on/off switch with a label.
+component Toggle inherits HorizontalLayout {
+    in property <string> label;
+    in-out property <bool> checked;
+
+    spacing: 12px;
+    Rectangle {
+        width: 40px;
+        height: 24px;
+        y: (parent.height - self.height) / 2;
+        border-radius: 12px;
+        background: root.checked ? Theme.accent : Theme.border;
+        Rectangle {
+            x: root.checked ? parent.width - self.width - 3px : 3px;
+            y: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            background: root.checked ? Theme.on-accent : Theme.surface;
+            animate x { duration: 120ms; easing: ease-out; }
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.checked = !root.checked; }
+        }
+    }
+    Text {
+        text: root.label;
+        vertical-alignment: center;
+        wrap: word-wrap;
+        font-size: 14px;
+        color: Theme.ink-soft;
+    }
+}
+
 // One of the four answer buttons: the answer, and when the card comes back.
 component RateButton inherits Rectangle {
     in property <string> label;
@@ -295,8 +387,23 @@ export component AppWindow inherits Window {
     in-out property <Analysis> analysis;
     in property <int> card-count;
 
-    // 0 = reading, 1 = review.
+    // 0 = reading, 1 = review, 2 = settings.
     in-out property <int> page: 0;
+
+    // Settings page. Rust fills these from the saved settings.
+    in-out property <string> settings-base-url;
+    in-out property <string> settings-model;
+    in-out property <string> settings-key;
+    in-out property <bool> settings-json-none;
+    in property <bool> settings-has-key;
+    // "secure" (OS keychain) or "session" (memory only, gone on exit).
+    in property <string> key-storage: "secure";
+    // "" | "saved" | a problem code from save-settings.
+    in-out property <string> settings-status;
+    // "" | "running" | "ok" | a problem or error code.
+    in-out property <string> test-state;
+    in property <int> test-millis;
+    in property <int> test-tokens;
 
     // Review screen state. Rust fills review-card and due-count.
     in property <int> due-count;
@@ -313,6 +420,50 @@ export component AppWindow inherits Window {
         root.revealed = false;
         Logic.start-review();
         review-keys.focus();
+    }
+
+    public function open-settings() {
+        root.page = 2;
+        root.settings-status = "";
+        root.test-state = "";
+        Logic.open-settings();
+    }
+
+    public function save-settings() {
+        let status = Logic.save-settings(root.settings-base-url, root.settings-model, root.settings-key, root.settings-json-none);
+        root.settings-status = status == "" ? "saved" : status;
+    }
+
+    public function test-provider() {
+        root.settings-status = "";
+        Logic.test-provider(root.settings-base-url, root.settings-model, root.settings-key, root.settings-json-none);
+    }
+
+    // The line under the settings buttons.
+    pure function settings-message(status: string, test: string, millis: int, tokens: int) -> string {
+        let code = test != "" ? test : status;
+        if (code == "") { return ""; }
+        if (code == "saved") { return @tr("Saved."); }
+        if (code == "running") { return @tr("Trying your provider…"); }
+        if (code == "ok") {
+            // Milliseconds below 10 s: "0 s" for a fast local server would
+            // look like nothing happened.
+            if (millis < 10000) {
+                if (tokens > 0) {
+                    return @tr("It works: answered in {} ms, {} tokens.", millis, tokens);
+                }
+                return @tr("It works: answered in {} ms.", millis);
+            }
+            if (tokens > 0) {
+                return @tr("It works: answered in {} s, {} tokens.", round(millis / 1000), tokens);
+            }
+            return @tr("It works: answered in {} s.", round(millis / 1000));
+        }
+        if (code == "no_model") { return @tr("Enter the model id from your provider."); }
+        if (code == "bad_url") { return @tr("The address must start with https:// (or http:// for a server on this computer)."); }
+        if (code == "insecure_url") { return @tr("With an API key, use https://: over plain http:// the key would travel unencrypted."); }
+        if (code == "save_failed") { return @tr("The settings could not be saved."); }
+        return root.error-message(code);
     }
 
     public function reveal() {
@@ -473,6 +624,8 @@ export component AppWindow inherits Window {
                 }
                 NavItem {
                     label: @tr("Settings");
+                    active: root.page == 2;
+                    clicked => { root.open-settings(); }
                     icon: "M4 6h10 M18 6h2 M14 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M4 12h4 M12 12h8 M8 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M4 18h12 M16 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0";
                 }
             }
@@ -870,6 +1023,118 @@ export component AppWindow inherits Window {
                                 horizontal-alignment: center;
                                 font-size: 12px;
                                 color: Theme.muted;
+                            }
+                        }
+                    }
+                }
+            }
+            // ── Settings page ──────────────────────────────────────────
+            Rectangle {
+                visible: root.page == 2;
+                width: parent.width;
+                height: parent.height;
+
+                VerticalLayout {
+                    padding-top: 36px;
+                    padding-bottom: 32px;
+                    padding-left: 56px;
+                    padding-right: 56px;
+                    alignment: start;
+
+                    HorizontalLayout {
+                        alignment: center;
+                        VerticalLayout {
+                            max-width: 640px;
+                            horizontal-stretch: 1;
+                            spacing: 24px;
+
+                            Text {
+                                text: @tr("Settings");
+                                font-family: "Literata";
+                                font-size: 30px;
+                                font-weight: 500;
+                                color: Theme.ink;
+                            }
+
+                            Rectangle {
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                VerticalLayout {
+                                    padding: 28px;
+                                    spacing: 20px;
+
+                                    VerticalLayout {
+                                        spacing: 6px;
+                                        Text {
+                                            text: @tr("AI provider");
+                                            font-size: 17px;
+                                            font-weight: 600;
+                                            color: Theme.ink;
+                                        }
+                                        Text {
+                                            text: @tr("Words that are not in a term pack are sent here. Your provider bills you directly; this app has no server of its own.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                    }
+
+                                    Field {
+                                        label: @tr("Address");
+                                        hint: @tr("Any OpenAI-compatible address: OpenRouter, Groq, Ollama, LM Studio…");
+                                        text <=> root.settings-base-url;
+                                    }
+                                    Field {
+                                        label: @tr("Model");
+                                        hint: @tr("The model id as your provider lists it.");
+                                        text <=> root.settings-model;
+                                    }
+                                    Field {
+                                        label: @tr("API key");
+                                        secret: true;
+                                        placeholder: root.settings-has-key
+                                            ? @tr("Saved. Type a new one to replace it.")
+                                            : @tr("Leave empty for a server on this computer.");
+                                        hint: root.key-storage == "secure"
+                                            ? @tr("Kept in this device's keychain. Never synced, never shown again.")
+                                            : @tr("No keychain on this device: the key is kept in memory until the app closes, and never written to disk.");
+                                        text <=> root.settings-key;
+                                    }
+                                    Toggle {
+                                        label: @tr("My provider does not support JSON mode");
+                                        checked <=> root.settings-json-none;
+                                    }
+
+                                    HorizontalLayout {
+                                        spacing: 10px;
+                                        alignment: start;
+                                        Button {
+                                            text: @tr("Save");
+                                            primary: true;
+                                            clicked => { root.save-settings(); }
+                                        }
+                                        Button {
+                                            text: @tr("Try it");
+                                            enabled: root.test-state != "running";
+                                            clicked => { root.test-provider(); }
+                                        }
+                                        if root.settings-has-key: Button {
+                                            text: @tr("Remove key");
+                                            clicked => { Logic.forget-key(); }
+                                        }
+                                    }
+
+                                    if root.settings-message(root.settings-status, root.test-state, root.test-millis, root.test-tokens) != "": Text {
+                                        text: root.settings-message(root.settings-status, root.test-state, root.test-millis, root.test-tokens);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: root.test-state == "ok" || root.settings-status == "saved" ? Theme.accent-ink
+                                            : root.test-state == "running" ? Theme.muted
+                                            : Theme.danger;
+                                    }
+                                }
                             }
                         }
                     }
