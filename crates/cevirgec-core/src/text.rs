@@ -32,7 +32,7 @@ pub fn word_at(text: &str, offset: usize) -> Option<Range<usize>> {
 mod tests {
     use super::*;
 
-    fn word<'a>(text: &'a str, offset: usize) -> Option<&'a str> {
+    fn word(text: &str, offset: usize) -> Option<&str> {
         word_at(text, offset).map(|r| &text[r])
     }
 
@@ -63,5 +63,11 @@ mod tests {
         // "güzel" starts at byte 5: "ç" is two bytes, "ok" two, the space one.
         assert_eq!(word(t, 5), Some("güzel"));
         assert_eq!(word(t, 0), Some("çok"));
+    }
+    #[test]
+    fn handles_turkish_apostrophe() {
+        let t = "İstanbul'da güzel";
+        // The selection keeps the suffix; finding the lemma ("İstanbul") is a separate step.
+        assert_eq!(word(t, 3), Some("İstanbul'da"));
     }
 }
