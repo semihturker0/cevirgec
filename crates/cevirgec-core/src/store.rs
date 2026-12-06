@@ -132,7 +132,7 @@ impl Store {
                 card.id,
                 card.term,
                 card.lemma,
-                lemma_key(&card.lemma),
+                lemma_key(&card.lemma, &card.source_lang),
                 card.meaning,
                 card.context,
                 card.source_lang,
@@ -158,7 +158,7 @@ impl Store {
                      WHERE source_lang = ?1 AND target_lang = ?2 AND lemma_key = ?3
                        AND deleted_at IS NULL"
                 ),
-                params![source_lang, target_lang, lemma_key(lemma)],
+                params![source_lang, target_lang, lemma_key(lemma, source_lang)],
                 card_from_row,
             )
             .optional()?;

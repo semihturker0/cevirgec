@@ -37,8 +37,25 @@ pub struct Card {
 
 /// The key two cards are compared by: same lemma, same language pair.
 ///
-/// Known limitation: `to_lowercase` is not language-aware. Turkish "I"
-/// should become "ı", but Rust's standard library turns it into "i".
-pub fn lemma_key(lemma: &str) -> String {
-    lemma.trim().to_lowercase()
+/// `lang` is the lemma's language (the card's source language), because
+/// lowercasing depends on it: in Turkish "I" becomes "ı" and "İ" becomes
+/// "i", while Rust's `to_lowercase` always follows the English rule.
+pub fn lemma_key(lemma: &str, lang: &str) -> String {
+    if lang == "tr" {
+        lemma.trim().replace('I', "ı").replace('İ', "i").to_lowercase()
+    } else {
+        lemma.trim().to_lowercase()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn turkish_dotless_i() {
+        assert_eq!(lemma_key("IŞIK", "tr"), "ışık");
+        assert_eq!(lemma_key("İSTANBUL", "tr"), "istanbul");
+        assert_eq!(lemma_key("IRON", "en"), "iron"); // İngilizce eskisi gibi kalmalı
+    }
 }
