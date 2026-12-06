@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--ai] [--import FILE]... [--library] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -101,7 +101,26 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     };
 
-    if settings {
+    // Import files the way "Open a file…" does (repeat --import for more).
+    let mut last_status = String::new();
+    for (i, arg) in args.iter().enumerate() {
+        if arg == "--import"
+            && let Some(path) = args.get(i + 1)
+        {
+            last_status = ui
+                .global::<cevirgec_app::Logic>()
+                .invoke_import_path(path.into())
+                .into();
+            if !last_status.is_empty() {
+                eprintln!("import {path}: {last_status}");
+            }
+        }
+    }
+
+    if args.iter().any(|a| a == "--library") {
+        ui.invoke_open_library();
+        ui.set_import_status(last_status.into());
+    } else if settings {
         ui.invoke_open_settings();
         if let Some(base) = arg_value(&args, "--base") {
             ui.set_settings_base_url(base.into());

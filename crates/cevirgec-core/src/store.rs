@@ -64,7 +64,57 @@ const MIGRATIONS: &[&str] = &[
         key   TEXT PRIMARY KEY,
         value TEXT NOT NULL
     );",
+    // 5: texts the user reads. `words` is counted once on import so the
+    // library list never has to load whole texts.
+    "CREATE TABLE documents (
+        id          TEXT PRIMARY KEY,
+        title       TEXT NOT NULL,
+        text        TEXT NOT NULL,
+        words       INTEGER NOT NULL,
+        source_lang TEXT NOT NULL,
+        target_lang TEXT NOT NULL,
+        domain      TEXT NOT NULL,
+        created_at  INTEGER NOT NULL,
+        opened_at   INTEGER NOT NULL,
+        deleted_at  INTEGER
+    );
+    CREATE INDEX documents_by_opened ON documents (opened_at) WHERE deleted_at IS NULL;",
 ];
+
+/// A text in the library, with its content.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Document {
+    pub id: String,
+    pub title: String,
+    pub text: String,
+    pub source_lang: String,
+    pub target_lang: String,
+    /// "software", "medicine"...; empty for general texts.
+    pub domain: String,
+    pub created_at: Timestamp,
+    pub opened_at: Timestamp,
+}
+
+/// A library entry without the text, for lists.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DocumentSummary {
+    pub id: String,
+    pub title: String,
+    /// Whitespace-separated words: approximate for Chinese and Japanese.
+    pub words: u32,
+    pub created_at: Timestamp,
+    pub opened_at: Timestamp,
+}
+
+/// What a new document needs besides its text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NewDocument {
+    pub title: String,
+    pub text: String,
+    pub source_lang: String,
+    pub target_lang: String,
+    pub domain: String,
+}
 
 /// An answer from the cache, with where it came from.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -386,6 +436,125 @@ impl Store {
     }
 }
 
+impl Store {
+    /// Saves a new document; it counts as opened now.
+    pub fn add_document(&self, new: &NewDocument, now: Timestamp) -> Result<Document> {
+        let doc = Document {
+            id: new_id(now),
+            title: new.title.trim().to_owned(),
+            text: new.text.clone(),
+            source_lang: new.source_lang.clone(),
+            target_lang: new.target_lang.clone(),
+            domain: new.domain.clone(),
+            created_at: now,
+            opened_at: now,
+        };
+        let words = u32::try_from(doc.text.split_whitespace().count()).unwrap_or(u32::MAX);
+        self.conn.execute(
+            "INSERT INTO documents (id, title, text, words, source_lang, target_lang, domain,
+                                    created_at, opened_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![
+                doc.id,
+                doc.title,
+                doc.text,
+                words,
+                doc.source_lang,
+                doc.target_lang,
+                doc.domain,
+                doc.created_at,
+                doc.opened_at,
+            ],
+        )?;
+        Ok(doc)
+    }
+
+    /// Live documents, most recently opened first. Ties (opened in the same
+    /// second) go to the one imported last: `rowid` grows with each insert.
+    pub fn list_documents(&self) -> Result<Vec<DocumentSummary>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, title, words, created_at, opened_at FROM documents
+             WHERE deleted_at IS NULL ORDER BY opened_at DESC, rowid DESC",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok(DocumentSummary {
+                id: row.get(0)?,
+                title: row.get(1)?,
+                words: row.get(2)?,
+                created_at: row.get(3)?,
+                opened_at: row.get(4)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// One live document with its text.
+    pub fn document(&self, id: &str) -> Result<Option<Document>> {
+        let doc = self
+            .conn
+            .query_row(
+                &format!(
+                    "SELECT {DOCUMENT_COLUMNS} FROM documents WHERE id = ?1 AND deleted_at IS NULL"
+                ),
+                [id],
+                document_from_row,
+            )
+            .optional()?;
+        Ok(doc)
+    }
+
+    /// The document read most recently, to reopen on start.
+    pub fn last_opened_document(&self) -> Result<Option<Document>> {
+        let doc = self
+            .conn
+            .query_row(
+                &format!(
+                    "SELECT {DOCUMENT_COLUMNS} FROM documents WHERE deleted_at IS NULL
+                     ORDER BY opened_at DESC, rowid DESC LIMIT 1"
+                ),
+                [],
+                document_from_row,
+            )
+            .optional()?;
+        Ok(doc)
+    }
+
+    /// Moves a document to the top of the library.
+    pub fn mark_opened(&self, id: &str, now: Timestamp) -> Result<()> {
+        self.conn.execute(
+            "UPDATE documents SET opened_at = ?2 WHERE id = ?1",
+            params![id, now],
+        )?;
+        Ok(())
+    }
+
+    /// Hides a document (never removed; see `delete_card`). Cards made from
+    /// it stay: they carry their own sentence.
+    pub fn delete_document(&self, id: &str, now: Timestamp) -> Result<bool> {
+        let changed = self.conn.execute(
+            "UPDATE documents SET deleted_at = ?2 WHERE id = ?1 AND deleted_at IS NULL",
+            params![id, now],
+        )?;
+        Ok(changed == 1)
+    }
+}
+
+const DOCUMENT_COLUMNS: &str =
+    "id, title, text, source_lang, target_lang, domain, created_at, opened_at";
+
+fn document_from_row(row: &Row<'_>) -> rusqlite::Result<Document> {
+    Ok(Document {
+        id: row.get(0)?,
+        title: row.get(1)?,
+        text: row.get(2)?,
+        source_lang: row.get(3)?,
+        target_lang: row.get(4)?,
+        domain: row.get(5)?,
+        created_at: row.get(6)?,
+        opened_at: row.get(7)?,
+    })
+}
+
 /// A stored answer, or `None` if its rating is not one we know (the CHECK
 /// constraint makes that impossible today; a future version might add one).
 fn review_from_row(row: &Row<'_>) -> rusqlite::Result<Option<ReviewEvent>> {
@@ -608,6 +777,58 @@ mod tests {
         );
         store.set_setting("ai.model", "").unwrap();
         assert_eq!(store.setting("ai.model").unwrap(), None);
+    }
+
+    fn new_document(title: &str, text: &str) -> NewDocument {
+        NewDocument {
+            title: title.into(),
+            text: text.into(),
+            source_lang: "en".into(),
+            target_lang: "tr".into(),
+            domain: "software".into(),
+        }
+    }
+
+    #[test]
+    fn documents_are_listed_by_last_opened() {
+        let store = Store::open_in_memory().unwrap();
+        assert_eq!(store.last_opened_document().unwrap(), None);
+
+        let first = store
+            .add_document(&new_document("First", "one two three"), NOW)
+            .unwrap();
+        let second = store
+            .add_document(&new_document("Second", "four five"), NOW + 10)
+            .unwrap();
+        let titles = |s: &Store| -> Vec<String> {
+            s.list_documents()
+                .unwrap()
+                .into_iter()
+                .map(|d| d.title)
+                .collect()
+        };
+        assert_eq!(titles(&store), ["Second", "First"]);
+        assert_eq!(store.list_documents().unwrap()[1].words, 3);
+
+        store.mark_opened(&first.id, NOW + 20).unwrap();
+        assert_eq!(titles(&store), ["First", "Second"]);
+        assert_eq!(store.last_opened_document().unwrap().unwrap().id, first.id);
+        assert_eq!(
+            store.document(&second.id).unwrap().unwrap().text,
+            "four five"
+        );
+    }
+
+    #[test]
+    fn deleted_documents_disappear() {
+        let store = Store::open_in_memory().unwrap();
+        let doc = store
+            .add_document(&new_document("Gone", "text"), NOW)
+            .unwrap();
+        assert!(store.delete_document(&doc.id, NOW + 1).unwrap());
+        assert!(store.list_documents().unwrap().is_empty());
+        assert_eq!(store.document(&doc.id).unwrap(), None);
+        assert_eq!(store.last_opened_document().unwrap(), None);
     }
 
     #[test]

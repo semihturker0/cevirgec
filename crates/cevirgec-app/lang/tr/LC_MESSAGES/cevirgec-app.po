@@ -279,3 +279,65 @@ msgstr "Çalışıyor: {} ms'de cevap verdi, {} token."
 msgctxt "AppWindow"
 msgid "It works: answered in {} ms."
 msgstr "Çalışıyor: {} ms'de cevap verdi."
+
+msgctxt "AppWindow"
+msgid "Texts"
+msgstr "Metinler"
+
+msgctxt "AppWindow"
+msgid "New text"
+msgstr "Yeni metin"
+
+msgctxt "AppWindow"
+msgid "Title"
+msgstr "Başlık"
+
+msgctxt "AppWindow"
+msgid "Optional: taken from the first line"
+msgstr "İsteğe bağlı: boş kalırsa ilk satırdan alınır"
+
+msgctxt "AppWindow"
+msgid "Text"
+msgstr "Metin"
+
+msgctxt "AppWindow"
+msgid "Paste an article, a lecture transcript or subtitles (SRT/VTT): timestamps are removed."
+msgstr "Bir makale, ders dökümü ya da altyazı (SRT/VTT) yapıştır: zaman damgaları temizlenir."
+
+msgctxt "AppWindow"
+msgid "Save and read"
+msgstr "Kaydet ve oku"
+
+msgctxt "AppWindow"
+msgid "Open a file…"
+msgstr "Dosya aç…"
+
+msgctxt "AppWindow"
+msgid "Delete text"
+msgstr "Metni sil"
+
+msgctxt "AppWindow"
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] "{n} kelime"
+msgstr[1] "{n} kelime"
+
+msgctxt "AppWindow"
+msgid "There is no readable text in it."
+msgstr "İçinde okunabilir bir metin yok."
+
+msgctxt "AppWindow"
+msgid "This text is too long. Split it into parts of up to about 60,000 words."
+msgstr "Bu metin çok uzun. Yaklaşık 60.000 kelimelik parçalara böl."
+
+msgctxt "AppWindow"
+msgid "The file is not UTF-8. Save it as UTF-8 and try again."
+msgstr "Dosya UTF-8 değil. UTF-8 olarak kaydedip tekrar dene."
+
+msgctxt "AppWindow"
+msgid "The file could not be read."
+msgstr "Dosya okunamadı."
+
+msgctxt "AppWindow"
+msgid "The text could not be saved."
+msgstr "Metin kaydedilemedi."

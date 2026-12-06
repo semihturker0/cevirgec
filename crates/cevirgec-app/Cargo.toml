@@ -23,5 +23,8 @@ png.workspace = true
 dirs.workspace = true
 keyring.workspace = true
 
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+rfd.workspace = true
+
 [build-dependencies]
 slint-build.workspace = true

@@ -65,6 +65,9 @@ German**. More languages are added gradually.
 - UI strings are English in the source, wrapped in `@tr()`, and translated
   through gettext `.po` files embedded in the binary.
 - Fonts must be OFL-licensed and cover CJK.
+- Imported files must be UTF-8 (a BOM is fine). Guessing an 8-bit encoding
+  wrongly would silently turn every "ş" into garbage; a clear "save it as
+  UTF-8" message is better.
 
 ### D4. AI: bring your own key
 

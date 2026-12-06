@@ -17,16 +17,18 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use cevirgec_ai::{JsonMode, PROMPT_VERSION, ProviderConfig, check_base_url};
 use cevirgec_core::analysis::{AnalysisRequest, WordAnalysis};
 use cevirgec_core::card::{NewCard, Timestamp};
+use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
 use cevirgec_core::review::{Rating, Scheduler};
-use cevirgec_core::store::{AddOutcome, CachedAnalysis, Store};
+use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
+use slint::{ModelRc, VecModel};
 
 use crate::secrets::Secrets;
 
-// Fixed for the prototype; become per-document settings later.
-const SOURCE_LANG: &str = "en";
-const TARGET_LANG: &str = "tr";
-const DOMAIN: &str = "software";
+// For new texts until there is a per-text language picker.
+const DEFAULT_SOURCE_LANG: &str = "en";
+const DEFAULT_TARGET_LANG: &str = "tr";
+const DEFAULT_DOMAIN: &str = "software";
 
 // Setting names in the store. The API key is not one of them: it lives in
 // the OS keychain (see secrets.rs).
@@ -45,11 +47,32 @@ struct App {
     /// saves the settings, hence the `RefCell`.
     ai: RefCell<Option<ProviderConfig>>,
     secrets: Secrets,
+    /// The text on the reading page: its id (`None` for the built-in sample)
+    /// and the languages and field its words are looked up in.
+    current_doc: RefCell<Option<String>>,
+    languages: RefCell<Languages>,
     /// Ids for provider requests, so a late answer for a word the user has
     /// already left can be recognised.
     last_request_id: Cell<i32>,
     /// Request id -> cache key, for requests still on their way.
     pending: RefCell<HashMap<i32, String>>,
+}
+
+#[derive(Debug, Clone)]
+struct Languages {
+    source: String,
+    target: String,
+    domain: String,
+}
+
+impl Default for Languages {
+    fn default() -> Self {
+        Languages {
+            source: DEFAULT_SOURCE_LANG.into(),
+            target: DEFAULT_TARGET_LANG.into(),
+            domain: DEFAULT_DOMAIN.into(),
+        }
+    }
 }
 
 /// Builds the main window with every callback connected.
@@ -79,11 +102,21 @@ pub fn build_ui(
         scheduler: Scheduler::default(),
         ai: RefCell::new(ai),
         secrets,
+        current_doc: RefCell::new(None),
+        languages: RefCell::new(Languages::default()),
         last_request_id: Cell::new(0),
         pending: RefCell::new(HashMap::new()),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
+    ui.set_can_open_files(cfg!(not(any(target_os = "android", target_os = "ios"))));
+    // Reopen the last text; with none yet, the built-in sample stays.
+    let last = app.store.borrow().last_opened_document();
+    match last {
+        Ok(Some(doc)) => open_document(&ui, &app, doc),
+        Ok(None) => refresh_documents(&ui, &app),
+        Err(e) => eprintln!("could not load the last text: {e}"),
+    }
 
     let logic = ui.global::<Logic>();
 
@@ -162,8 +195,8 @@ pub fn build_ui(
                 lemma: analysis.lemma.to_string(),
                 meaning: analysis.meaning.to_string(),
                 context: context.to_owned(),
-                source_lang: SOURCE_LANG.into(),
-                target_lang: TARGET_LANG.into(),
+                source_lang: app.languages.borrow().source.clone(),
+                target_lang: app.languages.borrow().target.clone(),
             };
             let result = app.store.borrow_mut().add_card(&new, now());
             match result {
@@ -192,6 +225,83 @@ pub fn build_ui(
                     analysis
                 }
             }
+        }
+    });
+
+    logic.on_import_text({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |title, text| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return "".into();
+            };
+            let result = import::import(None, &text).map(|mut imported| {
+                if !title.trim().is_empty() {
+                    imported.title = title.trim().to_owned();
+                }
+                imported
+            });
+            finish_import(&ui, &app, result).into()
+        }
+    });
+
+    logic.on_import_path({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |path| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return "".into();
+            };
+            import_path(&ui, &app, std::path::Path::new(path.as_str())).into()
+        }
+    });
+
+    logic.on_open_file({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let Some(ui) = ui_handle.upgrade() else {
+                return "cancelled".into();
+            };
+            match pick_file() {
+                Some(path) => import_path(&ui, &app, &path).into(),
+                None => "cancelled".into(),
+            }
+        }
+    });
+
+    logic.on_open_document({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            let doc = app.store.borrow().document(&id);
+            match doc {
+                Ok(Some(doc)) => open_document(&ui, &app, doc),
+                Ok(None) => refresh_documents(&ui, &app),
+                Err(e) => eprintln!("could not open the text: {e}"),
+            }
+        }
+    });
+
+    logic.on_delete_document({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            if let Err(e) = app.store.borrow().delete_document(&id, now()) {
+                eprintln!("could not delete the text: {e}");
+            }
+            // Deleted the open text: show the next most recent one.
+            if app.current_doc.borrow().as_deref() == Some(id.as_str()) {
+                app.current_doc.replace(None);
+                let next = app.store.borrow().last_opened_document();
+                if let Ok(Some(doc)) = next {
+                    open_document(&ui, &app, doc);
+                    ui.invoke_open_library(); // stay on the list
+                    return;
+                }
+            }
+            refresh_documents(&ui, &app);
         }
     });
 
@@ -307,9 +417,9 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
             .and_then(|s| sentence_at(text, s))
             .unwrap_or(piece)
             .to_owned(),
-        source_lang: SOURCE_LANG.into(),
-        target_lang: TARGET_LANG.into(),
-        domain: DOMAIN.into(),
+        source_lang: app.languages.borrow().source.clone(),
+        target_lang: app.languages.borrow().target.clone(),
+        domain: app.languages.borrow().domain.clone(),
     };
     let key = request.cache_key(&cfg.model, PROMPT_VERSION);
     match app.store.borrow().cached_analysis(&key) {
@@ -495,9 +605,9 @@ fn test_provider(
         let request = AnalysisRequest {
             term: "committed".into(),
             sentence: "Only then is the entry considered committed.".into(),
-            source_lang: SOURCE_LANG.into(),
-            target_lang: TARGET_LANG.into(),
-            domain: DOMAIN.into(),
+            source_lang: DEFAULT_SOURCE_LANG.into(),
+            target_lang: DEFAULT_TARGET_LANG.into(),
+            domain: DEFAULT_DOMAIN.into(),
         };
         let started = Instant::now();
         let result = cevirgec_ai::analyze(&cfg, &request);
@@ -556,12 +666,116 @@ fn word_analysis(a: &Analysis) -> WordAnalysis {
 }
 
 fn has_card(app: &App, lemma: &str) -> bool {
+    let languages = app.languages.borrow();
     matches!(
         app.store
             .borrow()
-            .find_card(lemma, SOURCE_LANG, TARGET_LANG),
+            .find_card(lemma, &languages.source, &languages.target),
         Ok(Some(_))
     )
+}
+
+/// Reads a file from disk and imports it.
+fn import_path(ui: &AppWindow, app: &App, path: &std::path::Path) -> &'static str {
+    let bytes = match std::fs::read(path) {
+        Ok(bytes) => bytes,
+        Err(e) => {
+            eprintln!("could not read {}: {e}", path.display());
+            return "unreadable";
+        }
+    };
+    // Check the size before decoding: no point validating 50 MB of UTF-8.
+    if bytes.len() > MAX_TEXT_BYTES + 3 {
+        return ImportError::TooLarge.code();
+    }
+    let name = path.file_name().and_then(|n| n.to_str());
+    let result = import::decode(&bytes).and_then(|text| import::import(name, text));
+    finish_import(ui, app, result)
+}
+
+/// Saves an imported text and opens it. Returns "" or a problem code.
+fn finish_import(
+    ui: &AppWindow,
+    app: &App,
+    result: Result<import::Imported, ImportError>,
+) -> &'static str {
+    let imported = match result {
+        Ok(imported) => imported,
+        Err(e) => return e.code(),
+    };
+    let languages = app.languages.borrow().clone();
+    let new = NewDocument {
+        title: imported.title,
+        text: imported.text,
+        source_lang: languages.source,
+        target_lang: languages.target,
+        domain: languages.domain,
+    };
+    let saved = app.store.borrow().add_document(&new, now());
+    match saved {
+        Ok(doc) => {
+            open_document(ui, app, doc);
+            ""
+        }
+        Err(e) => {
+            eprintln!("could not save the text: {e}");
+            "save_failed"
+        }
+    }
+}
+
+/// Puts a text on the reading page and makes it the current one.
+fn open_document(ui: &AppWindow, app: &App, doc: Document) {
+    if let Err(e) = app.store.borrow().mark_opened(&doc.id, now()) {
+        eprintln!("could not update the library: {e}");
+    }
+    app.languages.replace(Languages {
+        source: doc.source_lang,
+        target: doc.target_lang,
+        domain: doc.domain,
+    });
+    app.current_doc.replace(Some(doc.id));
+    ui.set_document_eyebrow("".into());
+    ui.set_document_title(doc.title.into());
+    ui.set_document_text(doc.text.into());
+    ui.set_analysis(Analysis::default());
+    ui.invoke_document_changed();
+    refresh_documents(ui, app);
+}
+
+/// Rebuilds the library list.
+fn refresh_documents(ui: &AppWindow, app: &App) {
+    let current = app.current_doc.borrow().clone();
+    let rows: Vec<DocumentRow> = match app.store.borrow().list_documents() {
+        Ok(docs) => docs
+            .into_iter()
+            .map(|d| DocumentRow {
+                current: current.as_deref() == Some(d.id.as_str()),
+                id: d.id.into(),
+                title: d.title.into(),
+                words: d.words.min(i32::MAX as u32) as i32,
+            })
+            .collect(),
+        Err(e) => {
+            eprintln!("could not list texts: {e}");
+            Vec::new()
+        }
+    };
+    ui.set_documents(ModelRc::new(VecModel::from(rows)));
+}
+
+/// The system file picker. Runs on the UI thread: the dialog is modal, and
+/// macOS only allows it there.
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+fn pick_file() -> Option<std::path::PathBuf> {
+    rfd::FileDialog::new()
+        .add_filter("Text, subtitles", &["txt", "md", "srt", "vtt"])
+        .pick_file()
+}
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+fn pick_file() -> Option<std::path::PathBuf> {
+    None
 }
 
 fn refresh_card_count(ui: &AppWindow, app: &App) {

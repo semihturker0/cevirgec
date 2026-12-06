@@ -86,6 +86,24 @@ export global Logic {
     callback save-settings(base-url: string, model: string, key: string, json-none: bool) -> string;
     callback test-provider(base-url: string, model: string, key: string, json-none: bool);
     callback forget-key();
+    // Library. Each returns "" on success or a problem code ("empty",
+    // "too_large", "not_utf8", "unreadable").
+    callback import-text(title: string, text: string) -> string;
+    callback import-path(path: string) -> string;
+    // Shows the system file picker, then imports like import-path.
+    // Returns "cancelled" if the user closed the picker.
+    callback open-file() -> string;
+    callback open-document(id: string);
+    callback delete-document(id: string);
+}
+
+// One entry in the library list.
+export struct DocumentRow {
+    id: string,
+    title: string,
+    words: int,
+    // The text open on the reading page.
+    current: bool,
 }
 
 // The card on the review screen. The four *-secs say how long until the card
@@ -387,8 +405,16 @@ export component AppWindow inherits Window {
     in-out property <Analysis> analysis;
     in property <int> card-count;
 
-    // 0 = reading, 1 = review, 2 = settings.
+    // 0 = reading, 1 = review, 2 = settings, 3 = library.
     in-out property <int> page: 0;
+
+    // Library page.
+    in property <[DocumentRow]> documents;
+    in-out property <string> import-title;
+    in-out property <string> import-body;
+    in-out property <string> import-status;
+    // The system file picker exists (desktop) or not (Android, iOS).
+    in property <bool> can-open-files: true;
 
     // Settings page. Rust fills these from the saved settings.
     in-out property <string> settings-base-url;
@@ -420,6 +446,37 @@ export component AppWindow inherits Window {
         root.revealed = false;
         Logic.start-review();
         review-keys.focus();
+    }
+
+    public function open-library() {
+        root.page = 3;
+        root.import-status = "";
+    }
+
+    // Rust calls this after putting a new text on the reading page.
+    public function document-changed() {
+        root.sel-start = -1;
+        root.sel-end = -1;
+        reader.clear-selection();
+        reader-scroll.content-y = 0;
+        root.page = 0;
+    }
+
+    function finish-import(status: string) {
+        root.import-status = status;
+        if (status == "") {
+            root.import-title = "";
+            root.import-body = "";
+        }
+    }
+
+    pure function import-message(code: string) -> string {
+        if (code == "empty") { return @tr("There is no readable text in it."); }
+        if (code == "too_large") { return @tr("This text is too long. Split it into parts of up to about 60,000 words."); }
+        if (code == "not_utf8") { return @tr("The file is not UTF-8. Save it as UTF-8 and try again."); }
+        if (code == "unreadable") { return @tr("The file could not be read."); }
+        if (code == "save_failed") { return @tr("The text could not be saved."); }
+        return "";
     }
 
     public function open-settings() {
@@ -599,6 +656,13 @@ export component AppWindow inherits Window {
                     clicked => { root.page = 0; }
                 }
                 NavItem {
+                    label: @tr("Texts");
+                    icon: "M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M14 3v5h5 M9 13h6 M9 17h6";
+                    badge: root.documents.length > 0 ? "\{root.documents.length}" : "";
+                    active: root.page == 3;
+                    clicked => { root.open-library(); }
+                }
+                NavItem {
                     label: @tr("Cards");
                     icon: "M5 6h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M7 3h12a2 2 0 0 1 2 2v12";
                     badge: root.card-count > 0 ? "\{root.card-count}" : "";
@@ -679,14 +743,16 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        HorizontalLayout {
-                            alignment: start;
+                        // Long texts scroll. A Flickable is not a layout, so the
+                        // text's width may depend on it without a binding loop.
+                        reader-scroll := Flickable {
                             vertical-stretch: 1;
+                            content-height: reader.height + 24px;
                             reader := TextInput {
-                                // A cap, not a computed width: computing it from the
-                                // parent's width would make the layout depend on itself.
-                                max-width: 640px;
-                                horizontal-stretch: 1;
+                                x: 0;
+                                y: 0;
+                                width: min(640px, reader-scroll.width);
+                                height: self.preferred-height;
                                 text: root.document-text;
                                 read-only: true;
                                 single-line: false;
@@ -1133,6 +1199,199 @@ export component AppWindow inherits Window {
                                         color: root.test-state == "ok" || root.settings-status == "saved" ? Theme.accent-ink
                                             : root.test-state == "running" ? Theme.muted
                                             : Theme.danger;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // ── Library page ───────────────────────────────────────────
+            Rectangle {
+                visible: root.page == 3;
+                width: parent.width;
+                height: parent.height;
+
+                Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: library.preferred-height;
+
+                    library := VerticalLayout {
+                        width: parent.width;
+                        padding-top: 36px;
+                        padding-bottom: 32px;
+                        padding-left: 56px;
+                        padding-right: 56px;
+
+                        HorizontalLayout {
+                            alignment: center;
+                            VerticalLayout {
+                                // A centred layout gives its child the child's
+                                // preferred width: ask for the full column.
+                                preferred-width: 680px;
+                                max-width: 680px;
+                                spacing: 24px;
+
+                                Text {
+                                    text: @tr("Texts");
+                                    font-family: "Literata";
+                                    font-size: 30px;
+                                    font-weight: 500;
+                                    color: Theme.ink;
+                                }
+
+                                // New text
+                                Rectangle {
+                                    border-radius: 16px;
+                                    background: Theme.surface;
+                                    border-width: 1px;
+                                    border-color: Theme.border;
+                                    VerticalLayout {
+                                        padding: 28px;
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("New text");
+                                            font-size: 17px;
+                                            font-weight: 600;
+                                            color: Theme.ink;
+                                        }
+                                        Field {
+                                            label: @tr("Title");
+                                            placeholder: @tr("Optional: taken from the first line");
+                                            text <=> root.import-title;
+                                        }
+                                        VerticalLayout {
+                                            spacing: 6px;
+                                            Text {
+                                                text: @tr("Text");
+                                                font-size: 13px;
+                                                font-weight: 500;
+                                                color: Theme.ink;
+                                            }
+                                            Rectangle {
+                                                height: 180px;
+                                                border-radius: 10px;
+                                                background: Theme.surface;
+                                                border-width: 1px;
+                                                border-color: body.has-focus ? Theme.accent : Theme.border;
+                                                clip: true;
+                                                body-scroll := Flickable {
+                                                    x: 12px;
+                                                    y: 10px;
+                                                    width: parent.width - 24px;
+                                                    height: parent.height - 20px;
+                                                    content-height: max(self.height, body.preferred-height);
+                                                    body := TextInput {
+                                                        width: body-scroll.width;
+                                                        text <=> root.import-body;
+                                                        single-line: false;
+                                                        wrap: word-wrap;
+                                                        font-size: 14px;
+                                                        color: Theme.ink;
+                                                    }
+                                                }
+                                                if root.import-body == "": Text {
+                                                    x: 12px;
+                                                    y: 10px;
+                                                    width: parent.width - 24px;
+                                                    text: @tr("Paste an article, a lecture transcript or subtitles (SRT/VTT): timestamps are removed.");
+                                                    wrap: word-wrap;
+                                                    font-size: 14px;
+                                                    color: Theme.muted;
+                                                }
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 10px;
+                                            alignment: start;
+                                            Button {
+                                                text: @tr("Save and read");
+                                                primary: true;
+                                                enabled: root.import-body != "";
+                                                clicked => { root.finish-import(Logic.import-text(root.import-title, root.import-body)); }
+                                            }
+                                            if root.can-open-files: Button {
+                                                text: @tr("Open a file…");
+                                                clicked => {
+                                                    let status = Logic.open-file();
+                                                    if (status != "cancelled") {
+                                                        root.finish-import(status);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if root.import-message(root.import-status) != "": Text {
+                                            text: root.import-message(root.import-status);
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.danger;
+                                        }
+                                    }
+                                }
+
+                                // Saved texts
+                                if root.documents.length > 0: Rectangle {
+                                    border-radius: 16px;
+                                    background: Theme.surface;
+                                    border-width: 1px;
+                                    border-color: Theme.border;
+                                    VerticalLayout {
+                                        padding: 12px;
+                                        for doc[i] in root.documents: Rectangle {
+                                            height: 60px;
+                                            border-radius: 10px;
+                                            background: doc.current ? Theme.nav-active : row-touch.has-hover ? Theme.nav-hover : transparent;
+                                            row-touch := TouchArea {
+                                                mouse-cursor: pointer;
+                                                clicked => { Logic.open-document(doc.id); }
+                                            }
+                                            HorizontalLayout {
+                                                padding-left: 16px;
+                                                padding-right: 8px;
+                                                spacing: 12px;
+                                                VerticalLayout {
+                                                    horizontal-stretch: 1;
+                                                    alignment: center;
+                                                    spacing: 2px;
+                                                    Text {
+                                                        text: doc.title;
+                                                        overflow: elide;
+                                                        font-size: 15px;
+                                                        font-weight: 500;
+                                                        color: Theme.ink;
+                                                    }
+                                                    Text {
+                                                        text: @tr("{n} word" | "{n} words" % doc.words);
+                                                        font-size: 12px;
+                                                        color: Theme.muted;
+                                                    }
+                                                }
+                                                VerticalLayout {
+                                                    alignment: center;
+                                                    Rectangle {
+                                                        width: 36px;
+                                                        height: 36px;
+                                                        border-radius: 8px;
+                                                        background: delete-touch.has-hover ? Theme.tag-bg : transparent;
+                                                        Icon {
+                                                            x: (parent.width - self.width) / 2;
+                                                            y: (parent.height - self.height) / 2;
+                                                            width: 16px;
+                                                            height: 16px;
+                                                            commands: "M4 7h16 M10 11v6 M14 11v6 M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12 M9 7V4h6v3";
+                                                            stroke: Theme.muted;
+                                                        }
+                                                        delete-touch := TouchArea {
+                                                            mouse-cursor: pointer;
+                                                            clicked => { Logic.delete-document(doc.id); }
+                                                        }
+                                                        accessible-role: button;
+                                                        accessible-label: @tr("Delete text");
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }

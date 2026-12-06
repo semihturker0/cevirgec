@@ -29,3 +29,6 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 # The operating system's keychain (Windows Credential Manager, macOS
 # Keychain, Secret Service on Linux) for the AI provider's API key.
 keyring = "4"
+# Native file picker (Windows, macOS; xdg-desktop-portal on Linux, so no
+# GTK needed). Not used on Android and iOS.
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
