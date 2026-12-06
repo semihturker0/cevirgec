@@ -4,4 +4,6 @@
 //! works on plain data. That keeps it fast to test and lets every front end
 //! (desktop, Android, a future web build) share exactly the same logic.
 
+pub mod card;
+pub mod store;
 pub mod text;

@@ -7,3 +7,5 @@ license.workspace = true
 
 [dependencies]
 unicode-segmentation.workspace = true
+rusqlite.workspace = true
+uuid.workspace = true

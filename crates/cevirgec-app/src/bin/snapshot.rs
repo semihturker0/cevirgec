@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -36,18 +36,24 @@ fn main() -> Result<(), Box<dyn Error>> {
     let lang = arg_value(&args, "--lang").unwrap_or_else(|| "tr".into());
     let word = arg_value(&args, "--word").unwrap_or_else(|| "consensus".into());
     let out = arg_value(&args, "--out").unwrap_or_else(|| "snapshot.png".into());
+    let add = args.iter().any(|a| a == "--add");
 
     let window = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
     slint::platform::set_platform(Box::new(Headless(window.clone())))?;
 
-    let ui = cevirgec_app::build_ui(&lang)?;
+    // In memory: a snapshot never touches the user's real cards.
+    let store = cevirgec_core::store::Store::open_in_memory()?;
+    let ui = cevirgec_app::build_ui(&lang, store)?;
     ui.global::<cevirgec_app::Theme>().set_dark(dark);
     window.set_size(slint::PhysicalSize::new(WIDTH, HEIGHT));
     ui.show()?;
 
-    // Simulate a click inside the chosen word.
+    // Simulate a click inside the chosen word, then optionally "Add to cards".
     if let Some(at) = ui.get_document_text().find(word.as_str()) {
         ui.invoke_select_word_at((at + 1) as i32);
+        if add {
+            ui.invoke_add_selection_to_cards();
+        }
     }
 
     slint::platform::update_timers_and_animations();

@@ -13,3 +13,7 @@ slint = "1.19"
 slint-build = "1.19"
 unicode-segmentation = "1.13"
 png = "0.18"
+# "bundled" compiles SQLite from source: no system library needed on any OS.
+rusqlite = { version = "0.43", features = ["bundled"] }
+uuid = { version = "1.29", features = ["v7"] }
+dirs = "7"

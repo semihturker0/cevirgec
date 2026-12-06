@@ -28,6 +28,20 @@ pub fn word_at(text: &str, offset: usize) -> Option<Range<usize>> {
         .map(|(range, _)| range)
 }
 
+/// Returns the sentence that contains `offset`, without surrounding spaces.
+///
+/// Used as the context saved with a card. Sentence boundaries follow
+/// Unicode UAX #29; abbreviations like "e.g." can still split a sentence.
+pub fn sentence_at(text: &str, offset: usize) -> Option<&str> {
+    if offset > text.len() {
+        return None;
+    }
+    text.split_sentence_bound_indices()
+        .find(|(start, piece)| *start <= offset && offset < start + piece.len())
+        .map(|(_, piece)| piece.trim())
+        .filter(|s| !s.is_empty())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -55,6 +69,18 @@ mod tests {
     fn keeps_contractions_and_numbers_whole() {
         assert_eq!(word("it's fine", 1), Some("it's"));
         assert_eq!(word("in 1954 too", 4), Some("1954"));
+    }
+
+    #[test]
+    fn finds_the_sentence_around_a_word() {
+        let t = "They first need to agree. A cluster reaches consensus here.\n\nNext.";
+        let at = t.find("consensus").unwrap();
+        assert_eq!(
+            sentence_at(t, at),
+            Some("A cluster reaches consensus here.")
+        );
+        assert_eq!(sentence_at(t, 0), Some("They first need to agree."));
+        assert_eq!(sentence_at(t, 999), None);
     }
 
     #[test]

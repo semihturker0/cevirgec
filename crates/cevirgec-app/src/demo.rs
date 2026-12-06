@@ -52,6 +52,7 @@ pub fn analyze(piece: &str) -> Analysis {
             explanation: explanation.into(),
             example: example.into(),
             source: "Terim paketinden · Yazılım (demo) · 0 token".into(),
+            saved: false, // the caller checks the store and sets this
         },
         None => Analysis {
             found: false,

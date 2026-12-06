@@ -50,12 +50,16 @@ export struct Analysis {
     explanation: string,
     example: string,
     source: string,
+    // A live card with this lemma already exists.
+    saved: bool,
 }
 
 // Implemented in Rust (src/lib.rs). The UI only asks; Rust decides.
 export global Logic {
     callback word-at(text: string, offset: int) -> Span;
     callback analyze(text: string, start: int, end: int) -> Analysis;
+    // Saves the selection as a card and returns the updated analysis.
+    callback add-card(text: string, start: int, end: int) -> Analysis;
 }
 
 component Icon inherits Path {
@@ -166,17 +170,21 @@ component Tag inherits Rectangle {
 component Button inherits Rectangle {
     in property <string> text;
     in property <bool> primary;
+    in property <bool> enabled: true;
     callback clicked;
 
     min-height: 44px;
     min-width: 120px;
     border-radius: 10px;
-    background: primary ? (touch.pressed ? Theme.accent.darker(0.15) : Theme.accent) : Theme.surface;
-    border-width: primary ? 0 : 1px;
+    background: !enabled ? Theme.tag-bg
+        : primary ? (touch.pressed ? Theme.accent.darker(0.15) : Theme.accent)
+        : Theme.surface;
+    border-width: primary || !enabled ? 0 : 1px;
     border-color: Theme.border;
 
     touch := TouchArea {
-        mouse-cursor: pointer;
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
         clicked => { root.clicked(); }
     }
     Text {
@@ -187,7 +195,7 @@ component Button inherits Rectangle {
         vertical-alignment: center;
         font-size: 14px;
         font-weight: 500;
-        color: primary ? Theme.on-accent : Theme.ink;
+        color: !enabled ? Theme.muted : primary ? Theme.on-accent : Theme.ink;
     }
 }
 
@@ -210,15 +218,19 @@ export component AppWindow inherits Window {
     in-out property <string> document-title: "Agreeing on one value";
     in-out property <string> document-text: "When several machines must act as one, they first need to agree. A cluster reaches consensus when a majority of its nodes accept the same value, even if some of them crash or the network drops messages.\n\nThe leader proposes an entry, followers acknowledge it, and only then is the entry considered committed. This small ritual is what keeps a replicated log from drifting apart.\n\nIf the leader goes silent, a follower waits for a randomized timeout and calls an election. Randomness keeps two candidates from splitting the vote forever.";
     in-out property <Analysis> analysis;
+    in property <int> card-count;
+
+    // The selected byte range in document-text; -1 when nothing is selected.
+    property <int> sel-start: -1;
+    property <int> sel-end: -1;
 
     // A plain click puts the caret somewhere in a word: grow it to the whole
     // word. A drag already selected a phrase: analyse it as it is.
     function on-caret-moved() {
         if (reader.anchor-position-byte-offset != reader.cursor-position-byte-offset) {
-            root.analysis = Logic.analyze(
-                root.document-text,
-                min(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset),
-                max(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset));
+            root.sel-start = min(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
+            root.sel-end = max(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
+            root.analysis = Logic.analyze(root.document-text, root.sel-start, root.sel-end);
         } else {
             root.select-word-at(reader.cursor-position-byte-offset);
         }
@@ -227,9 +239,17 @@ export component AppWindow inherits Window {
     public function select-word-at(offset: int) {
         let span = Logic.word-at(root.document-text, offset);
         if (span.start >= 0) {
+            root.sel-start = span.start;
+            root.sel-end = span.end;
             reader.focus();
             reader.set-selection-offsets(span.start, span.end);
             root.analysis = Logic.analyze(root.document-text, span.start, span.end);
+        }
+    }
+
+    public function add-selection-to-cards() {
+        if (root.sel-start >= 0) {
+            root.analysis = Logic.add-card(root.document-text, root.sel-start, root.sel-end);
         }
     }
 
@@ -263,6 +283,7 @@ export component AppWindow inherits Window {
                 NavItem {
                     label: @tr("Cards");
                     icon: "M5 6h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M7 3h12a2 2 0 0 1 2 2v12";
+                    badge: root.card-count > 0 ? "\{root.card-count}" : "";
                 }
                 NavItem {
                     label: @tr("Review");
@@ -472,7 +493,12 @@ export component AppWindow inherits Window {
 
                 HorizontalLayout {
                     spacing: 10px;
-                    Button { text: @tr("Add to cards"); primary: true; }
+                    Button {
+                        text: root.analysis.saved ? @tr("In your cards") : @tr("Add to cards");
+                        primary: true;
+                        enabled: root.analysis.found && !root.analysis.saved;
+                        clicked => { root.add-selection-to-cards(); }
+                    }
                     Button { text: @tr("Translate sentence"); }
                 }
             }

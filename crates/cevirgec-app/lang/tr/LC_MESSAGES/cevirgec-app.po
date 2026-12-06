@@ -65,5 +65,9 @@ msgid "Add to cards"
 msgstr "Karta ekle"
 
 msgctxt "AppWindow"
+msgid "In your cards"
+msgstr "Kartlarında"
+
+msgctxt "AppWindow"
 msgid "Translate sentence"
 msgstr "Cümleyi çevir"
