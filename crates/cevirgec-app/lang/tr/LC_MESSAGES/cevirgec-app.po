@@ -145,8 +145,92 @@ msgid "Asking your AI provider…"
 msgstr "Yapay zekâ sağlayıcına soruluyor…"
 
 msgctxt "AppWindow"
-msgid "From term pack · 0 tokens"
-msgstr "Terim paketinden · 0 token"
+msgid "{} · 0 tokens"
+msgstr "{} · 0 token"
+
+msgctxt "AppWindow"
+msgid "{} · {}"
+msgstr "{} · {}"
+
+msgctxt "AppWindow"
+msgid "Also: {}"
+msgstr "Diğer karşılıklar: {}"
+
+msgctxt "AppWindow"
+msgid "rude"
+msgstr "kaba"
+
+msgctxt "AppWindow"
+msgid "Other meanings ({})"
+msgstr "Diğer anlamlar ({})"
+
+msgctxt "AppWindow"
+msgid "Ask the AI about this sentence"
+msgstr "Bu cümle için yapay zekâya sor"
+
+msgctxt "AppWindow"
+msgid "noun"
+msgstr "isim"
+
+msgctxt "AppWindow"
+msgid "verb"
+msgstr "fiil"
+
+msgctxt "AppWindow"
+msgid "adjective"
+msgstr "sıfat"
+
+msgctxt "AppWindow"
+msgid "adverb"
+msgstr "zarf"
+
+msgctxt "AppWindow"
+msgid "pronoun"
+msgstr "zamir"
+
+msgctxt "AppWindow"
+msgid "preposition"
+msgstr "edat"
+
+msgctxt "AppWindow"
+msgid "conjunction"
+msgstr "bağlaç"
+
+msgctxt "AppWindow"
+msgid "interjection"
+msgstr "ünlem"
+
+msgctxt "AppWindow"
+msgid "numeral"
+msgstr "sayı"
+
+msgctxt "AppWindow"
+msgid "determiner"
+msgstr "belirteç"
+
+msgctxt "AppWindow"
+msgid "particle"
+msgstr "parçacık"
+
+msgctxt "AppWindow"
+msgid "phrase"
+msgstr "deyim"
+
+msgctxt "AppWindow"
+msgid "proverb"
+msgstr "atasözü"
+
+msgctxt "AppWindow"
+msgid "abbreviation"
+msgstr "kısaltma"
+
+msgctxt "AppWindow"
+msgid "prefix"
+msgstr "ön ek"
+
+msgctxt "AppWindow"
+msgid "suffix"
+msgstr "son ek"
 
 msgctxt "AppWindow"
 msgid "Asked before · {} · 0 tokens"

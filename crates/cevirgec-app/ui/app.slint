@@ -42,6 +42,25 @@ export struct Span {
     end: int,
 }
 
+// One sense from a term pack, as the panel lists it.
+export struct SenseRow {
+    // The entry it belongs to: another part of speech, or another word
+    // whose form was tapped ("left" → "leave"), has its own.
+    lemma: string,
+    pronunciation: string,
+    // Part of speech as the pack names it ("noun", "verb"); see pos-label.
+    pos: string,
+    // A few words, and a longer definition or an English hint.
+    meaning: string,
+    detail: string,
+    // Other short equivalents of the entry, comma-separated.
+    equivalents: string,
+    example: string,
+    example-translation: string,
+    // Vulgar, offensive...: shown with a warning, never first.
+    rude: bool,
+}
+
 export struct Analysis {
     found: bool,
     word: string,
@@ -64,14 +83,32 @@ export struct Analysis {
     error: string,
     // A live card with this lemma already exists.
     saved: bool,
+    // Only for answers from a term pack ("pack"): the fields below, and the
+    // sense on top is senses[chosen]. pos-code replaces part-of-speech,
+    // which the AI writes already translated.
+    pos-code: string,
+    equivalents: string,
+    example-translation: string,
+    rude: bool,
+    pack-name: string,
+    license: string,
+    attribution: string,
+    senses: [SenseRow],
+    chosen: int,
+    // A provider is set up, so this sentence can be asked about.
+    can-ask-ai: bool,
 }
 
 // Implemented in Rust (src/lib.rs). The UI only asks; Rust decides.
 export global Logic {
     callback word-at(text: string, offset: int) -> Span;
     callback analyze(text: string, start: int, end: int) -> Analysis;
+    // Asks the AI provider about the selection in its sentence, skipping the
+    // term packs (cache first, as usual).
+    callback ask-ai(text: string, start: int, end: int) -> Analysis;
     // Saves the selection as a card and returns the updated analysis.
-    callback add-card(text: string, start: int, end: int) -> Analysis;
+    // lemma and meaning: the sense shown, which may not be the best one.
+    callback add-card(text: string, start: int, end: int, lemma: string, meaning: string) -> Analysis;
     // Loads the next due card into AppWindow.review-card (or clears it).
     callback start-review();
     // Records an answer (1 = again ... 4 = easy), then loads the next card.
@@ -251,6 +288,24 @@ component Tag inherits Rectangle {
             font-size: 12px;
             color: Theme.ink-soft;
         }
+    }
+}
+
+// A warning label for rude senses. The text comes from AppWindow, where
+// every @tr() must be.
+component RudeTag inherits Rectangle {
+    in property <string> text;
+
+    width: label.preferred-width + 16px;
+    height: 20px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: Theme.danger;
+    label := Text {
+        text: root.text;
+        font-size: 11px;
+        font-weight: 600;
+        color: Theme.danger;
     }
 }
 
@@ -473,6 +528,8 @@ export component AppWindow inherits Window {
     in-out property <string> document-title: "Agreeing on one value";
     in-out property <string> document-text: "When several machines must act as one, they first need to agree. A cluster reaches consensus when a majority of its nodes accept the same value, even if some of them crash or the network drops messages.\n\nThe leader proposes an entry, followers acknowledge it, and only then is the entry considered committed. This small ritual is what keeps a replicated log from drifting apart.\n\nIf the leader goes silent, a follower waits for a randomized timeout and calls an election. Randomness keeps two candidates from splitting the vote forever.";
     in-out property <Analysis> analysis;
+    // The pack's other senses are listed (folded by default, per word).
+    in-out property <bool> others-open;
     in property <int> card-count;
 
     // 0 = reading, 1 = review, 2 = settings, 3 = library, 4 = cards.
@@ -697,7 +754,7 @@ export component AppWindow inherits Window {
     // The line under an analysis: where it came from and what it cost.
     pure function source-label(a: Analysis) -> string {
         if (a.origin == "pack") {
-            return @tr("From term pack · 0 tokens");
+            return @tr("{} · 0 tokens", a.pack-name);
         }
         if (a.origin == "cache") {
             return @tr("Asked before · {} · 0 tokens", a.model);
@@ -762,6 +819,7 @@ export component AppWindow inherits Window {
             }
             root.sel-start = start;
             root.sel-end = end;
+            root.others-open = false;
             root.analysis = Logic.analyze(root.document-text, start, end);
         } else {
             root.select-word-at(reader.cursor-position-byte-offset);
@@ -775,14 +833,59 @@ export component AppWindow inherits Window {
             root.sel-end = span.end;
             reader.focus();
             reader.set-selection-offsets(span.start, span.end);
+            root.others-open = false;
             root.analysis = Logic.analyze(root.document-text, span.start, span.end);
         }
     }
 
     public function add-selection-to-cards() {
         if (root.sel-start >= 0) {
-            root.analysis = Logic.add-card(root.document-text, root.sel-start, root.sel-end);
+            root.analysis = Logic.add-card(root.document-text, root.sel-start, root.sel-end,
+                root.analysis.lemma, root.analysis.meaning);
         }
+    }
+
+    public function ask-ai() {
+        if (root.sel-start >= 0) {
+            root.others-open = false;
+            root.analysis = Logic.ask-ai(root.document-text, root.sel-start, root.sel-end);
+        }
+    }
+
+    // Puts another sense from the pack on top; "Add to cards" saves it.
+    // Mirrors show_sense in lib.rs.
+    public function choose-sense(i: int) {
+        root.analysis.chosen = i;
+        root.analysis.lemma = root.analysis.senses[i].lemma;
+        root.analysis.pronunciation = root.analysis.senses[i].pronunciation;
+        root.analysis.pos-code = root.analysis.senses[i].pos;
+        root.analysis.meaning = root.analysis.senses[i].meaning;
+        root.analysis.explanation = root.analysis.senses[i].detail;
+        root.analysis.equivalents = root.analysis.senses[i].equivalents;
+        root.analysis.example = root.analysis.senses[i].example;
+        root.analysis.example-translation = root.analysis.senses[i].example-translation;
+        root.analysis.rude = root.analysis.senses[i].rude;
+    }
+
+    // Parts of speech as Wiktionary names them, in the UI language.
+    pure function pos-label(code: string) -> string {
+        if (code == "noun") { return @tr("noun"); }
+        if (code == "verb") { return @tr("verb"); }
+        if (code == "adj") { return @tr("adjective"); }
+        if (code == "adv") { return @tr("adverb"); }
+        if (code == "pron") { return @tr("pronoun"); }
+        if (code == "prep") { return @tr("preposition"); }
+        if (code == "conj") { return @tr("conjunction"); }
+        if (code == "intj") { return @tr("interjection"); }
+        if (code == "num") { return @tr("numeral"); }
+        if (code == "det" || code == "article") { return @tr("determiner"); }
+        if (code == "particle") { return @tr("particle"); }
+        if (code == "phrase" || code == "prep_phrase") { return @tr("phrase"); }
+        if (code == "proverb") { return @tr("proverb"); }
+        if (code == "abbrev") { return @tr("abbreviation"); }
+        if (code == "prefix") { return @tr("prefix"); }
+        if (code == "suffix") { return @tr("suffix"); }
+        return code;
     }
 
     HorizontalLayout {
@@ -1065,107 +1168,229 @@ export component AppWindow inherits Window {
                         }
 
                         if root.analysis.word != "": VerticalLayout {
-                            padding: 28px;
-                            padding-left: 24px;
-                            padding-right: 24px;
-                            spacing: 22px;
+                            padding-top: 28px;
+                            padding-bottom: 24px;
+                            spacing: 16px;
 
-                            VerticalLayout {
-                                spacing: 8px;
-                                Text {
-                                    text: root.analysis.word;
-                                    wrap: word-wrap;
-                                    font-family: "Literata";
-                                    font-size: 28px;
-                                    font-weight: 500;
-                                    color: Theme.ink;
-                                }
-                                if root.analysis.pronunciation != "": Text {
-                                    text: root.analysis.pronunciation;
-                                    font-size: 14px;
-                                    color: Theme.muted;
-                                }
-                                if root.analysis.found: HorizontalLayout {
-                                    alignment: start;
-                                    spacing: 8px;
-                                    Tag { text: root.analysis.part-of-speech; }
-                                    Tag { text: @tr("lemma: {}", root.analysis.lemma); }
-                                }
-                            }
+                            // Long answers (a pack's many senses) scroll; the
+                            // buttons below stay in place.
+                            panel-scroll := Flickable {
+                                vertical-stretch: 1;
+                                content-height: panel-body.preferred-height;
 
-                            if root.analysis.found: VerticalLayout {
-                                spacing: 6px;
-                                SectionLabel { text: @tr("In this context"); }
-                                Text {
-                                    text: root.analysis.meaning;
-                                    wrap: word-wrap;
-                                    font-size: 17px;
-                                    font-weight: 600;
-                                    color: Theme.ink;
-                                }
-                                Text {
-                                    text: root.analysis.explanation;
-                                    wrap: word-wrap;
-                                    font-size: 14px;
-                                    color: Theme.ink-soft;
-                                }
-                            }
+                                panel-body := VerticalLayout {
+                                    width: panel-scroll.width;
+                                    padding-left: 24px;
+                                    padding-right: 24px;
+                                    spacing: 22px;
 
-                            if root.analysis.found: VerticalLayout {
-                                spacing: 6px;
-                                SectionLabel { text: @tr("Example"); }
-                                Text {
-                                    text: root.analysis.example;
-                                    wrap: word-wrap;
-                                    font-family: "Literata";
-                                    font-size: 15px;
-                                    color: Theme.ink-soft;
-                                }
-                            }
-
-                            if root.analysis.loading: Text {
-                                text: @tr("Asking your AI provider…");
-                                wrap: word-wrap;
-                                font-size: 14px;
-                                color: Theme.muted;
-                            }
-
-                            if !root.analysis.found && !root.analysis.loading: Text {
-                                text: root.error-message(root.analysis.error);
-                                wrap: word-wrap;
-                                font-size: 14px;
-                                color: Theme.ink-soft;
-                            }
-
-                            if root.analysis.found: Rectangle {
-                                height: 40px;
-                                border-radius: 10px;
-                                background: Theme.source-bg;
-                                HorizontalLayout {
-                                    padding-left: 12px;
-                                    padding-right: 12px;
-                                    spacing: 8px;
                                     VerticalLayout {
-                                        alignment: center;
-                                        Icon {
-                                            width: 16px;
-                                            height: 16px;
-                                            commands: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
-                                            stroke: Theme.accent-ink;
+                                        spacing: 8px;
+                                        Text {
+                                            text: root.analysis.word;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 28px;
+                                            font-weight: 500;
+                                            color: Theme.ink;
+                                        }
+                                        if root.analysis.pronunciation != "": Text {
+                                            text: root.analysis.pronunciation;
+                                            font-size: 14px;
+                                            color: Theme.muted;
+                                        }
+                                        if root.analysis.found: HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 8px;
+                                            Tag {
+                                                text: root.analysis.pos-code != ""
+                                                    ? root.pos-label(root.analysis.pos-code)
+                                                    : root.analysis.part-of-speech;
+                                            }
+                                            Tag { text: @tr("lemma: {}", root.analysis.lemma); }
+                                            if root.analysis.rude: VerticalLayout {
+                                                alignment: center;
+                                                RudeTag { text: @tr("rude"); }
+                                            }
                                         }
                                     }
-                                    Text {
-                                        text: root.source-label(root.analysis);
-                                        vertical-alignment: center;
-                                        font-size: 13px;
-                                        color: Theme.accent-ink;
+
+                                    if root.analysis.found: VerticalLayout {
+                                        spacing: 6px;
+                                        SectionLabel {
+                                            text: root.analysis.origin == "pack" ? @tr("Meaning") : @tr("In this context");
+                                        }
+                                        Text {
+                                            text: root.analysis.meaning;
+                                            wrap: word-wrap;
+                                            font-size: 17px;
+                                            font-weight: 600;
+                                            color: Theme.ink;
+                                        }
+                                        if root.analysis.explanation != "": Text {
+                                            text: root.analysis.explanation;
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        if root.analysis.equivalents != "": Text {
+                                            text: @tr("Also: {}", root.analysis.equivalents);
+                                            wrap: word-wrap;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                    }
+
+                                    if root.analysis.found && root.analysis.example != "": VerticalLayout {
+                                        spacing: 6px;
+                                        SectionLabel { text: @tr("Example"); }
+                                        Text {
+                                            text: root.analysis.example;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 15px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        if root.analysis.example-translation != "": Text {
+                                            text: root.analysis.example-translation;
+                                            wrap: word-wrap;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                    }
+
+                                    if root.analysis.loading: Text {
+                                        text: @tr("Asking your AI provider…");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.muted;
+                                    }
+
+                                    if !root.analysis.found && !root.analysis.loading: Text {
+                                        text: root.error-message(root.analysis.error);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.ink-soft;
+                                    }
+
+                                    if root.analysis.found: VerticalLayout {
+                                        spacing: 8px;
+                                        Rectangle {
+                                            height: 40px;
+                                            border-radius: 10px;
+                                            background: Theme.source-bg;
+                                            HorizontalLayout {
+                                                padding-left: 12px;
+                                                padding-right: 12px;
+                                                spacing: 8px;
+                                                VerticalLayout {
+                                                    alignment: center;
+                                                    Icon {
+                                                        width: 16px;
+                                                        height: 16px;
+                                                        commands: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
+                                                        stroke: Theme.accent-ink;
+                                                    }
+                                                }
+                                                Text {
+                                                    text: root.source-label(root.analysis);
+                                                    vertical-alignment: center;
+                                                    overflow: elide;
+                                                    font-size: 13px;
+                                                    color: Theme.accent-ink;
+                                                }
+                                            }
+                                        }
+                                        // The pack's license asks for this next to
+                                        // every answer.
+                                        if root.analysis.origin == "pack": Text {
+                                            text: @tr("{} · {}", root.analysis.license, root.analysis.attribution);
+                                            wrap: word-wrap;
+                                            font-size: 11px;
+                                            color: Theme.muted;
+                                        }
+                                        if root.analysis.can-ask-ai: Button {
+                                            text: @tr("Ask the AI about this sentence");
+                                            clicked => { root.ask-ai(); }
+                                        }
+                                    }
+
+                                    if root.analysis.senses.length > 1: VerticalLayout {
+                                        spacing: 4px;
+                                        Rectangle {
+                                            height: 28px;
+                                            others-touch := TouchArea {
+                                                mouse-cursor: pointer;
+                                                clicked => { root.others-open = !root.others-open; }
+                                            }
+                                            HorizontalLayout {
+                                                spacing: 6px;
+                                                Text {
+                                                    text: root.others-open ? "▾" : "▸";
+                                                    vertical-alignment: center;
+                                                    font-size: 13px;
+                                                    color: Theme.ink-soft;
+                                                }
+                                                Text {
+                                                    text: @tr("Other meanings ({})", root.analysis.senses.length - 1);
+                                                    horizontal-stretch: 1;
+                                                    vertical-alignment: center;
+                                                    font-size: 13px;
+                                                    font-weight: 600;
+                                                    color: others-touch.has-hover ? Theme.ink : Theme.ink-soft;
+                                                }
+                                            }
+                                        }
+                                        if root.others-open: VerticalLayout {
+                                            spacing: 2px;
+                                            for sense[i] in root.analysis.senses: Rectangle {
+                                                visible: i != root.analysis.chosen;
+                                                height: self.visible ? sense-row.preferred-height : 0;
+                                                border-radius: 8px;
+                                                background: sense-touch.has-hover ? Theme.nav-hover : transparent;
+                                                sense-touch := TouchArea {
+                                                    mouse-cursor: pointer;
+                                                    clicked => { root.choose-sense(i); }
+                                                }
+                                                sense-row := VerticalLayout {
+                                                    padding: 8px;
+                                                    spacing: 3px;
+                                                    HorizontalLayout {
+                                                        spacing: 6px;
+                                                        Text {
+                                                            text: sense.lemma == root.analysis.senses[0].lemma
+                                                                ? root.pos-label(sense.pos)
+                                                                : sense.lemma + " · " + root.pos-label(sense.pos);
+                                                            vertical-alignment: center;
+                                                            font-size: 11px;
+                                                            color: Theme.muted;
+                                                        }
+                                                        if sense.rude: RudeTag { text: @tr("rude"); }
+                                                        Rectangle { horizontal-stretch: 1; }
+                                                    }
+                                                    Text {
+                                                        text: sense.meaning;
+                                                        wrap: word-wrap;
+                                                        font-size: 14px;
+                                                        font-weight: 500;
+                                                        color: Theme.ink;
+                                                    }
+                                                    if sense.detail != "": Text {
+                                                        text: sense.detail;
+                                                        wrap: word-wrap;
+                                                        font-size: 12px;
+                                                        color: Theme.ink-soft;
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }
 
-                            Rectangle { vertical-stretch: 1; }
-
                             HorizontalLayout {
+                                padding-left: 24px;
+                                padding-right: 24px;
                                 spacing: 10px;
                                 Button {
                                     text: root.analysis.saved ? @tr("In your cards") : @tr("Add to cards");

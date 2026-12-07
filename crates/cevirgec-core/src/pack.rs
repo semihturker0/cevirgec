@@ -322,7 +322,10 @@ fn matches_domain(sense: &Sense, topics: &[&str]) -> bool {
 ///
 /// Entries: entries with nothing but rude senses last; an entry found by its
 /// term before one found by a form; a pack made for this field before a
-/// general one; an entry with a sense of this field before others.
+/// general one; an entry with a sense of this field before others; then the
+/// entry with more (non-rude) senses, which is usually the more common
+/// word ("run" the verb before "run" the adjective). Packs list entries
+/// alphabetically by part of speech, so without this "adj" would win.
 pub fn rank_matches(matches: &mut [PackMatch], domain: &str) {
     let topics = domain_topics(domain);
     for m in matches.iter_mut() {
@@ -338,7 +341,14 @@ pub fn rank_matches(matches: &mut [PackMatch], domain: &str) {
         let field_sense = senses
             .iter()
             .any(|s| !is_rude(&s.tags) && matches_domain(s, topics));
-        (all_rude, m.by_form, !field_pack, !field_sense)
+        let polite = senses.iter().filter(|s| !is_rude(&s.tags)).count();
+        (
+            all_rude,
+            m.by_form,
+            !field_pack,
+            !field_sense,
+            std::cmp::Reverse(polite),
+        )
     });
 }
 
@@ -496,5 +506,20 @@ mod tests {
         rank_matches(&mut m, "law");
         let order: Vec<_> = m.iter().map(|m| meanings(m)[0]).collect();
         assert_eq!(order, ["bırakılan", "sol", "ayrılmak"]);
+    }
+
+    #[test]
+    fn otherwise_the_entry_with_more_senses_comes_first() {
+        let mut m = vec![
+            found("run", false, "", vec![sense("erimiş", &[], &[])]),
+            found(
+                "run",
+                false,
+                "",
+                vec![sense("koşmak", &[], &[]), sense("işletmek", &[], &[])],
+            ),
+        ];
+        rank_matches(&mut m, "general");
+        assert_eq!(meanings(&m[0]), ["koşmak", "işletmek"]);
     }
 }

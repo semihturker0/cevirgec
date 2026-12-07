@@ -74,8 +74,9 @@ list is `domain_topics` in `pack.rs`): software takes `informatics`,
 with one of those topics come first and rude senses last; otherwise the
 pack's order is kept, so put the most common sense first. Across entries,
 an entry found by its term comes before one found through `forms`, a pack
-made for the text's field before a general one, and an entry with nothing
-but rude senses last.
+made for the text's field before a general one, then the entry with more
+senses (usually the more common word: "run" the verb before the
+adjective), and an entry with nothing but rude senses last.
 
 ## Rules for packs shipped with cevirgec
 

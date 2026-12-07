@@ -9,7 +9,6 @@ slint::include_modules!();
 // First, so `report!` can be used in the modules below.
 #[macro_use]
 pub mod log;
-mod demo;
 mod secrets;
 
 use std::cell::{Cell, RefCell};
@@ -23,6 +22,7 @@ use cevirgec_core::analysis::{
 };
 use cevirgec_core::card::{NewCard, Timestamp, parse_tags};
 use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
+use cevirgec_core::pack::{Entry, PackMatch, Sense, is_rude};
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
@@ -149,7 +149,18 @@ pub fn build_ui(
         // A weak handle: the window owns its callbacks, so a strong one here
         // would keep the window alive forever (a reference cycle).
         let ui_handle = ui.as_weak();
-        move |text, start, end| match lookup(&app, &text, start, end) {
+        move |text, start, end| match lookup(&app, &text, start, end, true) {
+            Lookup::Ready(analysis) => analysis,
+            Lookup::AskProvider(request) => start_request(&app, &ui_handle, request),
+        }
+    });
+
+    // "Ask the AI about this sentence": a pack answers without the
+    // sentence, so it may not have the sense meant here.
+    logic.on_ask_ai({
+        let app = app.clone();
+        let ui_handle = ui.as_weak();
+        move |text, start, end| match lookup(&app, &text, start, end, false) {
             Lookup::Ready(analysis) => analysis,
             Lookup::AskProvider(request) => start_request(&app, &ui_handle, request),
         }
@@ -185,10 +196,12 @@ pub fn build_ui(
     logic.on_add_card({
         let app = app.clone();
         let ui_handle = ui.as_weak();
-        move |text, start, end| {
+        move |text, start, end, lemma, meaning| {
             // The button is only enabled once an answer is shown, so the
             // answer is in the pack or the cache: no provider call here.
-            let analysis = match lookup(&app, &text, start, end) {
+            // `lemma` and `meaning` are the sense shown, which the user may
+            // have picked from the other senses; empty = the best one.
+            let analysis = match lookup(&app, &text, start, end, true) {
                 Lookup::Ready(analysis) if analysis.found => analysis,
                 Lookup::Ready(other) => return other,
                 // Not answered yet (the button should be disabled): leave
@@ -203,10 +216,17 @@ pub fn build_ui(
             let context = to_usize(start)
                 .and_then(|s| sentence_at(&text, s))
                 .unwrap_or_default();
+            let or = |chosen: SharedString, best: &SharedString| {
+                if chosen.is_empty() {
+                    best.to_string()
+                } else {
+                    chosen.to_string()
+                }
+            };
             let new = NewCard {
                 term: analysis.word.to_string(),
-                lemma: analysis.lemma.to_string(),
-                meaning: analysis.meaning.to_string(),
+                lemma: or(lemma, &analysis.lemma),
+                meaning: or(meaning, &analysis.meaning),
                 context: context.to_owned(),
                 source_lang: app.languages.borrow().source.clone(),
                 target_lang: app.languages.borrow().target.clone(),
@@ -223,7 +243,7 @@ pub fn build_ui(
                     // Keep the panel as shown (with its "AI · 244 tokens"
                     // line), not the cache copy we just read back.
                     let shown = ui.get_analysis();
-                    let base = if shown.found && shown.word == analysis.word {
+                    let base = if shown.found && shown.word == analysis.word && !shown.loading {
                         shown
                     } else {
                         analysis
@@ -479,7 +499,8 @@ enum Lookup {
 
 /// Term pack first, then the cache, then (if configured) the provider:
 /// the cheapest source that knows the answer wins (docs/decisions.md, D5).
-fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
+/// `packs: false` skips the packs, for "ask the AI about this sentence".
+fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
     let piece = to_usize(start)
         .zip(to_usize(end))
         .and_then(|(s, e)| text.get(s..e));
@@ -487,14 +508,23 @@ fn lookup(app: &App, text: &str, start: i32, end: i32) -> Lookup {
         return Lookup::Ready(Analysis::default());
     };
 
-    // The demo term pack is English software terms explained in Turkish.
-    let is_en_tr = {
-        let languages = app.languages.borrow();
-        languages.source == "en" && languages.target == "tr"
-    };
-    if is_en_tr && let Some(mut analysis) = demo::analyze(piece) {
-        analysis.saved = has_card(app, &analysis.lemma);
-        return Lookup::Ready(analysis);
+    if packs {
+        let found = {
+            let l = app.languages.borrow();
+            app.store
+                .borrow()
+                .lookup_term(piece, &l.source, &l.target, &l.domain)
+        };
+        match found {
+            Ok(matches) if !matches.is_empty() => {
+                let mut analysis = from_pack(piece, &matches);
+                analysis.saved = has_card(app, &analysis.lemma);
+                analysis.can_ask_ai = app.ai.borrow().is_some();
+                return Lookup::Ready(analysis);
+            }
+            Ok(_) => {}
+            Err(e) => report!("could not search the term packs: {e}"),
+        }
     }
 
     let ai = app.ai.borrow();
@@ -554,28 +584,31 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
     // the request and a weak handle to the window.
     let ui = ui.clone();
     std::thread::spawn(move || {
-        let result = match cevirgec_ai::analyze(&cfg, &request) {
-            Ok(answer) => Analysis {
-                found: true,
-                word: request.term.as_str().into(),
-                origin: "ai".into(),
-                model: answer.model.as_str().into(),
-                tokens: answer.tokens.map_or(0, |t| t.min(i32::MAX as u32) as i32),
-                ..to_analysis(&answer.analysis)
-            },
-            Err(e) => {
-                // The error says what failed; it never contains the key or
-                // the text that was sent.
-                report!("AI lookup failed: {e}");
-                Analysis {
-                    word: request.term.as_str().into(),
-                    error: e.code().into(),
-                    ..Default::default()
-                }
-            }
-        };
+        // Plain data only: `Analysis` holds a UI model, which must not leave
+        // the UI thread, so it is built there.
+        let result = cevirgec_ai::analyze(&cfg, &request).map_err(|e| {
+            // The error says what failed; it never contains the key or the
+            // text that was sent.
+            report!("AI lookup failed: {e}");
+            e.code()
+        });
         // Back to the UI thread, where `App` and the window live.
         let _ = slint::invoke_from_event_loop(move || {
+            let result = match result {
+                Ok(answer) => Analysis {
+                    found: true,
+                    word: request.term.as_str().into(),
+                    origin: "ai".into(),
+                    model: answer.model.as_str().into(),
+                    tokens: answer.tokens.map_or(0, |t| t.min(i32::MAX as u32) as i32),
+                    ..to_analysis(&answer.analysis)
+                },
+                Err(code) => Analysis {
+                    word: request.term.as_str().into(),
+                    error: code.into(),
+                    ..Default::default()
+                },
+            };
             if let Some(ui) = ui.upgrade() {
                 ui.global::<Logic>().invoke_ai_finished(id, result);
             }
@@ -746,6 +779,111 @@ fn from_cached(word: &str, cached: &CachedAnalysis) -> Analysis {
         origin: "cache".into(),
         model: cached.model.as_str().into(),
         ..to_analysis(&cached.analysis)
+    }
+}
+
+/// At most this many senses per lookup, and per entry: a common verb has
+/// dozens, and the noun and adjective should still get a turn.
+const MAX_SENSES: usize = 16;
+const MAX_SENSES_PER_ENTRY: usize = 6;
+
+/// An answer from the term packs: the best sense on top, every sense in
+/// `senses` so the user can pick another. `matches` come ranked
+/// (`rank_matches`), so the first sense of the first entry is the best.
+fn from_pack(word: &str, matches: &[PackMatch]) -> Analysis {
+    let rows: Vec<SenseRow> = matches
+        .iter()
+        .flat_map(|m| {
+            m.entry
+                .senses
+                .iter()
+                .enumerate()
+                .take(MAX_SENSES_PER_ENTRY)
+                .map(move |(i, s)| sense_row(&m.entry, s, i == 0))
+        })
+        .take(MAX_SENSES)
+        .collect();
+    let best = &matches[0];
+    let mut analysis = Analysis {
+        found: true,
+        word: word.into(),
+        origin: "pack".into(),
+        pack_name: best.pack_name.as_str().into(),
+        license: best.license.as_str().into(),
+        attribution: best.attribution.as_str().into(),
+        ..Default::default()
+    };
+    if let Some(first) = rows.first() {
+        show_sense(&mut analysis, first);
+    }
+    analysis.senses = ModelRc::new(VecModel::from(rows));
+    analysis
+}
+
+/// Puts one sense on top of the panel. Mirrors `choose-sense` in the UI.
+fn show_sense(a: &mut Analysis, s: &SenseRow) {
+    a.lemma = s.lemma.clone();
+    a.pronunciation = s.pronunciation.clone();
+    a.pos_code = s.pos.clone();
+    a.meaning = s.meaning.clone();
+    a.explanation = s.detail.clone();
+    a.equivalents = s.equivalents.clone();
+    a.example = s.example.clone();
+    a.example_translation = s.example_translation.clone();
+    a.rude = s.rude;
+}
+
+/// Equivalents shown next to a sense: the entry's most common ones.
+const SHOWN_EQUIVALENTS: usize = 5;
+
+/// What one sense says, in a few words (`meaning`) and in more (`detail`).
+/// Packs fill different fields: Turkish Wiktionary writes a gloss, English
+/// translation tables a meaning with an English hint.
+fn sense_row(entry: &Entry, sense: &Sense, first_of_entry: bool) -> SenseRow {
+    let gloss = sense.gloss.trim();
+    let short_gloss = !gloss.is_empty() && gloss.chars().count() <= 40;
+    let equivalents: Vec<&str> = entry
+        .equivalents
+        .iter()
+        .take(SHOWN_EQUIVALENTS)
+        .map(String::as_str)
+        .collect();
+    let (meaning, detail, used_equivalents) = if !sense.meaning.is_empty() {
+        let detail = if gloss.is_empty() { &sense.hint } else { gloss };
+        (sense.meaning.clone(), detail.to_owned(), false)
+    } else if short_gloss || !first_of_entry || equivalents.is_empty() {
+        (gloss.to_owned(), sense.hint.clone(), false)
+    } else {
+        // A long definition reads badly as the headline: the equivalents
+        // say it shorter, the definition goes under them.
+        (
+            equivalents[..equivalents.len().min(3)].join(", "),
+            gloss.to_owned(),
+            true,
+        )
+    };
+    SenseRow {
+        lemma: entry.term.as_str().into(),
+        pronunciation: entry.pronunciation.as_str().into(),
+        pos: entry.pos.as_str().into(),
+        meaning: meaning.as_str().into(),
+        detail: detail.into(),
+        // Not repeated when they already are the headline, nor next to a
+        // rude sense, whose label they would not carry.
+        equivalents: if used_equivalents || is_rude(&sense.tags) {
+            SharedString::new()
+        } else {
+            equivalents
+                .iter()
+                .filter(|e| !meaning.split(", ").any(|m| m == **e))
+                .copied()
+                .collect::<Vec<_>>()
+                .join(", ")
+                .into()
+        },
+        example: sense.example.as_str().into(),
+        example_translation: sense.example_translation.as_str().into(),
+        rude: is_rude(&sense.tags),
     }
 }
 

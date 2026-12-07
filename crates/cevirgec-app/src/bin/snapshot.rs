@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--word consensus] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--pack FILE] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -80,7 +80,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     }))?;
 
     // In memory: a snapshot never touches the user's real cards.
-    let store = cevirgec_core::store::Store::open_in_memory()?;
+    let mut store = cevirgec_core::store::Store::open_in_memory()?;
+    // A term pack to answer from (the app has no built-in one yet).
+    if let Some(path) = arg_value(&args, "--pack") {
+        let pack = cevirgec_core::pack::TermPack::from_bytes(&std::fs::read(&path)?)?;
+        store.install_pack(&pack, 0)?;
+    }
     let ai = if use_ai {
         Some(cevirgec_ai::ProviderConfig::from_env().ok_or("--ai needs CEVIRGEC_AI_MODEL")?)
     } else {
@@ -210,7 +215,21 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     } else {
         // With a provider the answer is not there yet: add after waiting.
-        click(&word, add && !use_ai);
+        let choose = arg_value(&args, "--choose").and_then(|n| n.parse::<i32>().ok());
+        click(&word, false);
+        if let Some(n) = choose {
+            ui.invoke_choose_sense(n);
+        }
+        if args.iter().any(|a| a == "--others") {
+            ui.set_others_open(true);
+        }
+        // "Ask the AI about this sentence" (needs --ai).
+        if args.iter().any(|a| a == "--ask") {
+            ui.invoke_ask_ai();
+        }
+        if add && !use_ai {
+            ui.invoke_add_selection_to_cards();
+        }
     }
 
     // Wait for a provider answer, running what its thread sends back.
