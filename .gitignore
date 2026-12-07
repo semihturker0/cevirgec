@@ -5,4 +5,5 @@
 /CLAUDE.md
 *.png
 !docs/**/*.png
+!crates/cevirgec-app/ui/icon/*.png
 .env
