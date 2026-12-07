@@ -10,5 +10,6 @@ pub mod import;
 pub mod pack;
 pub mod review;
 pub mod store;
+pub mod sync;
 pub mod text;
 pub mod update;
