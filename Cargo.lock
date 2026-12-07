@@ -711,7 +711,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-ai"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "cevirgec-core",
  "rustls",
@@ -722,7 +722,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-app"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "cevirgec-ai",
  "cevirgec-core",
@@ -737,7 +737,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "flate2",
  "fsrs",
@@ -750,7 +750,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-packgen"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "cevirgec-core",
  "flate2",
