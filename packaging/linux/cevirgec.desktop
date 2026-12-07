@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=cevirgec
+GenericName=Language reader
+Comment=Read in a foreign language, tap a word, keep it with spaced repetition
+Exec=cevirgec
+Icon=cevirgec
+Terminal=false
+Categories=Education;Languages;
+Keywords=dictionary;translate;flashcards;vocabulary;language;
+StartupWMClass=cevirgec

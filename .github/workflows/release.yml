@@ -3,8 +3,9 @@
 #   git tag -a v0.1.0 -m "First preview"
 #   git push origin v0.1.0
 #
-# Builds the Windows app and attaches a zip with the exe and the licenses.
-# Tags with a "-" (v0.2.0-rc1) and all 0.x versions are marked pre-release.
+# Builds the Windows and Linux apps, packs each with the licenses, then
+# publishes both in one release. Tags with a "-" (v0.2.0-rc1) and all 0.x
+# versions are marked pre-release.
 name: release
 
 on:
@@ -35,20 +36,60 @@ jobs:
           # The built-in term pack is CC BY-SA: its attribution goes too.
           Copy-Item packs/ATTRIBUTION.md $name
           Compress-Archive -Path $name -DestinationPath "$name.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-windows
+          path: cevirgec-${{ github.ref_name }}-windows-x64.zip
+          if-no-files-found: error
 
+  linux:
+    # The oldest Ubuntu GitHub offers: a binary links against the glibc it
+    # was built with, so building on an old one runs on more distributions.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # Slint links fontconfig on Linux.
+      - run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev
+      - run: cargo build --release -p cevirgec-app --bin cevirgec
+      - name: Package
+        run: |
+          name="cevirgec-${{ github.ref_name }}-linux-x64"
+          mkdir "$name"
+          cp target/release/cevirgec LICENSE README.md packs/ATTRIBUTION.md "$name/"
+          cp crates/cevirgec-app/ui/fonts/*-OFL.txt "$name/"
+          cp crates/cevirgec-app/ui/icon/cevirgec-256.png "$name/cevirgec.png"
+          cp packaging/linux/cevirgec.desktop packaging/linux/install.sh "$name/"
+          chmod +x "$name/cevirgec" "$name/install.sh"
+          tar -czf "$name.tar.gz" "$name"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-linux
+          path: cevirgec-${{ github.ref_name }}-linux-x64.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-*
+          merge-multiple: true
       # `gh` is preinstalled on GitHub's runners: no third-party action needed.
       - name: Publish
-        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
         run: |
-          $tag = "${{ github.ref_name }}"
-          # Shown above the generated list of changes. ASCII only: this
-          # script runs in Windows PowerShell's encoding world.
-          $notes = "**Windows:** download ``cevirgec-$tag-windows-x64.zip`` below, unzip it and run ``cevirgec.exe``. " +
-            "The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*."
-          # An array, not a string: an empty string would reach gh as an
-          # empty argument and be taken for a file name.
-          $flags = @('--title', "cevirgec $tag", '--notes', $notes, '--generate-notes')
-          if ($tag -match '-' -or $tag -like 'v0.*') { $flags += '--prerelease' }
-          gh release create $tag "cevirgec-$tag-windows-x64.zip" @flags
+          # Shown above the generated list of changes.
+          notes="**Windows:** download \`cevirgec-$TAG-windows-x64.zip\` below, unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
+
+          **Linux:** download \`cevirgec-$TAG-linux-x64.tar.gz\`, unpack it and run \`./install.sh\` to add cevirgec to your applications menu (or start \`./cevirgec\` directly)."
+          flags="--prerelease"
+          case "$TAG" in v0.*|*-*) ;; *) flags="" ;; esac
+          gh release create "$TAG" \
+            "cevirgec-$TAG-windows-x64.zip" "cevirgec-$TAG-linux-x64.tar.gz" \
+            --title "cevirgec $TAG" --notes "$notes" --generate-notes $flags

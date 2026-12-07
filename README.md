@@ -17,8 +17,16 @@ and keep it with spaced repetition. Written entirely in Rust.
 Windows: download `cevirgec-<version>-windows-x64.zip` from
 [Releases](https://github.com/semihturker0/cevirgec/releases), unzip it and
 run `cevirgec.exe`. The app is not signed yet, so Windows SmartScreen may
-warn before the first start ("More info" → "Run anyway"). Other systems:
-build from source (below).
+warn before the first start ("More info" → "Run anyway").
+
+Linux (x86-64, glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 and
+later): download `cevirgec-<version>-linux-x64.tar.gz`, unpack it and run
+`./install.sh`. It installs for your user only (no root) and adds cevirgec to
+the applications menu; `./install.sh --uninstall` removes it again and keeps
+your data. You can also start `./cevirgec` straight from the folder. The API
+key is kept in the Secret Service (GNOME Keyring, KWallet) when one runs.
+
+Other systems: build from source (below).
 
 If something goes wrong, the log is next to your data: `%APPDATA%\cevirgec\cevirgec.log`
 on Windows, `~/.local/share/cevirgec/cevirgec.log` on Linux. It holds no API
@@ -96,6 +104,7 @@ crates/cevirgec-ai     AI providers: prompt, HTTP request, answer checks
 crates/cevirgec-app    Slint front end; translations in lang/
 crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.md)
 packs/                 Term packs built into the app (CC BY-SA, see packs/README.md)
+packaging/linux/       Desktop entry and user install script for the Linux release
 ```
 
 ## License
