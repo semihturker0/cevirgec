@@ -8,9 +8,13 @@
 # Tags with a "-" (v0.2.0-rc1) and all 0.x versions are marked pre-release.
 name: release
 
+# Started by hand from the Actions tab ("Run workflow" on main), it does
+# everything except publishing: a dry run that builds, signs and checks the
+# signatures, and leaves the files as a download on the run.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write # needed to create the release
@@ -40,7 +44,10 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
-          ./packaging/windows/build-installer.ps1 -Version $tag.TrimStart("v") -Name "cevirgec-$tag-windows-x64-setup"
+          # A dry run has no tag ("main"): take the version from Cargo.toml.
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if ($tag -like "v*") { $version = $tag.TrimStart("v") }
+          ./packaging/windows/build-installer.ps1 -Version $version -Name "cevirgec-$tag-windows-x64-setup"
           Move-Item "packaging/windows/cevirgec-$tag-windows-x64-setup.exe" .
       - uses: actions/upload-artifact@v4
         with:
@@ -81,12 +88,64 @@ jobs:
     needs: [windows, linux]
     runs-on: ubuntu-latest
     steps:
+      # Only for packaging/minisign.pub, used to check the signatures.
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+          sparse-checkout: packaging
       - uses: actions/download-artifact@v4
         with:
           pattern: package-*
           merge-multiple: true
+      # Every file gets a minisign signature next to it (<file>.minisig).
+      # The app checks it with the public key built into it before it
+      # installs an update, so a replaced file on GitHub is never run. The
+      # trusted comment carries the file name, which the app also checks: an
+      # old, genuinely signed installer cannot pose as a newer one.
+      # The secret key lives only in the repository's secrets (and in the
+      # maintainer's backup); a release without it fails instead of going
+      # out unsigned.
+      - name: Sign
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+          MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$MINISIGN_SECRET_KEY" ]; then
+            echo "::error::MINISIGN_SECRET_KEY is not set: refusing to publish unsigned files"
+            exit 1
+          fi
+          # minisign 2.0.0, pinned by its checksum (Ubuntu's package is too
+          # old for keys made by minisign 2). Our key is Ed25519 (`-G -E`),
+          # which every minisign version and the app's verifier understand.
+          curl -sSL -o "$RUNNER_TEMP/minisign.tar.gz" \
+            https://github.com/jedisct1/minisign/releases/download/2.0.0/minisign-2.0.0-linux.tar.gz
+          echo "4bd0249e44dd9859f90da0b01eff8b837b34f3986bc77db35310ad370790e14f  $RUNNER_TEMP/minisign.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/minisign.tar.gz" -C "$RUNNER_TEMP" minisign-linux/x86_64/minisign
+          minisign="$RUNNER_TEMP/minisign-linux/x86_64/minisign"
+          umask 077
+          key="$RUNNER_TEMP/minisign.key"
+          printf '%s\n' "$MINISIGN_SECRET_KEY" > "$key"
+          for f in "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" "cevirgec-$TAG-linux-x64.tar.gz"; do
+            printf '%s\n' "$MINISIGN_PASSWORD" | "$minisign" -S -s "$key" -m "$f" -t "file:$f"
+          done
+          rm -f "$key"
+          # The public key in the repository must accept what was just signed.
+          for f in cevirgec-*.minisig; do
+            "$minisign" -V -p repo/packaging/minisign.pub -m "${f%.minisig}"
+          done
+
+      - name: Keep the dry run's files
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run
+          path: cevirgec-*
+          if-no-files-found: error
+
       # `gh` is preinstalled on GitHub's runners: no third-party action needed.
       - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -101,4 +160,5 @@ jobs:
           gh release create "$TAG" \
             "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" \
             "cevirgec-$TAG-linux-x64.tar.gz" \
+            cevirgec-*.minisig \
             --title "cevirgec $TAG" --notes "$notes" --generate-notes $flags
