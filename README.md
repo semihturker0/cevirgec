@@ -78,6 +78,7 @@ cargo run -p cevirgec-ai --bin ai-probe                       # one real lookup:
 crates/cevirgec-core   UI-independent logic (text, cards, scheduling, cache)
 crates/cevirgec-ai     AI providers: prompt, HTTP request, answer checks
 crates/cevirgec-app    Slint front end; translations in lang/
+crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.md)
 ```
 
 ## License

@@ -7,6 +7,7 @@
 pub mod analysis;
 pub mod card;
 pub mod import;
+pub mod pack;
 pub mod review;
 pub mod store;
 pub mod text;

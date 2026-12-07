@@ -1,0 +1,13 @@
+[package]
+name = "cevirgec-packgen"
+description = "Builds term packs from Wiktionary data (Wiktextract JSONL)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+cevirgec-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+flate2.workspace = true

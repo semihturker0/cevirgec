@@ -162,6 +162,31 @@ inside the text, under the tapped sentence.
   generic reading-practice mode.
 - Any hosted service.
 
+### D12. Term packs from Wiktionary
+
+- Format: one JSON file per language pair, gzip-compressed, described in
+  [term-packs.md](term-packs.md). Several senses per entry, with subject
+  topics, so one general pack also serves software, medicine and law texts:
+  senses matching the text's field come first.
+- Content: built from Wiktionary with `cevirgec-packgen`, from Wiktextract
+  data (kaikki.org). English → Turkish combines Turkish Wiktionary
+  (definitions and examples in Turkish) with English Wiktionary
+  (pronunciations, inflected forms, translation tables). Reproducible: the
+  same dump gives the same pack.
+- License: Wiktionary content is CC BY-SA 4.0, so the packs are too, with
+  attribution in the pack, in the app next to every answer, and in the
+  release zip. The app's code stays AGPL; a pack is data shipped alongside
+  it, under its own license.
+- Every word answers, rude ones included: a reader who meets one needs its
+  meaning most. Rude senses keep their labels and are shown with a warning,
+  never first. Personal names are left out (tens of thousands of surnames
+  would bury real words).
+- Only English → Turkish ships inside the app. Other pairs become optional,
+  downloadable packs later; until then a pack file can be opened by hand.
+- A pack answers without the sentence, so it cannot pick the sense in
+  context the way the AI does. With a provider set up, the user can still
+  ask the AI for this sentence.
+
 ## First release (MVP)
 
 1. Linux and Windows desktop.
@@ -181,5 +206,5 @@ inside the text, under the tapped sentence.
   compiler). rustls now marks it deprecated because it has no post-quantum
   key exchange. Move to aws-lc once Windows and Android builds are set up and
   it is known to build there.
-- Term-pack format and dictionary source. Wiktionary data is CC BY-SA, so
-  its license compatibility has to be checked.
+- Words Wiktionary has no Turkish for (for example "commit") are not in
+  the pack; hand-made field packs could fill such gaps.

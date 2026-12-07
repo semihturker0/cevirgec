@@ -738,10 +738,23 @@ dependencies = [
 name = "cevirgec-core"
 version = "0.2.0"
 dependencies = [
+ "flate2",
  "fsrs",
  "rusqlite",
+ "serde",
+ "serde_json",
  "unicode-segmentation",
  "uuid",
+]
+
+[[package]]
+name = "cevirgec-packgen"
+version = "0.2.0"
+dependencies = [
+ "cevirgec-core",
+ "flate2",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
