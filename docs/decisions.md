@@ -217,7 +217,29 @@ inside the text, under the tapped sentence.
   is sent (nothing about the user, their cards or their texts).
 - "Later" hides that release until the next one. "Download" opens the
   release page in the browser; the app opens only the project's own release
-  pages. Installing the update stays manual until updates are signed.
+  pages. Installed Windows copies update themselves instead (D15).
+
+### D15. Signed releases and updating in place
+
+- Windows gets a per-user installer (Inno Setup, `%LOCALAPPDATA%\Programs`,
+  no administrator rights) and a portable zip. Uninstalling asks before it
+  deletes the user's data; the default answer keeps it.
+- Every release file is signed with minisign (Ed25519, not minisign 2's
+  SLH-DSA, which verifiers do not read yet). The secret key exists only in
+  the repository's Actions secrets and the maintainer's offline backup; the
+  public key is `packaging/minisign.pub`, built into the app. A release
+  without the secret fails instead of going out unsigned.
+- The trusted comment of each signature is `file:<file name>`, and the app
+  checks it: a genuine but older installer cannot be offered as a newer one.
+- Only an installed Windows copy (one with the uninstaller next to it)
+  updates itself, and only after the user presses "Update": it downloads the
+  installer and its signature from the project's own release URLs, checks
+  them, keeps nothing that fails, and runs the installer silently when the
+  user presses "Restart and update". The portable zip and Linux keep the
+  "Download" button; Linux will update in place once there is an AppImage.
+- minisign is about the file's origin; Windows SmartScreen wants an
+  Authenticode signature, a separate matter (planned: SignPath Foundation's
+  free certificate for open-source projects).
 
 ## First release (MVP)
 

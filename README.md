@@ -14,10 +14,14 @@ and keep it with spaced repetition. Written entirely in Rust.
 
 ## Install
 
-Windows: download `cevirgec-<version>-windows-x64.zip` from
-[Releases](https://github.com/semihturker0/cevirgec/releases), unzip it and
-run `cevirgec.exe`. The app is not signed yet, so Windows SmartScreen may
-warn before the first start ("More info" → "Run anyway").
+Windows: download `cevirgec-<version>-windows-x64-setup.exe` from
+[Releases](https://github.com/semihturker0/cevirgec/releases) and run it. It
+installs for your user only, without administrator rights, adds cevirgec to
+the Start menu, and can be removed in **Settings → Apps**; it asks before
+deleting your cards and settings. For a portable copy, take
+`cevirgec-<version>-windows-x64.zip` instead, unzip it and run
+`cevirgec.exe`. The app is not Authenticode-signed yet, so Windows
+SmartScreen may warn before the first start ("More info" → "Run anyway").
 
 Linux (x86-64, glibc 2.35 or newer: Ubuntu 22.04, Debian 12, Fedora 36 and
 later): download `cevirgec-<version>-linux-x64.tar.gz`, unpack it and run
@@ -101,8 +105,22 @@ cargo run -p cevirgec-ai --bin ai-probe                       # one real lookup:
 On first start cevirgec asks whether to tell you about new versions. If you
 agree, it asks GitHub for the list of releases at most once a day (GitHub
 sees your IP address; nothing about you, your cards or your texts is sent)
-and shows a notice with a link to the release page. Change it, or check at
-once, in **Settings → Updates**.
+and shows a notice. Change it, or check at once, in **Settings → Updates**.
+
+On Windows, a copy installed with the setup program updates itself:
+**Update** downloads the new installer, checks its signature, and **Restart
+and update** installs it and opens the new version. A file whose signature
+does not check out is never installed. The portable zip and Linux show a
+**Download** button that opens the release page instead.
+
+Every release file has a [minisign](https://jedisct1.github.io/minisign/)
+signature next to it (`.minisig`). To check one by hand:
+
+```
+minisign -V -P RWSbtDfdCMOamxbbEf6WH8ra4b8KMbyPEJHnyBvzs/UO2Fj0KMGjxV+4 -m <file>
+```
+
+The key is also in [packaging/minisign.pub](packaging/minisign.pub).
 
 ## Layout
 
