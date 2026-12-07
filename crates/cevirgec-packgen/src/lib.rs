@@ -2,4 +2,5 @@
 
 pub mod build;
 pub mod filter;
+pub mod labels;
 pub mod wiktionary;

@@ -16,6 +16,7 @@ use std::collections::{BTreeMap, HashMap};
 use cevirgec_core::pack::{Entry, FORMAT, Sense, TermPack, is_rude};
 
 use crate::filter;
+use crate::labels::{rude_tags_of_label, rude_tags_of_sense};
 use crate::wiktionary::WEntry;
 
 /// At most this many equivalents per entry: past a handful they stop
@@ -112,10 +113,12 @@ impl Builder {
                 continue;
             };
             let example = s.examples.iter().find(|e| !e.text.trim().is_empty());
+            let mut tags = s.tags.clone();
+            tags.extend(rude_tags_of_sense(s));
             senses.push(Sense {
                 gloss: gloss.to_owned(),
                 topics: s.topics.clone(),
-                tags: clean_tags(&s.tags),
+                tags: clean_tags(&tags),
                 example: example
                     .map(|e| e.text.trim().to_owned())
                     .unwrap_or_default(),
@@ -162,11 +165,20 @@ impl Builder {
             if t.language() != self.target || t.word.trim().is_empty() {
                 continue;
             }
-            let of_sense = sense.and_then(|i| w.senses.get(i));
+            // No clear score: the table's heading is often the sense's
+            // gloss, word for word.
+            let of_sense = sense.and_then(|i| w.senses.get(i)).or_else(|| {
+                let label = t.sense.trim();
+                (!label.is_empty()).then_some(())?;
+                w.senses
+                    .iter()
+                    .find(|s| s.glosses.last().is_some_and(|g| g.trim() == label))
+            });
             let mut tags = t.tags.clone();
             if let Some(s) = of_sense {
                 tags.extend(s.tags.iter().cloned());
             }
+            tags.extend(rude_tags_of_label(&t.sense));
             translations.push(Translation {
                 word: t.word.trim().to_owned(),
                 label: t.sense.trim().to_owned(),
@@ -309,11 +321,14 @@ fn useful_forms(w: &WEntry) -> Vec<String> {
         .collect()
 }
 
+/// Without markup tags, and each tag once (a sense may say "vulgar" both
+/// as a tag and through a category).
 fn clean_tags(tags: &[String]) -> Vec<String> {
-    tags.iter()
-        .filter(|t| !NOISE_TAGS.contains(&t.as_str()))
-        .cloned()
-        .collect()
+    unique(
+        tags.iter()
+            .filter(|t| !NOISE_TAGS.contains(&t.as_str()))
+            .cloned(),
+    )
 }
 
 /// First occurrences only, in order.
@@ -425,6 +440,28 @@ mod tests {
             "translations": [{"code": "tr", "word": "x", "sense": "a", "_dis1": "9"}]}"#;
         let (pack, _) = build(&[], &[en]);
         assert_eq!(pack.entries[0].senses[0].tags, ["vulgar"]);
+    }
+
+    #[test]
+    fn unmapped_rude_labels_still_mark_the_sense() {
+        // Turkish Wiktionary: a raw tag, and a category next to a real tag.
+        let tr = r#"{"word": "cunt", "lang_code": "en", "pos": "noun", "senses": [
+            {"glosses": ["am"], "raw_tags": ["çok kaba"]},
+            {"glosses": ["bok"], "tags": ["vulgar"], "categories": ["İngilizce kaba konuşma"]}]}"#;
+        // English Wiktionary: no clear score, but the heading is a gloss; and
+        // a heading that names the label itself.
+        let en = r#"{"word": "frak", "lang_code": "en", "pos": "verb",
+            "senses": [{"glosses": ["to annoy"], "tags": ["vulgar"]}, {"glosses": ["to mate"]}],
+            "translations": [
+                {"code": "tr", "word": "x", "sense": "to annoy", "_dis1": "5 5"},
+                {"code": "tr", "word": "y", "sense": "to mate—obscene or vulgar", "_dis1": "5 5"}]}"#;
+        let (pack, _) = build(&[tr], &[en]);
+        let cunt = &pack.entries[0];
+        assert_eq!(cunt.senses[0].tags, ["vulgar"]);
+        assert_eq!(cunt.senses[1].tags, ["vulgar"]); // once, not twice
+        let frak = &pack.entries[1];
+        assert_eq!(frak.senses[0].tags, ["vulgar"]);
+        assert_eq!(frak.senses[1].tags, ["vulgar", "obscene"]);
     }
 
     #[test]

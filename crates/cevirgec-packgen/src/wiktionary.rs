@@ -27,6 +27,9 @@ pub struct WEntry {
 pub struct WSense {
     pub glosses: Vec<String>,
     pub tags: Vec<String>,
+    /// Labels the extractor could not map to English tags, as the edition
+    /// writes them (Turkish Wiktionary: "çok kaba").
+    pub raw_tags: Vec<String>,
     pub topics: Vec<String>,
     pub categories: Vec<Value>,
     pub examples: Vec<WExample>,
