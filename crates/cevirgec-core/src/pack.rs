@@ -10,6 +10,8 @@ use std::io::Read;
 
 use serde::{Deserialize, Serialize};
 
+use crate::card::{Timestamp, lemma_key};
+
 /// The format version this code reads and writes.
 pub const FORMAT: u32 = 1;
 
@@ -223,6 +225,123 @@ impl TermPack {
     }
 }
 
+/// An installed pack, without its entries.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PackInfo {
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub source: String,
+    pub target: String,
+    pub domain: String,
+    pub license: String,
+    pub attribution: String,
+    pub url: String,
+    /// How many entries it holds.
+    pub entries: u32,
+    /// Disabled packs stay installed but answer nothing.
+    pub enabled: bool,
+    pub installed_at: Timestamp,
+}
+
+/// One entry found for a lookup, with the pack it came from: the UI must
+/// show the license and attribution next to it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PackMatch {
+    pub pack_id: String,
+    pub pack_name: String,
+    pub pack_domain: String,
+    pub license: String,
+    pub attribution: String,
+    /// True if the lookup found one of the entry's `forms` rather than its
+    /// term ("left" finds "leave" this way).
+    pub by_form: bool,
+    /// Senses already in the order to show them (see `rank_matches`).
+    pub entry: Entry,
+}
+
+/// The key a term or form is found by: words separated by one space,
+/// lowercased the way the language lowercases ("load  Balancer" →
+/// "load balancer"; Turkish "IŞIK" → "ışık").
+pub fn term_key(term: &str, lang: &str) -> String {
+    let words: Vec<&str> = term.split_whitespace().collect();
+    lemma_key(&words.join(" "), lang)
+}
+
+/// Wiktionary topics that belong to a text's field. A sense with one of
+/// them comes first in texts of that field.
+pub fn domain_topics(domain: &str) -> &'static [&'static str] {
+    match domain {
+        "software" => &[
+            "informatics",
+            "computing",
+            "computer-science",
+            "computer-hardware",
+            "programming",
+            "software",
+            "databases",
+            "networking",
+            "Internet",
+        ],
+        "medicine" => &[
+            "medicine",
+            "anatomy",
+            "physiology",
+            "pathology",
+            "pharmacology",
+            "illness",
+            "surgery",
+            "dentistry",
+            "immunology",
+            "oncology",
+            "cardiology",
+            "neurology",
+            "psychiatry",
+        ],
+        "law" => &[
+            "law",
+            "legal",
+            "criminal-law",
+            "civil-law",
+            "international-law",
+        ],
+        _ => &[],
+    }
+}
+
+fn matches_domain(sense: &Sense, topics: &[&str]) -> bool {
+    sense.topics.iter().any(|t| topics.contains(&t.as_str()))
+}
+
+/// Puts each entry's senses, and the entries themselves, in the order to
+/// show them for a text of `domain`.
+///
+/// Senses: rude ones last, so a rude sense is never the first answer while
+/// another exists; before them, senses of the text's field. Otherwise the
+/// pack's own order, which puts the most common sense first.
+///
+/// Entries: entries with nothing but rude senses last; an entry found by its
+/// term before one found by a form; a pack made for this field before a
+/// general one; an entry with a sense of this field before others.
+pub fn rank_matches(matches: &mut [PackMatch], domain: &str) {
+    let topics = domain_topics(domain);
+    for m in matches.iter_mut() {
+        // sort_by_key is stable: equal senses keep the pack's order.
+        m.entry
+            .senses
+            .sort_by_key(|s| (is_rude(&s.tags), !matches_domain(s, topics)));
+    }
+    matches.sort_by_key(|m| {
+        let senses = &m.entry.senses;
+        let all_rude = !senses.is_empty() && senses.iter().all(|s| is_rude(&s.tags));
+        let field_pack = !m.pack_domain.is_empty() && m.pack_domain == domain;
+        let field_sense = senses
+            .iter()
+            .any(|s| !is_rude(&s.tags) && matches_domain(s, topics));
+        (all_rude, m.by_form, !field_pack, !field_sense)
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -292,5 +411,90 @@ mod tests {
         p.entries[0].senses[0].gloss.clear();
         assert!(p.check().is_err());
         assert!(TermPack::from_bytes(b"not json").is_err());
+    }
+
+    #[test]
+    fn keys_join_words_with_one_space_and_lowercase_per_language() {
+        assert_eq!(term_key("  Load \t Balancer ", "en"), "load balancer");
+        assert_eq!(term_key("IŞIK", "tr"), "ışık");
+        assert_eq!(term_key("IRON", "en"), "iron");
+    }
+
+    fn sense(meaning: &str, topics: &[&str], tags: &[&str]) -> Sense {
+        Sense {
+            meaning: meaning.into(),
+            topics: topics.iter().map(|t| t.to_string()).collect(),
+            tags: tags.iter().map(|t| t.to_string()).collect(),
+            ..Default::default()
+        }
+    }
+
+    fn found(term: &str, by_form: bool, pack_domain: &str, senses: Vec<Sense>) -> PackMatch {
+        PackMatch {
+            pack_id: "p".into(),
+            pack_name: "P".into(),
+            pack_domain: pack_domain.into(),
+            license: "CC0-1.0".into(),
+            attribution: "tests".into(),
+            by_form,
+            entry: Entry {
+                term: term.into(),
+                senses,
+                ..Default::default()
+            },
+        }
+    }
+
+    fn meanings(m: &PackMatch) -> Vec<&str> {
+        m.entry.senses.iter().map(|s| s.meaning.as_str()).collect()
+    }
+
+    #[test]
+    fn senses_of_the_text_field_come_first() {
+        let mut m = vec![found(
+            "bug",
+            false,
+            "",
+            vec![
+                sense("böcek", &[], &[]),
+                sense("hata", &["programming"], &[]),
+            ],
+        )];
+        rank_matches(&mut m, "general");
+        assert_eq!(meanings(&m[0]), ["böcek", "hata"]); // pack order kept
+        rank_matches(&mut m, "software");
+        assert_eq!(meanings(&m[0]), ["hata", "böcek"]);
+    }
+
+    #[test]
+    fn a_rude_sense_is_never_first_unless_it_is_all_there_is() {
+        let mut m = vec![
+            found("cock", false, "", vec![sense("kaba", &[], &["vulgar"])]),
+            found(
+                "cock",
+                false,
+                "",
+                vec![
+                    sense("kaba anlam", &["anatomy"], &["vulgar"]),
+                    sense("horoz", &[], &[]),
+                ],
+            ),
+        ];
+        // Even in a medical text, where the rude sense's topic matches.
+        rank_matches(&mut m, "medicine");
+        assert_eq!(meanings(&m[0]), ["horoz", "kaba anlam"]);
+        assert_eq!(meanings(&m[1]), ["kaba"]); // kept, but last
+    }
+
+    #[test]
+    fn term_before_form_and_field_pack_before_general() {
+        let mut m = vec![
+            found("leave", true, "", vec![sense("ayrılmak", &[], &[])]),
+            found("left", false, "", vec![sense("sol", &[], &[])]),
+            found("left", false, "law", vec![sense("bırakılan", &[], &[])]),
+        ];
+        rank_matches(&mut m, "law");
+        let order: Vec<_> = m.iter().map(|m| meanings(m)[0]).collect();
+        assert_eq!(order, ["bırakılan", "sol", "ayrılmak"]);
     }
 }

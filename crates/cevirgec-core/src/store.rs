@@ -11,6 +11,7 @@ use rusqlite::{Connection, OptionalExtension, Row, params};
 
 use crate::analysis::WordAnalysis;
 use crate::card::{Card, NewCard, Timestamp, lemma_key, parse_tags};
+use crate::pack::{Entry, PackInfo, PackMatch, TermPack, rank_matches, term_key};
 use crate::review::{Rating, ReviewEvent, Schedule, Scheduler};
 
 /// Schema changes, in order. Each entry runs once; `PRAGMA user_version`
@@ -84,6 +85,38 @@ const MIGRATIONS: &[&str] = &[
     "ALTER TABLE cards ADD COLUMN tags TEXT NOT NULL DEFAULT '';
     ALTER TABLE cards ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0;
     UPDATE cards SET updated_at = created_at;",
+    // 7: installed term packs (pack.rs). An entry is stored whole as JSON:
+    // it is only ever read whole. `pack_keys` is what lookups search: the
+    // entry's term and each of its forms, as `term_key` writes them.
+    // Packs are not user data: deleting one really removes its rows, so
+    // there are no foreign keys to slow down installing 100 000 entries.
+    "CREATE TABLE packs (
+        id           TEXT PRIMARY KEY,
+        name         TEXT NOT NULL,
+        version      TEXT NOT NULL,
+        source_lang  TEXT NOT NULL,
+        target_lang  TEXT NOT NULL,
+        domain       TEXT NOT NULL,
+        license      TEXT NOT NULL,
+        attribution  TEXT NOT NULL,
+        url          TEXT NOT NULL,
+        entries      INTEGER NOT NULL,
+        enabled      INTEGER NOT NULL,
+        installed_at INTEGER NOT NULL
+    );
+    CREATE TABLE pack_entries (
+        pack_id TEXT NOT NULL,
+        entry   INTEGER NOT NULL,
+        data    TEXT NOT NULL,
+        PRIMARY KEY (pack_id, entry)
+    ) WITHOUT ROWID;
+    CREATE TABLE pack_keys (
+        key     TEXT NOT NULL,
+        pack_id TEXT NOT NULL,
+        entry   INTEGER NOT NULL,
+        by_form INTEGER NOT NULL,
+        PRIMARY KEY (key, pack_id, entry)
+    ) WITHOUT ROWID;",
 ];
 
 /// A text in the library, with its content.
@@ -595,6 +628,214 @@ impl Store {
     }
 }
 
+impl Store {
+    /// Installs a pack, replacing an installed pack with the same id. An
+    /// updated pack stays disabled if the user had disabled the old one.
+    /// One transaction: a failure leaves the old pack as it was.
+    pub fn install_pack(&mut self, pack: &TermPack, now: Timestamp) -> Result<PackInfo> {
+        let enabled = self
+            .conn
+            .query_row("SELECT enabled FROM packs WHERE id = ?1", [&pack.id], |r| {
+                r.get::<_, bool>(0)
+            })
+            .optional()?
+            .unwrap_or(true);
+        let info = PackInfo {
+            id: pack.id.clone(),
+            name: pack.name.clone(),
+            version: pack.version.clone(),
+            source: pack.source.clone(),
+            target: pack.target.clone(),
+            domain: pack.domain.clone(),
+            license: pack.license.clone(),
+            attribution: pack.attribution.clone(),
+            url: pack.url.clone(),
+            entries: u32::try_from(pack.entries.len()).unwrap_or(u32::MAX),
+            enabled,
+            installed_at: now,
+        };
+
+        let tx = self.conn.transaction()?;
+        delete_pack_rows(&tx, &pack.id)?;
+        tx.execute(
+            &format!("INSERT INTO packs ({PACK_COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)"),
+            params![
+                info.id,
+                info.name,
+                info.version,
+                info.source,
+                info.target,
+                info.domain,
+                info.license,
+                info.attribution,
+                info.url,
+                info.entries,
+                info.enabled,
+                info.installed_at,
+            ],
+        )?;
+        {
+            // Prepared once, run for every entry: parsing the SQL 100 000
+            // times would cost more than the inserts.
+            let mut add_entry =
+                tx.prepare("INSERT INTO pack_entries (pack_id, entry, data) VALUES (?1, ?2, ?3)")?;
+            // OR IGNORE: a form spelled like the term (or like another form)
+            // is the same key; the term goes in first, so it keeps by_form = 0.
+            let mut add_key = tx.prepare(
+                "INSERT OR IGNORE INTO pack_keys (key, pack_id, entry, by_form)
+                 VALUES (?1, ?2, ?3, ?4)",
+            )?;
+            for (i, entry) in pack.entries.iter().enumerate() {
+                let i = i as i64;
+                let data = serde_json::to_string(entry).expect("an entry always serializes");
+                add_entry.execute(params![pack.id, i, data])?;
+                add_key.execute(params![
+                    term_key(&entry.term, &pack.source),
+                    pack.id,
+                    i,
+                    false
+                ])?;
+                for form in &entry.forms {
+                    let key = term_key(form, &pack.source);
+                    if !key.is_empty() {
+                        add_key.execute(params![key, pack.id, i, true])?;
+                    }
+                }
+            }
+        }
+        tx.commit()?;
+        Ok(info)
+    }
+
+    /// Installed packs, in the order they were installed.
+    pub fn list_packs(&self) -> Result<Vec<PackInfo>> {
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT {PACK_COLUMNS} FROM packs ORDER BY installed_at, id"
+        ))?;
+        let packs = stmt
+            .query_map([], pack_info_from_row)?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(packs)
+    }
+
+    /// Turns a pack on or off. Returns false if it is not installed.
+    pub fn set_pack_enabled(&self, id: &str, enabled: bool) -> Result<bool> {
+        let changed = self.conn.execute(
+            "UPDATE packs SET enabled = ?2 WHERE id = ?1",
+            params![id, enabled],
+        )?;
+        Ok(changed == 1)
+    }
+
+    /// Removes a pack and all its entries. Returns false if it was not
+    /// installed.
+    pub fn delete_pack(&mut self, id: &str) -> Result<bool> {
+        let tx = self.conn.transaction()?;
+        let removed = delete_pack_rows(&tx, id)?;
+        tx.commit()?;
+        Ok(removed)
+    }
+
+    /// Entries of enabled packs for `term` as it appears in a text, best
+    /// first for a text of `domain` (see `rank_matches`). Empty if no pack
+    /// knows it.
+    ///
+    /// `term` may be several words ("load balancer"). If nothing is found
+    /// and it holds an apostrophe ("user's", "İstanbul'da"), the part before
+    /// it is tried.
+    pub fn lookup_term(
+        &self,
+        term: &str,
+        source_lang: &str,
+        target_lang: &str,
+        domain: &str,
+    ) -> Result<Vec<PackMatch>> {
+        let mut found =
+            self.find_in_packs(&term_key(term, source_lang), source_lang, target_lang)?;
+        if found.is_empty()
+            && let Some(cut) = term.find(['\'', '’'])
+        {
+            let stem = term_key(&term[..cut], source_lang);
+            if !stem.is_empty() {
+                found = self.find_in_packs(&stem, source_lang, target_lang)?;
+            }
+        }
+        rank_matches(&mut found, domain);
+        Ok(found)
+    }
+
+    fn find_in_packs(
+        &self,
+        key: &str,
+        source_lang: &str,
+        target_lang: &str,
+    ) -> Result<Vec<PackMatch>> {
+        if key.is_empty() {
+            return Ok(Vec::new());
+        }
+        let mut stmt = self.conn.prepare_cached(
+            "SELECT p.id, p.name, p.domain, p.license, p.attribution, k.by_form, e.data
+             FROM pack_keys k
+             JOIN packs p ON p.id = k.pack_id
+             JOIN pack_entries e ON e.pack_id = k.pack_id AND e.entry = k.entry
+             WHERE k.key = ?1 AND p.source_lang = ?2 AND p.target_lang = ?3 AND p.enabled
+             ORDER BY p.installed_at, p.id, k.entry",
+        )?;
+        let rows = stmt.query_map(params![key, source_lang, target_lang], |row| {
+            let data: String = row.get(6)?;
+            Ok((
+                PackMatch {
+                    pack_id: row.get(0)?,
+                    pack_name: row.get(1)?,
+                    pack_domain: row.get(2)?,
+                    license: row.get(3)?,
+                    attribution: row.get(4)?,
+                    by_form: row.get(5)?,
+                    entry: Entry::default(),
+                },
+                data,
+            ))
+        })?;
+        let mut found = Vec::new();
+        for row in rows {
+            let (mut m, data) = row?;
+            // Written by install_pack from a checked pack, so this only fails
+            // if the database was edited by hand: skip that entry.
+            if let Ok(entry) = serde_json::from_str(&data) {
+                m.entry = entry;
+                found.push(m);
+            }
+        }
+        Ok(found)
+    }
+}
+
+fn delete_pack_rows(conn: &Connection, id: &str) -> Result<bool> {
+    conn.execute("DELETE FROM pack_keys WHERE pack_id = ?1", [id])?;
+    conn.execute("DELETE FROM pack_entries WHERE pack_id = ?1", [id])?;
+    Ok(conn.execute("DELETE FROM packs WHERE id = ?1", [id])? == 1)
+}
+
+const PACK_COLUMNS: &str = "id, name, version, source_lang, target_lang, domain, license, \
+                            attribution, url, entries, enabled, installed_at";
+
+fn pack_info_from_row(row: &Row<'_>) -> rusqlite::Result<PackInfo> {
+    Ok(PackInfo {
+        id: row.get(0)?,
+        name: row.get(1)?,
+        version: row.get(2)?,
+        source: row.get(3)?,
+        target: row.get(4)?,
+        domain: row.get(5)?,
+        license: row.get(6)?,
+        attribution: row.get(7)?,
+        url: row.get(8)?,
+        entries: row.get(9)?,
+        enabled: row.get(10)?,
+        installed_at: row.get(11)?,
+    })
+}
+
 const DOCUMENT_COLUMNS: &str =
     "id, title, text, source_lang, target_lang, domain, created_at, opened_at";
 
@@ -974,5 +1215,126 @@ mod tests {
     #[test]
     fn ids_sort_by_creation_time() {
         assert!(new_id(NOW) < new_id(NOW + 1));
+    }
+
+    fn entry(term: &str, forms: &[&str], meaning: &str) -> crate::pack::Entry {
+        crate::pack::Entry {
+            term: term.into(),
+            forms: forms.iter().map(|f| f.to_string()).collect(),
+            equivalents: vec![meaning.into()],
+            ..Default::default()
+        }
+    }
+
+    fn term_pack(id: &str, entries: Vec<crate::pack::Entry>) -> TermPack {
+        TermPack {
+            format: crate::pack::FORMAT,
+            id: id.into(),
+            name: format!("Pack {id}"),
+            version: "1".into(),
+            source: "en".into(),
+            target: "tr".into(),
+            domain: String::new(),
+            license: "CC0-1.0".into(),
+            attribution: "Written for the tests".into(),
+            url: String::new(),
+            entries,
+        }
+    }
+
+    fn equivalents(found: &[PackMatch]) -> Vec<&str> {
+        found
+            .iter()
+            .map(|m| m.entry.equivalents[0].as_str())
+            .collect()
+    }
+
+    #[test]
+    fn finds_terms_by_forms_phrases_and_apostrophes() {
+        let mut store = Store::open_in_memory().unwrap();
+        let pack = term_pack(
+            "a",
+            vec![
+                entry("commit", &["commits", "committed", "Commit"], "işlemek"),
+                entry("load balancer", &["load balancers"], "yük dengeleyici"),
+                entry("user", &["users"], "kullanıcı"),
+            ],
+        );
+        let info = store.install_pack(&pack, NOW).unwrap();
+        assert_eq!((info.entries, info.enabled), (3, true));
+
+        let found = store
+            .lookup_term("Committed", "en", "tr", "general")
+            .unwrap();
+        assert_eq!(equivalents(&found), ["işlemek"]);
+        assert!(found[0].by_form);
+        assert_eq!(found[0].attribution, "Written for the tests");
+        // A form spelled like the term does not turn the term into a form.
+        assert!(!store.lookup_term("commit", "en", "tr", "").unwrap()[0].by_form);
+
+        let phrase = store
+            .lookup_term("Load\n balancers", "en", "tr", "")
+            .unwrap();
+        assert_eq!(equivalents(&phrase), ["yük dengeleyici"]);
+        let possessive = store.lookup_term("user’s", "en", "tr", "").unwrap();
+        assert_eq!(equivalents(&possessive), ["kullanıcı"]);
+
+        assert!(
+            store
+                .lookup_term("nothing", "en", "tr", "")
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            store
+                .lookup_term("commit", "en", "de", "")
+                .unwrap()
+                .is_empty()
+        );
+    }
+
+    #[test]
+    fn reinstalling_replaces_and_keeps_the_switch() {
+        let mut store = Store::open_in_memory().unwrap();
+        store
+            .install_pack(&term_pack("a", vec![entry("old", &[], "eski")]), NOW)
+            .unwrap();
+        assert!(store.set_pack_enabled("a", false).unwrap());
+        assert!(store.lookup_term("old", "en", "tr", "").unwrap().is_empty());
+
+        let info = store
+            .install_pack(&term_pack("a", vec![entry("new", &[], "yeni")]), NOW + 1)
+            .unwrap();
+        assert!(!info.enabled);
+        assert_eq!(store.list_packs().unwrap(), [info]);
+
+        store.set_pack_enabled("a", true).unwrap();
+        assert!(store.lookup_term("old", "en", "tr", "").unwrap().is_empty());
+        assert_eq!(
+            equivalents(&store.lookup_term("new", "en", "tr", "").unwrap()),
+            ["yeni"]
+        );
+    }
+
+    #[test]
+    fn several_packs_answer_and_deleting_one_removes_its_entries() {
+        let mut store = Store::open_in_memory().unwrap();
+        store
+            .install_pack(&term_pack("general", vec![entry("bug", &[], "böcek")]), NOW)
+            .unwrap();
+        let mut software = term_pack("software", vec![entry("bug", &[], "hata")]);
+        software.domain = "software".into();
+        store.install_pack(&software, NOW + 1).unwrap();
+
+        let both = store.lookup_term("bug", "en", "tr", "software").unwrap();
+        assert_eq!(equivalents(&both), ["hata", "böcek"]); // field pack first
+        let both = store.lookup_term("bug", "en", "tr", "general").unwrap();
+        assert_eq!(equivalents(&both), ["böcek", "hata"]); // install order
+
+        assert!(store.delete_pack("software").unwrap());
+        assert!(!store.delete_pack("software").unwrap());
+        let left = store.lookup_term("bug", "en", "tr", "software").unwrap();
+        assert_eq!(equivalents(&left), ["böcek"]);
+        assert_eq!(store.list_packs().unwrap().len(), 1);
     }
 }

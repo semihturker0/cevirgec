@@ -65,6 +65,18 @@ One JSON file per language pair, UTF-8, optionally gzip-compressed
 An entry must say something: at least one equivalent, or a sense with a
 meaning or a gloss.
 
+### How the app orders answers
+
+The field of a text picks the topics that count as its own (the full
+list is `domain_topics` in `pack.rs`): software takes `informatics`,
+`computing`, `programming`...; medicine takes `medicine`, `anatomy`,
+`pharmacology`...; law takes `law` and `legal`. Within an entry, senses
+with one of those topics come first and rude senses last; otherwise the
+pack's order is kept, so put the most common sense first. Across entries,
+an entry found by its term comes before one found through `forms`, a pack
+made for the text's field before a general one, and an entry with nothing
+but rude senses last.
+
 ## Rules for packs shipped with cevirgec
 
 - **License.** Content must be under an open license that allows sharing
