@@ -198,6 +198,20 @@ inside the text, under the tapped sentence.
   come from the Wiktionary pack, and the app does not record which, so a
   more permissive license could not be offered honestly.
 
+### D14. New-version notice
+
+- The app can tell the user that a newer release is out. It asks GitHub's
+  public API for the list of releases (all 0.x releases are pre-releases,
+  which GitHub's "latest release" leaves out), at most once a day, in the
+  background; failures are silent and retried the next day.
+- Asked on first start, never assumed: GitHub is not our server, but the app
+  would still reach out on its own, and GitHub sees the user's IP address.
+  The answer can be changed in Settings, next to a plain description of what
+  is sent (nothing about the user, their cards or their texts).
+- "Later" hides that release until the next one. "Download" opens the
+  release page in the browser; the app opens only the project's own release
+  pages. Installing the update stays manual until updates are signed.
+
 ## First release (MVP)
 
 1. Linux and Windows desktop.

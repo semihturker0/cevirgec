@@ -10,6 +10,7 @@
 
 pub mod client;
 pub mod prompt;
+pub mod update;
 
 use std::fmt;
 

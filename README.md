@@ -96,6 +96,14 @@ read -rs CEVIRGEC_AI_KEY && export CEVIRGEC_AI_KEY            # typed, not echoe
 cargo run -p cevirgec-ai --bin ai-probe                       # one real lookup: answer, tokens, time
 ```
 
+## Updates
+
+On first start cevirgec asks whether to tell you about new versions. If you
+agree, it asks GitHub for the list of releases at most once a day (GitHub
+sees your IP address; nothing about you, your cards or your texts is sent)
+and shows a notice with a link to the release page. Change it, or check at
+once, in **Settings → Updates**.
+
 ## Layout
 
 ```

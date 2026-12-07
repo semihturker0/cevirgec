@@ -30,6 +30,7 @@ use cevirgec_core::pack::{
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
+use cevirgec_core::update::{check_due, newer_release};
 use slint::{ModelRc, SharedString, VecModel};
 
 use crate::secrets::Secrets;
@@ -50,6 +51,14 @@ const SET_IMPORT_DOMAIN: &str = "import.domain";
 const SET_BASE_URL: &str = "ai.base_url";
 const SET_MODEL: &str = "ai.model";
 const SET_JSON_MODE: &str = "ai.json_mode";
+// The new-version notice: "on" or "off" once the user has answered the
+// first-start question (absent until then), when the last check ran, and the
+// release the user said "later" to.
+const SET_UPDATE_CHECK: &str = "update.check";
+const SET_UPDATE_LAST: &str = "update.last_check";
+const SET_UPDATE_DISMISSED: &str = "update.dismissed";
+/// This build's version, compared with the releases on GitHub.
+const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Suggested for new users; any OpenAI-compatible address works.
 const DEFAULT_BASE_URL: &str = "https://openrouter.ai/api/v1";
 
@@ -526,6 +535,102 @@ pub fn build_ui(
         }
     });
 
+    logic.on_answer_update_question({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |yes| {
+            let value = if yes { "on" } else { "off" };
+            if let Err(e) = app.store.borrow().set_setting(SET_UPDATE_CHECK, value) {
+                report!("could not save the update setting: {e}");
+            }
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            ui.set_update_ask(false);
+            ui.set_settings_update_check(yes);
+            if yes {
+                start_update_check(&ui_handle, false);
+            }
+        }
+    });
+
+    logic.on_set_update_check({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |on| {
+            let value = if on { "on" } else { "off" };
+            if let Err(e) = app.store.borrow().set_setting(SET_UPDATE_CHECK, value) {
+                report!("could not save the update setting: {e}");
+            }
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_settings_update_check(on);
+                ui.set_update_ask(false);
+            }
+        }
+    });
+
+    logic.on_check_update_now({
+        let ui_handle = ui.as_weak();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_update_status("checking".into());
+            }
+            start_update_check(&ui_handle, true);
+        }
+    });
+
+    logic.on_update_checked({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |manual, ok, tag, url| {
+            let store = app.store.borrow();
+            if let Err(e) = store.set_setting(SET_UPDATE_LAST, &now().to_string()) {
+                report!("could not save the update check time: {e}");
+            }
+            let dismissed = store.setting(SET_UPDATE_DISMISSED).ok().flatten();
+            drop(store);
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            let status = if !ok {
+                "failed"
+            } else if tag.is_empty() {
+                "latest"
+            } else {
+                // Asked for: always show it. On its own: not the release the
+                // user already said "later" to.
+                if manual || dismissed.as_deref() != Some(tag.as_str()) {
+                    ui.set_update_version(tag);
+                    ui.set_update_url(url);
+                }
+                "found"
+            };
+            if manual {
+                ui.set_update_status(status.into());
+            }
+        }
+    });
+
+    logic.on_dismiss_update({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            let tag = ui.get_update_version();
+            if let Err(e) = app.store.borrow().set_setting(SET_UPDATE_DISMISSED, &tag) {
+                report!("could not save the dismissed version: {e}");
+            }
+            ui.set_update_version("".into());
+        }
+    });
+
+    logic.on_open_update({
+        let ui_handle = ui.as_weak();
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                open_release_page(&ui.get_update_url());
+            }
+        }
+    });
+
     logic.on_forget_key({
         let app = app.clone();
         let ui_handle = ui.as_weak();
@@ -574,7 +679,86 @@ pub fn build_ui(
         }
     });
 
+    // The new-version notice: ask once, then check at most once a day.
+    ui.set_app_version(APP_VERSION.into());
+    let update_setting = app.store.borrow().setting(SET_UPDATE_CHECK).ok().flatten();
+    match update_setting.as_deref() {
+        None => ui.set_update_ask(true),
+        Some("on") => {
+            let last = app
+                .store
+                .borrow()
+                .setting(SET_UPDATE_LAST)
+                .ok()
+                .flatten()
+                .and_then(|t| t.parse().ok());
+            if check_due(last, now()) {
+                start_update_check(&ui.as_weak(), false);
+            }
+        }
+        Some(_) => {}
+    }
+
     Ok(ui)
+}
+
+/// True for the project's own release pages, the only addresses the update
+/// notice opens. No spaces or quotes: the address is passed to a program.
+fn is_release_page(url: &str) -> bool {
+    url.starts_with(cevirgec_ai::update::RELEASES_PAGE)
+        && url.len() < 200
+        && url
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "/:.-_".contains(c))
+}
+
+/// Asks GitHub for the releases on a background thread; the answer comes
+/// back through `update-checked`. `manual`: the user pressed "Check now".
+fn start_update_check(ui: &slint::Weak<AppWindow>, manual: bool) {
+    let ui = ui.clone();
+    std::thread::spawn(move || {
+        let (ok, tag, url) = match cevirgec_ai::update::fetch_releases(APP_VERSION) {
+            Ok(list) => match newer_release(&list, APP_VERSION) {
+                Some(r) => (true, r.tag.clone(), r.url.clone()),
+                None => (true, String::new(), String::new()),
+            },
+            Err(e) => {
+                // Offline is normal; tomorrow's check will try again.
+                report!("update check failed: {e}");
+                (false, String::new(), String::new())
+            }
+        };
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.global::<Logic>()
+                    .invoke_update_checked(manual, ok, tag.into(), url.into());
+            }
+        });
+    });
+}
+
+/// Opens a release page in the browser. Only the project's own release pages:
+/// the address comes from the network, and must not be able to open anything
+/// else.
+fn open_release_page(url: &str) {
+    if !is_release_page(url) {
+        report!("refused to open {url:?}: not a cevirgec release page");
+        return;
+    }
+    #[cfg(windows)]
+    let result = std::process::Command::new("rundll32")
+        .args(["url.dll,FileProtocolHandler", url])
+        .spawn();
+    #[cfg(target_os = "macos")]
+    let result = std::process::Command::new("open").arg(url).spawn();
+    #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
+    let result = std::process::Command::new("xdg-open").arg(url).spawn();
+    #[cfg(target_os = "android")]
+    let result: std::io::Result<std::process::Child> =
+        Err(std::io::Error::other("opening links is not supported yet"));
+    if let Err(e) = result {
+        report!("could not open the browser: {e}");
+    }
 }
 
 enum Lookup {
@@ -731,6 +915,7 @@ fn fill_settings(ui: &AppWindow, app: &App) {
     });
     ui.set_settings_model(get(SET_MODEL).into());
     ui.set_settings_json_none(JsonMode::parse(&get(SET_JSON_MODE)) == JsonMode::None);
+    ui.set_settings_update_check(get(SET_UPDATE_CHECK) == "on");
     ui.set_settings_key("".into());
     ui.set_settings_has_key(app.secrets.load().is_some());
     ui.set_key_storage(app.secrets.storage().code().into());
@@ -1478,4 +1663,25 @@ pub fn system_lang() -> String {
         .take_while(|c| c.is_ascii_alphabetic())
         .collect::<String>()
         .to_lowercase()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_release_pages_are_opened() {
+        assert!(is_release_page(
+            "https://github.com/semihturker0/cevirgec/releases/tag/v0.4.0"
+        ));
+        for bad in [
+            "https://github.com/someone-else/cevirgec/releases/tag/v1.0.0",
+            "https://github.com/semihturker0/cevirgec/releases/tag/v1 && calc",
+            "https://github.com/semihturker0/cevirgec/releases/tag/\"x",
+            "file:///etc/passwd",
+            "http://github.com/semihturker0/cevirgec/releases/",
+        ] {
+            assert!(!is_release_page(bad), "{bad}");
+        }
+    }
 }

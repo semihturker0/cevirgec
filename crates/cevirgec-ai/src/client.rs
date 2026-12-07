@@ -25,7 +25,7 @@ pub struct AnalysisResult {
 }
 
 /// One shared HTTP client: it keeps connections open between lookups.
-fn agent() -> &'static Agent {
+pub(crate) fn agent() -> &'static Agent {
     static AGENT: OnceLock<Agent> = OnceLock::new();
     AGENT.get_or_init(|| {
         // `ring` builds everywhere with only a C compiler (Windows, Android

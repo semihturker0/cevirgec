@@ -11,3 +11,4 @@ pub mod pack;
 pub mod review;
 pub mod store;
 pub mod text;
+pub mod update;

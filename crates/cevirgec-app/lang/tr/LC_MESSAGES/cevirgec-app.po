@@ -707,3 +707,71 @@ msgid "{n} word saved in the term pack."
 msgid_plural "{n} words saved in the term pack."
 msgstr[0] "Terim paketine {n} kelime kaydedildi."
 msgstr[1] "Terim paketine {n} kelime kaydedildi."
+
+msgctxt "AppWindow"
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+msgctxt "AppWindow"
+msgid "You have the latest version."
+msgstr "En son sürüm sende."
+
+msgctxt "AppWindow"
+msgid "Version {} is out."
+msgstr "{} sürümü çıktı."
+
+msgctxt "AppWindow"
+msgid "Could not reach GitHub. Check the connection and try again."
+msgstr "GitHub'a ulaşılamadı. Bağlantıyı kontrol edip yeniden dene."
+
+msgctxt "AppWindow"
+msgid "Tell you when a new version is out?"
+msgstr "Yeni sürüm çıktığında haber vereyim mi?"
+
+msgctxt "AppWindow"
+msgid "çevirgeç {} is out."
+msgstr "çevirgeç {} çıktı."
+
+msgctxt "AppWindow"
+msgid "Asks GitHub at most once a day. Nothing about you, your cards or your texts is sent. You can change this in Settings."
+msgstr "Günde en fazla bir kez GitHub'a sorar. Senin hakkında, kartların ya da metinlerin hakkında hiçbir şey gönderilmez. Bunu Ayarlar'dan değiştirebilirsin."
+
+msgctxt "AppWindow"
+msgid "You have {}. The release page has the download."
+msgstr "Sendeki sürüm {}. İndirme bağlantısı sürüm sayfasında."
+
+msgctxt "AppWindow"
+msgid "Yes"
+msgstr "Evet"
+
+msgctxt "AppWindow"
+msgid "No"
+msgstr "Hayır"
+
+msgctxt "AppWindow"
+msgid "Download"
+msgstr "İndir"
+
+msgctxt "AppWindow"
+msgid "Later"
+msgstr "Sonra"
+
+msgctxt "AppWindow"
+msgid "Updates"
+msgstr "Güncellemeler"
+
+msgctxt "AppWindow"
+msgid "Tell me when a new version is out"
+msgstr "Yeni sürüm çıkınca haber ver"
+
+msgctxt "AppWindow"
+msgid "At most once a day, çevirgeç asks GitHub for the list of releases. GitHub sees your IP address, as with any web page; nothing about you, your cards or your texts is sent."
+msgstr "çevirgeç günde en fazla bir kez GitHub'dan sürüm listesini ister. GitHub, her web sayfasında olduğu gibi IP adresini görür; senin hakkında, kartların ya da metinlerin hakkında hiçbir şey gönderilmez."
+
+msgctxt "AppWindow"
+msgid "Check now"
+msgstr "Şimdi denetle"
+
+msgctxt "AppWindow"
+msgid "Version {}"
+msgstr "Sürüm {}"

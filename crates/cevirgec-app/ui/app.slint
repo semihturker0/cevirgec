@@ -155,6 +155,16 @@ export global Logic {
     // install-pack-path does the same without the picker. The outcome comes
     // later in AppWindow.pack-status ("installed", "invalid_pack",
     // "newer_pack", "too_large", "unreadable", "save_failed").
+    // New-version notice. answer-update-question saves the first-start
+    // answer; set-update-check is the switch in Settings; check-update-now
+    // asks at once and reports in AppWindow.update-status. update-checked is
+    // internal: the background check finished (tag empty = nothing newer).
+    callback answer-update-question(yes: bool);
+    callback set-update-check(on: bool);
+    callback check-update-now();
+    callback update-checked(manual: bool, ok: bool, tag: string, url: string);
+    callback dismiss-update();
+    callback open-update();
     callback open-packs();
     callback set-pack-enabled(id: string, enabled: bool);
     callback delete-pack(id: string);
@@ -580,6 +590,15 @@ export component AppWindow inherits Window {
     in-out property <string> pack-status;
     // The pack whose "Delete" was pressed, waiting for confirmation.
     in-out property <string> confirm-pack;
+    // New-version notice: the first-start question, a newer release found
+    // (its tag and page; empty when none), the switch in Settings, and the
+    // outcome of "Check now" ("checking", "latest", "found", "failed").
+    in-out property <bool> update-ask;
+    in-out property <string> update-version;
+    in property <string> update-url;
+    in-out property <bool> settings-update-check;
+    in-out property <string> update-status;
+    in property <string> app-version;
     // Exporting cards as a term pack (cards page).
     in-out property <bool> show-export;
     in property <[string]> export-pairs;
@@ -690,6 +709,14 @@ export component AppWindow inherits Window {
         if (status != "cancelled") {
             root.pack-status = status;
         }
+    }
+
+    pure function update-message(code: string) -> string {
+        if (code == "checking") { return @tr("Checking…"); }
+        if (code == "latest") { return @tr("You have the latest version."); }
+        if (code == "found") { return @tr("Version {} is out.", root.update-version); }
+        if (code == "failed") { return @tr("Could not reach GitHub. Check the connection and try again."); }
+        return "";
     }
 
     pure function entry-count(n: int) -> string {
@@ -1090,6 +1117,66 @@ export component AppWindow inherits Window {
                         padding-left: 56px;
                         padding-right: 56px;
                         spacing: 28px;
+
+                        // The first-start question, or a newer release.
+                        if root.update-ask || root.update-version != "": Rectangle {
+                            border-radius: 12px;
+                            background: Theme.source-bg;
+                            HorizontalLayout {
+                                padding: 14px;
+                                padding-left: 18px;
+                                spacing: 12px;
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    alignment: center;
+                                    spacing: 2px;
+                                    Text {
+                                        text: root.update-ask
+                                            ? @tr("Tell you when a new version is out?")
+                                            : @tr("çevirgeç {} is out.", root.update-version);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        font-weight: 600;
+                                        color: Theme.ink;
+                                    }
+                                    Text {
+                                        text: root.update-ask
+                                            ? @tr("Asks GitHub at most once a day. Nothing about you, your cards or your texts is sent. You can change this in Settings.")
+                                            : @tr("You have {}. The release page has the download.", root.app-version);
+                                        wrap: word-wrap;
+                                        font-size: 12px;
+                                        color: Theme.ink-soft;
+                                    }
+                                }
+                                VerticalLayout {
+                                    alignment: center;
+                                    HorizontalLayout {
+                                        spacing: 8px;
+                                        Button {
+                                            text: root.update-ask ? @tr("Yes") : @tr("Download");
+                                            primary: true;
+                                            clicked => {
+                                                if (root.update-ask) {
+                                                    Logic.answer-update-question(true);
+                                                } else {
+                                                    Logic.open-update();
+                                                }
+                                            }
+                                        }
+                                        Button {
+                                            text: root.update-ask ? @tr("No") : @tr("Later");
+                                            clicked => {
+                                                if (root.update-ask) {
+                                                    Logic.answer-update-question(false);
+                                                } else {
+                                                    Logic.dismiss-update();
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
 
                         HorizontalLayout {
                             spacing: 12px;
@@ -1706,7 +1793,14 @@ export component AppWindow inherits Window {
                 width: parent.width;
                 height: parent.height;
 
-                VerticalLayout {
+                // Scrolls once the cards are taller than the window.
+                Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: settings-page.preferred-height;
+
+                    settings-page := VerticalLayout {
+                    width: parent.width;
                     padding-top: 36px;
                     padding-bottom: 32px;
                     padding-left: 56px;
@@ -1808,9 +1902,59 @@ export component AppWindow inherits Window {
                                     }
                                 }
                             }
+
+                            Rectangle {
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                VerticalLayout {
+                                    padding: 28px;
+                                    spacing: 16px;
+                                    Text {
+                                        text: @tr("Updates");
+                                        font-size: 17px;
+                                        font-weight: 600;
+                                        color: Theme.ink;
+                                    }
+                                    Toggle {
+                                        label: @tr("Tell me when a new version is out");
+                                        checked: root.settings-update-check;
+                                        toggled(on) => { Logic.set-update-check(on); }
+                                    }
+                                    Text {
+                                        text: @tr("At most once a day, çevirgeç asks GitHub for the list of releases. GitHub sees your IP address, as with any web page; nothing about you, your cards or your texts is sent.");
+                                        wrap: word-wrap;
+                                        font-size: 12px;
+                                        color: Theme.muted;
+                                    }
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        spacing: 12px;
+                                        Button {
+                                            text: @tr("Check now");
+                                            enabled: root.update-status != "checking";
+                                            clicked => { Logic.check-update-now(); }
+                                        }
+                                        Text {
+                                            text: @tr("Version {}", root.app-version);
+                                            vertical-alignment: center;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                    }
+                                    if root.update-message(root.update-status) != "": Text {
+                                        text: root.update-message(root.update-status);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: root.update-status == "failed" ? Theme.danger : Theme.ink-soft;
+                                    }
+                                }
+                            }
                         }
                     }
-                }
+                    } // settings-page
+                } // Flickable
             }
             // ── Library page ───────────────────────────────────────────
             Rectangle {

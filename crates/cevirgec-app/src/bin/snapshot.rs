@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -20,6 +20,7 @@ use slint::platform::{EventLoopProxy, Platform, WindowAdapter};
 use slint::{ComponentHandle, EventLoopError, Rgb8Pixel};
 
 const WIDTH: u32 = 1280;
+/// Default height; `--height N` draws a taller window (to see long pages).
 const HEIGHT: u32 = 820;
 
 /// Work that background threads hand to the UI thread
@@ -66,6 +67,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     let lang = arg_value(&args, "--lang").unwrap_or_else(|| "tr".into());
     let word = arg_value(&args, "--word").unwrap_or_else(|| "consensus".into());
     let out = arg_value(&args, "--out").unwrap_or_else(|| "snapshot.png".into());
+    let height: u32 = arg_value(&args, "--height")
+        .and_then(|h| h.parse().ok())
+        .unwrap_or(HEIGHT);
     let add = args.iter().any(|a| a == "--add");
     let review = args.iter().any(|a| a == "--review");
     let reveal = args.iter().any(|a| a == "--reveal");
@@ -81,6 +85,11 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     // In memory: a snapshot never touches the user's real cards.
     let mut store = cevirgec_core::store::Store::open_in_memory()?;
+    // The first-start update question only with --update-ask: otherwise it
+    // would sit on top of every snapshot (the in-memory store is always new).
+    if !args.iter().any(|a| a == "--update-ask") {
+        store.set_setting("update.check", "off")?;
+    }
     // The built-in packs, as on a first start; or another pack file.
     if args.iter().any(|a| a == "--builtin") {
         cevirgec_app::builtin::install_builtin_packs(&mut store, 0);
@@ -96,7 +105,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let ui = cevirgec_app::build_ui(&lang, store, ai)?;
     ui.global::<cevirgec_app::Theme>().set_dark(dark);
-    window.set_size(slint::PhysicalSize::new(WIDTH, HEIGHT));
+    window.set_size(slint::PhysicalSize::new(WIDTH, height));
     ui.show()?;
 
     // Simulate a click inside a word, then optionally "Add to cards".
@@ -266,12 +275,21 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
 
+    // A newer release, as if found; or a real "Check now" (asks GitHub).
+    if let Some(tag) = arg_value(&args, "--update-found") {
+        ui.set_update_version(tag.into());
+    }
+    if args.iter().any(|a| a == "--check-now") {
+        ui.global::<cevirgec_app::Logic>().invoke_check_update_now();
+    }
+
     // Wait for a provider answer, running what its thread sends back.
     let deadline = Instant::now() + Duration::from_secs(60);
     let busy = |ui: &cevirgec_app::AppWindow| {
         ui.get_analysis().loading
             || ui.get_test_state() == "running"
             || ui.get_pack_status() == "installing"
+            || ui.get_update_status() == "checking"
     };
     while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));
@@ -285,12 +303,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
 
     slint::platform::update_timers_and_animations();
-    let mut pixels = vec![Rgb8Pixel { r: 0, g: 0, b: 0 }; (WIDTH * HEIGHT) as usize];
+    let mut pixels = vec![Rgb8Pixel { r: 0, g: 0, b: 0 }; (WIDTH * height) as usize];
     window.draw_if_needed(|renderer| {
         renderer.render(&mut pixels, WIDTH as usize);
     });
 
-    let mut encoder = png::Encoder::new(BufWriter::new(File::create(&out)?), WIDTH, HEIGHT);
+    let mut encoder = png::Encoder::new(BufWriter::new(File::create(&out)?), WIDTH, height);
     encoder.set_color(png::ColorType::Rgb);
     encoder.set_depth(png::BitDepth::Eight);
     let bytes: Vec<u8> = pixels.iter().flat_map(|p| [p.r, p.g, p.b]).collect();
