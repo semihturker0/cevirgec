@@ -100,6 +100,30 @@ read -rs CEVIRGEC_AI_KEY && export CEVIRGEC_AI_KEY            # typed, not echoe
 cargo run -p cevirgec-ai --bin ai-probe                       # one real lookup: answer, tokens, time
 ```
 
+## Sync
+
+Keep your cards, reviews, texts and AI answers the same on several devices,
+through storage you already have. In **Settings → Sync**:
+
+- **WebDAV**: the address, your user name and an *app password* (one made
+  just for cevirgec in the storage's settings, not your main password). For
+  [Koofr](https://koofr.eu), whose free plan includes WebDAV, the address is
+  `https://app.koofr.net/dav/Koofr`; Nextcloud and ownCloud work too. The
+  password is kept in your system's keychain.
+- **Folder**: any folder another tool keeps in sync (Syncthing, Dropbox,
+  OneDrive, a network drive).
+
+**Connect** tries once and keeps the connection only if that works. After
+that cevirgec syncs a few seconds after it starts, every minute while there
+are changes to send, every five minutes otherwise, and on **Sync now**.
+
+Each device only adds new files to its own folder in `cevirgec-sync/v1/`, so
+devices never overwrite each other. If the same card is edited on two
+devices, the later edit wins; a delete wins over edits; a word added as a card
+on two devices becomes one card with the answers from both. Settings, term
+packs and keys are not synced. **The files are not encrypted on the storage
+yet**; end-to-end encryption is planned.
+
 ## Updates
 
 On first start cevirgec asks whether to tell you about new versions. If you
@@ -139,6 +163,9 @@ connects to other systems only in these cases, each of which you choose:
   any web page; nothing about you, your cards or your texts is sent.
 - **GitHub, for an update**, when you press **Update** or **Download**: the
   release files are downloaded from the project's release page.
+- **Your sync storage**, only if you connect one in **Settings → Sync**: your
+  cards, reviews, texts and AI answers are copied to the WebDAV address or
+  folder you chose (not encrypted yet; see *Sync*).
 
 Cards, texts and settings stay on your computer, in the data folder named in
 *Install*. The API key stays in your operating system's keychain.

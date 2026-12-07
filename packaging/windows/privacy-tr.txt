@@ -8,6 +8,8 @@ Başka sistemlere yalnız sen seçtiğinde bağlanır:
 
 - GitHub, güncelleme için: Güncelle ya da İndir'e bastığında.
 
+- Senkron depolaman, yalnız Ayarlar > Senkron'dan bağlarsan: kartların, tekrarların, metinlerin ve yapay zekâ cevapların seçtiğin WebDAV adresine ya da klasöre kopyalanır (orada henüz şifrelenmez).
+
 Kartların, metinlerin ve ayarların bu bilgisayarda kalır.
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.

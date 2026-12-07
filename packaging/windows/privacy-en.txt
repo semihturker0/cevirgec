@@ -8,6 +8,8 @@ It connects to other systems only when you choose to:
 
 - GitHub, for an update: when you press Update or Download.
 
+- Your sync storage, only if you connect one in Settings > Sync: your cards, reviews, texts and AI answers are copied to the WebDAV address or folder you choose (not encrypted there yet).
+
 Your cards, texts and settings stay on this computer.
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.

@@ -125,6 +125,7 @@ contributions.
   (for Syncthing, Dropbox and similar). Cloud APIs that need OAuth app
   registration come later.
 - Optional end-to-end encryption, since data sits on third-party storage.
+- How it was built: D16.
 
 ### D7. Spaced repetition
 
@@ -240,6 +241,33 @@ inside the text, under the tapped sentence.
 - minisign is about the file's origin; Windows SmartScreen wants an
   Authenticode signature, a separate matter (planned: SignPath Foundation's
   free certificate for open-source projects).
+
+### D16. Sync, as built
+
+D6 in practice (v0.6.0):
+
+- The sync folder is `cevirgec-sync/v1/<device id>/NNNNNNNN.jsonl.gz`: each
+  device adds numbered, never-changed files to its own folder, at most 500
+  events each. `v1` is the format; an encrypted format will use other names,
+  which v1 readers leave alone.
+- Every local change is written, in the same transaction, to an outbox
+  table; uploaded events are removed from it. Data from before sync is copied
+  to the outbox once, on upgrade.
+- Applying is order-independent and idempotent: adds by id, edits
+  last-writer-wins by (time, event id), deletes are permanent, and a change
+  whose card or text has not arrived waits. Two cards for the same word (added
+  on two devices) are both kept; reading shows the one added first and counts
+  the answers of both, and deleting removes both.
+- Synced: cards, reviews, texts, cached AI answers. Not synced: settings,
+  term packs, keys.
+- Storage: WebDAV (PROPFIND/GET/PUT/MKCOL, `If-None-Match: *` so nothing is
+  overwritten, HTTPS only except to this computer, app password in the
+  keychain) and a local folder (written under a temporary name, then
+  renamed). Connecting keeps the settings only after a first sync works.
+- A damaged file stops that device's sync without advancing past it, so
+  nothing is skipped silently.
+- Not encrypted yet; end-to-end encryption (a passphrase, never stored on
+  the storage) is next.
 
 ## First release (MVP)
 
