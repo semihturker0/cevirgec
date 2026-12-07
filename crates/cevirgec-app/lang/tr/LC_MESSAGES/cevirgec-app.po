@@ -957,3 +957,45 @@ msgid "Synced {n} minute ago."
 msgid_plural "Synced {n} minutes ago."
 msgstr[0] "{n} dakika önce senkronlandı."
 msgstr[1] "{n} dakika önce senkronlandı."
+
+msgctxt "AppWindow"
+msgid "Type to search the list"
+msgstr "Listede aramak için yaz"
+
+msgctxt "AppWindow"
+msgid "Getting the provider's models…"
+msgstr "Sağlayıcının modelleri alınıyor…"
+
+msgctxt "AppWindow"
+msgid "This provider lists its models only with a key. Enter the key and the list will follow."
+msgstr "Bu sağlayıcı modellerini yalnız anahtarla listeliyor. Anahtarı girince liste gelir."
+
+msgctxt "AppWindow"
+msgid "No model list at this address: type the model id as your provider lists it."
+msgstr "Bu adres model listesi vermiyor: model kimliğini sağlayıcının yazdığı gibi elle gir."
+
+msgctxt "AppWindow"
+msgid "Hide list"
+msgstr "Listeyi gizle"
+
+msgctxt "AppWindow"
+msgid "Show list"
+msgstr "Listeyi göster"
+
+msgctxt "AppWindow"
+msgid "Free models only"
+msgstr "Yalnız ücretsiz modeller"
+
+msgctxt "AppWindow"
+msgid "No model matches."
+msgstr "Eşleşen model yok."
+
+msgctxt "AppWindow"
+msgid "Free"
+msgstr "Ücretsiz"
+
+msgctxt "AppWindow"
+msgid "{n} model from your provider. Type to search, then pick one."
+msgid_plural "{n} models from your provider. Type to search, then pick one."
+msgstr[0] "Sağlayıcında {n} model var. Aramak için yaz, sonra birini seç."
+msgstr[1] "Sağlayıcında {n} model var. Aramak için yaz, sonra birini seç."

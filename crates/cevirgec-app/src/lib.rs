@@ -10,6 +10,7 @@ slint::include_modules!();
 #[macro_use]
 pub mod log;
 pub mod builtin;
+mod models_ui;
 mod secrets;
 mod syncing;
 
@@ -107,6 +108,10 @@ struct App {
     pending_connection: RefCell<Option<(String, String, String, String)>>,
     /// Checks every minute whether to sync.
     sync_timer: slint::Timer,
+    /// The provider's model list, filled by a background thread.
+    models: std::sync::Arc<std::sync::Mutex<models_ui::Fetched>>,
+    /// Waits for typing in the address or key field to stop.
+    models_timer: slint::Timer,
 }
 
 #[derive(Debug, Clone)]
@@ -171,6 +176,8 @@ pub fn build_ui(
         syncing: Cell::new(false),
         pending_connection: RefCell::new(None),
         sync_timer: slint::Timer::default(),
+        models: models_ui::new_slot(),
+        models_timer: slint::Timer::default(),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -551,6 +558,7 @@ pub fn build_ui(
         move || {
             if let Some(ui) = ui_handle.upgrade() {
                 fill_settings(&ui, &app);
+                models_ui::load(&ui, &app);
             }
         }
     });
@@ -800,6 +808,7 @@ pub fn build_ui(
     }
 
     syncing::wire(&ui, &app);
+    models_ui::wire(&ui, &app);
 
     Ok(ui)
 }

@@ -9,6 +9,7 @@
 //! - The API key is never logged, printed or put in an error message.
 
 pub mod client;
+pub mod models;
 pub mod prompt;
 pub mod update;
 pub mod webdav;

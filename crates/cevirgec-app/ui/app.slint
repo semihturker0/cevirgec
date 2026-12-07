@@ -176,6 +176,14 @@ export global Logic {
     // reports "ready", "failed_download" or "failed_verify";
     // restart-to-update runs the checked installer and quits.
     callback install-update();
+    // Settings → AI provider, the model list. provider-edited: the address
+    // or key was typed in (the list is fetched again once typing stops).
+    // filter-models: search as the Model field is typed in. models-loaded is
+    // internal ("loading", "ok", "needs_key", "unavailable").
+    callback provider-edited();
+    callback filter-models(query: string);
+    callback models-loaded(state: string);
+    callback choose-model(id: string);
     // Settings → Sync. connect-sync tries the storage once and keeps the
     // connection only if that works; it returns "syncing" or, at once, a
     // problem code ("missing", "insecure", "invalid", "no_folder"). The
@@ -239,6 +247,15 @@ export struct PackRow {
 }
 
 // One card on the cards page.
+// One model in the provider's list (Settings → AI provider).
+export struct ModelOption {
+    id: string,
+    name: string,
+    free: bool,
+    // "1M", "262K"; empty when the provider does not say.
+    context: string,
+}
+
 export struct CardRow {
     id: string,
     term: string,
@@ -715,6 +732,15 @@ export component AppWindow inherits Window {
     in-out property <string> settings-model;
     in-out property <string> settings-key;
     in-out property <bool> settings-json-none;
+    // The provider's models (see Logic.filter-models): those matching the
+    // Model field, how many there are in all, whether any is free, the
+    // fetch state, and whether the list is shown.
+    in property <[ModelOption]> model-options;
+    in property <int> models-count;
+    in property <bool> models-any-free;
+    in-out property <string> models-state;
+    in-out property <bool> models-open;
+    in-out property <bool> models-free-only;
     in property <bool> settings-has-key;
     // "secure" (OS keychain) or "session" (memory only, gone on exit).
     in property <string> key-storage: "secure";
@@ -1989,11 +2015,103 @@ export component AppWindow inherits Window {
                                         label: @tr("Address");
                                         hint: @tr("Any OpenAI-compatible address: OpenRouter, Groq, Ollama, LM Studio…");
                                         text <=> root.settings-base-url;
+                                        edited => { Logic.provider-edited(); }
                                     }
-                                    Field {
-                                        label: @tr("Model");
-                                        hint: @tr("The model id as your provider lists it.");
-                                        text <=> root.settings-model;
+                                    VerticalLayout {
+                                        spacing: 8px;
+                                        Field {
+                                            label: @tr("Model");
+                                            placeholder: root.models-state == "ok" ? @tr("Type to search the list") : "";
+                                            hint: root.models-state == "loading" ? @tr("Getting the provider's models…")
+                                                : root.models-state == "ok" ? @tr("{n} model from your provider. Type to search, then pick one." | "{n} models from your provider. Type to search, then pick one." % root.models-count)
+                                                : root.models-state == "needs_key" ? @tr("This provider lists its models only with a key. Enter the key and the list will follow.")
+                                                : root.models-state == "unavailable" ? @tr("No model list at this address: type the model id as your provider lists it.")
+                                                : @tr("The model id as your provider lists it.");
+                                            text <=> root.settings-model;
+                                            edited(text) => { Logic.filter-models(text); }
+                                        }
+                                        if root.models-state == "ok": HorizontalLayout {
+                                            spacing: 16px;
+                                            alignment: start;
+                                            Button {
+                                                text: root.models-open ? @tr("Hide list") : @tr("Show list");
+                                                clicked => {
+                                                    if (root.models-open) {
+                                                        root.models-open = false;
+                                                    } else {
+                                                        Logic.filter-models("");
+                                                    }
+                                                }
+                                            }
+                                            if root.models-any-free: Toggle {
+                                                label: @tr("Free models only");
+                                                checked <=> root.models-free-only;
+                                                toggled => { Logic.filter-models(root.models-open ? root.settings-model : ""); }
+                                            }
+                                        }
+                                        if root.models-open && root.models-state == "ok": Rectangle {
+                                            height: min(280px, max(44px, root.model-options.length * 44px));
+                                            border-radius: 10px;
+                                            border-width: 1px;
+                                            border-color: Theme.border;
+                                            background: Theme.surface;
+                                            clip: true;
+                                            if root.model-options.length == 0: Text {
+                                                text: @tr("No model matches.");
+                                                horizontal-alignment: center;
+                                                vertical-alignment: center;
+                                                font-size: 13px;
+                                                color: Theme.muted;
+                                            }
+                                            Flickable {
+                                                content-height: root.model-options.length * 44px;
+                                                for option[i] in root.model-options: Rectangle {
+                                                    y: i * 44px;
+                                                    width: parent.width;
+                                                    height: 44px;
+                                                    background: option.id == root.settings-model ? Theme.accent-soft
+                                                        : model-touch.has-hover ? Theme.nav-hover : transparent;
+                                                    model-touch := TouchArea {
+                                                        mouse-cursor: pointer;
+                                                        clicked => { Logic.choose-model(option.id); }
+                                                    }
+                                                    HorizontalLayout {
+                                                        padding-left: 12px;
+                                                        padding-right: 12px;
+                                                        spacing: 10px;
+                                                        VerticalLayout {
+                                                            horizontal-stretch: 1;
+                                                            alignment: center;
+                                                            Text {
+                                                                text: option.name;
+                                                                overflow: elide;
+                                                                font-size: 13px;
+                                                                color: Theme.ink;
+                                                            }
+                                                            if option.name != option.id: Text {
+                                                                text: option.id;
+                                                                overflow: elide;
+                                                                font-size: 11px;
+                                                                color: Theme.muted;
+                                                            }
+                                                        }
+                                                        if option.free: VerticalLayout {
+                                                            alignment: center;
+                                                            Tag { text: @tr("Free"); }
+                                                        }
+                                                        Text {
+                                                            // A fixed column, so the Free tags line up.
+                                                            width: 40px;
+                                                            text: option.context;
+                                                            horizontal-alignment: right;
+                                                            vertical-alignment: center;
+                                                            font-size: 12px;
+                                                            color: Theme.muted;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
                                     Field {
                                         label: @tr("API key");
@@ -2005,6 +2123,7 @@ export component AppWindow inherits Window {
                                             ? @tr("Kept in this device's keychain. Never synced, never shown again.")
                                             : @tr("No keychain on this device: the key is kept in memory until the app closes, and never written to disk.");
                                         text <=> root.settings-key;
+                                        edited => { Logic.provider-edited(); }
                                     }
                                     Toggle {
                                         label: @tr("My provider does not support JSON mode");
