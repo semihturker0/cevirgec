@@ -606,7 +606,7 @@ pub fn build_ui(
 
     logic.on_update_checked({
         let (app, ui_handle) = (app.clone(), ui.as_weak());
-        move |manual, ok, tag, url| {
+        move |manual, outcome, tag, url| {
             let store = app.store.borrow();
             if let Err(e) = store.set_setting(SET_UPDATE_LAST, &now().to_string()) {
                 report!("could not save the update check time: {e}");
@@ -616,8 +616,9 @@ pub fn build_ui(
             let Some(ui) = ui_handle.upgrade() else {
                 return;
             };
-            let status = if !ok {
-                "failed"
+            let status = if outcome != "ok" {
+                // "failed" or "limited"
+                outcome.as_str()
             } else if tag.is_empty() {
                 "latest"
             } else {
@@ -907,21 +908,30 @@ fn run_installer(path: &std::path::Path) -> std::io::Result<()> {
 fn start_update_check(ui: &slint::Weak<AppWindow>, manual: bool) {
     let ui = ui.clone();
     std::thread::spawn(move || {
-        let (ok, tag, url) = match cevirgec_ai::update::fetch_releases(APP_VERSION) {
+        use cevirgec_ai::update::FetchError;
+        let (outcome, tag, url) = match cevirgec_ai::update::fetch_releases(APP_VERSION) {
             Ok(list) => match newer_release(&list, APP_VERSION) {
-                Some(r) => (true, r.tag.clone(), r.url.clone()),
-                None => (true, String::new(), String::new()),
+                Some(r) => ("ok", r.tag.clone(), r.url.clone()),
+                None => ("ok", String::new(), String::new()),
             },
             Err(e) => {
                 // Offline is normal; tomorrow's check will try again.
                 report!("update check failed: {e}");
-                (false, String::new(), String::new())
+                let outcome = match e {
+                    FetchError::Limited => "limited",
+                    FetchError::Failed(_) => "failed",
+                };
+                (outcome, String::new(), String::new())
             }
         };
         let _ = slint::invoke_from_event_loop(move || {
             if let Some(ui) = ui.upgrade() {
-                ui.global::<Logic>()
-                    .invoke_update_checked(manual, ok, tag.into(), url.into());
+                ui.global::<Logic>().invoke_update_checked(
+                    manual,
+                    outcome.into(),
+                    tag.into(),
+                    url.into(),
+                );
             }
         });
     });

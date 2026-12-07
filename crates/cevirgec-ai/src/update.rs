@@ -40,9 +40,37 @@ struct GitHubRelease {
     draft: bool,
 }
 
+/// Why the release list could not be read.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FetchError {
+    /// GitHub refused: too many requests from this IP address (its limit
+    /// without an account is 60 an hour, shared by everyone behind the
+    /// same address). Not a connection problem.
+    Limited,
+    /// Offline, timed out, or an unexpected answer; a description for the log.
+    Failed(String),
+}
+
+impl std::fmt::Display for FetchError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            FetchError::Limited => write!(f, "GitHub's request limit reached"),
+            FetchError::Failed(e) => write!(f, "{e}"),
+        }
+    }
+}
+
+/// GitHub answers 403 (with x-ratelimit-remaining: 0) or 429 when the
+/// limit is reached.
+fn status_error(status: u16) -> FetchError {
+    match status {
+        403 | 429 => FetchError::Limited,
+        _ => FetchError::Failed(format!("GitHub answered HTTP {status}")),
+    }
+}
+
 /// Fetches the release list. **Blocks**: call it from a background thread.
-/// The error is a short description for the log.
-pub fn fetch_releases(app_version: &str) -> Result<Vec<Release>, String> {
+pub fn fetch_releases(app_version: &str) -> Result<Vec<Release>, FetchError> {
     let mut response = agent()
         .get(RELEASES_API)
         // GitHub refuses requests without a User-Agent.
@@ -52,16 +80,16 @@ pub fn fetch_releases(app_version: &str) -> Result<Vec<Release>, String> {
         .timeout_global(Some(TIMEOUT))
         .build()
         .call()
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| FetchError::Failed(e.to_string()))?;
     let status = response.status().as_u16();
+    if !(200..300).contains(&status) {
+        return Err(status_error(status));
+    }
     let text = response
         .body_mut()
         .read_to_string()
-        .map_err(|e| e.to_string())?;
-    if !(200..300).contains(&status) {
-        return Err(format!("GitHub answered HTTP {status}"));
-    }
-    parse_releases(&text)
+        .map_err(|e| FetchError::Failed(e.to_string()))?;
+    parse_releases(&text).map_err(FetchError::Failed)
 }
 
 /// Downloads one file of one of the project's releases, e.g. tag "v0.5.1"
@@ -155,6 +183,14 @@ mod tests {
     }
 
     #[test]
+    fn the_request_limit_is_told_apart() {
+        assert_eq!(status_error(403), FetchError::Limited);
+        assert_eq!(status_error(429), FetchError::Limited);
+        assert!(matches!(status_error(500), FetchError::Failed(_)));
+        assert!(matches!(status_error(404), FetchError::Failed(_)));
+    }
+
+    #[test]
     fn downloads_come_only_from_our_releases() {
         assert_eq!(
             release_file_url("v0.5.1", "cevirgec-v0.5.1-windows-x64-setup.exe").as_deref(),
@@ -190,5 +226,31 @@ mod tests {
         assert_eq!(bytes.len(), 17_290_704);
         assert!(calls > 1);
         assert!(download_release_file("v0.4.1", "missing.exe", "test", |_, _| {}).is_err());
+    }
+
+    /// The real thing: a published installer and its signature pass the
+    /// check the app runs before installing. Talks to GitHub; run by hand
+    /// with `cargo test -- --ignored` after a release.
+    #[test]
+    #[ignore]
+    fn a_published_installer_passes_the_apps_check() {
+        use cevirgec_core::update::{
+            UPDATE_PUBLIC_KEY, VerifyError, signature_name, verify_download, windows_installer_name,
+        };
+        let tag = "v0.5.0";
+        let name = windows_installer_name(tag);
+        let file = download_release_file(tag, &name, "test", |_, _| {}).unwrap();
+        let sig = download_release_file(tag, &signature_name(&name), "test", |_, _| {}).unwrap();
+        let sig = String::from_utf8(sig).unwrap();
+        assert_eq!(
+            verify_download(UPDATE_PUBLIC_KEY, &file, &sig, &name),
+            Ok(())
+        );
+        // The same genuine file under another release's name is refused.
+        let other = windows_installer_name("v0.5.1");
+        assert_eq!(
+            verify_download(UPDATE_PUBLIC_KEY, &file, &sig, &other),
+            Err(VerifyError::WrongFile)
+        );
     }
 }

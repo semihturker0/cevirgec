@@ -165,7 +165,9 @@ export global Logic {
     // Saved, and the interface switches at once.
     callback set-ui-lang(choice: int);
     callback check-update-now();
-    callback update-checked(manual: bool, ok: bool, tag: string, url: string);
+    // outcome: "ok", "failed" (no connection) or "limited" (GitHub's
+    // request limit for this network).
+    callback update-checked(manual: bool, outcome: string, tag: string, url: string);
     callback dismiss-update();
     callback open-update();
     // Updating in place (installed Windows copies only, see
@@ -608,7 +610,8 @@ export component AppWindow inherits Window {
     in-out property <string> confirm-pack;
     // New-version notice: the first-start question, a newer release found
     // (its tag and page; empty when none), the switch in Settings, and the
-    // outcome of "Check now" ("checking", "latest", "found", "failed").
+    // outcome of "Check now" ("checking", "latest", "found", "failed",
+    // "limited").
     in-out property <bool> update-ask;
     in-out property <string> update-version;
     in property <string> update-url;
@@ -752,6 +755,7 @@ export component AppWindow inherits Window {
         if (code == "latest") { return @tr("You have the latest version."); }
         if (code == "found") { return @tr("Version {} is out.", root.update-version); }
         if (code == "failed") { return @tr("Could not reach GitHub. Check the connection and try again."); }
+        if (code == "limited") { return @tr("GitHub has had too many requests from your network for now. Try again in an hour."); }
         return "";
     }
 
@@ -2037,7 +2041,7 @@ export component AppWindow inherits Window {
                                         text: root.update-message(root.update-status);
                                         wrap: word-wrap;
                                         font-size: 14px;
-                                        color: root.update-status == "failed" ? Theme.danger : Theme.ink-soft;
+                                        color: root.update-status == "failed" || root.update-status == "limited" ? Theme.danger : Theme.ink-soft;
                                     }
                                 }
                             }

@@ -823,3 +823,7 @@ msgstr "Güncelle"
 msgctxt "AppWindow"
 msgid "Try again"
 msgstr "Yeniden dene"
+
+msgctxt "AppWindow"
+msgid "GitHub has had too many requests from your network for now. Try again in an hour."
+msgstr "GitHub şu an ağından çok fazla istek almış. Bir saat sonra yeniden dene."
