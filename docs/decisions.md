@@ -187,6 +187,17 @@ inside the text, under the tapped sentence.
   context the way the AI does. With a provider set up, the user can still
   ask the AI for this sentence.
 
+### D13. Sharing cards as term packs
+
+- A user's cards of one language pair can be written as a term pack, in the
+  same format as any other pack, so sharing needs no new file type.
+- Words and meanings only. The sentence a card was saved with is left out:
+  it comes from a text the user read, often someone else's copyrighted work.
+  Personal tags and review history stay private too.
+- Always CC BY-SA 4.0, credited to a name the user types. A meaning may have
+  come from the Wiktionary pack, and the app does not record which, so a
+  more permissive license could not be offered honestly.
+
 ## First release (MVP)
 
 1. Linux and Windows desktop.

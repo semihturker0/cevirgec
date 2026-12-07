@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -206,6 +206,22 @@ fn main() -> Result<(), Box<dyn Error>> {
             ui.set_edit_meaning(first.meaning.clone());
             ui.set_edit_tags(first.tags.clone());
             ui.set_confirm_delete(args.iter().any(|a| a == "--confirm"));
+        }
+        // The export panel; with --export-to, also write the pack there.
+        if args.iter().any(|a| a == "--export") {
+            ui.invoke_toggle_export();
+            if let Some(author) = arg_value(&args, "--author") {
+                ui.set_export_author(author.into());
+            }
+            if let Some(path) = arg_value(&args, "--export-to") {
+                let status = logic.invoke_export_cards(
+                    ui.get_export_name(),
+                    ui.get_export_author(),
+                    ui.get_export_pair(),
+                    path.into(),
+                );
+                ui.set_export_status(status);
+            }
         }
     } else if args.iter().any(|a| a == "--packs") {
         ui.invoke_open_packs();

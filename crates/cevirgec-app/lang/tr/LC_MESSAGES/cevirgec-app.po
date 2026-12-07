@@ -645,3 +645,65 @@ msgid "{n} entry"
 msgid_plural "{n} entries"
 msgstr[0] "{n} kelime"
 msgstr[1] "{n} kelime"
+
+msgctxt "AppWindow"
+msgid "My cards"
+msgstr "Kartlarım"
+
+msgctxt "AppWindow"
+msgid "Give the pack a name."
+msgstr "Pakete bir ad ver."
+
+msgctxt "AppWindow"
+msgid "Write who made the cards: the license asks for credit."
+msgstr "Kartları kimin hazırladığını yaz: lisans atıf istiyor."
+
+msgctxt "AppWindow"
+msgid "There are no cards with a meaning in this language pair."
+msgstr "Bu dil çiftinde anlamı yazılı kart yok."
+
+msgctxt "AppWindow"
+msgid "The file could not be written."
+msgstr "Dosya yazılamadı."
+
+msgctxt "AppWindow"
+msgid "Share as a term pack"
+msgstr "Terim paketi olarak paylaş"
+
+msgctxt "AppWindow"
+msgid "Share your cards as a term pack"
+msgstr "Kartlarını terim paketi olarak paylaş"
+
+msgctxt "AppWindow"
+msgid "Words and meanings go into the pack; the sentences they were saved with do not, because they come from texts other people wrote. The pack is shared under CC BY-SA 4.0, since some meanings may come from Wiktionary."
+msgstr "Pakete kelimeler ve anlamları girer; kaydedildikleri cümleler girmez, çünkü başkalarının yazdığı metinlerden gelirler. Paket CC BY-SA 4.0 lisansıyla paylaşılır, çünkü bazı anlamlar Vikisözlük'ten gelmiş olabilir."
+
+msgctxt "AppWindow"
+msgid "Name of the pack"
+msgstr "Paketin adı"
+
+msgctxt "AppWindow"
+msgid "Made by"
+msgstr "Hazırlayan"
+
+msgctxt "AppWindow"
+msgid "Your name or nickname"
+msgstr "Adın ya da takma adın"
+
+msgctxt "AppWindow"
+msgid "Written into the pack as the credit the license asks for."
+msgstr "Lisansın istediği atıf olarak pakete yazılır."
+
+msgctxt "AppWindow"
+msgid "Language pair"
+msgstr "Dil çifti"
+
+msgctxt "AppWindow"
+msgid "Save to a file…"
+msgstr "Dosyaya kaydet…"
+
+msgctxt "AppWindow"
+msgid "{n} word saved in the term pack."
+msgid_plural "{n} words saved in the term pack."
+msgstr[0] "Terim paketine {n} kelime kaydedildi."
+msgstr[1] "Terim paketine {n} kelime kaydedildi."

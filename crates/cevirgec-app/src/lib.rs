@@ -24,7 +24,9 @@ use cevirgec_core::analysis::{
 };
 use cevirgec_core::card::{NewCard, Timestamp, parse_tags};
 use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
-use cevirgec_core::pack::{Entry, PackError, PackMatch, Sense, TermPack, is_rude};
+use cevirgec_core::pack::{
+    Entry, PackError, PackMatch, Sense, TermPack, date_version, is_rude, pack_from_cards,
+};
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
@@ -71,6 +73,9 @@ struct App {
     pending: RefCell<HashMap<i32, String>>,
     /// A term pack file read on a background thread, until it is installed.
     pack_slot: PackSlot,
+    /// The language pairs offered for exporting cards, in the order of
+    /// AppWindow.export-pairs.
+    export_pairs: RefCell<Vec<(String, String)>>,
 }
 
 #[derive(Debug, Clone)]
@@ -122,6 +127,7 @@ pub fn build_ui(
         last_request_id: Cell::new(0),
         pending: RefCell::new(HashMap::new()),
         pack_slot: PackSlot::default(),
+        export_pairs: RefCell::new(Vec::new()),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -436,6 +442,25 @@ pub fn build_ui(
             if let Some(ui) = ui_handle.upgrade() {
                 refresh_cards(&ui, &app, &query);
             }
+        }
+    });
+
+    logic.on_open_export({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                fill_export_pairs(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_export_cards({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |name, author, pair, path| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return "cancelled".into();
+            };
+            export_cards(&ui, &app, &name, &author, pair, &path).into()
         }
     });
 
@@ -1157,6 +1182,95 @@ fn refresh_documents(ui: &AppWindow, app: &App) {
         }
     };
     ui.set_documents(ModelRc::new(VecModel::from(rows)));
+}
+
+/// Offers the language pairs the user has cards in, most cards first.
+fn fill_export_pairs(ui: &AppWindow, app: &App) {
+    let cards = app.store.borrow().list_cards().unwrap_or_else(|e| {
+        report!("could not list cards: {e}");
+        Vec::new()
+    });
+    let mut counts: Vec<((String, String), usize)> = Vec::new();
+    for card in cards {
+        let pair = (card.source_lang, card.target_lang);
+        match counts.iter_mut().find(|(p, _)| *p == pair) {
+            Some((_, n)) => *n += 1,
+            None => counts.push((pair, 1)),
+        }
+    }
+    // Stable: equal counts keep the order of the newest cards.
+    counts.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
+    let labels: Vec<SharedString> = counts
+        .iter()
+        .map(|((s, t), _)| format!("{} → {}", s.to_uppercase(), t.to_uppercase()).into())
+        .collect();
+    app.export_pairs
+        .replace(counts.into_iter().map(|(pair, _)| pair).collect());
+    ui.set_export_pairs(ModelRc::new(VecModel::from(labels)));
+    ui.set_export_pair(0);
+}
+
+/// Writes the cards of one language pair as a term pack. `path` empty: ask
+/// with the save dialog. Returns "exported" (with AppWindow.export-count
+/// set to the number of words written), "cancelled", "no_name", "no_author", "no_cards" or "write_failed".
+fn export_cards(
+    ui: &AppWindow,
+    app: &App,
+    name: &str,
+    author: &str,
+    pair: i32,
+    path: &str,
+) -> &'static str {
+    if name.trim().is_empty() {
+        return "no_name";
+    }
+    // The license asks for credit; the pack is refused without it.
+    if author.trim().is_empty() {
+        return "no_author";
+    }
+    let Some((source, target)) =
+        to_usize(pair).and_then(|i| app.export_pairs.borrow().get(i).cloned())
+    else {
+        return "no_cards";
+    };
+    let cards = match app.store.borrow().list_cards() {
+        Ok(cards) => cards,
+        Err(e) => {
+            report!("could not list cards: {e}");
+            return "no_cards";
+        }
+    };
+    let pack = pack_from_cards(&cards, name, author, &source, &target, &date_version(now()));
+    if pack.entries.is_empty() {
+        return "no_cards";
+    }
+    let path = if path.is_empty() {
+        match pick_export_file(&format!("{}.json.gz", pack.id)) {
+            Some(path) => path,
+            None => return "cancelled",
+        }
+    } else {
+        path.into()
+    };
+    if let Err(e) = std::fs::write(&path, pack.to_gzip()) {
+        report!("could not write the term pack: {e}");
+        return "write_failed";
+    }
+    ui.set_export_count(pack.entries.len().min(i32::MAX as usize) as i32);
+    "exported"
+}
+
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+fn pick_export_file(name: &str) -> Option<std::path::PathBuf> {
+    rfd::FileDialog::new()
+        .set_file_name(name)
+        .add_filter("Term pack", &["gz"])
+        .save_file()
+}
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+fn pick_export_file(_name: &str) -> Option<std::path::PathBuf> {
+    None
 }
 
 /// Fills the term packs page.

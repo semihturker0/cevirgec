@@ -100,6 +100,17 @@ for now; see `packs/README.md`). The app installs them on first start and
 again when a pack's `version` changes, and remembers the version it
 installed: a pack the user removed stays removed until its next version.
 
+## Packs made from cards
+
+**Cards → Share as a term pack** writes the cards of one language pair as a
+pack: each word with its meanings, and the word as it appeared in the text
+as a form. The sentences cards were saved with are left out: they come from
+texts other people wrote. Such packs are always CC BY-SA 4.0, with the
+maker's name in `attribution`: the app does not record which meanings came
+from a Wiktionary pack, so share-alike is the license that is always
+allowed. Their id is `cards-<name>-<source>-<target>`, so exporting again
+under the same name replaces the pack for whoever installs the new file.
+
 ## Building the Wiktionary packs
 
 `cevirgec-packgen` builds a pack from [Wiktextract](https://github.com/tatuylonen/wiktextract)

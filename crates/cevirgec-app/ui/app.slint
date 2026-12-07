@@ -143,6 +143,13 @@ export global Logic {
     callback edit-languages();
     callback save-languages(source: int, target: int, domain: int) -> string;
     callback search-cards(query: string);
+    // Sharing cards as a term pack. open-export fills AppWindow.export-pairs
+    // with the language pairs that have cards. export-cards writes the
+    // cards of one pair (index into export-pairs) to `path`, or asks where
+    // with the save dialog when it is empty; returns "exported",
+    // "cancelled", "no_name", "no_author", "no_cards" or "write_failed".
+    callback open-export();
+    callback export-cards(name: string, author: string, pair: int, path: string) -> string;
     // Term packs page. open-packs fills AppWindow.packs. open-pack-file
     // shows the file picker and returns "cancelled" or "installing";
     // install-pack-path does the same without the picker. The outcome comes
@@ -571,6 +578,14 @@ export component AppWindow inherits Window {
     in-out property <string> pack-status;
     // The pack whose "Delete" was pressed, waiting for confirmation.
     in-out property <string> confirm-pack;
+    // Exporting cards as a term pack (cards page).
+    in-out property <bool> show-export;
+    in property <[string]> export-pairs;
+    in-out property <int> export-pair;
+    in-out property <string> export-name;
+    in-out property <string> export-author;
+    in-out property <string> export-status;
+    in property <int> export-count;
     in property <int> card-count;
 
     // 0 = reading, 1 = review, 2 = settings, 3 = library, 4 = cards.
@@ -687,6 +702,30 @@ export component AppWindow inherits Window {
         if (code == "too_large") { return @tr("This term pack is too large."); }
         if (code == "unreadable") { return @tr("The file could not be read."); }
         if (code == "save_failed") { return @tr("The term pack could not be saved."); }
+        return "";
+    }
+
+    public function toggle-export() {
+        root.show-export = !root.show-export;
+        root.export-status = "";
+        if (root.show-export) {
+            if (root.export-name == "") {
+                root.export-name = @tr("My cards");
+            }
+            Logic.open-export();
+        }
+    }
+
+    public function export-cards() {
+        root.export-status = Logic.export-cards(root.export-name, root.export-author, root.export-pair, "");
+    }
+
+    pure function export-message(code: string) -> string {
+        if (code == "exported") { return @tr("{n} word saved in the term pack." | "{n} words saved in the term pack." % root.export-count); }
+        if (code == "no_name") { return @tr("Give the pack a name."); }
+        if (code == "no_author") { return @tr("Write who made the cards: the license asks for credit."); }
+        if (code == "no_cards") { return @tr("There are no cards with a meaning in this language pair."); }
+        if (code == "write_failed") { return @tr("The file could not be written."); }
         return "";
     }
 
@@ -2203,6 +2242,81 @@ export component AppWindow inherits Window {
                                         vertical-alignment: center;
                                         font-size: 13px;
                                         color: Theme.muted;
+                                    }
+                                    if root.card-count > 0 && root.can-open-files: HorizontalLayout {
+                                        padding-left: 16px;
+                                        VerticalLayout {
+                                            alignment: center;
+                                            Button {
+                                                text: @tr("Share as a term pack");
+                                                clicked => { root.toggle-export(); }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if root.show-export: Rectangle {
+                                    border-radius: 16px;
+                                    background: Theme.surface;
+                                    border-width: 1px;
+                                    border-color: Theme.border;
+                                    VerticalLayout {
+                                        padding: 28px;
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("Share your cards as a term pack");
+                                            font-size: 17px;
+                                            font-weight: 600;
+                                            color: Theme.ink;
+                                        }
+                                        Text {
+                                            text: @tr("Words and meanings go into the pack; the sentences they were saved with do not, because they come from texts other people wrote. The pack is shared under CC BY-SA 4.0, since some meanings may come from Wiktionary.");
+                                            wrap: word-wrap;
+                                            font-size: 13px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        Field {
+                                            label: @tr("Name of the pack");
+                                            text <=> root.export-name;
+                                        }
+                                        Field {
+                                            label: @tr("Made by");
+                                            placeholder: @tr("Your name or nickname");
+                                            hint: @tr("Written into the pack as the credit the license asks for.");
+                                            text <=> root.export-author;
+                                        }
+                                        if root.export-pairs.length > 1: VerticalLayout {
+                                            spacing: 8px;
+                                            Text {
+                                                text: @tr("Language pair");
+                                                font-size: 13px;
+                                                font-weight: 500;
+                                                color: Theme.ink;
+                                            }
+                                            ChipGroup {
+                                                options: root.export-pairs;
+                                                selected <=> root.export-pair;
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 10px;
+                                            Button {
+                                                text: @tr("Save to a file…");
+                                                primary: true;
+                                                clicked => { root.export-cards(); }
+                                            }
+                                            Button {
+                                                text: @tr("Cancel");
+                                                clicked => { root.toggle-export(); }
+                                            }
+                                        }
+                                        if root.export-message(root.export-status) != "": Text {
+                                            text: root.export-message(root.export-status);
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: root.export-status == "exported" ? Theme.ink-soft : Theme.danger;
+                                        }
                                     }
                                 }
 

@@ -10,7 +10,7 @@ use std::io::Read;
 
 use serde::{Deserialize, Serialize};
 
-use crate::card::{Timestamp, lemma_key};
+use crate::card::{Card, Timestamp, lemma_key};
 
 /// The format version this code reads and writes.
 pub const FORMAT: u32 = 1;
@@ -352,6 +352,138 @@ pub fn rank_matches(matches: &mut [PackMatch], domain: &str) {
     });
 }
 
+/// The license of packs made from cards. Not a choice: a card's meaning may
+/// have come from a CC BY-SA pack (Wiktionary), and the app does not record
+/// where each meaning came from, so share-alike is the license that is
+/// always allowed.
+pub const CARD_PACK_LICENSE: &str = "CC-BY-SA-4.0";
+
+/// A term pack from the user's cards of one language pair, to share.
+///
+/// Only the word and its meaning go in: the sentence a card was saved with
+/// comes from a text the user read, which may be someone else's work.
+/// Cards without a meaning are left out. `author` is who made the cards,
+/// as they want to be credited; `version` is any text that sorts by age
+/// (see `date_version`).
+pub fn pack_from_cards(
+    cards: &[Card],
+    name: &str,
+    author: &str,
+    source: &str,
+    target: &str,
+    version: &str,
+) -> TermPack {
+    let mut entries: Vec<Entry> = Vec::new();
+    let mut cards: Vec<&Card> = cards
+        .iter()
+        .filter(|c| c.source_lang == source && c.target_lang == target)
+        .filter(|c| !c.meaning.trim().is_empty())
+        .collect();
+    // Sorted, so the same cards always give the same file: by the word
+    // whatever its case, and a lowercase spelling first, so "consensus"
+    // rather than "Consensus" names the entry.
+    cards.sort_by_cached_key(|c| {
+        (
+            term_key(&c.lemma, source),
+            c.lemma.chars().any(char::is_uppercase),
+            c.lemma.clone(),
+            c.term.clone(),
+        )
+    });
+    for card in cards {
+        let key = term_key(&card.lemma, source);
+        let entry = match entries
+            .iter_mut()
+            .find(|e| term_key(&e.term, source) == key)
+        {
+            Some(entry) => entry,
+            None => {
+                entries.push(Entry {
+                    term: card.lemma.trim().to_owned(),
+                    ..Default::default()
+                });
+                entries.last_mut().expect("just pushed")
+            }
+        };
+        // The word as it appeared ("committed"), so the pack finds it too.
+        if term_key(&card.term, source) != key && !entry.forms.contains(&card.term) {
+            entry.forms.push(card.term.trim().to_owned());
+        }
+        let meaning = card.meaning.trim().to_owned();
+        if !entry.senses.iter().any(|s| s.meaning == meaning) {
+            entry.senses.push(Sense {
+                meaning,
+                ..Default::default()
+            });
+        }
+    }
+    let name = name.trim();
+    TermPack {
+        format: FORMAT,
+        id: format!("cards-{}-{source}-{target}", slug(name)),
+        name: name.to_owned(),
+        version: version.to_owned(),
+        source: source.to_owned(),
+        target: target.to_owned(),
+        domain: String::new(),
+        license: CARD_PACK_LICENSE.to_owned(),
+        attribution: format!(
+            "Cards by {}, made with cevirgec. Meanings may include content from \
+             Wiktionary by Wiktionary contributors. Shared under CC BY-SA 4.0.",
+            author.trim()
+        ),
+        url: String::new(),
+        entries,
+    }
+}
+
+/// Lowercase ASCII letters and digits joined by "-", for pack ids: "Week 3:
+/// IELTS" → "week-3-ielts", "Kartlarım" → "kartlarim". Turkish letters
+/// become their ASCII look-alikes; other letters are dropped; empty
+/// becomes "my".
+fn slug(text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
+        let c = match c {
+            'ç' | 'Ç' => 'c',
+            'ğ' | 'Ğ' => 'g',
+            'ı' | 'I' | 'İ' => 'i',
+            'ö' | 'Ö' => 'o',
+            'ş' | 'Ş' => 's',
+            'ü' | 'Ü' => 'u',
+            c => c,
+        };
+        if c.is_ascii_alphanumeric() {
+            out.push(c.to_ascii_lowercase());
+        } else if !out.is_empty() && !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    let out = out.trim_end_matches('-');
+    if out.is_empty() {
+        "my".into()
+    } else {
+        out.into()
+    }
+}
+
+/// A pack version from a moment: "2026.12.07" (UTC). Sorts by age.
+pub fn date_version(now: Timestamp) -> String {
+    // Days since 1970-01-01 to a civil date (Howard Hinnant's algorithm),
+    // to avoid a date library for one line of text.
+    let days = now.div_euclid(86_400);
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    format!("{year:04}.{month:02}.{day:02}")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -506,6 +638,63 @@ mod tests {
         rank_matches(&mut m, "law");
         let order: Vec<_> = m.iter().map(|m| meanings(m)[0]).collect();
         assert_eq!(order, ["bırakılan", "sol", "ayrılmak"]);
+    }
+
+    fn card(term: &str, lemma: &str, meaning: &str, target: &str) -> Card {
+        Card {
+            id: term.into(),
+            term: term.into(),
+            lemma: lemma.into(),
+            meaning: meaning.into(),
+            context: format!("A private sentence with {term}."),
+            source_lang: "en".into(),
+            target_lang: target.into(),
+            tags: vec!["week3".into()],
+            created_at: 0,
+            updated_at: 0,
+        }
+    }
+
+    #[test]
+    fn cards_become_a_valid_pack_without_their_sentences() {
+        let cards = [
+            card("committed", "commit", "işlemek", "tr"),
+            card("consensus", "consensus", "uzlaşı", "tr"),
+            card("Consensus", "Consensus", "mutabakat", "tr"), // same word
+            card("empty", "empty", " ", "tr"),                 // no meaning
+            card("Hand", "Hand", "el", "de"),                  // other pair
+        ];
+        let p = pack_from_cards(&cards, "Week 3: IELTS", " Ada ", "en", "tr", "2026.12.07");
+        assert_eq!(p.id, "cards-week-3-ielts-en-tr");
+        assert_eq!(p.license, "CC-BY-SA-4.0");
+        assert!(
+            p.attribution
+                .starts_with("Cards by Ada, made with cevirgec.")
+        );
+        let terms: Vec<_> = p.entries.iter().map(|e| e.term.as_str()).collect();
+        assert_eq!(terms, ["commit", "consensus"]);
+        assert_eq!(p.entries[0].forms, ["committed"]);
+        let meanings: Vec<_> = p.entries[1]
+            .senses
+            .iter()
+            .map(|s| s.meaning.as_str())
+            .collect();
+        assert_eq!(meanings, ["uzlaşı", "mutabakat"]);
+
+        let bytes = p.to_gzip();
+        assert!(!serde_json::to_string(&p).unwrap().contains("private"));
+        assert!(!serde_json::to_string(&p).unwrap().contains("week3"));
+        assert_eq!(TermPack::from_bytes(&bytes).unwrap(), p);
+    }
+
+    #[test]
+    fn slugs_and_date_versions() {
+        assert_eq!(slug("  Kartlarım!  "), "kartlarim");
+        assert_eq!(slug("Şiir – 2"), "siir-2");
+        assert_eq!(slug("日本語"), "my");
+        assert_eq!(date_version(0), "1970.01.01");
+        assert_eq!(date_version(1_796_500_000), "2026.12.05");
+        assert_eq!(date_version(951_782_400), "2000.02.29"); // leap day
     }
 
     #[test]

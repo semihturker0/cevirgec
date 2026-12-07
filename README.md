@@ -47,7 +47,9 @@ changes them; cards already saved from the text keep theirs.
 **Cards** lists everything you saved, newest first, with when each card is
 due. Search by word, meaning or tag. Open a card to change its meaning or
 add tags (separated by spaces or commas), or to delete it. The word and its
-sentence stay as they were saved.
+sentence stay as they were saved. **Share as a term pack** writes your
+words and meanings (not the sentences) to a file others can open under
+**Term packs**; such packs are CC BY-SA 4.0, credited to the name you give.
 
 ## Term packs
 
