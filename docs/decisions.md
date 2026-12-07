@@ -37,7 +37,9 @@ terminology hint to the AI), **software**, **medicine** and **law**.
 - **Spend as few tokens as possible**, and show the user what each lookup
   cost.
 - **Serious but soft UI.** No mascots, confetti or streak pressure; not cold
-  and bureaucratic either.
+  and bureaucratic either. The app icon is the exception: a geometric fox
+  reading a book (crates/cevirgec-app/ui/icon/), a logo that never appears
+  inside the UI as a character.
 
 ## Decisions
 
