@@ -16,8 +16,8 @@ pub mod webdav;
 
 use std::fmt;
 
-pub use client::{AnalysisResult, analyze};
-pub use prompt::PROMPT_VERSION;
+pub use client::{AnalysisResult, analyze, translate};
+pub use prompt::{PROMPT_VERSION, TRANSLATION_PROMPT_VERSION};
 
 /// How to ask the model for JSON. Providers differ: some accept a full JSON
 /// schema, some only "give me a JSON object", some neither.

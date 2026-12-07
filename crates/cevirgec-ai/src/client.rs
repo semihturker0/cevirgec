@@ -3,11 +3,11 @@
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
-use cevirgec_core::analysis::{AnalysisRequest, WordAnalysis};
+use cevirgec_core::analysis::{AnalysisRequest, TranslationRequest, WordAnalysis};
 use ureq::Agent;
 use ureq::tls::{TlsConfig, TlsProvider};
 
-use crate::prompt::{parse_response, request_body};
+use crate::prompt::{parse_response, parse_translation, request_body, translation_body};
 use crate::{AiError, ProviderConfig};
 
 /// Generous for a word lookup on a slow free model, short enough that a hung
@@ -57,9 +57,31 @@ pub(crate) fn agent() -> &'static Agent {
 ///
 /// Proxy settings come from the usual `HTTPS_PROXY` / `NO_PROXY` variables.
 pub fn analyze(cfg: &ProviderConfig, req: &AnalysisRequest) -> Result<AnalysisResult, AiError> {
-    let url = format!("{}/chat/completions", cfg.base_url.trim_end_matches('/'));
     let body = request_body(&cfg.model, cfg.json_mode, req).to_string();
+    let text = post_chat(cfg, body)?;
+    let (analysis, tokens) = parse_response(&text, &req.term)?;
+    Ok(AnalysisResult {
+        analysis,
+        tokens,
+        model: cfg.model.clone(),
+    })
+}
 
+/// Translates a sentence or a few ("Translate sentence"). **Blocks**: call
+/// it from a background thread. Returns the translation and the tokens
+/// used, if the provider said.
+pub fn translate(
+    cfg: &ProviderConfig,
+    req: &TranslationRequest,
+) -> Result<(String, Option<u32>), AiError> {
+    let body = translation_body(&cfg.model, req).to_string();
+    parse_translation(&post_chat(cfg, body)?)
+}
+
+/// Sends one chat-completions request; returns the response body of a
+/// successful answer.
+fn post_chat(cfg: &ProviderConfig, body: String) -> Result<String, AiError> {
+    let url = format!("{}/chat/completions", cfg.base_url.trim_end_matches('/'));
     let mut request = agent()
         .post(&url)
         .header("Content-Type", "application/json");
@@ -77,14 +99,7 @@ pub fn analyze(cfg: &ProviderConfig, req: &AnalysisRequest) -> Result<AnalysisRe
         .map_err(|e| AiError::Network(e.to_string()))?;
 
     match status {
-        200..=299 => {
-            let (analysis, tokens) = parse_response(&text, &req.term)?;
-            Ok(AnalysisResult {
-                analysis,
-                tokens,
-                model: cfg.model.clone(),
-            })
-        }
+        200..=299 => Ok(text),
         401 | 403 => Err(AiError::Auth),
         429 => Err(AiError::RateLimited),
         500..=599 => Err(AiError::Network(format!("server error HTTP {status}"))),

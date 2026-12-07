@@ -106,6 +106,11 @@ export global Logic {
     // Asks the AI provider about the selection in its sentence, skipping the
     // term packs (cache first, as usual).
     callback ask-ai(text: string, start: int, end: int) -> Analysis;
+    // "Translate sentence": the sentences around start..end. The outcome
+    // comes in AppWindow.translation and translation-state;
+    // translation-finished is internal.
+    callback translate(text: string, start: int, end: int);
+    callback translation-finished(id: int, state: string, translation: string, tokens: int);
     // Saves the selection as a card and returns the updated analysis.
     // lemma and meaning: the sense shown, which may not be the best one.
     callback add-card(text: string, start: int, end: int, lemma: string, meaning: string) -> Analysis;
@@ -732,6 +737,10 @@ export component AppWindow inherits Window {
     in-out property <string> settings-model;
     in-out property <string> settings-key;
     in-out property <bool> settings-json-none;
+    // "Translate sentence": "" (none), "loading", "ok", "too_long",
+    // "no_provider", or an AI error code (see error-message).
+    in-out property <string> translation;
+    in-out property <string> translation-state;
     // The provider's models (see Logic.filter-models): those matching the
     // Model field, how many there are in all, whether any is free, the
     // fetch state, and whether the list is shown.
@@ -1068,6 +1077,7 @@ export component AppWindow inherits Window {
             root.sel-start = start;
             root.sel-end = end;
             root.others-open = false;
+            root.translation-state = "";
             root.analysis = Logic.analyze(root.document-text, start, end);
         } else {
             root.select-word-at(reader.cursor-position-byte-offset);
@@ -1082,6 +1092,7 @@ export component AppWindow inherits Window {
             reader.focus();
             reader.set-selection-offsets(span.start, span.end);
             root.others-open = false;
+            root.translation-state = "";
             root.analysis = Logic.analyze(root.document-text, span.start, span.end);
         }
     }
@@ -1090,6 +1101,12 @@ export component AppWindow inherits Window {
         if (root.sel-start >= 0) {
             root.analysis = Logic.add-card(root.document-text, root.sel-start, root.sel-end,
                 root.analysis.lemma, root.analysis.meaning);
+        }
+    }
+
+    public function translate-selection() {
+        if (root.sel-start >= 0) {
+            Logic.translate(root.document-text, root.sel-start, root.sel-end);
         }
     }
 
@@ -1722,6 +1739,30 @@ export component AppWindow inherits Window {
                                 }
                             }
 
+                            if root.translation-state != "": VerticalLayout {
+                                padding-left: 24px;
+                                padding-right: 24px;
+                                padding-bottom: 12px;
+                                spacing: 6px;
+                                Text {
+                                    text: @tr("Translation");
+                                    font-size: 12px;
+                                    font-weight: 600;
+                                    color: Theme.muted;
+                                }
+                                Text {
+                                    text: root.translation-state == "loading" ? @tr("Translating…")
+                                        : root.translation-state == "ok" ? root.translation
+                                        : root.translation-state == "too_long" ? @tr("That is too long to translate at once. Select a paragraph or less.")
+                                        : root.translation-state == "no_provider" ? @tr("Set up an AI provider in Settings to translate sentences.")
+                                        : root.error-message(root.translation-state);
+                                    wrap: word-wrap;
+                                    font-family: root.translation-state == "ok" ? "Literata" : "Inter";
+                                    font-size: root.translation-state == "ok" ? 16px : 14px;
+                                    color: root.translation-state == "ok" ? Theme.reading-ink : Theme.ink-soft;
+                                }
+                            }
+
                             HorizontalLayout {
                                 padding-left: 24px;
                                 padding-right: 24px;
@@ -1732,7 +1773,11 @@ export component AppWindow inherits Window {
                                     enabled: root.analysis.found && !root.analysis.saved;
                                     clicked => { root.add-selection-to-cards(); }
                                 }
-                                Button { text: @tr("Translate sentence"); }
+                                Button {
+                                    text: @tr("Translate sentence");
+                                    enabled: root.sel-start >= 0 && root.translation-state != "loading";
+                                    clicked => { root.translate-selection(); }
+                                }
                             }
                         }
                     }

@@ -42,9 +42,51 @@ pub fn sentence_at(text: &str, offset: usize) -> Option<&str> {
         .filter(|s| !s.is_empty())
 }
 
+/// The whole sentences that `start..end` touches, without surrounding
+/// spaces: one sentence for a word, several for a selection across them.
+/// What "Translate sentence" translates.
+pub fn sentences_around(text: &str, start: usize, end: usize) -> Option<&str> {
+    let end = end.max(start + 1).min(text.len());
+    let mut from = None;
+    let mut to = None;
+    for (at, piece) in text.split_sentence_bound_indices() {
+        let piece_end = at + piece.len();
+        if from.is_none() && start < piece_end {
+            from = Some(at);
+        }
+        if from.is_some() && at < end {
+            to = Some(piece_end);
+        }
+    }
+    let (from, to) = (from?, to?);
+    Some(text[from..to].trim()).filter(|s| !s.is_empty())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn translates_whole_sentences_around_a_selection() {
+        let t = "First one. A cluster reaches consensus. Last one here.";
+        let at = t.find("consensus").unwrap();
+        // A word: its sentence.
+        assert_eq!(
+            sentences_around(t, at, at + 9),
+            Some("A cluster reaches consensus.")
+        );
+        // Across two sentences: both, whole.
+        let from = t.find("cluster").unwrap();
+        let to = t.find("Last").unwrap() + 4;
+        assert_eq!(
+            sentences_around(t, from, to),
+            Some("A cluster reaches consensus. Last one here.")
+        );
+        // A caret with nothing selected still gets its sentence.
+        assert_eq!(sentences_around(t, 2, 2), Some("First one."));
+        assert_eq!(sentences_around(t, 999, 1000), None);
+        assert_eq!(sentences_around("", 0, 0), None);
+    }
 
     fn word(text: &str, offset: usize) -> Option<&str> {
         word_at(text, offset).map(|r| &text[r])

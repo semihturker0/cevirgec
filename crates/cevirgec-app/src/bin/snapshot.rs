@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--settings [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--settings [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -289,6 +289,10 @@ fn main() -> Result<(), Box<dyn Error>> {
         if args.iter().any(|a| a == "--ask") {
             ui.invoke_ask_ai();
         }
+        // "Translate sentence" on the selection (needs --ai).
+        if args.iter().any(|a| a == "--translate") {
+            ui.invoke_translate_selection();
+        }
         if add && !use_ai {
             ui.invoke_add_selection_to_cards();
         }
@@ -341,6 +345,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             || ui.get_install_state() == "downloading"
             || ui.get_sync_status() == "syncing"
             || ui.get_models_state() == "loading"
+            || ui.get_translation_state() == "loading"
     };
     while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));

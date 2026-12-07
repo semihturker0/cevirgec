@@ -22,6 +22,36 @@ pub fn domain_for_prompt(domain: &str) -> &'static str {
     }
 }
 
+/// "Translate this": a sentence or a few (see `text::sentences_around`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TranslationRequest {
+    pub text: String,
+    /// BCP 47 codes, e.g. "en" and "tr".
+    pub source_lang: String,
+    pub target_lang: String,
+    /// As in `AnalysisRequest`: empty for general texts.
+    pub domain: String,
+}
+
+impl TranslationRequest {
+    /// The longest text sent in one request: a long paragraph. Longer
+    /// selections are refused rather than cut, so nothing is silently left
+    /// out of the translation.
+    pub const MAX_CHARS: usize = 3000;
+
+    /// The cache key: translations share the AI answer cache with word
+    /// analyses, under their own prefix.
+    pub fn cache_key(&self, model: &str, prompt_version: u32) -> String {
+        format!(
+            "t{prompt_version}|{}|{}|{}|{model}|{}",
+            self.source_lang,
+            self.target_lang,
+            self.domain,
+            self.text.trim(),
+        )
+    }
+}
+
 /// "What does `term` mean in `sentence`?"
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AnalysisRequest {

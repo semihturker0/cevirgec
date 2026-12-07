@@ -999,3 +999,19 @@ msgid "{n} model from your provider. Type to search, then pick one."
 msgid_plural "{n} models from your provider. Type to search, then pick one."
 msgstr[0] "Sağlayıcında {n} model var. Aramak için yaz, sonra birini seç."
 msgstr[1] "Sağlayıcında {n} model var. Aramak için yaz, sonra birini seç."
+
+msgctxt "AppWindow"
+msgid "Translation"
+msgstr "Çeviri"
+
+msgctxt "AppWindow"
+msgid "Translating…"
+msgstr "Çevriliyor…"
+
+msgctxt "AppWindow"
+msgid "That is too long to translate at once. Select a paragraph or less."
+msgstr "Bu, tek seferde çevirmek için çok uzun. Bir paragraf ya da daha azını seç."
+
+msgctxt "AppWindow"
+msgid "Set up an AI provider in Settings to translate sentences."
+msgstr "Cümle çevirmek için Ayarlar'dan bir yapay zekâ sağlayıcısı ayarla."

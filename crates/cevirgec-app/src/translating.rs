@@ -1,0 +1,126 @@
+//! "Translate sentence" on the reading page: the sentence (or sentences)
+//! around the selection, translated by the AI provider in the background.
+//!
+//! Translations share the AI answer cache with word analyses (their keys
+//! start with "t"), so the same sentence is never paid for twice, and they
+//! sync like the rest of the cache.
+
+use std::rc::Rc;
+
+use cevirgec_ai::{TRANSLATION_PROMPT_VERSION, translate};
+use cevirgec_core::analysis::{TranslationRequest, WordAnalysis, domain_for_prompt};
+use cevirgec_core::text::sentences_around;
+use slint::ComponentHandle;
+
+use crate::{App, AppWindow, Logic, now, to_usize};
+
+pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
+    let logic = ui.global::<Logic>();
+
+    logic.on_translate({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |text, start, end| {
+            if let Some(ui) = ui_handle.upgrade() {
+                start_translation(&ui, &app, &text, start, end);
+            }
+        }
+    });
+
+    logic.on_translation_finished({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id, state, translation, tokens| {
+            // Each request keeps its own cache key: a late answer to an
+            // older request is still cached under the right sentence.
+            let Some((key, model)) = app.pending_translations.borrow_mut().remove(&id) else {
+                return;
+            };
+            if state == "ok" {
+                let saved = app.store.borrow().save_analysis(
+                    &key,
+                    &WordAnalysis {
+                        meaning: translation.to_string(),
+                        ..Default::default()
+                    },
+                    &model,
+                    u32::try_from(tokens).ok().filter(|t| *t > 0),
+                    now(),
+                );
+                if let Err(e) = saved {
+                    report!("could not cache the translation: {e}");
+                }
+            }
+            // Only if the user has not asked for another one meanwhile.
+            if id == app.last_translation_id.get()
+                && let Some(ui) = ui_handle.upgrade()
+            {
+                ui.set_translation(translation);
+                ui.set_translation_state(state);
+            }
+        }
+    });
+}
+
+fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32) {
+    let Some(piece) = to_usize(start)
+        .zip(to_usize(end))
+        .and_then(|(s, e)| sentences_around(text, s, e))
+    else {
+        return;
+    };
+    let Some(cfg) = app.ai.borrow().clone() else {
+        ui.set_translation_state("no_provider".into());
+        return;
+    };
+    if piece.chars().count() > TranslationRequest::MAX_CHARS {
+        ui.set_translation_state("too_long".into());
+        return;
+    }
+    let request = {
+        let languages = app.languages.borrow();
+        TranslationRequest {
+            text: piece.to_owned(),
+            source_lang: languages.source.clone(),
+            target_lang: languages.target.clone(),
+            domain: domain_for_prompt(&languages.domain).to_owned(),
+        }
+    };
+    let key = request.cache_key(&cfg.model, TRANSLATION_PROMPT_VERSION);
+    if let Ok(Some(cached)) = app.store.borrow().cached_analysis(&key) {
+        ui.set_translation(cached.analysis.meaning.into());
+        ui.set_translation_state("ok".into());
+        return;
+    }
+
+    let id = app.last_translation_id.get().wrapping_add(1);
+    app.last_translation_id.set(id);
+    app.pending_translations
+        .borrow_mut()
+        .insert(id, (key, cfg.model.clone()));
+    ui.set_translation("".into());
+    ui.set_translation_state("loading".into());
+
+    let ui = ui.as_weak();
+    std::thread::spawn(move || {
+        let (state, translation, tokens) = match translate(&cfg, &request) {
+            Ok((text, tokens)) => (
+                "ok",
+                text,
+                tokens.map_or(0, |t| t.min(i32::MAX as u32) as i32),
+            ),
+            Err(e) => {
+                report!("translation failed: {e}");
+                (e.code(), String::new(), 0)
+            }
+        };
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.global::<Logic>().invoke_translation_finished(
+                    id,
+                    state.into(),
+                    translation.into(),
+                    tokens,
+                );
+            }
+        });
+    });
+}

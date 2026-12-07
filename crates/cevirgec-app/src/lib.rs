@@ -13,6 +13,7 @@ pub mod builtin;
 mod models_ui;
 mod secrets;
 mod syncing;
+mod translating;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -112,6 +113,10 @@ struct App {
     models: std::sync::Arc<std::sync::Mutex<models_ui::Fetched>>,
     /// Waits for typing in the address or key field to stop.
     models_timer: slint::Timer,
+    /// "Translate sentence": ids like `last_request_id`, and the cache key
+    /// and model of each request still on its way.
+    last_translation_id: Cell<i32>,
+    pending_translations: RefCell<HashMap<i32, (String, String)>>,
 }
 
 #[derive(Debug, Clone)]
@@ -178,6 +183,8 @@ pub fn build_ui(
         sync_timer: slint::Timer::default(),
         models: models_ui::new_slot(),
         models_timer: slint::Timer::default(),
+        last_translation_id: Cell::new(0),
+        pending_translations: RefCell::new(HashMap::new()),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -809,6 +816,7 @@ pub fn build_ui(
 
     syncing::wire(&ui, &app);
     models_ui::wire(&ui, &app);
+    translating::wire(&ui, &app);
 
     Ok(ui)
 }
