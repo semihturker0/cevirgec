@@ -37,6 +37,14 @@ rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
 # The operating system's language, to open the UI in Turkish or English.
 # Already used by Slint; `LANG` alone does not exist on Windows.
 sys-locale = "0.3"
+# Checks the minisign signature of an update before it is installed. Small,
+# no C code, by minisign's author.
+minisign-verify = "0.3"
+# Tests only: make minisign signatures with a throwaway key, so the checks
+# can be tested without the real secret key.
+ed25519-dalek = "3"
+blake2 = "0.11"
+base64 = "0.23"
 # Puts the icon into the Windows exe (build time only).
 winresource = "0.1"
 
