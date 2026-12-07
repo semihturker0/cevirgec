@@ -1484,7 +1484,7 @@ fn save_languages(
     let saved = app
         .store
         .borrow()
-        .set_document_languages(&id, source, target, domain);
+        .set_document_languages(&id, source, target, domain, now());
     match saved {
         Ok(true) => {
             app.languages.replace(Languages {

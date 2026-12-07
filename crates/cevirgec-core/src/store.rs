@@ -14,6 +14,10 @@ use crate::card::{Card, NewCard, Timestamp, lemma_key, parse_tags};
 use crate::pack::{Entry, PackInfo, PackMatch, TermPack, rank_matches, term_key};
 use crate::review::{Rating, ReviewEvent, Schedule, Scheduler};
 
+mod sync;
+pub use sync::{AnalysisData, ApplyReport, CardData, Change, DocumentData, Event, parse_event};
+use sync::{backfill, record};
+
 /// Schema changes, in order. Each entry runs once; `PRAGMA user_version`
 /// remembers how many have run. Never edit an entry that has shipped:
 /// append a new one.
@@ -117,7 +121,42 @@ const MIGRATIONS: &[&str] = &[
         by_form INTEGER NOT NULL,
         PRIMARY KEY (key, pack_id, entry)
     ) WITHOUT ROWID;",
+    // 8: sync (store/sync.rs). The outbox holds this device's changes until
+    // they are uploaded; `sync_parked` holds other devices' changes whose
+    // card or text has not arrived yet. `updated_by` is the event id of the
+    // last edit: with `updated_at` it decides which of two edits wins.
+    // Two devices can each add a card for the same word, so the one-card-
+    // per-word rule moves from the index to reading (VISIBLE_CARD).
+    "CREATE TABLE sync_outbox (
+        seq   INTEGER PRIMARY KEY AUTOINCREMENT,
+        event TEXT NOT NULL
+    );
+    CREATE TABLE sync_parked (
+        id    TEXT PRIMARY KEY,
+        event TEXT NOT NULL
+    );
+    ALTER TABLE cards ADD COLUMN updated_by TEXT NOT NULL DEFAULT '';
+    ALTER TABLE documents ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE documents ADD COLUMN updated_by TEXT NOT NULL DEFAULT '';
+    UPDATE documents SET updated_at = created_at;
+    DROP INDEX cards_one_per_lemma;
+    CREATE INDEX cards_by_lemma ON cards (source_lang, target_lang, lemma_key)
+        WHERE deleted_at IS NULL;",
 ];
+
+/// The migration that added sync; data older than it is copied to the
+/// outbox once (see `sync::backfill`).
+const SYNC_MIGRATION: usize = 8;
+
+/// A live card is shown unless another live card for the same word and
+/// language pair was added before it (by time, then id): two devices may
+/// each have added one. The one shown also counts the other's answers.
+const VISIBLE_CARD: &str = "cards.deleted_at IS NULL AND NOT EXISTS (
+    SELECT 1 FROM cards o
+    WHERE o.deleted_at IS NULL AND o.source_lang = cards.source_lang
+      AND o.target_lang = cards.target_lang AND o.lemma_key = cards.lemma_key
+      AND (o.created_at < cards.created_at
+           OR (o.created_at = cards.created_at AND o.id < cards.id)))";
 
 /// A text in the library, with its content.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -228,6 +267,9 @@ impl Store {
         for (i, sql) in MIGRATIONS.iter().enumerate().skip(done) {
             tx.execute_batch(sql)?;
             tx.pragma_update(None, "user_version", (i + 1) as i64)?;
+            if i + 1 == SYNC_MIGRATION {
+                backfill(&tx)?;
+            }
         }
         tx.commit()?;
         Ok(())
@@ -246,6 +288,7 @@ impl Store {
             return Ok(AddOutcome::AlreadyExists(existing));
         }
 
+        let tx = self.conn.transaction()?;
         let card = Card {
             id: new_id(now),
             term: new.term.trim().to_owned(),
@@ -258,10 +301,27 @@ impl Store {
             created_at: now,
             updated_at: now,
         };
-        self.conn.execute(
+        let event = record(
+            &tx,
+            now,
+            Change::CardAdded {
+                card: CardData {
+                    id: card.id.clone(),
+                    term: card.term.clone(),
+                    lemma: card.lemma.clone(),
+                    meaning: card.meaning.clone(),
+                    context: card.context.clone(),
+                    source_lang: card.source_lang.clone(),
+                    target_lang: card.target_lang.clone(),
+                    tags: Vec::new(),
+                    created_at: now,
+                },
+            },
+        )?;
+        tx.execute(
             "INSERT INTO cards (id, term, lemma, lemma_key, meaning, context,
-                                source_lang, target_lang, created_at, updated_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)",
+                                source_lang, target_lang, created_at, updated_at, updated_by)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9, ?10)",
             params![
                 card.id,
                 card.term,
@@ -272,8 +332,10 @@ impl Store {
                 card.source_lang,
                 card.target_lang,
                 card.created_at,
+                event,
             ],
         )?;
+        tx.commit()?;
         Ok(AddOutcome::Created(card))
     }
 
@@ -290,7 +352,8 @@ impl Store {
                 &format!(
                     "SELECT {CARD_COLUMNS} FROM cards
                      WHERE source_lang = ?1 AND target_lang = ?2 AND lemma_key = ?3
-                       AND deleted_at IS NULL"
+                       AND deleted_at IS NULL
+                     ORDER BY created_at, id LIMIT 1"
                 ),
                 params![source_lang, target_lang, lemma_key(lemma, source_lang)],
                 card_from_row,
@@ -304,7 +367,7 @@ impl Store {
     /// would order them at random, since the end of a UUIDv7 is random.
     pub fn list_cards(&self) -> Result<Vec<Card>> {
         let mut stmt = self.conn.prepare(&format!(
-            "SELECT {CARD_COLUMNS} FROM cards WHERE deleted_at IS NULL
+            "SELECT {CARD_COLUMNS} FROM cards WHERE {VISIBLE_CARD}
              ORDER BY created_at DESC, rowid DESC"
         ))?;
         let cards = stmt
@@ -325,38 +388,94 @@ impl Store {
         tags: &[String],
         now: Timestamp,
     ) -> Result<bool> {
-        let changed = self.conn.execute(
-            "UPDATE cards SET meaning = ?2, tags = ?3, updated_at = ?4
-             WHERE id = ?1 AND deleted_at IS NULL",
-            params![id, meaning.trim(), tags.join(" "), now],
+        let tx = self.conn.unchecked_transaction()?;
+        let live: bool = tx.query_row(
+            "SELECT EXISTS (SELECT 1 FROM cards WHERE id = ?1 AND deleted_at IS NULL)",
+            [id],
+            |r| r.get(0),
         )?;
-        Ok(changed == 1)
+        if !live {
+            return Ok(false);
+        }
+        let event = record(
+            &tx,
+            now,
+            Change::CardEdited {
+                card: id.to_owned(),
+                meaning: meaning.trim().to_owned(),
+                tags: tags.to_vec(),
+            },
+        )?;
+        tx.execute(
+            "UPDATE cards SET meaning = ?2, tags = ?3, updated_at = ?4, updated_by = ?5
+             WHERE id = ?1",
+            params![id, meaning.trim(), tags.join(" "), now, event],
+        )?;
+        tx.commit()?;
+        Ok(true)
     }
 
     /// Hides a card. Rows are never removed: a mistaken delete can be undone,
-    /// and sync needs to know the card existed. Returns false if there was no
-    /// such live card.
+    /// and sync needs to know the card existed. Another device's card for
+    /// the same word, shown as this one, goes too: otherwise it would appear
+    /// in its place. Returns false if there was no such live card.
     pub fn delete_card(&self, id: &str, now: Timestamp) -> Result<bool> {
-        let changed = self.conn.execute(
-            "UPDATE cards SET deleted_at = ?2 WHERE id = ?1 AND deleted_at IS NULL",
-            params![id, now],
-        )?;
-        Ok(changed == 1)
+        let tx = self.conn.unchecked_transaction()?;
+        let same_word: Vec<String> = tx
+            .prepare(
+                "SELECT o.id FROM cards c JOIN cards o
+                   ON o.source_lang = c.source_lang AND o.target_lang = c.target_lang
+                  AND o.lemma_key = c.lemma_key
+                 WHERE c.id = ?1 AND c.deleted_at IS NULL AND o.deleted_at IS NULL",
+            )?
+            .query_map([id], |r| r.get(0))?
+            .collect::<rusqlite::Result<_>>()?;
+        if same_word.is_empty() {
+            return Ok(false);
+        }
+        for card in same_word {
+            tx.execute(
+                "UPDATE cards SET deleted_at = ?2 WHERE id = ?1",
+                params![card, now],
+            )?;
+            record(&tx, now, Change::CardDeleted { card })?;
+        }
+        tx.commit()?;
+        Ok(true)
     }
 
     /// Records one answer. Fails if the card does not exist.
     pub fn add_review(&self, card_id: &str, rating: Rating, now: Timestamp) -> Result<()> {
-        self.conn.execute(
+        let tx = self.conn.unchecked_transaction()?;
+        let review = new_id(now);
+        tx.execute(
             "INSERT INTO reviews (id, card_id, rating, reviewed_at) VALUES (?1, ?2, ?3, ?4)",
-            params![new_id(now), card_id, rating.number(), now],
+            params![review, card_id, rating.number(), now],
         )?;
+        record(
+            &tx,
+            now,
+            Change::Reviewed {
+                review,
+                card: card_id.to_owned(),
+                rating: rating.number(),
+            },
+        )?;
+        tx.commit()?;
         Ok(())
     }
 
-    /// One card's answers, oldest first.
+    /// One card's answers, oldest first, including those given on another
+    /// device's card for the same word (see `VISIBLE_CARD`).
     pub fn reviews_for(&self, card_id: &str) -> Result<Vec<ReviewEvent>> {
         let mut stmt = self.conn.prepare(
-            "SELECT rating, reviewed_at FROM reviews WHERE card_id = ?1 ORDER BY reviewed_at",
+            "SELECT r.rating, r.reviewed_at
+             FROM cards c
+             JOIN cards m ON m.source_lang = c.source_lang AND m.target_lang = c.target_lang
+                         AND m.lemma_key = c.lemma_key AND m.deleted_at IS NULL
+             JOIN reviews r ON r.card_id = m.id
+             WHERE c.id = ?1
+             ORDER BY r.reviewed_at",
         )?;
         let rows = stmt.query_map([card_id], review_from_row)?;
         Ok(rows
@@ -388,20 +507,23 @@ impl Store {
     /// Schedules are replayed from the review history on every call. That is
     /// cheap for thousands of cards; a cache can come later if it is not.
     pub fn scheduled_cards(&self, scheduler: &Scheduler) -> Result<Vec<(Card, Schedule)>> {
-        let mut history: HashMap<String, Vec<ReviewEvent>> = HashMap::new();
+        // Keyed by word and language pair, not card: answers given on
+        // another device's card for the same word count too.
+        type Word = (String, String, String);
+        let mut history: HashMap<Word, Vec<ReviewEvent>> = HashMap::new();
         let mut stmt = self.conn.prepare(
-            "SELECT r.card_id, r.rating, r.reviewed_at
+            "SELECT c.source_lang, c.target_lang, c.lemma_key, r.rating, r.reviewed_at
              FROM reviews r JOIN cards c ON c.id = r.card_id
              WHERE c.deleted_at IS NULL",
         )?;
         let mut rows = stmt.query([])?;
         while let Some(row) = rows.next()? {
-            let card_id: String = row.get(0)?;
-            let rating: i64 = row.get(1)?;
-            let at: Timestamp = row.get(2)?;
+            let word: Word = (row.get(0)?, row.get(1)?, row.get(2)?);
+            let rating: i64 = row.get(3)?;
+            let at: Timestamp = row.get(4)?;
             if let Some(rating) = Rating::from_number(rating) {
                 history
-                    .entry(card_id)
+                    .entry(word)
                     .or_default()
                     .push(ReviewEvent { rating, at });
             }
@@ -411,7 +533,12 @@ impl Store {
             .list_cards()?
             .into_iter()
             .map(|card| {
-                let events = history.get(&card.id).map(Vec::as_slice).unwrap_or(&[]);
+                let word = (
+                    card.source_lang.clone(),
+                    card.target_lang.clone(),
+                    lemma_key(&card.lemma, &card.source_lang),
+                );
+                let events = history.get(&word).map(Vec::as_slice).unwrap_or(&[]);
                 let schedule = scheduler.replay(card.created_at, events);
                 (card, schedule)
             })
@@ -457,7 +584,8 @@ impl Store {
         tokens: Option<u32>,
         now: Timestamp,
     ) -> Result<()> {
-        self.conn.execute(
+        let tx = self.conn.unchecked_transaction()?;
+        tx.execute(
             "INSERT OR REPLACE INTO analysis_cache
                 (key, lemma, part_of_speech, pronunciation, meaning, explanation, example,
                  model, tokens, created_at)
@@ -475,6 +603,24 @@ impl Store {
                 now,
             ],
         )?;
+        record(
+            &tx,
+            now,
+            Change::AnalysisSaved {
+                analysis: AnalysisData {
+                    key: key.to_owned(),
+                    lemma: analysis.lemma.clone(),
+                    part_of_speech: analysis.part_of_speech.clone(),
+                    pronunciation: analysis.pronunciation.clone(),
+                    meaning: analysis.meaning.clone(),
+                    explanation: analysis.explanation.clone(),
+                    example: analysis.example.clone(),
+                    model: model.to_owned(),
+                    tokens: tokens.map(i64::from),
+                },
+            },
+        )?;
+        tx.commit()?;
         Ok(())
     }
 }
@@ -520,10 +666,26 @@ impl Store {
             opened_at: now,
         };
         let words = u32::try_from(doc.text.split_whitespace().count()).unwrap_or(u32::MAX);
-        self.conn.execute(
+        let tx = self.conn.unchecked_transaction()?;
+        let event = record(
+            &tx,
+            now,
+            Change::DocumentAdded {
+                document: DocumentData {
+                    id: doc.id.clone(),
+                    title: doc.title.clone(),
+                    text: None,
+                    source_lang: doc.source_lang.clone(),
+                    target_lang: doc.target_lang.clone(),
+                    domain: doc.domain.clone(),
+                    created_at: now,
+                },
+            },
+        )?;
+        tx.execute(
             "INSERT INTO documents (id, title, text, words, source_lang, target_lang, domain,
-                                    created_at, opened_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+                                    created_at, opened_at, updated_at, updated_by)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?8, ?10)",
             params![
                 doc.id,
                 doc.title,
@@ -534,8 +696,10 @@ impl Store {
                 doc.domain,
                 doc.created_at,
                 doc.opened_at,
+                event,
             ],
         )?;
+        tx.commit()?;
         Ok(doc)
     }
 
@@ -608,22 +772,55 @@ impl Store {
         source_lang: &str,
         target_lang: &str,
         domain: &str,
+        now: Timestamp,
     ) -> Result<bool> {
-        let changed = self.conn.execute(
-            "UPDATE documents SET source_lang = ?2, target_lang = ?3, domain = ?4
-             WHERE id = ?1 AND deleted_at IS NULL",
-            params![id, source_lang, target_lang, domain],
+        let tx = self.conn.unchecked_transaction()?;
+        let live: bool = tx.query_row(
+            "SELECT EXISTS (SELECT 1 FROM documents WHERE id = ?1 AND deleted_at IS NULL)",
+            [id],
+            |r| r.get(0),
         )?;
-        Ok(changed == 1)
+        if !live {
+            return Ok(false);
+        }
+        let event = record(
+            &tx,
+            now,
+            Change::DocumentLanguages {
+                document: id.to_owned(),
+                source_lang: source_lang.to_owned(),
+                target_lang: target_lang.to_owned(),
+                domain: domain.to_owned(),
+            },
+        )?;
+        tx.execute(
+            "UPDATE documents SET source_lang = ?2, target_lang = ?3, domain = ?4,
+                                  updated_at = ?5, updated_by = ?6
+             WHERE id = ?1",
+            params![id, source_lang, target_lang, domain, now, event],
+        )?;
+        tx.commit()?;
+        Ok(true)
     }
 
     /// Hides a document (never removed; see `delete_card`). Cards made from
     /// it stay: they carry their own sentence.
     pub fn delete_document(&self, id: &str, now: Timestamp) -> Result<bool> {
-        let changed = self.conn.execute(
+        let tx = self.conn.unchecked_transaction()?;
+        let changed = tx.execute(
             "UPDATE documents SET deleted_at = ?2 WHERE id = ?1 AND deleted_at IS NULL",
             params![id, now],
         )?;
+        if changed == 1 {
+            record(
+                &tx,
+                now,
+                Change::DocumentDeleted {
+                    document: id.to_owned(),
+                },
+            )?;
+        }
+        tx.commit()?;
         Ok(changed == 1)
     }
 }
@@ -1162,7 +1359,7 @@ mod tests {
             .unwrap();
         assert!(
             store
-                .set_document_languages(&doc.id, "es", "tr", "medicine")
+                .set_document_languages(&doc.id, "es", "tr", "medicine", NOW + 1)
                 .unwrap()
         );
         let fixed = store.document(&doc.id).unwrap().unwrap();
@@ -1176,7 +1373,7 @@ mod tests {
         store.delete_document(&doc.id, NOW + 1).unwrap();
         assert!(
             !store
-                .set_document_languages(&doc.id, "en", "tr", "")
+                .set_document_languages(&doc.id, "en", "tr", "", NOW + 2)
                 .unwrap()
         );
     }
