@@ -14,6 +14,7 @@ mod secrets;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::sync::{Arc, Mutex};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use cevirgec_ai::{JsonMode, PROMPT_VERSION, ProviderConfig, check_base_url};
@@ -22,7 +23,7 @@ use cevirgec_core::analysis::{
 };
 use cevirgec_core::card::{NewCard, Timestamp, parse_tags};
 use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
-use cevirgec_core::pack::{Entry, PackMatch, Sense, is_rude};
+use cevirgec_core::pack::{Entry, PackError, PackMatch, Sense, TermPack, is_rude};
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
@@ -67,6 +68,8 @@ struct App {
     last_request_id: Cell<i32>,
     /// Request id -> cache key, for requests still on their way.
     pending: RefCell<HashMap<i32, String>>,
+    /// A term pack file read on a background thread, until it is installed.
+    pack_slot: PackSlot,
 }
 
 #[derive(Debug, Clone)]
@@ -117,6 +120,7 @@ pub fn build_ui(
         languages: RefCell::new(Languages::default()),
         last_request_id: Cell::new(0),
         pending: RefCell::new(HashMap::new()),
+        pack_slot: PackSlot::default(),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -298,6 +302,63 @@ pub fn build_ui(
                 None => "cancelled".into(),
             }
         }
+    });
+
+    logic.on_open_packs({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            if let Some(ui) = ui_handle.upgrade() {
+                refresh_packs(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_set_pack_enabled({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id, enabled| {
+            if let Err(e) = app.store.borrow().set_pack_enabled(&id, enabled) {
+                report!("could not switch the term pack: {e}");
+            }
+            if let Some(ui) = ui_handle.upgrade() {
+                refresh_packs(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_delete_pack({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id| {
+            if let Err(e) = app.store.borrow_mut().delete_pack(&id) {
+                report!("could not delete the term pack: {e}");
+            }
+            if let Some(ui) = ui_handle.upgrade() {
+                refresh_packs(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_open_pack_file({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || match pick_pack_file() {
+            Some(path) => install_pack_file(&app, &ui_handle, path).into(),
+            None => "cancelled".into(),
+        }
+    });
+
+    logic.on_pack_read({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let status = finish_pack_install(&app);
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_pack_status(status.into());
+                refresh_packs(&ui, &app);
+            }
+        }
+    });
+
+    logic.on_install_pack_path({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |path| install_pack_file(&app, &ui_handle, path.as_str().into()).into()
     });
 
     logic.on_open_document({
@@ -1095,6 +1156,99 @@ fn refresh_documents(ui: &AppWindow, app: &App) {
         }
     };
     ui.set_documents(ModelRc::new(VecModel::from(rows)));
+}
+
+/// Fills the term packs page.
+fn refresh_packs(ui: &AppWindow, app: &App) {
+    let packs = match app.store.borrow().list_packs() {
+        Ok(packs) => packs,
+        Err(e) => {
+            report!("could not list term packs: {e}");
+            Vec::new()
+        }
+    };
+    let rows: Vec<PackRow> = packs
+        .into_iter()
+        .map(|p| PackRow {
+            languages: format!("{} → {}", p.source.to_uppercase(), p.target.to_uppercase()).into(),
+            // 0 ("general") for packs that serve every text.
+            domain: DOMAINS.iter().position(|d| *d == p.domain).unwrap_or(0) as i32,
+            entries: p.entries.min(i32::MAX as u32) as i32,
+            id: p.id.into(),
+            name: p.name.into(),
+            version: p.version.into(),
+            license: p.license.into(),
+            attribution: p.attribution.into(),
+            url: p.url.into(),
+            enabled: p.enabled,
+        })
+        .collect();
+    ui.set_packs(ModelRc::new(VecModel::from(rows)));
+}
+
+/// A pack file read on a background thread, waiting for the UI thread to
+/// install it.
+type PackSlot = Arc<Mutex<Option<Result<TermPack, PackError>>>>;
+
+/// Reads and checks a pack file on a background thread (a large pack takes
+/// seconds), then has the UI thread, where the store lives, install it (see
+/// `on_pack_read`). Returns "installing"; the outcome arrives later in
+/// AppWindow.pack-status.
+fn install_pack_file(
+    app: &App,
+    ui: &slint::Weak<AppWindow>,
+    path: std::path::PathBuf,
+) -> &'static str {
+    // `App` cannot cross threads (`Rc`, `RefCell`); the slot can (`Arc`).
+    let slot = app.pack_slot.clone();
+    let ui = ui.clone();
+    std::thread::spawn(move || {
+        let pack = std::fs::read(&path)
+            .map_err(PackError::Io)
+            .and_then(|bytes| TermPack::from_bytes(&bytes));
+        *slot.lock().expect("pack slot lock") = Some(pack);
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.global::<Logic>().invoke_pack_read();
+            }
+        });
+    });
+    "installing"
+}
+
+/// Installs the pack the background thread left in the slot. Returns
+/// "installed", a `PackError` code, or "save_failed".
+fn finish_pack_install(app: &App) -> &'static str {
+    let Some(read) = app.pack_slot.lock().expect("pack slot lock").take() else {
+        return "unreadable";
+    };
+    let pack = match read {
+        Ok(pack) => pack,
+        Err(e) => {
+            report!("term pack not installed: {e}");
+            return e.code();
+        }
+    };
+    match app.store.borrow_mut().install_pack(&pack, now()) {
+        Ok(_) => "installed",
+        Err(e) => {
+            report!("could not install the term pack: {e}");
+            "save_failed"
+        }
+    }
+}
+
+/// The picker for term pack files.
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+fn pick_pack_file() -> Option<std::path::PathBuf> {
+    rfd::FileDialog::new()
+        .add_filter("Term pack", &["gz", "json"])
+        .pick_file()
+}
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+fn pick_pack_file() -> Option<std::path::PathBuf> {
+    None
 }
 
 /// The system file picker. Runs on the UI thread: the dialog is modal, and

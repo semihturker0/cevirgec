@@ -579,3 +579,69 @@ msgstr "Bu metnin dili ve alanı"
 msgctxt "AppWindow"
 msgid "Cards you already saved from this text keep their languages."
 msgstr "Bu metinden daha önce kaydettiğin kartların dili değişmez."
+
+msgctxt "AppWindow"
+msgid "Reading the term pack…"
+msgstr "Terim paketi okunuyor…"
+
+msgctxt "AppWindow"
+msgid "Term pack installed."
+msgstr "Terim paketi kuruldu."
+
+msgctxt "AppWindow"
+msgid "This file is not a term pack, or it is damaged."
+msgstr "Bu dosya bir terim paketi değil ya da bozuk."
+
+msgctxt "AppWindow"
+msgid "This term pack needs a newer version of çevirgeç."
+msgstr "Bu terim paketi çevirgeç'in daha yeni bir sürümünü istiyor."
+
+msgctxt "AppWindow"
+msgid "This term pack is too large."
+msgstr "Bu terim paketi çok büyük."
+
+msgctxt "AppWindow"
+msgid "The term pack could not be saved."
+msgstr "Terim paketi kaydedilemedi."
+
+msgctxt "AppWindow"
+msgid "Term packs answer lookups without the AI: offline, instantly and for free. The AI is asked only about words no pack knows."
+msgstr "Terim paketleri kelimelere yapay zekâya sormadan cevap verir: çevrimdışı, anında ve ücretsiz. Yapay zekâya yalnız hiçbir paketin bilmediği kelimeler sorulur."
+
+msgctxt "AppWindow"
+msgid "Open a pack file…"
+msgstr "Paket dosyası aç…"
+
+msgctxt "AppWindow"
+msgid "No term packs installed yet. A pack is a .json or .json.gz file in the format described in the project's docs/term-packs.md."
+msgstr "Henüz kurulu terim paketi yok. Paket, projenin docs/term-packs.md belgesinde anlatılan biçimde bir .json ya da .json.gz dosyasıdır."
+
+msgctxt "AppWindow"
+msgid "{} · {} · version {}"
+msgstr "{} · {} · sürüm {}"
+
+msgctxt "AppWindow"
+msgid "{} · {} · {} · version {}"
+msgstr "{} · {} · {} · sürüm {}"
+
+msgctxt "AppWindow"
+msgid "On"
+msgstr "Açık"
+
+msgctxt "AppWindow"
+msgid "Off"
+msgstr "Kapalı"
+
+msgctxt "AppWindow"
+msgid "Remove"
+msgstr "Kaldır"
+
+msgctxt "AppWindow"
+msgid "Remove the pack"
+msgstr "Paketi kaldır"
+
+msgctxt "AppWindow"
+msgid "{n} entry"
+msgid_plural "{n} entries"
+msgstr[0] "{n} kelime"
+msgstr[1] "{n} kelime"

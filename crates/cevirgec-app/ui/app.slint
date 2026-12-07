@@ -143,6 +143,18 @@ export global Logic {
     callback edit-languages();
     callback save-languages(source: int, target: int, domain: int) -> string;
     callback search-cards(query: string);
+    // Term packs page. open-packs fills AppWindow.packs. open-pack-file
+    // shows the file picker and returns "cancelled" or "installing";
+    // install-pack-path does the same without the picker. The outcome comes
+    // later in AppWindow.pack-status ("installed", "invalid_pack",
+    // "newer_pack", "too_large", "unreadable", "save_failed").
+    callback open-packs();
+    callback set-pack-enabled(id: string, enabled: bool);
+    callback delete-pack(id: string);
+    callback open-pack-file() -> string;
+    callback install-pack-path(path: string) -> string;
+    // Internal: the background thread finished reading a pack file.
+    callback pack-read();
     callback save-card(id: string, meaning: string, tags: string) -> bool;
     callback delete-card(id: string);
 }
@@ -168,6 +180,22 @@ export struct ReviewCard {
     hard-secs: int,
     good-secs: int,
     easy-secs: int,
+}
+
+// One installed term pack on the term packs page.
+export struct PackRow {
+    id: string,
+    name: string,
+    version: string,
+    // "EN → TR"
+    languages: string,
+    // Index into the domain list; 0 (general) for packs that serve every text.
+    domain: int,
+    license: string,
+    attribution: string,
+    url: string,
+    entries: int,
+    enabled: bool,
 }
 
 // One card on the cards page.
@@ -319,6 +347,9 @@ component Button inherits Rectangle {
 
     min-height: 44px;
     min-width: 120px;
+    // Room for the label plus padding: long labels ("Open a pack file…")
+    // otherwise touch the border.
+    preferred-width: max(120px, label.preferred-width + 32px);
     border-radius: 10px;
     background: !enabled ? Theme.tag-bg
         : danger ? (touch.pressed ? Theme.danger.darker(0.15) : Theme.danger)
@@ -332,7 +363,7 @@ component Button inherits Rectangle {
         mouse-cursor: root.enabled ? pointer : default;
         clicked => { root.clicked(); }
     }
-    Text {
+    label := Text {
         width: parent.width;
         height: parent.height;
         text: root.text;
@@ -407,6 +438,8 @@ component Field inherits VerticalLayout {
 component Toggle inherits HorizontalLayout {
     in property <string> label;
     in-out property <bool> checked;
+    // After a click, with the new state.
+    callback toggled(bool);
 
     spacing: 12px;
     Rectangle {
@@ -426,7 +459,10 @@ component Toggle inherits HorizontalLayout {
         }
         TouchArea {
             mouse-cursor: pointer;
-            clicked => { root.checked = !root.checked; }
+            clicked => {
+                root.checked = !root.checked;
+                root.toggled(root.checked);
+            }
         }
     }
     Text {
@@ -530,6 +566,11 @@ export component AppWindow inherits Window {
     in-out property <Analysis> analysis;
     // The pack's other senses are listed (folded by default, per word).
     in-out property <bool> others-open;
+    // Term packs page.
+    in property <[PackRow]> packs;
+    in-out property <string> pack-status;
+    // The pack whose "Delete" was pressed, waiting for confirmation.
+    in-out property <string> confirm-pack;
     in property <int> card-count;
 
     // 0 = reading, 1 = review, 2 = settings, 3 = library, 4 = cards.
@@ -618,6 +659,35 @@ export component AppWindow inherits Window {
     public function open-library() {
         root.page = 3;
         root.import-status = "";
+    }
+
+    public function open-packs() {
+        root.page = 5;
+        root.pack-status = "";
+        root.confirm-pack = "";
+        Logic.open-packs();
+    }
+
+    public function open-pack-file() {
+        let status = Logic.open-pack-file();
+        if (status != "cancelled") {
+            root.pack-status = status;
+        }
+    }
+
+    pure function entry-count(n: int) -> string {
+        return @tr("{n} entry" | "{n} entries" % n);
+    }
+
+    pure function pack-message(code: string) -> string {
+        if (code == "installing") { return @tr("Reading the term pack…"); }
+        if (code == "installed") { return @tr("Term pack installed."); }
+        if (code == "invalid_pack") { return @tr("This file is not a term pack, or it is damaged."); }
+        if (code == "newer_pack") { return @tr("This term pack needs a newer version of çevirgeç."); }
+        if (code == "too_large") { return @tr("This term pack is too large."); }
+        if (code == "unreadable") { return @tr("The file could not be read."); }
+        if (code == "save_failed") { return @tr("The term pack could not be saved."); }
+        return "";
     }
 
     public function open-cards() {
@@ -940,6 +1010,8 @@ export component AppWindow inherits Window {
                 NavItem {
                     label: @tr("Term packs");
                     icon: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
+                    active: root.page == 5;
+                    clicked => { root.open-packs(); }
                 }
                 Rectangle { vertical-stretch: 1; }
                 NavItem {
@@ -1939,6 +2011,150 @@ export component AppWindow inherits Window {
                                                         accessible-label: @tr("Delete text");
                                                     }
                                                 }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // ── Term packs page ────────────────────────────────────────
+            Rectangle {
+                visible: root.page == 5;
+                width: parent.width;
+                height: parent.height;
+
+                Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: pack-page.preferred-height;
+
+                    pack-page := VerticalLayout {
+                        width: parent.width;
+                        padding-top: 36px;
+                        padding-bottom: 32px;
+                        padding-left: 56px;
+                        padding-right: 56px;
+
+                        HorizontalLayout {
+                            alignment: center;
+                            VerticalLayout {
+                                preferred-width: 680px;
+                                max-width: 680px;
+                                spacing: 24px;
+
+                                VerticalLayout {
+                                    spacing: 8px;
+                                    Text {
+                                        text: @tr("Term packs");
+                                        font-family: "Literata";
+                                        font-size: 30px;
+                                        font-weight: 500;
+                                        color: Theme.ink;
+                                    }
+                                    Text {
+                                        text: @tr("Term packs answer lookups without the AI: offline, instantly and for free. The AI is asked only about words no pack knows.");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.ink-soft;
+                                    }
+                                }
+
+                                if root.can-open-files: HorizontalLayout {
+                                    alignment: start;
+                                    spacing: 12px;
+                                    Button {
+                                        text: @tr("Open a pack file…");
+                                        enabled: root.pack-status != "installing";
+                                        clicked => { root.open-pack-file(); }
+                                    }
+                                }
+                                if root.pack-message(root.pack-status) != "": Text {
+                                    text: root.pack-message(root.pack-status);
+                                    wrap: word-wrap;
+                                    font-size: 14px;
+                                    color: root.pack-status == "installed" || root.pack-status == "installing"
+                                        ? Theme.ink-soft : Theme.danger;
+                                }
+
+                                if root.packs.length == 0: Text {
+                                    text: @tr("No term packs installed yet. A pack is a .json or .json.gz file in the format described in the project's docs/term-packs.md.");
+                                    wrap: word-wrap;
+                                    font-size: 14px;
+                                    color: Theme.muted;
+                                }
+
+                                for pack in root.packs: Rectangle {
+                                    border-radius: 16px;
+                                    background: Theme.surface;
+                                    border-width: 1px;
+                                    border-color: Theme.border;
+                                    VerticalLayout {
+                                        padding: 24px;
+                                        spacing: 12px;
+                                        HorizontalLayout {
+                                            spacing: 12px;
+                                            VerticalLayout {
+                                                horizontal-stretch: 1;
+                                                spacing: 4px;
+                                                Text {
+                                                    text: pack.name;
+                                                    wrap: word-wrap;
+                                                    font-size: 17px;
+                                                    font-weight: 600;
+                                                    color: pack.enabled ? Theme.ink : Theme.muted;
+                                                }
+                                                Text {
+                                                    text: pack.domain == 0
+                                                        ? @tr("{} · {} · version {}", pack.languages, root.entry-count(pack.entries), pack.version)
+                                                        : @tr("{} · {} · {} · version {}", pack.languages, root.domain-names[pack.domain], root.entry-count(pack.entries), pack.version);
+                                                    wrap: word-wrap;
+                                                    font-size: 13px;
+                                                    color: Theme.muted;
+                                                }
+                                            }
+                                            VerticalLayout {
+                                                alignment: start;
+                                                Toggle {
+                                                    label: pack.enabled ? @tr("On") : @tr("Off");
+                                                    checked: pack.enabled;
+                                                    // Rust refreshes the list from the store.
+                                                    toggled(on) => { Logic.set-pack-enabled(pack.id, on); }
+                                                }
+                                            }
+                                        }
+                                        Text {
+                                            text: @tr("{} · {}", pack.license, pack.attribution);
+                                            wrap: word-wrap;
+                                            font-size: 12px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        if pack.url != "": Text {
+                                            text: pack.url;
+                                            wrap: word-wrap;
+                                            font-size: 12px;
+                                            color: Theme.muted;
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 10px;
+                                            if root.confirm-pack != pack.id: Button {
+                                                text: @tr("Remove");
+                                                clicked => { root.confirm-pack = pack.id; }
+                                            }
+                                            if root.confirm-pack == pack.id: Button {
+                                                text: @tr("Remove the pack");
+                                                danger: true;
+                                                clicked => {
+                                                    root.confirm-pack = "";
+                                                    Logic.delete-pack(pack.id);
+                                                }
+                                            }
+                                            if root.confirm-pack == pack.id: Button {
+                                                text: @tr("Cancel");
+                                                clicked => { root.confirm-pack = ""; }
                                             }
                                         }
                                     }

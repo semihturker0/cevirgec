@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--pack FILE] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -204,6 +204,21 @@ fn main() -> Result<(), Box<dyn Error>> {
             ui.set_edit_tags(first.tags.clone());
             ui.set_confirm_delete(args.iter().any(|a| a == "--confirm"));
         }
+    } else if args.iter().any(|a| a == "--packs") {
+        ui.invoke_open_packs();
+        if let Some(path) = arg_value(&args, "--install") {
+            let status = ui
+                .global::<cevirgec_app::Logic>()
+                .invoke_install_pack_path(path.into());
+            ui.set_pack_status(status);
+        }
+        if let Some(id) = arg_value(&args, "--disable") {
+            ui.global::<cevirgec_app::Logic>()
+                .invoke_set_pack_enabled(id.into(), false);
+        }
+        if let Some(id) = arg_value(&args, "--remove") {
+            ui.set_confirm_pack(id.into());
+        }
     } else if review {
         // Collect a few cards the way a user would, then open the review page.
         for word in ["consensus", "committed", "election"] {
@@ -235,7 +250,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     // Wait for a provider answer, running what its thread sends back.
     let deadline = Instant::now() + Duration::from_secs(60);
     let busy = |ui: &cevirgec_app::AppWindow| {
-        ui.get_analysis().loading || ui.get_test_state() == "running"
+        ui.get_analysis().loading
+            || ui.get_test_state() == "running"
+            || ui.get_pack_status() == "installing"
     };
     while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));
