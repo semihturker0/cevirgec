@@ -34,6 +34,9 @@ keyring = "4"
 # Native file picker (Windows, macOS; xdg-desktop-portal on Linux, so no
 # GTK needed). Not used on Android and iOS.
 rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+# The operating system's language, to open the UI in Turkish or English.
+# Already used by Slint; `LANG` alone does not exist on Windows.
+sys-locale = "0.3"
 # Puts the icon into the Windows exe (build time only).
 winresource = "0.1"
 

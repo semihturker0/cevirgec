@@ -70,6 +70,11 @@ German**. More languages are added gradually.
   is required in the first release; German and Russian can follow.
 - UI strings are English in the source, wrapped in `@tr()`, and translated
   through gettext `.po` files embedded in the binary.
+- **Interface languages: Turkish and English, both complete.** The app opens
+  in the operating system's language (read with `sys-locale`, since `LANG`
+  does not exist on Windows), English when that is neither; Settings →
+  Language overrides it and switches at once. More languages come later, each
+  only when its `.po` file is complete.
 - Fonts must be OFL-licensed and cover CJK. Until a CJK font is bundled,
   language names in the UI are written in the UI language ("Chinese"), not
   natively ("中文"), so they never show as empty boxes.

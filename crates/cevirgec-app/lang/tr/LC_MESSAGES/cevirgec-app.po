@@ -775,3 +775,15 @@ msgstr "Şimdi denetle"
 msgctxt "AppWindow"
 msgid "Version {}"
 msgstr "Sürüm {}"
+
+msgctxt "AppWindow"
+msgid "Language"
+msgstr "Dil"
+
+msgctxt "AppWindow"
+msgid "Same as system"
+msgstr "Sistemle aynı"
+
+msgctxt "AppWindow"
+msgid "The language of menus and buttons. The languages of your texts are set for each text."
+msgstr "Menülerin ve düğmelerin dili. Metinlerinin dilleri her metin için ayrı seçilir."

@@ -55,6 +55,9 @@ const SET_JSON_MODE: &str = "ai.json_mode";
 // first-start question (absent until then), when the last check ran, and the
 // release the user said "later" to.
 const SET_UPDATE_CHECK: &str = "update.check";
+// The interface language: "tr", "en", or absent / "system" to follow the
+// operating system.
+const SET_UI_LANG: &str = "ui.lang";
 const SET_UPDATE_LAST: &str = "update.last_check";
 const SET_UPDATE_DISMISSED: &str = "update.dismissed";
 /// This build's version, compared with the releases on GitHub.
@@ -106,12 +109,12 @@ impl Default for Languages {
 
 /// Builds the main window with every callback connected.
 ///
-/// `lang` picks a bundled translation ("tr", "en", ...); unknown languages
-/// fall back to English. `store` is where cards and settings are kept.
+/// `system_lang` is the operating system's language (see [`system_lang`]):
+/// the interface follows it unless the user picked one in Settings. `store` is where cards and settings are kept.
 /// `ai_override` replaces the saved provider settings for this run (used by
 /// developers through CEVIRGEC_AI_* variables, and by tests).
 pub fn build_ui(
-    lang: &str,
+    system_lang: &str,
     store: Store,
     ai_override: Option<ProviderConfig>,
 ) -> Result<AppWindow, slint::PlatformError> {
@@ -119,9 +122,12 @@ pub fn build_ui(
 
     // Must run AFTER the window exists: before that there is no Slint
     // backend yet and the selection is silently lost (found the hard way).
-    if let Err(e) = slint::select_bundled_translation(lang) {
-        report!("translation '{lang}' not used: {e}");
-    }
+    let choice = store
+        .setting(SET_UI_LANG)
+        .ok()
+        .flatten()
+        .unwrap_or_default();
+    apply_ui_lang(ui_lang(&choice, system_lang));
 
     // `Rc`: every callback below holds a handle to the same `App`.
     let secrets = Secrets::new();
@@ -567,6 +573,20 @@ pub fn build_ui(
         }
     });
 
+    logic.on_set_ui_lang({
+        let (app, system_lang) = (app.clone(), system_lang.to_owned());
+        move |choice| {
+            let value = UI_LANG_CHOICES
+                .get(choice as usize)
+                .copied()
+                .unwrap_or("system");
+            if let Err(e) = app.store.borrow().set_setting(SET_UI_LANG, value) {
+                report!("could not save the interface language: {e}");
+            }
+            apply_ui_lang(ui_lang(value, &system_lang));
+        }
+    });
+
     logic.on_check_update_now({
         let ui_handle = ui.as_weak();
         move || {
@@ -916,6 +936,12 @@ fn fill_settings(ui: &AppWindow, app: &App) {
     ui.set_settings_model(get(SET_MODEL).into());
     ui.set_settings_json_none(JsonMode::parse(&get(SET_JSON_MODE)) == JsonMode::None);
     ui.set_settings_update_check(get(SET_UPDATE_CHECK) == "on");
+    let choice = get(SET_UI_LANG);
+    let index = UI_LANG_CHOICES
+        .iter()
+        .position(|c| *c == choice)
+        .unwrap_or(0);
+    ui.set_settings_ui_lang(index as i32);
     ui.set_settings_key("".into());
     ui.set_settings_has_key(app.secrets.load().is_some());
     ui.set_key_storage(app.secrets.storage().code().into());
@@ -1657,17 +1683,70 @@ fn now() -> Timestamp {
 /// e.g. "tr_TR.UTF-8" -> "tr".
 pub fn system_lang() -> String {
     std::env::var("CEVIRGEC_LANG")
-        .or_else(|_| std::env::var("LANG"))
+        .ok()
+        .or_else(sys_locale::get_locale)
+        .map(|locale| language_part(&locale))
         .unwrap_or_default()
+}
+
+/// "tr-TR" (Windows, macOS) or "tr_TR.UTF-8" (Linux) → "tr".
+fn language_part(locale: &str) -> String {
+    locale
         .chars()
         .take_while(|c| c.is_ascii_alphabetic())
         .collect::<String>()
         .to_lowercase()
 }
 
+/// The choices in Settings → Language, in the order the page shows them.
+const UI_LANG_CHOICES: [&str; 3] = ["system", "tr", "en"];
+
+/// The interface language: the user's choice ("tr" or "en"), otherwise the
+/// system's language if we have it, otherwise English. More languages are
+/// added by adding their `.po` file and a branch here.
+pub fn ui_lang(choice: &str, system: &str) -> &'static str {
+    let wanted = match choice {
+        "tr" | "en" => choice,
+        _ => system,
+    };
+    if wanted == "tr" { "tr" } else { "en" }
+}
+
+/// Switches every @tr() text at once, also while the window is open.
+/// "en" means the English source text, which needs no translation file.
+fn apply_ui_lang(lang: &str) {
+    if let Err(e) = slint::select_bundled_translation(lang) {
+        report!("translation '{lang}' not used: {e}");
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn system_locales_become_language_codes() {
+        assert_eq!(language_part("tr-TR"), "tr");
+        assert_eq!(language_part("tr_TR.UTF-8"), "tr");
+        assert_eq!(language_part("en-US"), "en");
+        assert_eq!(language_part("C.UTF-8"), "c");
+        assert_eq!(language_part(""), "");
+    }
+
+    #[test]
+    fn interface_language_follows_choice_then_system() {
+        // A choice wins over the system.
+        assert_eq!(ui_lang("tr", "en"), "tr");
+        assert_eq!(ui_lang("en", "tr"), "en");
+        // No choice, or "system": the system's language if we have it.
+        assert_eq!(ui_lang("", "tr"), "tr");
+        assert_eq!(ui_lang("system", "tr"), "tr");
+        assert_eq!(ui_lang("system", "en"), "en");
+        // Languages without a translation, and unknown values: English.
+        assert_eq!(ui_lang("system", "de"), "en");
+        assert_eq!(ui_lang("", ""), "en");
+        assert_eq!(ui_lang("xx", "c"), "en");
+    }
 
     #[test]
     fn only_release_pages_are_opened() {

@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--ui-lang 0|1|2] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -176,6 +176,13 @@ fn main() -> Result<(), Box<dyn Error>> {
         ui.set_import_status(last_status.into());
     } else if settings {
         ui.invoke_open_settings();
+        // Pick a language the way the page does (0 system, 1 tr, 2 en), then
+        // reopen the page so it shows the saved choice.
+        if let Some(choice) = arg_value(&args, "--ui-lang").and_then(|v| v.parse().ok()) {
+            ui.global::<cevirgec_app::Logic>()
+                .invoke_set_ui_lang(choice);
+            ui.invoke_open_settings();
+        }
         if let Some(base) = arg_value(&args, "--base") {
             ui.set_settings_base_url(base.into());
         }

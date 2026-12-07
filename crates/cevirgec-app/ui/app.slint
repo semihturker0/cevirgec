@@ -161,6 +161,9 @@ export global Logic {
     // internal: the background check finished (tag empty = nothing newer).
     callback answer-update-question(yes: bool);
     callback set-update-check(on: bool);
+    // Settings → Language: 0 = same as the system, 1 = Türkçe, 2 = English.
+    // Saved, and the interface switches at once.
+    callback set-ui-lang(choice: int);
     callback check-update-now();
     callback update-checked(manual: bool, ok: bool, tag: string, url: string);
     callback dismiss-update();
@@ -498,6 +501,8 @@ component ChipGroup inherits HorizontalLayout {
     in property <[string]> options;
     in property <int> offset;
     in-out property <int> selected;
+    // Only when the user clicks, not when `selected` is set from outside.
+    callback picked(index: int);
 
     spacing: 8px;
     alignment: start;
@@ -510,7 +515,10 @@ component ChipGroup inherits HorizontalLayout {
         border-color: Theme.border;
         chip-touch := TouchArea {
             mouse-cursor: pointer;
-            clicked => { root.selected = i + root.offset; }
+            clicked => {
+                root.selected = i + root.offset;
+                root.picked(i + root.offset);
+            }
         }
         HorizontalLayout {
             padding-left: 14px;
@@ -597,6 +605,8 @@ export component AppWindow inherits Window {
     in-out property <string> update-version;
     in property <string> update-url;
     in-out property <bool> settings-update-check;
+    // Settings → Language (see Logic.set-ui-lang).
+    in-out property <int> settings-ui-lang;
     in-out property <string> update-status;
     in property <string> app-version;
     // Exporting cards as a term pack (cards page).
@@ -1820,6 +1830,36 @@ export component AppWindow inherits Window {
                                 font-size: 30px;
                                 font-weight: 500;
                                 color: Theme.ink;
+                            }
+
+                            Rectangle {
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                VerticalLayout {
+                                    padding: 28px;
+                                    spacing: 16px;
+                                    Text {
+                                        text: @tr("Language");
+                                        font-size: 17px;
+                                        font-weight: 600;
+                                        color: Theme.ink;
+                                    }
+                                    // Language names stay in their own language,
+                                    // so each is found whatever the current one is.
+                                    ChipGroup {
+                                        options: [@tr("Same as system"), "Türkçe", "English"];
+                                        selected <=> root.settings-ui-lang;
+                                        picked(i) => { Logic.set-ui-lang(i); }
+                                    }
+                                    Text {
+                                        text: @tr("The language of menus and buttons. The languages of your texts are set for each text.");
+                                        wrap: word-wrap;
+                                        font-size: 12px;
+                                        color: Theme.muted;
+                                    }
+                                }
                             }
 
                             Rectangle {
