@@ -24,22 +24,26 @@ pub struct AnalysisResult {
     pub model: String,
 }
 
+/// TLS for every request: rustls with the `ring` crypto provider.
+pub(crate) fn tls_config() -> TlsConfig {
+    // `ring` builds everywhere with only a C compiler (Windows, Android
+    // included). rustls flags it because it lacks post-quantum key
+    // exchange; aws-lc has that but needs more build tooling. Revisit
+    // once cross-platform builds are set up (docs/decisions.md).
+    #[allow(deprecated)]
+    let provider = rustls::crypto::ring::default_provider();
+    TlsConfig::builder()
+        .provider(TlsProvider::Rustls)
+        .unversioned_rustls_crypto_provider(Arc::new(provider))
+        .build()
+}
+
 /// One shared HTTP client: it keeps connections open between lookups.
 pub(crate) fn agent() -> &'static Agent {
     static AGENT: OnceLock<Agent> = OnceLock::new();
     AGENT.get_or_init(|| {
-        // `ring` builds everywhere with only a C compiler (Windows, Android
-        // included). rustls flags it because it lacks post-quantum key
-        // exchange; aws-lc has that but needs more build tooling. Revisit
-        // once cross-platform builds are set up (docs/decisions.md).
-        #[allow(deprecated)]
-        let provider = rustls::crypto::ring::default_provider();
-        let tls = TlsConfig::builder()
-            .provider(TlsProvider::Rustls)
-            .unversioned_rustls_crypto_provider(Arc::new(provider))
-            .build();
         Agent::config_builder()
-            .tls_config(tls)
+            .tls_config(tls_config())
             .timeout_global(Some(TIMEOUT))
             // We read error bodies ourselves to tell "bad key" from "server down".
             .http_status_as_error(false)

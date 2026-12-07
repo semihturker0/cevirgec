@@ -722,6 +722,7 @@ dependencies = [
 name = "cevirgec-ai"
 version = "0.5.1"
 dependencies = [
+ "base64",
  "cevirgec-core",
  "rustls",
  "serde",

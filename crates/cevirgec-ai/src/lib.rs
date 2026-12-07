@@ -11,6 +11,7 @@
 pub mod client;
 pub mod prompt;
 pub mod update;
+pub mod webdav;
 
 use std::fmt;
 
