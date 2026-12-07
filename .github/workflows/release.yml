@@ -3,9 +3,9 @@
 #   git tag -a v0.1.0 -m "First preview"
 #   git push origin v0.1.0
 #
-# Builds the Windows and Linux apps, packs each with the licenses, then
-# publishes both in one release. Tags with a "-" (v0.2.0-rc1) and all 0.x
-# versions are marked pre-release.
+# Builds the Windows and Linux apps, packs each with the licenses (Windows:
+# an installer and a portable zip), then publishes them in one release.
+# Tags with a "-" (v0.2.0-rc1) and all 0.x versions are marked pre-release.
 name: release
 
 on:
@@ -36,10 +36,18 @@ jobs:
           # The built-in term pack is CC BY-SA: its attribution goes too.
           Copy-Item packs/ATTRIBUTION.md $name
           Compress-Archive -Path $name -DestinationPath "$name.zip"
+      - name: Installer
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          ./packaging/windows/build-installer.ps1 -Version $tag.TrimStart("v") -Name "cevirgec-$tag-windows-x64-setup"
+          Move-Item "packaging/windows/cevirgec-$tag-windows-x64-setup.exe" .
       - uses: actions/upload-artifact@v4
         with:
           name: package-windows
-          path: cevirgec-${{ github.ref_name }}-windows-x64.zip
+          path: |
+            cevirgec-${{ github.ref_name }}-windows-x64.zip
+            cevirgec-${{ github.ref_name }}-windows-x64-setup.exe
           if-no-files-found: error
 
   linux:
@@ -85,11 +93,12 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           # Shown above the generated list of changes.
-          notes="**Windows:** download \`cevirgec-$TAG-windows-x64.zip\` below, unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
+          notes="**Windows:** download \`cevirgec-$TAG-windows-x64-setup.exe\` below and run it (no administrator rights needed). For a portable copy without installing, use \`cevirgec-$TAG-windows-x64.zip\`: unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
 
           **Linux:** download \`cevirgec-$TAG-linux-x64.tar.gz\`, unpack it and run \`./install.sh\` to add cevirgec to your applications menu (or start \`./cevirgec\` directly)."
           flags="--prerelease"
           case "$TAG" in v0.*|*-*) ;; *) flags="" ;; esac
           gh release create "$TAG" \
-            "cevirgec-$TAG-windows-x64.zip" "cevirgec-$TAG-linux-x64.tar.gz" \
+            "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" \
+            "cevirgec-$TAG-linux-x64.tar.gz" \
             --title "cevirgec $TAG" --notes "$notes" --generate-notes $flags

@@ -1,6 +1,7 @@
 # Runs on every push to main and on pull requests:
 # - checks: formatting, lints and tests on Linux
-# - windows: builds cevirgec.exe and attaches it to the run as a download
+# - windows: builds cevirgec.exe and its installer, and attaches both to the
+#   run as downloads (for trying a change on Windows before a release)
 name: build
 
 on:
@@ -34,8 +35,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release -p cevirgec-app --bin cevirgec
+      - name: Installer
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          ./packaging/windows/build-installer.ps1 -Version $version -Name "cevirgec-dev-windows-x64-setup"
       - uses: actions/upload-artifact@v4
         with:
           name: cevirgec-windows
-          path: target/release/cevirgec.exe
+          path: |
+            target/release/cevirgec.exe
+            packaging/windows/cevirgec-dev-windows-x64-setup.exe
           if-no-files-found: error

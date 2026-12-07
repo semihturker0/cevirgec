@@ -1,4 +1,7 @@
 /target
+# Windows installer output and its staging folder.
+/packaging/windows/*.exe
+/packaging/windows/stage/
 # Reference copies of the two earlier private apps: never published.
 /kaynak/
 # Local working notes for the maintainer's assistant.
