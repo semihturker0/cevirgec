@@ -11,6 +11,7 @@ slint::include_modules!();
 pub mod log;
 pub mod builtin;
 mod secrets;
+mod syncing;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -94,6 +95,18 @@ struct App {
     /// A downloaded installer whose signature checked out, waiting for
     /// "Restart and update".
     ready_installer: RefCell<Option<std::path::PathBuf>>,
+    /// The database file, for the sync thread's own connection; `None` for
+    /// an in-memory store (previews), where sync is off.
+    db_path: Option<std::path::PathBuf>,
+    /// The sync storage's password (keychain).
+    sync_secret: Secrets,
+    /// A sync is running (only one at a time).
+    syncing: Cell<bool>,
+    /// What the user typed to connect, kept until the first sync works:
+    /// (kind, address or folder, user, password).
+    pending_connection: RefCell<Option<(String, String, String, String)>>,
+    /// Checks every minute whether to sync.
+    sync_timer: slint::Timer,
 }
 
 #[derive(Debug, Clone)]
@@ -115,6 +128,8 @@ impl Default for Languages {
 
 /// Builds the main window with every callback connected.
 ///
+/// `db_path` is the database file behind `store` (sync opens a second
+/// connection to it); `None` for an in-memory store turns sync off.
 /// `system_lang` is the operating system's language (see [`system_lang`]):
 /// the interface follows it unless the user picked one in Settings. `store` is where cards and settings are kept.
 /// `ai_override` replaces the saved provider settings for this run (used by
@@ -122,6 +137,7 @@ impl Default for Languages {
 pub fn build_ui(
     system_lang: &str,
     store: Store,
+    db_path: Option<std::path::PathBuf>,
     ai_override: Option<ProviderConfig>,
 ) -> Result<AppWindow, slint::PlatformError> {
     let ui = AppWindow::new()?;
@@ -150,6 +166,11 @@ pub fn build_ui(
         pack_slot: PackSlot::default(),
         export_pairs: RefCell::new(Vec::new()),
         ready_installer: RefCell::new(None),
+        db_path,
+        sync_secret: Secrets::sync_password(),
+        syncing: Cell::new(false),
+        pending_connection: RefCell::new(None),
+        sync_timer: slint::Timer::default(),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -777,6 +798,8 @@ pub fn build_ui(
         }
         Some(_) => {}
     }
+
+    syncing::wire(&ui, &app);
 
     Ok(ui)
 }

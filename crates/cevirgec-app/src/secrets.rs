@@ -1,4 +1,4 @@
-//! Where the API key is kept.
+//! Where the API key and the sync password are kept.
 //!
 //! In the operating system's keychain when there is one. When there is not
 //! (a server without a desktop session; Android until its store is wired
@@ -8,7 +8,8 @@
 use std::cell::RefCell;
 
 const SERVICE: &str = "cevirgec";
-const ACCOUNT: &str = "ai-api-key";
+const AI_KEY: &str = "ai-api-key";
+const SYNC_PASSWORD: &str = "sync-password";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KeyStorage {
@@ -28,22 +29,35 @@ impl KeyStorage {
 }
 
 pub struct Secrets {
+    /// Which secret: one keychain entry each.
+    account: &'static str,
     storage: KeyStorage,
     /// The key when there is no keychain.
     session_key: RefCell<Option<String>>,
 }
 
 impl Secrets {
-    /// Checks once whether a keychain is available.
+    /// The AI provider's API key. Checks once whether a keychain is
+    /// available.
     pub fn new() -> Secrets {
+        Self::for_account(AI_KEY)
+    }
+
+    /// The password for the sync storage (a WebDAV app password).
+    pub fn sync_password() -> Secrets {
+        Self::for_account(SYNC_PASSWORD)
+    }
+
+    fn for_account(account: &'static str) -> Secrets {
         let storage = match keyring::Entry::store_status() {
             Ok(()) => KeyStorage::Secure,
             Err(e) => {
-                report!("no OS keychain ({e}); the API key will be kept in memory only");
+                report!("no OS keychain ({e}); {account} will be kept in memory only");
                 KeyStorage::SessionOnly
             }
         };
         Secrets {
+            account,
             storage,
             session_key: RefCell::new(None),
         }
@@ -53,8 +67,8 @@ impl Secrets {
         self.storage
     }
 
-    fn entry() -> Option<keyring::Entry> {
-        keyring::Entry::new(SERVICE, ACCOUNT).ok()
+    fn entry(&self) -> Option<keyring::Entry> {
+        keyring::Entry::new(SERVICE, self.account).ok()
     }
 
     /// The saved key, if any. The in-memory copy wins: it is only set when
@@ -64,7 +78,7 @@ impl Secrets {
             return Some(key);
         }
         match self.storage {
-            KeyStorage::Secure => Self::entry()?.get_password().ok().filter(|k| !k.is_empty()),
+            KeyStorage::Secure => self.entry()?.get_password().ok().filter(|k| !k.is_empty()),
             KeyStorage::SessionOnly => None,
         }
     }
@@ -73,7 +87,7 @@ impl Secrets {
     /// kept for this session instead and `SessionOnly` is returned.
     pub fn save(&self, key: &str) -> KeyStorage {
         if self.storage == KeyStorage::Secure {
-            match Self::entry().map(|e| e.set_password(key)) {
+            match self.entry().map(|e| e.set_password(key)) {
                 Some(Ok(())) => {
                     *self.session_key.borrow_mut() = None;
                     return KeyStorage::Secure;
@@ -90,7 +104,7 @@ impl Secrets {
     pub fn forget(&self) {
         *self.session_key.borrow_mut() = None;
         if self.storage == KeyStorage::Secure
-            && let Some(entry) = Self::entry()
+            && let Some(entry) = self.entry()
         {
             // "No such entry" is fine: the goal is that no key remains.
             let _ = entry.delete_credential();

@@ -35,7 +35,8 @@ fn data_dir() -> Option<PathBuf> {
 
 fn run(dir: Option<PathBuf>) -> Result<(), Box<dyn Error>> {
     let dir = dir.ok_or("no data directory on this system")?;
-    let mut store = Store::open(&dir.join("cevirgec.db"))?;
+    let db = dir.join("cevirgec.db");
+    let mut store = Store::open(&db)?;
     // First start, or a new pack version in this release: under a second.
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -53,7 +54,7 @@ fn run(dir: Option<PathBuf>) -> Result<(), Box<dyn Error>> {
         );
     }
 
-    let ui = cevirgec_app::build_ui(&cevirgec_app::system_lang(), store, ai)?;
+    let ui = cevirgec_app::build_ui(&cevirgec_app::system_lang(), store, Some(db), ai)?;
     ui.run()?;
     Ok(())
 }

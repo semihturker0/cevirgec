@@ -827,3 +827,133 @@ msgstr "Yeniden dene"
 msgctxt "AppWindow"
 msgid "GitHub has had too many requests from your network for now. Try again in an hour."
 msgstr "GitHub şu an ağından çok fazla istek almış. Bir saat sonra yeniden dene."
+
+msgctxt "AppWindow"
+msgid "Syncing…"
+msgstr "Senkronlanıyor…"
+
+msgctxt "AppWindow"
+msgid "Fill in the address, user name and app password."
+msgstr "Adresi, kullanıcı adını ve uygulama parolasını doldur."
+
+msgctxt "AppWindow"
+msgid "The address must start with https://, so the password travels encrypted."
+msgstr "Adres https:// ile başlamalı; parola böylece şifreli gider."
+
+msgctxt "AppWindow"
+msgid "That does not look like a web address."
+msgstr "Bu bir web adresine benzemiyor."
+
+msgctxt "AppWindow"
+msgid "Choose a folder first."
+msgstr "Önce bir klasör seç."
+
+msgctxt "AppWindow"
+msgid "This device has no keychain, so the password was not kept. Disconnect and connect again."
+msgstr "Bu cihazda anahtarlık yok, bu yüzden parola saklanmadı. Bağlantıyı kesip yeniden bağlan."
+
+msgctxt "AppWindow"
+msgid "The user name or app password is wrong."
+msgstr "Kullanıcı adı ya da uygulama parolası yanlış."
+
+msgctxt "AppWindow"
+msgid "The storage does not allow writing there."
+msgstr "Depolama oraya yazmaya izin vermiyor."
+
+msgctxt "AppWindow"
+msgid "The storage is full."
+msgstr "Depolama alanı dolu."
+
+msgctxt "AppWindow"
+msgid "Nothing was found at that address. Check it in your storage's settings."
+msgstr "O adreste bir şey bulunamadı. Depolamanın ayarlarından kontrol et."
+
+msgctxt "AppWindow"
+msgid "The storage answered with an error. Try again later."
+msgstr "Depolama hatayla cevap verdi. Biraz sonra yeniden dene."
+
+msgctxt "AppWindow"
+msgid "Could not reach the storage. Check the connection."
+msgstr "Depolamaya ulaşılamadı. Bağlantını kontrol et."
+
+msgctxt "AppWindow"
+msgid "The folder is gone. Connect the drive, or choose the folder again."
+msgstr "Klasör bulunamadı. Diski tak ya da klasörü yeniden seç."
+
+msgctxt "AppWindow"
+msgid "çevirgeç cannot write to that folder."
+msgstr "çevirgeç o klasöre yazamıyor."
+
+msgctxt "AppWindow"
+msgid "A file in the sync folder is damaged; that device's changes wait until it is fixed. Nothing was lost."
+msgstr "Senkron klasöründeki bir dosya bozuk; o cihazın değişiklikleri dosya düzelene kadar bekliyor. Hiçbir şey kaybolmadı."
+
+msgctxt "AppWindow"
+msgid "Sync failed. The log has the details."
+msgstr "Senkron başarısız oldu. Ayrıntılar günlükte."
+
+msgctxt "AppWindow"
+msgid "Synced just now."
+msgstr "Az önce senkronlandı."
+
+msgctxt "AppWindow"
+msgid "Sync"
+msgstr "Senkron"
+
+msgctxt "AppWindow"
+msgid "Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. The files are not encrypted on the storage yet."
+msgstr "Kartların, tekrarların, metinlerin ve yapay zekâ cevapların her cihazda; zaten kullandığın bir depolama üzerinden. Ayarlar ve anahtarlar her cihazda ayrı kalır. Dosyalar depolamada henüz şifrelenmiyor."
+
+msgctxt "AppWindow"
+msgid "Folder"
+msgstr "Klasör"
+
+msgctxt "AppWindow"
+msgid "Koofr, Nextcloud, ownCloud or any other WebDAV storage."
+msgstr "Koofr, Nextcloud, ownCloud ya da başka bir WebDAV depolaması."
+
+msgctxt "AppWindow"
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+msgctxt "AppWindow"
+msgid "App password"
+msgstr "Uygulama parolası"
+
+msgctxt "AppWindow"
+msgid "Make one just for çevirgeç in your storage's settings, not your main password. It is kept in your system's keychain."
+msgstr "Depolamanın ayarlarından yalnız çevirgeç için bir tane oluştur, ana parolanı kullanma. Sisteminin anahtarlığında saklanır."
+
+msgctxt "AppWindow"
+msgid "Choose folder…"
+msgstr "Klasör seç…"
+
+msgctxt "AppWindow"
+msgid "A folder that Syncthing, Dropbox, OneDrive or a network drive keeps in sync."
+msgstr "Syncthing, Dropbox, OneDrive ya da bir ağ sürücüsünün eşitlediği bir klasör."
+
+msgctxt "AppWindow"
+msgid "Connect"
+msgstr "Bağlan"
+
+msgctxt "AppWindow"
+msgid "Connected to {} as {}."
+msgstr "{} adresine {} olarak bağlı."
+
+msgctxt "AppWindow"
+msgid "Syncing through the folder {}."
+msgstr "{} klasörü üzerinden senkronlanıyor."
+
+msgctxt "AppWindow"
+msgid "Sync now"
+msgstr "Şimdi senkronla"
+
+msgctxt "AppWindow"
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgctxt "AppWindow"
+msgid "Synced {n} minute ago."
+msgid_plural "Synced {n} minutes ago."
+msgstr[0] "{n} dakika önce senkronlandı."
+msgstr[1] "{n} dakika önce senkronlandı."

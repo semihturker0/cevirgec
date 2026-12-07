@@ -252,6 +252,9 @@ impl Store {
         // SQLite ignores REFERENCES unless asked: without this a review
         // could point at a card that does not exist.
         conn.pragma_update(None, "foreign_keys", "ON")?;
+        // Sync writes from a second connection on another thread: wait for
+        // the other writer instead of failing at once.
+        conn.busy_timeout(std::time::Duration::from_secs(10))?;
         let mut store = Store { conn };
         store.migrate()?;
         Ok(store)

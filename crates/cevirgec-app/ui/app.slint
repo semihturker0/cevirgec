@@ -176,6 +176,16 @@ export global Logic {
     // reports "ready", "failed_download" or "failed_verify";
     // restart-to-update runs the checked installer and quits.
     callback install-update();
+    // Settings → Sync. connect-sync tries the storage once and keeps the
+    // connection only if that works; it returns "syncing" or, at once, a
+    // problem code ("missing", "insecure", "invalid", "no_folder"). The
+    // outcome comes later in AppWindow.sync-status through sync-finished
+    // (internal; `received`: other devices' changes applied).
+    callback connect-sync(kind: string, url: string, user: string, password: string, folder: string) -> string;
+    callback pick-sync-folder() -> string;
+    callback sync-now();
+    callback disconnect-sync();
+    callback sync-finished(code: string, connecting: bool, received: int);
     callback update-downloaded(state: string, path: string);
     callback restart-to-update();
     callback open-packs();
@@ -616,6 +626,18 @@ export component AppWindow inherits Window {
     in-out property <string> update-version;
     in property <string> update-url;
     in-out property <bool> settings-update-check;
+    // Settings → Sync: the saved connection ("" = none, "webdav", "folder"),
+    // the form (0 WebDAV, 1 folder), the last outcome (see sync-message) and
+    // minutes since the last sync (-1: never).
+    in-out property <string> sync-kind;
+    in-out property <int> sync-form;
+    in-out property <string> sync-url;
+    in-out property <string> sync-user;
+    in-out property <string> sync-password;
+    in-out property <string> sync-folder;
+    in-out property <string> sync-status;
+    in property <int> sync-minutes-ago: -1;
+    in property <bool> sync-available: true;
     // Settings → Language (see Logic.set-ui-lang).
     in-out property <int> settings-ui-lang;
     in-out property <string> update-status;
@@ -748,6 +770,28 @@ export component AppWindow inherits Window {
         if (state == "failed_start") { return @tr("The installer could not be started."); }
         if (root.can-self-update) { return @tr("You have {}. The update is checked against the project's signature before it is installed.", root.app-version); }
         return @tr("You have {}. The release page has the download.", root.app-version);
+    }
+
+    pure function sync-message(code: string, minutes: int) -> string {
+        if (code == "syncing") { return @tr("Syncing…"); }
+        if (code == "missing") { return @tr("Fill in the address, user name and app password."); }
+        if (code == "insecure") { return @tr("The address must start with https://, so the password travels encrypted."); }
+        if (code == "invalid") { return @tr("That does not look like a web address."); }
+        if (code == "no_folder") { return @tr("Choose a folder first."); }
+        if (code == "need_password") { return @tr("This device has no keychain, so the password was not kept. Disconnect and connect again."); }
+        if (code == "auth") { return @tr("The user name or app password is wrong."); }
+        if (code == "forbidden") { return @tr("The storage does not allow writing there."); }
+        if (code == "full") { return @tr("The storage is full."); }
+        if (code == "address") { return @tr("Nothing was found at that address. Check it in your storage's settings."); }
+        if (code == "server") { return @tr("The storage answered with an error. Try again later."); }
+        if (code == "offline") { return @tr("Could not reach the storage. Check the connection."); }
+        if (code == "folder_missing") { return @tr("The folder is gone. Connect the drive, or choose the folder again."); }
+        if (code == "folder_error") { return @tr("çevirgeç cannot write to that folder."); }
+        if (code == "damaged") { return @tr("A file in the sync folder is damaged; that device's changes wait until it is fixed. Nothing was lost."); }
+        if (code == "failed") { return @tr("Sync failed. The log has the details."); }
+        if (root.sync-kind == "" || minutes < 0) { return ""; }
+        if (minutes == 0) { return @tr("Synced just now."); }
+        return @tr("Synced {n} minute ago." | "Synced {n} minutes ago." % minutes);
     }
 
     pure function update-message(code: string) -> string {
@@ -1993,6 +2037,131 @@ export component AppWindow inherits Window {
                                         color: root.test-state == "ok" || root.settings-status == "saved" ? Theme.accent-ink
                                             : root.test-state == "running" ? Theme.muted
                                             : Theme.danger;
+                                    }
+                                }
+                            }
+
+                            if root.sync-available: Rectangle {
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                VerticalLayout {
+                                    padding: 28px;
+                                    spacing: 16px;
+                                    VerticalLayout {
+                                        spacing: 6px;
+                                        Text {
+                                            text: @tr("Sync");
+                                            font-size: 17px;
+                                            font-weight: 600;
+                                            color: Theme.ink;
+                                        }
+                                        Text {
+                                            text: @tr("Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. The files are not encrypted on the storage yet.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                    }
+
+                                    if root.sync-kind == "": VerticalLayout {
+                                        spacing: 16px;
+                                        ChipGroup {
+                                            options: ["WebDAV", @tr("Folder")];
+                                            selected <=> root.sync-form;
+                                        }
+                                        if root.sync-form == 0: VerticalLayout {
+                                            spacing: 16px;
+                                            Field {
+                                                label: @tr("Address");
+                                                placeholder: "https://app.koofr.net/dav/Koofr";
+                                                hint: @tr("Koofr, Nextcloud, ownCloud or any other WebDAV storage.");
+                                                text <=> root.sync-url;
+                                            }
+                                            Field {
+                                                label: @tr("User name");
+                                                text <=> root.sync-user;
+                                            }
+                                            Field {
+                                                label: @tr("App password");
+                                                secret: true;
+                                                hint: @tr("Make one just for çevirgeç in your storage's settings, not your main password. It is kept in your system's keychain.");
+                                                text <=> root.sync-password;
+                                            }
+                                        }
+                                        if root.sync-form == 1: VerticalLayout {
+                                            spacing: 8px;
+                                            HorizontalLayout {
+                                                alignment: start;
+                                                Button {
+                                                    text: @tr("Choose folder…");
+                                                    clicked => {
+                                                        let chosen = Logic.pick-sync-folder();
+                                                        if (chosen != "") {
+                                                            root.sync-folder = chosen;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            Text {
+                                                text: root.sync-folder == ""
+                                                    ? @tr("A folder that Syncthing, Dropbox, OneDrive or a network drive keeps in sync.")
+                                                    : root.sync-folder;
+                                                wrap: word-wrap;
+                                                font-size: 12px;
+                                                color: root.sync-folder == "" ? Theme.muted : Theme.ink-soft;
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            Button {
+                                                text: @tr("Connect");
+                                                primary: true;
+                                                enabled: root.sync-status != "syncing";
+                                                clicked => {
+                                                    root.sync-status = Logic.connect-sync(
+                                                        root.sync-form == 0 ? "webdav" : "folder",
+                                                        root.sync-url, root.sync-user, root.sync-password,
+                                                        root.sync-folder);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    if root.sync-kind != "": VerticalLayout {
+                                        spacing: 12px;
+                                        Text {
+                                            text: root.sync-kind == "webdav"
+                                                ? @tr("Connected to {} as {}.", root.sync-url, root.sync-user)
+                                                : @tr("Syncing through the folder {}.", root.sync-folder);
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink;
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: @tr("Sync now");
+                                                primary: true;
+                                                enabled: root.sync-status != "syncing";
+                                                clicked => { Logic.sync-now(); }
+                                            }
+                                            Button {
+                                                text: @tr("Disconnect");
+                                                enabled: root.sync-status != "syncing";
+                                                clicked => { Logic.disconnect-sync(); }
+                                            }
+                                        }
+                                    }
+
+                                    if root.sync-message(root.sync-status, root.sync-minutes-ago) != "": Text {
+                                        text: root.sync-message(root.sync-status, root.sync-minutes-ago);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: root.sync-status == "syncing" || root.sync-status == "ok" || root.sync-status == ""
+                                            ? Theme.ink-soft : Theme.danger;
                                     }
                                 }
                             }
