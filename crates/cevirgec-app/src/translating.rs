@@ -26,6 +26,18 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
         }
     });
 
+    // "Stop": answers still on their way are no longer shown (they are
+    // still cached when they arrive, so nothing paid for is lost).
+    logic.on_cancel_ai({
+        let app = app.clone();
+        move || {
+            app.last_request_id
+                .set(app.last_request_id.get().wrapping_add(1));
+            app.last_translation_id
+                .set(app.last_translation_id.get().wrapping_add(1));
+        }
+    });
+
     logic.on_translation_finished({
         let (app, ui_handle) = (app.clone(), ui.as_weak());
         move |id, state, translation, tokens| {

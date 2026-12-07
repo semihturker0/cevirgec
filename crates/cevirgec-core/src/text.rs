@@ -42,6 +42,26 @@ pub fn sentence_at(text: &str, offset: usize) -> Option<&str> {
         .filter(|s| !s.is_empty())
 }
 
+/// The most words a selection may have and still be looked up as a term.
+pub const MAX_PHRASE_WORDS: usize = 6;
+
+/// True if `selection` is a word or a short phrase: at most
+/// `MAX_PHRASE_WORDS` words, within one sentence. Anything longer is
+/// translated instead of analysed (a word analysis has no room for it).
+pub fn is_phrase(selection: &str) -> bool {
+    let words = selection.unicode_words().count();
+    // A plain loop: `.filter().count()` would call the sentence iterator's
+    // `size_hint`, which underflows in unicode-segmentation 1.13 (a panic in
+    // debug builds) when it has nothing left.
+    let mut sentences = 0;
+    for piece in selection.split_sentence_bounds() {
+        if piece.chars().any(char::is_alphanumeric) {
+            sentences += 1;
+        }
+    }
+    (1..=MAX_PHRASE_WORDS).contains(&words) && sentences <= 1
+}
+
 /// The whole sentences that `start..end` touches, without surrounding
 /// spaces: one sentence for a word, several for a selection across them.
 /// What "Translate sentence" translates.
@@ -65,6 +85,18 @@ pub fn sentences_around(text: &str, start: usize, end: usize) -> Option<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn words_and_short_phrases_are_terms_longer_selections_are_not() {
+        assert!(is_phrase("consensus"));
+        assert!(is_phrase("reaches consensus"));
+        assert!(is_phrase("state-of-the-art"));
+        assert!(is_phrase("even if some of them crash"));
+        assert!(!is_phrase("even if some of them crash or"));
+        assert!(!is_phrase("to agree. A cluster"));
+        assert!(!is_phrase(""));
+        assert!(!is_phrase("  ,  "));
+    }
 
     #[test]
     fn translates_whole_sentences_around_a_selection() {

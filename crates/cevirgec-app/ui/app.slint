@@ -189,6 +189,12 @@ export global Logic {
     callback filter-models(query: string);
     callback models-loaded(state: string);
     callback choose-model(id: string);
+    // The reading panel's model picker: open-model-picker fetches the list
+    // for the saved provider if needed; use-model saves the choice as the
+    // provider's model. cancel-ai stops waiting for the answer on its way.
+    callback open-model-picker();
+    callback use-model(id: string);
+    callback cancel-ai();
     // Settings → Sync. connect-sync tries the storage once and keeps the
     // connection only if that works; it returns "syncing" or, at once, a
     // problem code ("missing", "insecure", "invalid", "no_folder"). The
@@ -576,6 +582,78 @@ component ChipGroup inherits HorizontalLayout {
     }
 }
 
+// A provider's models to pick from (Settings and the reading panel). Texts
+// come in as properties: @tr() stays inside AppWindow.
+component ModelList inherits Rectangle {
+    in property <[ModelOption]> options;
+    in property <string> current;
+    in property <string> empty-text;
+    in property <string> free-text;
+    callback chosen(id: string);
+
+    height: min(280px, max(44px, root.options.length * 44px));
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.surface;
+    clip: true;
+    if root.options.length == 0: Text {
+        text: root.empty-text;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        font-size: 13px;
+        color: Theme.muted;
+    }
+    Flickable {
+        content-height: root.options.length * 44px;
+        for option[i] in root.options: Rectangle {
+            y: i * 44px;
+            width: parent.width;
+            height: 44px;
+            background: option.id == root.current ? Theme.accent-soft
+                : model-touch.has-hover ? Theme.nav-hover : transparent;
+            model-touch := TouchArea {
+                mouse-cursor: pointer;
+                clicked => { root.chosen(option.id); }
+            }
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                spacing: 10px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    Text {
+                        text: option.name;
+                        overflow: elide;
+                        font-size: 13px;
+                        color: Theme.ink;
+                    }
+                    if option.name != option.id: Text {
+                        text: option.id;
+                        overflow: elide;
+                        font-size: 11px;
+                        color: Theme.muted;
+                    }
+                }
+                if option.free: VerticalLayout {
+                    alignment: center;
+                    Tag { text: root.free-text; }
+                }
+                Text {
+                    // A fixed column, so the Free tags line up.
+                    width: 40px;
+                    text: option.context;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                    font-size: 12px;
+                    color: Theme.muted;
+                }
+            }
+        }
+    }
+}
+
 // One of the four answer buttons: the answer, and when the card comes back.
 component RateButton inherits Rectangle {
     in property <string> label;
@@ -741,6 +819,18 @@ export component AppWindow inherits Window {
     // "no_provider", or an AI error code (see error-message).
     in-out property <string> translation;
     in-out property <string> translation-state;
+    // The model in use ("" without a provider), and the panel's picker.
+    in property <string> ai-model;
+    in-out property <bool> panel-models-open;
+    in-out property <string> panel-model-query;
+    // Seconds spent waiting for the AI (analysis or translation).
+    out property <bool> waiting: root.analysis.loading || root.translation-state == "loading";
+    in-out property <int> wait-seconds;
+    changed waiting => {
+        if (self.waiting) {
+            self.wait-seconds = 0;
+        }
+    }
     // The provider's models (see Logic.filter-models): those matching the
     // Model field, how many there are in all, whether any is free, the
     // fetch state, and whether the list is shown.
@@ -1033,6 +1123,12 @@ export component AppWindow inherits Window {
         if (code == "network") {
             return @tr("Could not reach your AI provider. Check the connection and try again.");
         }
+        if (code == "cancelled") {
+            return @tr("Stopped. Ask again whenever you like.");
+        }
+        if (code == "long_selection") {
+            return @tr("That is more than a word or a short phrase, so here is its translation. Select a single word to look it up.");
+        }
         if (code == "http" || code == "bad_output") {
             return @tr("The AI answer could not be used. Try again, or choose another model.");
         }
@@ -1074,13 +1170,22 @@ export component AppWindow inherits Window {
             if (start == root.sel-start && end == root.sel-end) {
                 return;
             }
-            root.sel-start = start;
-            root.sel-end = end;
-            root.others-open = false;
-            root.translation-state = "";
-            root.analysis = Logic.analyze(root.document-text, start, end);
+            root.select-range(start, end);
         } else {
             root.select-word-at(reader.cursor-position-byte-offset);
+        }
+    }
+
+    // What a drag selection does: analyse the phrase, or translate it when
+    // it is a sentence or more. Public for previews and tests.
+    public function select-range(start: int, end: int) {
+        root.sel-start = start;
+        root.sel-end = end;
+        root.others-open = false;
+        root.translation-state = "";
+        root.analysis = Logic.analyze(root.document-text, start, end);
+        if (root.analysis.error == "long_selection") {
+            root.translate-selection();
         }
     }
 
@@ -1101,6 +1206,38 @@ export component AppWindow inherits Window {
         if (root.sel-start >= 0) {
             root.analysis = Logic.add-card(root.document-text, root.sel-start, root.sel-end,
                 root.analysis.lemma, root.analysis.meaning);
+        }
+    }
+
+    wait-timer := Timer {
+        interval: 1s;
+        running: root.waiting;
+        triggered => { root.wait-seconds += 1; }
+    }
+
+    // After another model was picked in the panel: ask again with it.
+    public function ask-again() {
+        if (root.sel-start < 0) {
+            return;
+        }
+        if (root.translation-state != "" && root.analysis.error == "long_selection") {
+            root.translate-selection();
+        } else {
+            root.ask-ai();
+            if (root.translation-state != "") {
+                root.translate-selection();
+            }
+        }
+    }
+
+    public function cancel-waiting() {
+        Logic.cancel-ai();
+        if (root.analysis.loading) {
+            root.analysis.loading = false;
+            root.analysis.error = "cancelled";
+        }
+        if (root.translation-state == "loading") {
+            root.translation-state = "cancelled";
         }
     }
 
@@ -1541,7 +1678,8 @@ export component AppWindow inherits Window {
                                             text: root.analysis.word;
                                             wrap: word-wrap;
                                             font-family: "Literata";
-                                            font-size: 28px;
+                                            // A whole sentence would fill the panel at word size.
+                                            font-size: root.analysis.error == "long_selection" ? 17px : 28px;
                                             font-weight: 500;
                                             color: Theme.ink;
                                         }
@@ -1610,11 +1748,22 @@ export component AppWindow inherits Window {
                                         }
                                     }
 
-                                    if root.analysis.loading: Text {
-                                        text: @tr("Asking your AI provider…");
-                                        wrap: word-wrap;
-                                        font-size: 14px;
-                                        color: Theme.muted;
+                                    if root.analysis.loading: HorizontalLayout {
+                                        spacing: 10px;
+                                        Text {
+                                            horizontal-stretch: 1;
+                                            text: root.wait-seconds < 2 ? @tr("Asking your AI provider…")
+                                                : root.wait-seconds < 20 ? @tr("Asking your AI provider… {} s", root.wait-seconds)
+                                                : @tr("Still waiting… {} s. Reasoning models can take a minute.", root.wait-seconds);
+                                            wrap: word-wrap;
+                                            vertical-alignment: center;
+                                            font-size: 14px;
+                                            color: Theme.muted;
+                                        }
+                                        Button {
+                                            text: @tr("Stop");
+                                            clicked => { root.cancel-waiting(); }
+                                        }
                                     }
 
                                     if !root.analysis.found && !root.analysis.loading: Text {
@@ -1751,7 +1900,8 @@ export component AppWindow inherits Window {
                                     color: Theme.muted;
                                 }
                                 Text {
-                                    text: root.translation-state == "loading" ? @tr("Translating…")
+                                    text: root.translation-state == "loading"
+                                            ? (root.wait-seconds < 2 ? @tr("Translating…") : @tr("Translating… {} s", root.wait-seconds))
                                         : root.translation-state == "ok" ? root.translation
                                         : root.translation-state == "too_long" ? @tr("That is too long to translate at once. Select a paragraph or less.")
                                         : root.translation-state == "no_provider" ? @tr("Set up an AI provider in Settings to translate sentences.")
@@ -1760,6 +1910,79 @@ export component AppWindow inherits Window {
                                     font-family: root.translation-state == "ok" ? "Literata" : "Inter";
                                     font-size: root.translation-state == "ok" ? 16px : 14px;
                                     color: root.translation-state == "ok" ? Theme.reading-ink : Theme.ink-soft;
+                                }
+                                if root.translation-state == "loading" && !root.analysis.loading: HorizontalLayout {
+                                    alignment: start;
+                                    Button {
+                                        text: @tr("Stop");
+                                        clicked => { root.cancel-waiting(); }
+                                    }
+                                }
+                            }
+
+                            // The model in use, and a picker to switch it.
+                            if root.ai-model != "": VerticalLayout {
+                                padding-left: 24px;
+                                padding-right: 24px;
+                                padding-bottom: 10px;
+                                spacing: 8px;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    Text {
+                                        horizontal-stretch: 1;
+                                        text: @tr("Model: {}", root.ai-model);
+                                        overflow: elide;
+                                        vertical-alignment: center;
+                                        font-size: 12px;
+                                        color: Theme.muted;
+                                    }
+                                    model-switch := TouchArea {
+                                        width: switch-text.preferred-width;
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            if (root.panel-models-open) {
+                                                root.panel-models-open = false;
+                                            } else {
+                                                root.panel-model-query = "";
+                                                root.panel-models-open = true;
+                                                Logic.open-model-picker();
+                                            }
+                                        }
+                                        switch-text := Text {
+                                            text: root.panel-models-open ? @tr("Close") : @tr("Change");
+                                            vertical-alignment: center;
+                                            font-size: 12px;
+                                            font-weight: 600;
+                                            color: Theme.accent-ink;
+                                        }
+                                    }
+                                }
+                                if root.panel-models-open: VerticalLayout {
+                                    spacing: 8px;
+                                    Field {
+                                        placeholder: root.models-state == "loading" ? @tr("Getting the provider's models…") : @tr("Type to search the list");
+                                        text <=> root.panel-model-query;
+                                        edited(text) => { Logic.filter-models(text); }
+                                    }
+                                    if root.models-state == "ok": ModelList {
+                                        options: root.model-options;
+                                        current: root.ai-model;
+                                        empty-text: @tr("No model matches.");
+                                        free-text: @tr("Free");
+                                        chosen(id) => {
+                                            Logic.use-model(id);
+                                            root.panel-models-open = false;
+                                            root.ask-again();
+                                        }
+                                    }
+                                    if root.models-state == "needs_key" || root.models-state == "unavailable": Text {
+                                        text: root.models-state == "needs_key"
+                                            ? @tr("This provider lists its models only with a key. Enter the key and the list will follow.")
+                                            : @tr("No model list at this address: type the model id as your provider lists it.");
+                                        wrap: word-wrap;
+                                        font-size: 12px;
+                                        color: Theme.muted;
+                                    }
                                 }
                             }
 
@@ -2073,7 +2296,10 @@ export component AppWindow inherits Window {
                                                 : root.models-state == "unavailable" ? @tr("No model list at this address: type the model id as your provider lists it.")
                                                 : @tr("The model id as your provider lists it.");
                                             text <=> root.settings-model;
-                                            edited(text) => { Logic.filter-models(text); }
+                                            edited(text) => {
+                                                root.models-open = true;
+                                                Logic.filter-models(text);
+                                            }
                                         }
                                         if root.models-state == "ok": HorizontalLayout {
                                             spacing: 16px;
@@ -2084,6 +2310,7 @@ export component AppWindow inherits Window {
                                                     if (root.models-open) {
                                                         root.models-open = false;
                                                     } else {
+                                                        root.models-open = true;
                                                         Logic.filter-models("");
                                                     }
                                                 }
@@ -2094,68 +2321,12 @@ export component AppWindow inherits Window {
                                                 toggled => { Logic.filter-models(root.models-open ? root.settings-model : ""); }
                                             }
                                         }
-                                        if root.models-open && root.models-state == "ok": Rectangle {
-                                            height: min(280px, max(44px, root.model-options.length * 44px));
-                                            border-radius: 10px;
-                                            border-width: 1px;
-                                            border-color: Theme.border;
-                                            background: Theme.surface;
-                                            clip: true;
-                                            if root.model-options.length == 0: Text {
-                                                text: @tr("No model matches.");
-                                                horizontal-alignment: center;
-                                                vertical-alignment: center;
-                                                font-size: 13px;
-                                                color: Theme.muted;
-                                            }
-                                            Flickable {
-                                                content-height: root.model-options.length * 44px;
-                                                for option[i] in root.model-options: Rectangle {
-                                                    y: i * 44px;
-                                                    width: parent.width;
-                                                    height: 44px;
-                                                    background: option.id == root.settings-model ? Theme.accent-soft
-                                                        : model-touch.has-hover ? Theme.nav-hover : transparent;
-                                                    model-touch := TouchArea {
-                                                        mouse-cursor: pointer;
-                                                        clicked => { Logic.choose-model(option.id); }
-                                                    }
-                                                    HorizontalLayout {
-                                                        padding-left: 12px;
-                                                        padding-right: 12px;
-                                                        spacing: 10px;
-                                                        VerticalLayout {
-                                                            horizontal-stretch: 1;
-                                                            alignment: center;
-                                                            Text {
-                                                                text: option.name;
-                                                                overflow: elide;
-                                                                font-size: 13px;
-                                                                color: Theme.ink;
-                                                            }
-                                                            if option.name != option.id: Text {
-                                                                text: option.id;
-                                                                overflow: elide;
-                                                                font-size: 11px;
-                                                                color: Theme.muted;
-                                                            }
-                                                        }
-                                                        if option.free: VerticalLayout {
-                                                            alignment: center;
-                                                            Tag { text: @tr("Free"); }
-                                                        }
-                                                        Text {
-                                                            // A fixed column, so the Free tags line up.
-                                                            width: 40px;
-                                                            text: option.context;
-                                                            horizontal-alignment: right;
-                                                            vertical-alignment: center;
-                                                            font-size: 12px;
-                                                            color: Theme.muted;
-                                                        }
-                                                    }
-                                                }
-                                            }
+                                        if root.models-open && root.models-state == "ok": ModelList {
+                                            options: root.model-options;
+                                            current: root.settings-model;
+                                            empty-text: @tr("No model matches.");
+                                            free-text: @tr("Free");
+                                            chosen(id) => { Logic.choose-model(id); }
                                         }
                                     }
                                     Field {
@@ -2245,6 +2416,7 @@ export component AppWindow inherits Window {
                                             }
                                             Field {
                                                 label: @tr("User name");
+                                                hint: @tr("Usually the e-mail address you sign in with.");
                                                 text <=> root.sync-user;
                                             }
                                             Field {

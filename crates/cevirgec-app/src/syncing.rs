@@ -28,6 +28,10 @@ const SET_USER: &str = "sync.user";
 const SET_FOLDER: &str = "sync.folder";
 const SET_LAST: &str = "sync.last";
 
+/// Filled in on a fresh form: the storage most people will use (Koofr's free
+/// plan includes WebDAV). Any other address can replace it.
+const DEFAULT_WEBDAV_URL: &str = "https://app.koofr.net/dav/Koofr";
+
 /// With nothing to upload, look for other devices' changes this often.
 const PULL_EVERY_SECS: i64 = 5 * 60;
 
@@ -343,7 +347,11 @@ pub(crate) fn fill(ui: &AppWindow, app: &App) {
             ui.set_sync_user(get(SET_USER).into());
         }
         "folder" => ui.set_sync_folder(get(SET_FOLDER).into()),
-        _ => {}
+        _ => {
+            if ui.get_sync_url().is_empty() {
+                ui.set_sync_url(DEFAULT_WEBDAV_URL.into());
+            }
+        }
     }
     let last: Option<i64> = get(SET_LAST).parse().ok();
     ui.set_sync_minutes_ago(last.map_or(-1, |t| {

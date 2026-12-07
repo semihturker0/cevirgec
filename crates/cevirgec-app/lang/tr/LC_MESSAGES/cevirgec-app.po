@@ -1015,3 +1015,43 @@ msgstr "Bu, tek seferde çevirmek için çok uzun. Bir paragraf ya da daha azın
 msgctxt "AppWindow"
 msgid "Set up an AI provider in Settings to translate sentences."
 msgstr "Cümle çevirmek için Ayarlar'dan bir yapay zekâ sağlayıcısı ayarla."
+
+msgctxt "AppWindow"
+msgid "That is more than a word or a short phrase, so here is its translation. Select a single word to look it up."
+msgstr "Bu bir kelimeden ya da kısa bir öbekten uzun; aşağıda çevirisi var. Anlamına bakmak için tek bir kelime seç."
+
+msgctxt "AppWindow"
+msgid "Stopped. Ask again whenever you like."
+msgstr "Durduruldu. İstediğin zaman yeniden sorabilirsin."
+
+msgctxt "AppWindow"
+msgid "Asking your AI provider… {} s"
+msgstr "Yapay zekâ sağlayıcına soruluyor… {} sn"
+
+msgctxt "AppWindow"
+msgid "Still waiting… {} s. Reasoning models can take a minute."
+msgstr "Hâlâ bekleniyor… {} sn. Düşünen modeller bir dakika kadar sürebilir."
+
+msgctxt "AppWindow"
+msgid "Stop"
+msgstr "Durdur"
+
+msgctxt "AppWindow"
+msgid "Translating… {} s"
+msgstr "Çevriliyor… {} sn"
+
+msgctxt "AppWindow"
+msgid "Model: {}"
+msgstr "Model: {}"
+
+msgctxt "AppWindow"
+msgid "Close"
+msgstr "Kapat"
+
+msgctxt "AppWindow"
+msgid "Change"
+msgstr "Değiştir"
+
+msgctxt "AppWindow"
+msgid "Usually the e-mail address you sign in with."
+msgstr "Genellikle giriş yaptığın e-posta adresin."

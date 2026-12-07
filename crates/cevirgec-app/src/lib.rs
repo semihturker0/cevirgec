@@ -32,7 +32,7 @@ use cevirgec_core::pack::{
 };
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
-use cevirgec_core::text::{sentence_at, word_at};
+use cevirgec_core::text::{is_phrase, sentence_at, word_at};
 use cevirgec_core::update::{
     UPDATE_PUBLIC_KEY, VerifyError, check_due, newer_release, signature_name, verify_download,
     windows_installer_name,
@@ -814,6 +814,7 @@ pub fn build_ui(
         Some(_) => {}
     }
 
+    show_ai_model(&ui, &app);
     syncing::wire(&ui, &app);
     models_ui::wire(&ui, &app);
     translating::wire(&ui, &app);
@@ -1018,6 +1019,14 @@ fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
     let Some(piece) = piece else {
         return Lookup::Ready(Analysis::default());
     };
+    // A sentence or more: the panel translates it instead (see the UI).
+    if !is_phrase(piece) {
+        return Lookup::Ready(Analysis {
+            word: piece.into(),
+            error: "long_selection".into(),
+            ..Default::default()
+        });
+    }
 
     if packs {
         let found = {
@@ -1142,6 +1151,12 @@ fn provider_from_settings(store: &Store, secrets: &Secrets) -> Option<ProviderCo
     })
 }
 
+/// The model in use, for the reading panel ("" without a provider).
+fn show_ai_model(ui: &AppWindow, app: &App) {
+    let model = app.ai.borrow().as_ref().map(|c| c.model.clone());
+    ui.set_ai_model(model.unwrap_or_default().into());
+}
+
 /// Puts the saved settings into the settings page. The key itself is never
 /// sent back to the UI: the page only learns whether one is stored.
 fn fill_settings(ui: &AppWindow, app: &App) {
@@ -1156,6 +1171,7 @@ fn fill_settings(ui: &AppWindow, app: &App) {
     ui.set_settings_model(get(SET_MODEL).into());
     ui.set_settings_json_none(JsonMode::parse(&get(SET_JSON_MODE)) == JsonMode::None);
     ui.set_settings_update_check(get(SET_UPDATE_CHECK) == "on");
+    show_ai_model(ui, app);
     let choice = get(SET_UI_LANG);
     let index = UI_LANG_CHOICES
         .iter()

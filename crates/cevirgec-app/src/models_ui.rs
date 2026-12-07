@@ -12,7 +12,9 @@ use std::time::Duration;
 use cevirgec_ai::models::{ModelInfo, ModelsError, filter_models, list_models};
 use slint::{ComponentHandle, ModelRc, VecModel};
 
-use crate::{App, AppWindow, Logic, ModelOption, check_base_url};
+use cevirgec_ai::JsonMode;
+
+use crate::{App, AppWindow, Logic, ModelOption, SET_JSON_MODE, SET_MODEL, check_base_url};
 
 /// Wait after the last keystroke in the address or key field.
 const SETTLE: Duration = Duration::from_millis(800);
@@ -45,7 +47,6 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
         let (app, ui_handle) = (app.clone(), ui.as_weak());
         move |query| {
             if let Some(ui) = ui_handle.upgrade() {
-                ui.set_models_open(true);
                 show(&ui, &app, &query);
             }
         }
@@ -56,7 +57,74 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
         move |state| {
             if let Some(ui) = ui_handle.upgrade() {
                 ui.set_models_state(state);
-                show(&ui, &app, &ui.get_settings_model());
+                // Filter by whichever list is open: the panel's search or
+                // the settings page's Model field.
+                let query = if ui.get_panel_models_open() {
+                    ui.get_panel_model_query()
+                } else {
+                    ui.get_settings_model()
+                };
+                show(&ui, &app, &query);
+            }
+        }
+    });
+
+    logic.on_open_model_picker({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            let has_list = app.models.lock().is_ok_and(|f| !f.models.is_empty());
+            if has_list && ui.get_models_state() == "ok" {
+                show(&ui, &app, "");
+                return;
+            }
+            let Some(cfg) = app.ai.borrow().clone() else {
+                return;
+            };
+            fetch(&ui, &app, cfg.base_url, cfg.api_key);
+        }
+    });
+
+    logic.on_use_model({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id| {
+            let json = app
+                .models
+                .lock()
+                .ok()
+                .and_then(|f| f.models.iter().find(|m| m.id == id.as_str())?.json);
+            let mode = json.map(|supported| {
+                if supported {
+                    JsonMode::Object
+                } else {
+                    JsonMode::None
+                }
+            });
+            let saved = {
+                let store = app.store.borrow();
+                store.set_setting(SET_MODEL, &id).and_then(|()| match mode {
+                    Some(mode) => store.set_setting(SET_JSON_MODE, mode.as_str()),
+                    None => Ok(()),
+                })
+            };
+            if let Err(e) = saved {
+                report!("could not save the model: {e}");
+                return;
+            }
+            if let Some(cfg) = app.ai.borrow_mut().as_mut() {
+                cfg.model = id.to_string();
+                if let Some(mode) = mode {
+                    cfg.json_mode = mode;
+                }
+            }
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_ai_model(id.clone());
+                ui.set_settings_model(id);
+                if let Some(supported) = json {
+                    ui.set_settings_json_none(!supported);
+                }
             }
         }
     });
@@ -89,6 +157,11 @@ pub(crate) fn load(ui: &AppWindow, app: &App) {
     let key = Some(typed)
         .filter(|k| !k.is_empty())
         .or_else(|| app.secrets.load());
+    fetch(ui, app, base_url, key);
+}
+
+/// Fetches the list for an address and key in the background.
+fn fetch(ui: &AppWindow, app: &App, base_url: String, key: Option<String>) {
     if base_url.is_empty() || check_base_url(&base_url, key.is_some()).is_err() {
         ui.set_models_state("".into());
         return;

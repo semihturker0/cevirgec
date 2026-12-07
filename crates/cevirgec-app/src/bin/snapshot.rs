@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--settings [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--settings [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -66,6 +66,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let dark = args.iter().any(|a| a == "--dark");
     let lang = arg_value(&args, "--lang").unwrap_or_else(|| "tr".into());
     let word = arg_value(&args, "--word").unwrap_or_else(|| "consensus".into());
+    let waiting_shot = args.iter().any(|a| a == "--waiting");
     let out = arg_value(&args, "--out").unwrap_or_else(|| "snapshot.png".into());
     let height: u32 = arg_value(&args, "--height")
         .and_then(|h| h.parse().ok())
@@ -278,7 +279,32 @@ fn main() -> Result<(), Box<dyn Error>> {
     } else {
         // With a provider the answer is not there yet: add after waiting.
         let choose = arg_value(&args, "--choose").and_then(|n| n.parse::<i32>().ok());
-        click(&word, false);
+        // --select "text": a drag over that text instead of a click.
+        match arg_value(&args, "--select") {
+            Some(text) => {
+                if let Some(at) = ui.get_document_text().find(&text) {
+                    ui.invoke_select_range(at as i32, (at + text.len()) as i32);
+                }
+            }
+            None => click(&word, false),
+        }
+        // Waiting for the AI for N seconds, as the panel shows it (no
+        // request is made).
+        if waiting_shot {
+            let mut a = ui.get_analysis();
+            a.loading = true;
+            a.found = false;
+            ui.set_analysis(a);
+            if let Some(n) = arg_value(&args, "--waiting").and_then(|n| n.parse().ok()) {
+                ui.set_wait_seconds(n);
+            }
+        }
+        // The panel's model picker, open (lists the provider's models).
+        if args.iter().any(|a| a == "--panel-models") {
+            ui.set_panel_models_open(true);
+            ui.global::<cevirgec_app::Logic>()
+                .invoke_open_model_picker();
+        }
         if let Some(n) = choose {
             ui.invoke_choose_sense(n);
         }
@@ -338,7 +364,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     // Wait for a provider answer, running what its thread sends back.
     let deadline = Instant::now() + Duration::from_secs(60);
     let busy = |ui: &cevirgec_app::AppWindow| {
-        ui.get_analysis().loading
+        (ui.get_analysis().loading && !waiting_shot)
             || ui.get_test_state() == "running"
             || ui.get_pack_status() == "installing"
             || ui.get_update_status() == "checking"
