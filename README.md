@@ -80,8 +80,15 @@ file. The format is in [docs/term-packs.md](docs/term-packs.md).
 ## AI provider
 
 Words that are not in a term pack go to your own OpenAI-compatible
-provider (OpenRouter, Groq, a local Ollama or LM Studio...). Set it up in
-**Settings**: address, model id and API key, then **Try it**.
+provider (OpenRouter, Gemini, Groq, a local Ollama or LM Studio...). Set it
+up in **Settings**: address, model id and API key, then **Try it**.
+
+You can add several providers, each with its own key (**Add provider**
+offers OpenRouter, Gemini, Groq and Ollama with their addresses filled in).
+The one marked with a dot is asked first; when it fails (its rate limit, its
+network, an unusable answer) the next one answers instead. A rejected key is
+reported rather than skipped. The reading panel's **Change** switches
+provider and model in one place.
 
 - The key is kept in the operating system's keychain (Windows Credential
   Manager, macOS Keychain, Secret Service on Linux). Where there is none, it
@@ -153,9 +160,10 @@ Windows files are also Authenticode-signed once the project's
 çevirgeç has no server and no account, and collects nothing about you. It
 connects to other systems only in these cases, each of which you choose:
 
-- **Your AI provider**, at the address you enter in **Settings → AI
+- **Your AI providers**, at the addresses you enter in **Settings → AI
   provider**: when you look up a word that no term pack knows, the word, its
-  sentence and the two languages are sent there. The provider's own privacy
+  sentence and the two languages are sent to the one in use (and, if it
+  fails, to the next one you set up). The provider's own privacy
   policy applies. With no provider set, nothing is sent.
 - **GitHub, for new versions**, only if you said yes to the question on first
   start (or turned it on in **Settings → Updates**): at most once a day it

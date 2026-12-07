@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--settings [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -95,6 +95,21 @@ fn main() -> Result<(), Box<dyn Error>> {
     // would sit on top of every snapshot (the in-memory store is always new).
     if !args.iter().any(|a| a == "--update-ask") {
         store.set_setting("update.check", "off")?;
+    }
+    // Three providers (no keys): Gemini in use, Groq without a model yet.
+    if args.iter().any(|a| a == "--providers") {
+        store.set_setting(
+            "ai.providers",
+            r#"[{"id":"p1","name":"OpenRouter","base_url":"https://openrouter.ai/api/v1","model":"nvidia/nemotron-nano-9b-v2:free"},
+                {"id":"p2","name":"Gemini","base_url":"https://generativelanguage.googleapis.com/v1beta/openai","model":"gemini-2.5-flash"},
+                {"id":"p3","name":"Groq","base_url":"https://api.groq.com/openai/v1"}]"#,
+        )?;
+        store.set_setting("ai.active", "p2")?;
+    }
+    // Any provider list (JSON as in settings); the first one is in use.
+    if let Some(json) = arg_value(&args, "--providers-json") {
+        store.set_setting("ai.providers", &json)?;
+        store.set_setting("ai.active", "p1")?;
     }
     // The built-in packs, as on a first start; or another pack file.
     if args.iter().any(|a| a == "--builtin") {
@@ -195,6 +210,18 @@ fn main() -> Result<(), Box<dyn Error>> {
             ui.global::<cevirgec_app::Logic>()
                 .invoke_set_ui_lang(choice);
             ui.invoke_open_settings();
+        }
+        let logic = ui.global::<cevirgec_app::Logic>();
+        if let Some(id) = arg_value(&args, "--edit-provider") {
+            logic.invoke_edit_provider(id.into());
+        }
+        // "Add provider", then a preset (an index; past the end: Other).
+        if let Some(n) = arg_value(&args, "--add-provider").and_then(|n| n.parse().ok()) {
+            ui.set_adding_provider(true);
+            if n >= 0 {
+                ui.set_adding_provider(false);
+                logic.invoke_add_provider(n);
+            }
         }
         if let Some(base) = arg_value(&args, "--base") {
             ui.set_settings_base_url(base.into());

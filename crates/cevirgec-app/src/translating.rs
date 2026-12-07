@@ -7,6 +7,7 @@
 
 use std::rc::Rc;
 
+use cevirgec_ai::providers::first_answer;
 use cevirgec_ai::{TRANSLATION_PROMPT_VERSION, translate};
 use cevirgec_core::analysis::{TranslationRequest, WordAnalysis, domain_for_prompt};
 use cevirgec_core::text::sentences_around;
@@ -40,13 +41,14 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
 
     logic.on_translation_finished({
         let (app, ui_handle) = (app.clone(), ui.as_weak());
-        move |id, state, translation, tokens| {
-            // Each request keeps its own cache key: a late answer to an
-            // older request is still cached under the right sentence.
-            let Some((key, model)) = app.pending_translations.borrow_mut().remove(&id) else {
+        move |id, state, translation, tokens, model| {
+            // Each request is kept: a late answer to an older one is still
+            // cached under the right sentence, and the model that answered.
+            let Some(request) = app.pending_translations.borrow_mut().remove(&id) else {
                 return;
             };
             if state == "ok" {
+                let key = request.cache_key(&model, TRANSLATION_PROMPT_VERSION);
                 let saved = app.store.borrow().save_analysis(
                     &key,
                     &WordAnalysis {
@@ -79,10 +81,11 @@ fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32
     else {
         return;
     };
-    let Some(cfg) = app.ai.borrow().clone() else {
+    let configs = app.ai.borrow().clone();
+    if configs.is_empty() {
         ui.set_translation_state("no_provider".into());
         return;
-    };
+    }
     if piece.chars().count() > TranslationRequest::MAX_CHARS {
         ui.set_translation_state("too_long".into());
         return;
@@ -96,8 +99,12 @@ fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32
             domain: domain_for_prompt(&languages.domain).to_owned(),
         }
     };
-    let key = request.cache_key(&cfg.model, TRANSLATION_PROMPT_VERSION);
-    if let Ok(Some(cached)) = app.store.borrow().cached_analysis(&key) {
+    // Any provider's model that translated it before.
+    let cached = configs.iter().find_map(|cfg| {
+        let key = request.cache_key(&cfg.model, TRANSLATION_PROMPT_VERSION);
+        app.store.borrow().cached_analysis(&key).ok().flatten()
+    });
+    if let Some(cached) = cached {
         ui.set_translation(cached.analysis.meaning.into());
         ui.set_translation_state("ok".into());
         return;
@@ -107,22 +114,26 @@ fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32
     app.last_translation_id.set(id);
     app.pending_translations
         .borrow_mut()
-        .insert(id, (key, cfg.model.clone()));
+        .insert(id, request.clone());
     ui.set_translation("".into());
     ui.set_translation_state("loading".into());
 
     let ui = ui.as_weak();
     std::thread::spawn(move || {
-        let (state, translation, tokens) = match translate(&cfg, &request) {
-            Ok((text, tokens)) => (
+        // The provider in use, then the next ones if it fails (D4).
+        let answer = first_answer(&configs, |cfg| {
+            translate(cfg, &request)
+                .map(|(text, tokens)| (text, tokens, cfg.model.clone()))
+                .inspect_err(|e| report!("translation with {} failed: {e}", cfg.model))
+        });
+        let (state, translation, tokens, model) = match answer {
+            Ok((text, tokens, model)) => (
                 "ok",
                 text,
                 tokens.map_or(0, |t| t.min(i32::MAX as u32) as i32),
+                model,
             ),
-            Err(e) => {
-                report!("translation failed: {e}");
-                (e.code(), String::new(), 0)
-            }
+            Err(e) => (e.code(), String::new(), 0, String::new()),
         };
         let _ = slint::invoke_from_event_loop(move || {
             if let Some(ui) = ui.upgrade() {
@@ -131,6 +142,7 @@ fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32
                     state.into(),
                     translation.into(),
                     tokens,
+                    model.into(),
                 );
             }
         });

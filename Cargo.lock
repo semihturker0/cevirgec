@@ -720,7 +720,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-ai"
-version = "0.6.2"
+version = "0.6.3"
 dependencies = [
  "base64",
  "cevirgec-core",
@@ -732,7 +732,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-app"
-version = "0.6.2"
+version = "0.6.3"
 dependencies = [
  "cevirgec-ai",
  "cevirgec-core",
@@ -748,7 +748,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-core"
-version = "0.6.2"
+version = "0.6.3"
 dependencies = [
  "base64",
  "blake2",
@@ -765,7 +765,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-packgen"
-version = "0.6.2"
+version = "0.6.3"
 dependencies = [
  "cevirgec-core",
  "flate2",

@@ -110,7 +110,7 @@ export global Logic {
     // comes in AppWindow.translation and translation-state;
     // translation-finished is internal.
     callback translate(text: string, start: int, end: int);
-    callback translation-finished(id: int, state: string, translation: string, tokens: int);
+    callback translation-finished(id: int, state: string, translation: string, tokens: int, model: string);
     // Saves the selection as a card and returns the updated analysis.
     // lemma and meaning: the sense shown, which may not be the best one.
     callback add-card(text: string, start: int, end: int, lemma: string, meaning: string) -> Analysis;
@@ -124,8 +124,18 @@ export global Logic {
     // Settings page. The key typed into the form goes to Rust once and is
     // never sent back: the page only learns whether a key is stored.
     callback open-settings();
-    // Returns "" or a problem code ("no_model", "bad_url", ...).
-    callback save-settings(base-url: string, model: string, key: string, json-none: bool) -> string;
+    // Saves the form (the provider being edited, or a new one, which is
+    // then put in use). Returns "" or a problem code ("no_model",
+    // "bad_url", ...).
+    callback save-settings() -> string;
+    // Several providers (D4): edit-provider shows a saved one in the form;
+    // add-provider fills it for a new one (an index into provider-presets,
+    // or past the end for any other address); use-provider puts the one in
+    // the form first; remove-provider deletes it and its key.
+    callback edit-provider(id: string);
+    callback add-provider(preset: int);
+    callback use-provider();
+    callback remove-provider();
     callback test-provider(base-url: string, model: string, key: string, json-none: bool);
     callback forget-key();
     // Library. Each returns "" on success or a problem code ("empty",
@@ -193,6 +203,9 @@ export global Logic {
     // for the saved provider if needed; use-model saves the choice as the
     // provider's model. cancel-ai stops waiting for the answer on its way.
     callback open-model-picker();
+    // The picker's provider tab; use-model sets that provider's model and
+    // puts it in use.
+    callback pick-panel-provider(id: string);
     callback use-model(id: string);
     callback cancel-ai();
     // Settings → Sync. connect-sync tries the storage once and keeps the
@@ -255,6 +268,16 @@ export struct PackRow {
     url: string,
     entries: int,
     enabled: bool,
+}
+
+// One AI provider the user set up (Settings → AI provider).
+export struct ProviderTab {
+    id: string,
+    name: string,
+    // In use: asked first.
+    active: bool,
+    // Has a model; one without is skipped.
+    ready: bool,
 }
 
 // One card on the cards page.
@@ -582,6 +605,48 @@ component ChipGroup inherits HorizontalLayout {
     }
 }
 
+// The providers as tabs; the one in use has a dot.
+component ProviderTabs inherits HorizontalLayout {
+    in property <[ProviderTab]> tabs;
+    in property <string> selected;
+    in property <length> chip-height: 32px;
+    callback picked(id: string);
+
+    spacing: 6px;
+    alignment: start;
+    for tab in root.tabs: Rectangle {
+        height: root.chip-height;
+        border-radius: self.height / 2;
+        background: root.selected == tab.id ? Theme.accent
+            : tab-touch.has-hover ? Theme.nav-hover : transparent;
+        border-width: root.selected == tab.id ? 0 : 1px;
+        border-color: Theme.border;
+        tab-touch := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.picked(tab.id); }
+        }
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            spacing: 6px;
+            if tab.active: Text {
+                text: "●";
+                vertical-alignment: center;
+                font-size: 9px;
+                color: root.selected == tab.id ? Theme.on-accent : Theme.accent-ink;
+            }
+            Text {
+                text: tab.name;
+                vertical-alignment: center;
+                font-size: 13px;
+                font-weight: root.selected == tab.id ? 600 : 400;
+                color: root.selected == tab.id ? Theme.on-accent
+                    : tab.ready ? Theme.ink-soft : Theme.muted;
+            }
+        }
+    }
+}
+
 // A provider's models to pick from (Settings and the reading panel). Texts
 // come in as properties: @tr() stays inside AppWindow.
 component ModelList inherits Rectangle {
@@ -811,6 +876,15 @@ export component AppWindow inherits Window {
     in-out property <bool> save-failed;
 
     // Settings page. Rust fills these from the saved settings.
+    // The providers, the preset names for "Add", the one in the form ("" =
+    // a new one) and its name.
+    in property <[ProviderTab]> provider-tabs;
+    in property <[string]> provider-presets;
+    in-out property <string> settings-provider;
+    in-out property <string> settings-name;
+    in-out property <bool> adding-provider;
+    // The id of the provider asked first ("" without one).
+    in property <string> provider-in-use;
     in-out property <string> settings-base-url;
     in-out property <string> settings-model;
     in-out property <string> settings-key;
@@ -819,8 +893,11 @@ export component AppWindow inherits Window {
     // "no_provider", or an AI error code (see error-message).
     in-out property <string> translation;
     in-out property <string> translation-state;
-    // The model in use ("" without a provider), and the panel's picker.
+    // The model in use ("" without a provider) and its provider's name,
+    // and the panel's picker with its provider tab.
     in property <string> ai-model;
+    in property <string> ai-provider;
+    in-out property <string> panel-provider;
     in-out property <bool> panel-models-open;
     in-out property <string> panel-model-query;
     // Seconds spent waiting for the AI (analysis or translation).
@@ -1049,8 +1126,11 @@ export component AppWindow inherits Window {
     }
 
     public function save-settings() {
-        let status = Logic.save-settings(root.settings-base-url, root.settings-model, root.settings-key, root.settings-json-none);
+        let status = Logic.save-settings();
         root.settings-status = status == "" ? "saved" : status;
+        if (status == "") {
+            root.adding-provider = false;
+        }
     }
 
     public function test-provider() {
@@ -1930,7 +2010,8 @@ export component AppWindow inherits Window {
                                     spacing: 8px;
                                     Text {
                                         horizontal-stretch: 1;
-                                        text: @tr("Model: {}", root.ai-model);
+                                        text: root.ai-provider == "" ? @tr("Model: {}", root.ai-model)
+                                            : @tr("Model: {} · {}", root.ai-provider, root.ai-model);
                                         overflow: elide;
                                         vertical-alignment: center;
                                         font-size: 12px;
@@ -1959,6 +2040,12 @@ export component AppWindow inherits Window {
                                 }
                                 if root.panel-models-open: VerticalLayout {
                                     spacing: 8px;
+                                    if root.provider-tabs.length > 1: ProviderTabs {
+                                        tabs: root.provider-tabs;
+                                        selected: root.panel-provider;
+                                        chip-height: 28px;
+                                        picked(id) => { Logic.pick-panel-provider(id); }
+                                    }
                                     Field {
                                         placeholder: root.models-state == "loading" ? @tr("Getting the provider's models…") : @tr("Type to search the list");
                                         text <=> root.panel-model-query;
@@ -1977,7 +2064,7 @@ export component AppWindow inherits Window {
                                     }
                                     if root.models-state == "needs_key" || root.models-state == "unavailable": Text {
                                         text: root.models-state == "needs_key"
-                                            ? @tr("This provider lists its models only with a key. Enter the key and the list will follow.")
+                                            ? @tr("This provider lists its models only with a key: add it in Settings → AI provider.")
                                             : @tr("No model list at this address: type the model id as your provider lists it.");
                                         wrap: word-wrap;
                                         font-size: 12px;
@@ -2279,6 +2366,65 @@ export component AppWindow inherits Window {
                                         }
                                     }
 
+                                    VerticalLayout {
+                                        spacing: 10px;
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: start;
+                                            ProviderTabs {
+                                                tabs: root.provider-tabs;
+                                                selected: root.settings-provider;
+                                                picked(id) => {
+                                                    root.adding-provider = false;
+                                                    root.settings-status = "";
+                                                    root.test-state = "";
+                                                    Logic.edit-provider(id);
+                                                }
+                                            }
+                                            Button {
+                                                text: root.adding-provider ? @tr("Cancel") : @tr("Add provider");
+                                                clicked => { root.adding-provider = !root.adding-provider; }
+                                            }
+                                        }
+                                        if root.adding-provider: HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: start;
+                                            for name[i] in root.provider-presets: Button {
+                                                text: name;
+                                                clicked => {
+                                                    root.adding-provider = false;
+                                                    root.settings-status = "";
+                                                    root.test-state = "";
+                                                    Logic.add-provider(i);
+                                                }
+                                            }
+                                            Button {
+                                                text: @tr("Other");
+                                                clicked => {
+                                                    root.adding-provider = false;
+                                                    root.settings-status = "";
+                                                    root.test-state = "";
+                                                    Logic.add-provider(root.provider-presets.length);
+                                                }
+                                            }
+                                        }
+                                        Text {
+                                            text: root.settings-provider == ""
+                                                ? @tr("New provider: fill it in and save. It is then asked first.")
+                                                : root.provider-tabs.length > 1
+                                                    ? @tr("The one with a dot is asked first. If it fails (its limit, its network, an unusable answer), the next one answers instead; a rejected key is reported, not skipped.")
+                                                    : "";
+                                            visible: self.text != "";
+                                            wrap: word-wrap;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                    }
+
+                                    Field {
+                                        label: @tr("Name");
+                                        text <=> root.settings-name;
+                                    }
                                     Field {
                                         label: @tr("Address");
                                         hint: @tr("Any OpenAI-compatible address: OpenRouter, Groq, Ollama, LM Studio…");
@@ -2362,6 +2508,21 @@ export component AppWindow inherits Window {
                                         if root.settings-has-key: Button {
                                             text: @tr("Remove key");
                                             clicked => { Logic.forget-key(); }
+                                        }
+                                        if root.settings-provider != "" && root.settings-provider != root.provider-in-use: Button {
+                                            text: @tr("Ask this one first");
+                                            clicked => {
+                                                root.settings-status = "";
+                                                Logic.use-provider();
+                                            }
+                                        }
+                                        if root.settings-provider != "": Button {
+                                            text: @tr("Remove provider");
+                                            clicked => {
+                                                root.settings-status = "";
+                                                root.test-state = "";
+                                                Logic.remove-provider();
+                                            }
                                         }
                                     }
 

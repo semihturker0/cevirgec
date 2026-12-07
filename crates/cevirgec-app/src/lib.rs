@@ -11,6 +11,7 @@ slint::include_modules!();
 pub mod log;
 pub mod builtin;
 mod models_ui;
+mod providers_ui;
 mod secrets;
 mod syncing;
 mod translating;
@@ -21,9 +22,10 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
+use cevirgec_ai::providers::first_answer;
 use cevirgec_ai::{JsonMode, PROMPT_VERSION, ProviderConfig, check_base_url};
 use cevirgec_core::analysis::{
-    AnalysisRequest, DOMAINS, LANGUAGES, WordAnalysis, domain_for_prompt,
+    AnalysisRequest, DOMAINS, LANGUAGES, TranslationRequest, WordAnalysis, domain_for_prompt,
 };
 use cevirgec_core::card::{NewCard, Timestamp, parse_tags};
 use cevirgec_core::import::{self, ImportError, MAX_TEXT_BYTES};
@@ -39,6 +41,7 @@ use cevirgec_core::update::{
 };
 use slint::{ModelRc, SharedString, VecModel};
 
+use crate::providers_ui::Providers;
 use crate::secrets::Secrets;
 
 // The built-in sample text (shown until the first text is imported) and the
@@ -76,10 +79,14 @@ const DEFAULT_BASE_URL: &str = "https://openrouter.ai/api/v1";
 struct App {
     store: RefCell<Store>,
     scheduler: Scheduler,
-    /// The provider in use; `None` = term pack only. Changes when the user
-    /// saves the settings, hence the `RefCell`.
-    ai: RefCell<Option<ProviderConfig>>,
-    secrets: Secrets,
+    /// What AI requests try, in order: the provider in use first, then the
+    /// others (D4). Empty = term packs only. Rebuilt whenever the providers
+    /// change, hence the `RefCell`.
+    ai: RefCell<Vec<ProviderConfig>>,
+    /// The providers the user set up (Settings → AI provider).
+    providers: RefCell<Providers>,
+    /// The provider the settings form edits: an id, or "" for a new one.
+    editing: RefCell<String>,
     /// The text on the reading page: its id (`None` for the built-in sample)
     /// and the languages and field its words are looked up in.
     current_doc: RefCell<Option<String>>,
@@ -87,8 +94,9 @@ struct App {
     /// Ids for provider requests, so a late answer for a word the user has
     /// already left can be recognised.
     last_request_id: Cell<i32>,
-    /// Request id -> cache key, for requests still on their way.
-    pending: RefCell<HashMap<i32, String>>,
+    /// Request id -> the request, for requests still on their way. Its
+    /// cache key needs the model that answers, known only at the end.
+    pending: RefCell<HashMap<i32, AnalysisRequest>>,
     /// A term pack file read on a background thread, until it is installed.
     pack_slot: PackSlot,
     /// The language pairs offered for exporting cards, in the order of
@@ -113,10 +121,10 @@ struct App {
     models: std::sync::Arc<std::sync::Mutex<models_ui::Fetched>>,
     /// Waits for typing in the address or key field to stop.
     models_timer: slint::Timer,
-    /// "Translate sentence": ids like `last_request_id`, and the cache key
-    /// and model of each request still on its way.
+    /// "Translate sentence": ids like `last_request_id`, and each request
+    /// still on its way (its cache key needs the model that answers).
     last_translation_id: Cell<i32>,
-    pending_translations: RefCell<HashMap<i32, (String, String)>>,
+    pending_translations: RefCell<HashMap<i32, TranslationRequest>>,
 }
 
 #[derive(Debug, Clone)]
@@ -162,13 +170,17 @@ pub fn build_ui(
     apply_ui_lang(ui_lang(&choice, system_lang));
 
     // `Rc`: every callback below holds a handle to the same `App`.
-    let secrets = Secrets::new();
-    let ai = ai_override.or_else(|| provider_from_settings(&store, &secrets));
+    let providers = providers_ui::load(&store);
+    let ai = match ai_override {
+        Some(cfg) => vec![cfg],
+        None => providers.configs(),
+    };
     let app = Rc::new(App {
         store: RefCell::new(store),
         scheduler: Scheduler::default(),
         ai: RefCell::new(ai),
-        secrets,
+        providers: RefCell::new(providers),
+        editing: RefCell::new(String::new()),
         current_doc: RefCell::new(None),
         languages: RefCell::new(Languages::default()),
         last_request_id: Cell::new(0),
@@ -238,7 +250,10 @@ pub fn build_ui(
         let app = app.clone();
         let ui_handle = ui.as_weak();
         move |request_id, mut result| {
-            let key = app.pending.borrow_mut().remove(&request_id);
+            let request = app.pending.borrow_mut().remove(&request_id);
+            // Cached under the model that answered: with fallback, maybe
+            // not the one in use.
+            let key = request.map(|r| r.cache_key(&result.model, PROMPT_VERSION));
             if let (true, Some(key)) = (result.found, key) {
                 let saved = app.store.borrow().save_analysis(
                     &key,
@@ -564,23 +579,9 @@ pub fn build_ui(
         let ui_handle = ui.as_weak();
         move || {
             if let Some(ui) = ui_handle.upgrade() {
-                fill_settings(&ui, &app);
+                providers_ui::fill_settings(&ui, &app);
                 models_ui::load(&ui, &app);
             }
-        }
-    });
-
-    logic.on_save_settings({
-        let app = app.clone();
-        let ui_handle = ui.as_weak();
-        move |base_url, model, key, json_none| {
-            let status = save_settings(&app, &base_url, &model, &key, json_none);
-            if status.is_empty()
-                && let Some(ui) = ui_handle.upgrade()
-            {
-                fill_settings(&ui, &app);
-            }
-            status.into()
         }
     });
 
@@ -745,20 +746,6 @@ pub fn build_ui(
         }
     });
 
-    logic.on_forget_key({
-        let app = app.clone();
-        let ui_handle = ui.as_weak();
-        move || {
-            app.secrets.forget();
-            let store = app.store.borrow();
-            *app.ai.borrow_mut() = provider_from_settings(&store, &app.secrets);
-            drop(store);
-            if let Some(ui) = ui_handle.upgrade() {
-                fill_settings(&ui, &app);
-            }
-        }
-    });
-
     logic.on_test_provider({
         let app = app.clone();
         let ui_handle = ui.as_weak();
@@ -814,9 +801,10 @@ pub fn build_ui(
         Some(_) => {}
     }
 
-    show_ai_model(&ui, &app);
+    providers_ui::show_in_use(&ui, &app);
     syncing::wire(&ui, &app);
     models_ui::wire(&ui, &app);
+    providers_ui::wire(&ui, &app);
     translating::wire(&ui, &app);
 
     Ok(ui)
@@ -1039,7 +1027,7 @@ fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
             Ok(matches) if !matches.is_empty() => {
                 let mut analysis = from_pack(piece, &matches);
                 analysis.saved = has_card(app, &analysis.lemma);
-                analysis.can_ask_ai = app.ai.borrow().is_some();
+                analysis.can_ask_ai = !app.ai.borrow().is_empty();
                 return Lookup::Ready(analysis);
             }
             Ok(_) => {}
@@ -1048,13 +1036,13 @@ fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
     }
 
     let ai = app.ai.borrow();
-    let Some(cfg) = ai.as_ref() else {
+    if ai.is_empty() {
         return Lookup::Ready(Analysis {
             word: piece.into(),
             error: "no_provider".into(),
             ..Default::default()
         });
-    };
+    }
 
     let request = AnalysisRequest {
         term: piece.to_owned(),
@@ -1066,8 +1054,12 @@ fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
         target_lang: app.languages.borrow().target.clone(),
         domain: domain_for_prompt(&app.languages.borrow().domain).to_owned(),
     };
-    let key = request.cache_key(&cfg.model, PROMPT_VERSION);
-    match app.store.borrow().cached_analysis(&key) {
+    // Any provider's model that answered before: no need to ask again.
+    let cached = ai.iter().find_map(|cfg| {
+        let key = request.cache_key(&cfg.model, PROMPT_VERSION);
+        app.store.borrow().cached_analysis(&key).transpose()
+    });
+    match cached.transpose() {
         Ok(Some(cached)) => {
             let mut analysis = from_cached(piece, &cached);
             analysis.saved = has_card(app, &analysis.lemma);
@@ -1084,14 +1076,13 @@ fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
 /// Sends the request on a background thread and returns the "loading"
 /// state to show meanwhile. The answer comes back through `ai-finished`.
 fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisRequest) -> Analysis {
-    let Some(cfg) = app.ai.borrow().clone() else {
+    let configs = app.ai.borrow().clone();
+    if configs.is_empty() {
         return Analysis::default();
-    };
+    }
     let id = app.last_request_id.get().wrapping_add(1);
     app.last_request_id.set(id);
-    app.pending
-        .borrow_mut()
-        .insert(id, request.cache_key(&cfg.model, PROMPT_VERSION));
+    app.pending.borrow_mut().insert(id, request.clone());
 
     let loading = Analysis {
         word: request.term.as_str().into(),
@@ -1106,12 +1097,15 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
     std::thread::spawn(move || {
         // Plain data only: `Analysis` holds a UI model, which must not leave
         // the UI thread, so it is built there.
-        let result = cevirgec_ai::analyze(&cfg, &request).map_err(|e| {
-            // The error says what failed; it never contains the key or the
-            // text that was sent.
-            report!("AI lookup failed: {e}");
-            e.code()
-        });
+        // The provider in use, then the next ones if it fails (D4).
+        let result = first_answer(&configs, |cfg| {
+            cevirgec_ai::analyze(cfg, &request).inspect_err(|e| {
+                report!("AI lookup with {} failed: {e}", cfg.model);
+            })
+        })
+        // Errors are logged above: they say what failed, never the key or
+        // the text that was sent.
+        .map_err(|e| e.code());
         // Back to the UI thread, where `App` and the window live.
         let _ = slint::invoke_from_event_loop(move || {
             let result = match result {
@@ -1138,90 +1132,6 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
     loading
 }
 
-/// The provider described by the saved settings and the stored key, or
-/// `None` if no model has been chosen yet.
-fn provider_from_settings(store: &Store, secrets: &Secrets) -> Option<ProviderConfig> {
-    let get = |key| store.setting(key).ok().flatten();
-    let model = get(SET_MODEL)?;
-    Some(ProviderConfig {
-        base_url: get(SET_BASE_URL).unwrap_or_else(|| DEFAULT_BASE_URL.into()),
-        model,
-        api_key: secrets.load(),
-        json_mode: JsonMode::parse(&get(SET_JSON_MODE).unwrap_or_default()),
-    })
-}
-
-/// The model in use, for the reading panel ("" without a provider).
-fn show_ai_model(ui: &AppWindow, app: &App) {
-    let model = app.ai.borrow().as_ref().map(|c| c.model.clone());
-    ui.set_ai_model(model.unwrap_or_default().into());
-}
-
-/// Puts the saved settings into the settings page. The key itself is never
-/// sent back to the UI: the page only learns whether one is stored.
-fn fill_settings(ui: &AppWindow, app: &App) {
-    let store = app.store.borrow();
-    let get = |key| store.setting(key).ok().flatten().unwrap_or_default();
-    let base_url = get(SET_BASE_URL);
-    ui.set_settings_base_url(if base_url.is_empty() {
-        DEFAULT_BASE_URL.into()
-    } else {
-        base_url.into()
-    });
-    ui.set_settings_model(get(SET_MODEL).into());
-    ui.set_settings_json_none(JsonMode::parse(&get(SET_JSON_MODE)) == JsonMode::None);
-    ui.set_settings_update_check(get(SET_UPDATE_CHECK) == "on");
-    show_ai_model(ui, app);
-    let choice = get(SET_UI_LANG);
-    let index = UI_LANG_CHOICES
-        .iter()
-        .position(|c| *c == choice)
-        .unwrap_or(0);
-    ui.set_settings_ui_lang(index as i32);
-    ui.set_settings_key("".into());
-    ui.set_settings_has_key(app.secrets.load().is_some());
-    ui.set_key_storage(app.secrets.storage().code().into());
-}
-
-/// Validates and stores the form. Returns "" on success or a problem code
-/// the page turns into a sentence.
-fn save_settings(
-    app: &App,
-    base_url: &str,
-    model: &str,
-    key: &str,
-    json_none: bool,
-) -> &'static str {
-    let (base_url, model, key) = (base_url.trim(), model.trim(), key.trim());
-    if model.is_empty() {
-        return "no_model";
-    }
-    let has_key = !key.is_empty() || app.secrets.load().is_some();
-    if let Err(problem) = check_base_url(base_url, has_key) {
-        return problem.code();
-    }
-    let json_mode = if json_none {
-        JsonMode::None
-    } else {
-        JsonMode::Object
-    };
-
-    let store = app.store.borrow();
-    let saved = store
-        .set_setting(SET_BASE_URL, base_url)
-        .and_then(|()| store.set_setting(SET_MODEL, model))
-        .and_then(|()| store.set_setting(SET_JSON_MODE, json_mode.as_str()));
-    if let Err(e) = saved {
-        report!("could not save settings: {e}");
-        return "save_failed";
-    }
-    if !key.is_empty() {
-        app.secrets.save(key);
-    }
-    *app.ai.borrow_mut() = provider_from_settings(&store, &app.secrets);
-    ""
-}
-
 /// Sends one real lookup with the values in the form (saved or not) and
 /// reports the outcome on the settings page.
 fn test_provider(
@@ -1237,7 +1147,12 @@ fn test_provider(
     };
     let key = Some(key.trim().to_owned())
         .filter(|k| !k.is_empty())
-        .or_else(|| app.secrets.load());
+        .or_else(|| {
+            let id = app.editing.borrow().clone();
+            (!id.is_empty())
+                .then(|| secrets::Secrets::ai_key(&id).load())
+                .flatten()
+        });
     let model = model.trim();
     let problem = if model.is_empty() {
         Some("no_model")

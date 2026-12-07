@@ -11,6 +11,7 @@
 pub mod client;
 pub mod models;
 pub mod prompt;
+pub mod providers;
 pub mod update;
 pub mod webdav;
 

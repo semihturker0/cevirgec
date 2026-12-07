@@ -12,9 +12,10 @@ use std::time::Duration;
 use cevirgec_ai::models::{ModelInfo, ModelsError, filter_models, list_models};
 use slint::{ComponentHandle, ModelRc, VecModel};
 
-use cevirgec_ai::JsonMode;
+use cevirgec_ai::providers::chain;
 
-use crate::{App, AppWindow, Logic, ModelOption, SET_JSON_MODE, SET_MODEL, check_base_url};
+use crate::secrets::Secrets;
+use crate::{App, AppWindow, Logic, ModelOption, check_base_url, providers_ui};
 
 /// Wait after the last keystroke in the address or key field.
 const SETTLE: Duration = Duration::from_millis(800);
@@ -24,6 +25,8 @@ const SETTLE: Duration = Duration::from_millis(800);
 pub(crate) struct Fetched {
     /// Which request this is: an older answer arriving late is dropped.
     generation: u32,
+    /// The address the list came from.
+    base_url: String,
     models: Vec<ModelInfo>,
 }
 
@@ -75,57 +78,43 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
             let Some(ui) = ui_handle.upgrade() else {
                 return;
             };
-            let has_list = app.models.lock().is_ok_and(|f| !f.models.is_empty());
-            if has_list && ui.get_models_state() == "ok" {
-                show(&ui, &app, "");
-                return;
+            // The tab starts on the provider in use.
+            let providers = app.providers.borrow();
+            let in_use = chain(&providers.list, &providers.active)
+                .first()
+                .map(|p| p.id.clone())
+                .or_else(|| providers.list.first().map(|p| p.id.clone()))
+                .unwrap_or_default();
+            drop(providers);
+            ui.set_panel_provider(in_use.as_str().into());
+            panel_fetch(&ui, &app, &in_use);
+        }
+    });
+
+    logic.on_pick_panel_provider({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id| {
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_panel_provider(id.clone());
+                ui.set_panel_model_query("".into());
+                panel_fetch(&ui, &app, &id);
             }
-            let Some(cfg) = app.ai.borrow().clone() else {
-                return;
-            };
-            fetch(&ui, &app, cfg.base_url, cfg.api_key);
         }
     });
 
     logic.on_use_model({
         let (app, ui_handle) = (app.clone(), ui.as_weak());
-        move |id| {
+        move |model| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
             let json = app
                 .models
                 .lock()
                 .ok()
-                .and_then(|f| f.models.iter().find(|m| m.id == id.as_str())?.json);
-            let mode = json.map(|supported| {
-                if supported {
-                    JsonMode::Object
-                } else {
-                    JsonMode::None
-                }
-            });
-            let saved = {
-                let store = app.store.borrow();
-                store.set_setting(SET_MODEL, &id).and_then(|()| match mode {
-                    Some(mode) => store.set_setting(SET_JSON_MODE, mode.as_str()),
-                    None => Ok(()),
-                })
-            };
-            if let Err(e) = saved {
-                report!("could not save the model: {e}");
-                return;
-            }
-            if let Some(cfg) = app.ai.borrow_mut().as_mut() {
-                cfg.model = id.to_string();
-                if let Some(mode) = mode {
-                    cfg.json_mode = mode;
-                }
-            }
-            if let Some(ui) = ui_handle.upgrade() {
-                ui.set_ai_model(id.clone());
-                ui.set_settings_model(id);
-                if let Some(supported) = json {
-                    ui.set_settings_json_none(!supported);
-                }
-            }
+                .and_then(|f| f.models.iter().find(|m| m.id == model.as_str())?.json);
+            let provider = ui.get_panel_provider();
+            providers_ui::use_model(&app, &ui, &provider, &model, json);
         }
     });
 
@@ -153,17 +142,42 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
 /// Fetches the list for the address and key on the settings page.
 pub(crate) fn load(ui: &AppWindow, app: &App) {
     let base_url = ui.get_settings_base_url().trim().to_owned();
-    let typed = ui.get_settings_key().trim().to_owned();
-    let key = Some(typed)
-        .filter(|k| !k.is_empty())
-        .or_else(|| app.secrets.load());
-    fetch(ui, app, base_url, key);
+    fetch(ui, app, base_url, providers_ui::form_key(ui, app));
+}
+
+/// The list of one saved provider, for the reading panel's picker. A list
+/// already fetched from the same address is shown at once.
+fn panel_fetch(ui: &AppWindow, app: &App, provider_id: &str) {
+    let Some(p) = app.providers.borrow().get(provider_id).cloned() else {
+        ui.set_models_state("".into());
+        return;
+    };
+    let base_url = p.base_url.trim().to_owned();
+    let have = app
+        .models
+        .lock()
+        .is_ok_and(|f| f.base_url == base_url && !f.models.is_empty());
+    if have && ui.get_models_state() == "ok" {
+        show(ui, app, &ui.get_panel_model_query());
+        return;
+    }
+    fetch(ui, app, base_url, Secrets::ai_key(&p.id).load());
 }
 
 /// Fetches the list for an address and key in the background.
 fn fetch(ui: &AppWindow, app: &App, base_url: String, key: Option<String>) {
     if base_url.is_empty() || check_base_url(&base_url, key.is_some()).is_err() {
         ui.set_models_state("".into());
+        return;
+    }
+    // Gemini and Groq list nothing without a key; Gemini even answers 404,
+    // which would read as "no list here".
+    if key.is_none() && providers_ui::needs_key(&base_url) {
+        if let Ok(mut fetched) = app.models.lock() {
+            fetched.generation += 1;
+            fetched.models.clear();
+        }
+        ui.set_models_state("needs_key".into());
         return;
     }
     let generation = {
@@ -189,6 +203,7 @@ fn fetch(ui: &AppWindow, app: &App, base_url: String, key: Option<String>) {
             if fetched.generation != generation {
                 return; // the address changed meanwhile
             }
+            fetched.base_url = base_url;
             fetched.models = models;
         }
         let _ = slint::invoke_from_event_loop(move || {

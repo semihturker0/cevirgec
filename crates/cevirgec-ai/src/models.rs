@@ -92,6 +92,8 @@ pub fn parse_models(json: &str) -> Option<Vec<ModelInfo>> {
 
 fn model(v: &Value) -> Option<ModelInfo> {
     let id = v.get("id")?.as_str()?.trim();
+    // Gemini lists "models/gemini-2.5-flash"; requests take the bare id.
+    let id = id.strip_prefix("models/").unwrap_or(id);
     if id.is_empty() || !writes_text(v, id) {
         return None;
     }
@@ -136,6 +138,14 @@ fn model(v: &Value) -> Option<ModelInfo> {
 /// OpenRouter's own routers ("openrouter/auto") stay: they pass a text
 /// request on to a text model. Without the field, the model is kept.
 fn writes_text(v: &Value, id: &str) -> bool {
+    // Lists without modalities (Gemini) still name their non-text models.
+    let lower = id.to_lowercase();
+    if ["embed", "imagen", "veo-", "-tts", "image-generation", "aqa"]
+        .iter()
+        .any(|w| lower.contains(w))
+    {
+        return false;
+    }
     let Some(outputs) = v
         .get("architecture")
         .and_then(|a| a.get("output_modalities"))
@@ -237,6 +247,20 @@ mod tests {
         // Not a list: typed by hand instead.
         assert!(parse_models(r#"{"error": "nope"}"#).is_none());
         assert!(parse_models("<html>").is_none());
+    }
+
+    #[test]
+    fn gemini_ids_lose_their_prefix_and_non_text_models_are_left_out() {
+        let gemini = r#"{"object": "list", "data": [
+            {"id": "models/gemini-2.5-flash", "object": "model", "owned_by": "google"},
+            {"id": "models/text-embedding-004", "object": "model"},
+            {"id": "models/imagen-4.0-generate-001", "object": "model"},
+            {"id": "models/gemini-2.5-flash-preview-tts", "object": "model"},
+            {"id": "models/veo-3.0-generate-001", "object": "model"}
+        ]}"#;
+        let models = parse_models(gemini).unwrap();
+        let ids: Vec<&str> = models.iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(ids, ["gemini-2.5-flash"]);
     }
 
     #[test]

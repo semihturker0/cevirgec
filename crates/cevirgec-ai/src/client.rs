@@ -101,8 +101,35 @@ fn post_chat(cfg: &ProviderConfig, body: String) -> Result<String, AiError> {
     match status {
         200..=299 => Ok(text),
         401 | 403 => Err(AiError::Auth),
+        // Gemini answers a missing or wrong key with 400, not 401.
+        400 if names_the_key(&text) => Err(AiError::Auth),
         429 => Err(AiError::RateLimited),
         500..=599 => Err(AiError::Network(format!("server error HTTP {status}"))),
         other => Err(AiError::Http(other)),
+    }
+}
+
+/// A 400 that is about the key ("Please pass a valid API key", "Missing or
+/// invalid Authorization header"), as Gemini sends instead of 401.
+fn names_the_key(body: &str) -> bool {
+    let body = body.to_ascii_lowercase();
+    body.contains("api key") || body.contains("authorization header")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::names_the_key;
+
+    #[test]
+    fn a_400_about_the_key_is_recognised() {
+        assert!(names_the_key(
+            r#"{"error":{"code":400,"message":"Please pass a valid API key","status":"INVALID_ARGUMENT"}}"#
+        ));
+        assert!(names_the_key(
+            r#"[{"error":{"code":400,"message":"Missing or invalid Authorization header."}}]"#
+        ));
+        assert!(!names_the_key(
+            r#"{"error":{"message":"max_tokens too large"}}"#
+        ));
     }
 }

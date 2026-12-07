@@ -86,6 +86,12 @@ German**. More languages are added gradually.
 
 - Providers: one OpenAI-compatible adapter (covers OpenRouter, Groq and local
   servers such as Ollama or LM Studio), plus Anthropic and Gemini.
+- Several providers can be set up, each with its own address, model and
+  key. The one in use is asked first; if it fails for a reason another
+  provider would not share (rate limit, network, server error, an unusable
+  answer), the next one in the list is asked. A rejected key stops there and
+  is reported: the user fixes it rather than having requests quietly go
+  elsewhere. Answers are cached under the model that actually answered.
 - Keys are stored in the operating system's keychain and are never synced.
   Where no keychain exists (a server without a desktop session; Android until
   its store is wired up), the key lives in memory for the session only. It is

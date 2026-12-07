@@ -1055,3 +1055,39 @@ msgstr "Değiştir"
 msgctxt "AppWindow"
 msgid "Usually the e-mail address you sign in with."
 msgstr "Genellikle giriş yaptığın e-posta adresin."
+
+msgctxt "AppWindow"
+msgid "Add provider"
+msgstr "Sağlayıcı ekle"
+
+msgctxt "AppWindow"
+msgid "Other"
+msgstr "Diğer"
+
+msgctxt "AppWindow"
+msgid "New provider: fill it in and save. It is then asked first."
+msgstr "Yeni sağlayıcı: doldurup kaydedin. Kaydedince ilk o sorulur."
+
+msgctxt "AppWindow"
+msgid "The one with a dot is asked first. If it fails (its limit, its network, an unusable answer), the next one answers instead; a rejected key is reported, not skipped."
+msgstr "Noktalı olan önce sorulur. O başarısız olursa (sınırı doldu, bağlantı yok, cevap kullanılamadı) sıradaki cevaplar; reddedilen anahtar ise atlanmaz, size bildirilir."
+
+msgctxt "AppWindow"
+msgid "Name"
+msgstr "Ad"
+
+msgctxt "AppWindow"
+msgid "Ask this one first"
+msgstr "Önce bunu sor"
+
+msgctxt "AppWindow"
+msgid "Remove provider"
+msgstr "Sağlayıcıyı sil"
+
+msgctxt "AppWindow"
+msgid "Model: {} · {}"
+msgstr "Model: {} · {}"
+
+msgctxt "AppWindow"
+msgid "This provider lists its models only with a key: add it in Settings → AI provider."
+msgstr "Bu sağlayıcı modellerini yalnız anahtarla listeliyor: anahtarı Ayarlar → Yapay zekâ sağlayıcısı'nda ekleyin."
