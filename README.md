@@ -49,6 +49,20 @@ due. Search by word, meaning or tag. Open a card to change its meaning or
 add tags (separated by spaces or commas), or to delete it. The word and its
 sentence stay as they were saved.
 
+## Term packs
+
+A term pack is a dictionary inside the app: words it knows are answered
+offline, at once and for free. cevirgec comes with an English → Turkish
+pack built from Wiktionary (about 70,000 entries). Tap a word and the panel
+shows the best sense for the text's field, with its other senses below;
+pick another one before adding the card. Rude senses are marked and never
+shown first. A pack cannot read the sentence, so with an AI provider set up
+you can still ask about the word in this context.
+
+**Term packs** lists the installed packs with their license, turns them on
+and off, removes them, and installs a pack from a `.json` or `.json.gz`
+file. The format is in [docs/term-packs.md](docs/term-packs.md).
+
 ## AI provider
 
 Words that are not in a term pack go to your own OpenAI-compatible
@@ -79,10 +93,13 @@ crates/cevirgec-core   UI-independent logic (text, cards, scheduling, cache)
 crates/cevirgec-ai     AI providers: prompt, HTTP request, answer checks
 crates/cevirgec-app    Slint front end; translations in lang/
 crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.md)
+packs/                 Term packs built into the app (CC BY-SA, see packs/README.md)
 ```
 
 ## License
 
 AGPL-3.0-or-later. Fonts: Inter and Literata, SIL Open Font License 1.1
-(`crates/cevirgec-app/ui/fonts/`). Contributions are welcome via pull
+(`crates/cevirgec-app/ui/fonts/`). The built-in term pack is content from
+Wiktionary under CC BY-SA 4.0, a separate work shipped alongside the app
+(`packs/ATTRIBUTION.md`). Contributions are welcome via pull
 request; please sign off your commits (`git commit -s`, DCO).

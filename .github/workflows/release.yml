@@ -32,6 +32,8 @@ jobs:
           New-Item -ItemType Directory $name | Out-Null
           Copy-Item target/release/cevirgec.exe, LICENSE, README.md $name
           Copy-Item crates/cevirgec-app/ui/fonts/*-OFL.txt $name
+          # The built-in term pack is CC BY-SA: its attribution goes too.
+          Copy-Item packs/ATTRIBUTION.md $name
           Compress-Archive -Path $name -DestinationPath "$name.zip"
 
       # `gh` is preinstalled on GitHub's runners: no third-party action needed.

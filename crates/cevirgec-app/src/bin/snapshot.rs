@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -81,7 +81,10 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     // In memory: a snapshot never touches the user's real cards.
     let mut store = cevirgec_core::store::Store::open_in_memory()?;
-    // A term pack to answer from (the app has no built-in one yet).
+    // The built-in packs, as on a first start; or another pack file.
+    if args.iter().any(|a| a == "--builtin") {
+        cevirgec_app::builtin::install_builtin_packs(&mut store, 0);
+    }
     if let Some(path) = arg_value(&args, "--pack") {
         let pack = cevirgec_core::pack::TermPack::from_bytes(&std::fs::read(&path)?)?;
         store.install_pack(&pack, 0)?;

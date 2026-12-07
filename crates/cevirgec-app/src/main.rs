@@ -35,7 +35,12 @@ fn data_dir() -> Option<PathBuf> {
 
 fn run(dir: Option<PathBuf>) -> Result<(), Box<dyn Error>> {
     let dir = dir.ok_or("no data directory on this system")?;
-    let store = Store::open(&dir.join("cevirgec.db"))?;
+    let mut store = Store::open(&dir.join("cevirgec.db"))?;
+    // First start, or a new pack version in this release: under a second.
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64);
+    cevirgec_app::builtin::install_builtin_packs(&mut store, now);
 
     // Developers can override the saved provider with CEVIRGEC_AI_*
     // variables; see cevirgec_ai::ProviderConfig::from_env.

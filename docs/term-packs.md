@@ -93,6 +93,13 @@ adjective), and an entry with nothing but rude senses last.
   (surnames, given names) are left out: tens of thousands of them would
   bury real words.
 
+## Packs built into the app
+
+`packs/` holds the packs that ship inside cevirgec (only English → Turkish
+for now; see `packs/README.md`). The app installs them on first start and
+again when a pack's `version` changes, and remembers the version it
+installed: a pack the user removed stays removed until its next version.
+
 ## Building the Wiktionary packs
 
 `cevirgec-packgen` builds a pack from [Wiktextract](https://github.com/tatuylonen/wiktextract)

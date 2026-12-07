@@ -9,6 +9,7 @@ slint::include_modules!();
 // First, so `report!` can be used in the modules below.
 #[macro_use]
 pub mod log;
+pub mod builtin;
 mod secrets;
 
 use std::cell::{Cell, RefCell};
