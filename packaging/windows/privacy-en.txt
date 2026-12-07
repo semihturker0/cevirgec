@@ -1,0 +1,13 @@
+﻿çevirgeç has no server and no account, and collects nothing about you.
+
+It connects to other systems only when you choose to:
+
+- Your AI provider, at the address you enter in Settings: when you look up a word no term pack knows, the word, its sentence and the two languages are sent there. With no provider set, nothing is sent.
+
+- GitHub, for new versions: only if you say yes when çevirgeç first asks. At most once a day it asks GitHub for the list of releases; GitHub sees your IP address. You can turn this off at any time in Settings > Updates.
+
+- GitHub, for an update: when you press Update or Download.
+
+Your cards, texts and settings stay on this computer.
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.

@@ -1,4 +1,4 @@
-# cevirgec (working name)
+# çevirgeç
 
 Read anything in a foreign language, tap a word, understand it in context,
 and keep it with spaced repetition. Written entirely in Rust.
@@ -121,6 +121,31 @@ minisign -V -P RWSbtDfdCMOamxbbEf6WH8ra4b8KMbyPEJHnyBvzs/UO2Fj0KMGjxV+4 -m <file
 ```
 
 The key is also in [packaging/minisign.pub](packaging/minisign.pub).
+Windows files are also Authenticode-signed once the project's
+[code signing policy](CODE_SIGNING.md) is in effect.
+
+## Privacy
+
+çevirgeç has no server and no account, and collects nothing about you. It
+connects to other systems only in these cases, each of which you choose:
+
+- **Your AI provider**, at the address you enter in **Settings → AI
+  provider**: when you look up a word that no term pack knows, the word, its
+  sentence and the two languages are sent there. The provider's own privacy
+  policy applies. With no provider set, nothing is sent.
+- **GitHub, for new versions**, only if you said yes to the question on first
+  start (or turned it on in **Settings → Updates**): at most once a day it
+  asks GitHub for the list of releases. GitHub sees your IP address, as with
+  any web page; nothing about you, your cards or your texts is sent.
+- **GitHub, for an update**, when you press **Update** or **Download**: the
+  release files are downloaded from the project's release page.
+
+Cards, texts and settings stay on your computer, in the data folder named in
+*Install*. The API key stays in your operating system's keychain.
+
+This program will not transfer any information to other networked systems
+unless specifically requested by the user or the person installing or
+operating it.
 
 ## Layout
 
@@ -132,6 +157,12 @@ crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.
 packs/                 Term packs built into the app (CC BY-SA, see packs/README.md)
 packaging/linux/       Desktop entry and user install script for the Linux release
 ```
+
+## Code signing policy
+
+See [CODE_SIGNING.md](CODE_SIGNING.md). Free code signing provided by
+[SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
 
 ## License
 

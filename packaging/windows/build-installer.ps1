@@ -31,6 +31,8 @@ if (-not (Test-Path $iscc)) {
     $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 }
 
-& $iscc /Q "/DAppVersion=$Version" "/DOutputName=$Name" "/DStageDir=$stage" "$PSScriptRoot/cevirgec.iss"
+# File version information takes numbers only: "0.5.0-rc1" -> "0.5.0".
+$numeric = $Version -replace '-.*$', ''
+& $iscc /Q "/DAppVersion=$Version" "/DNumericVersion=$numeric" "/DOutputName=$Name" "/DStageDir=$stage" "$PSScriptRoot/cevirgec.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed ($LASTEXITCODE)" }
 Remove-Item -Recurse -Force $stage

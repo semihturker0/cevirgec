@@ -251,7 +251,6 @@ inside the text, under the tapped sentence.
 
 ## Open questions
 
-- Final name.
 - Android build of the Slint prototype (not tried yet).
 - Rich text: Slint's `TextInput` has no line-height or per-word styling (for
   example, underlining words that already have a card). A custom text layout

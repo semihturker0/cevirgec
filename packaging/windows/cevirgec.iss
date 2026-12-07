@@ -2,6 +2,8 @@
 ;
 ; Built by build-installer.ps1, which passes:
 ;   /DAppVersion=0.5.0      the version shown in "Apps" and in the wizard
+;   /DNumericVersion=0.5.0  the same without "-rc1" and the like, for the
+;                           file's version information
 ;   /DOutputName=cevirgec-v0.5.0-windows-x64-setup
 ;   /DStageDir=<folder>    the exe and the license files to install
 ;
@@ -12,6 +14,9 @@
 
 #ifndef AppVersion
   #error Pass /DAppVersion=x.y.z
+#endif
+#ifndef NumericVersion
+  #error Pass /DNumericVersion=x.y.z
 #endif
 #ifndef OutputName
   #error Pass /DOutputName=...
@@ -31,6 +36,12 @@ AppPublisher=çevirgeç contributors
 AppPublisherURL=https://github.com/semihturker0/cevirgec
 AppSupportURL=https://github.com/semihturker0/cevirgec/issues
 AppUpdatesURL=https://github.com/semihturker0/cevirgec/releases
+; The installer's own file properties (Explorer → Properties → Details).
+VersionInfoVersion={#NumericVersion}
+VersionInfoProductName=çevirgeç
+VersionInfoProductVersion={#AppVersion}
+VersionInfoDescription=çevirgeç Setup
+VersionInfoCompany=çevirgeç contributors
 DefaultDirName={localappdata}\Programs\cevirgec
 DisableDirPage=auto
 DisableProgramGroupPage=yes
@@ -51,8 +62,10 @@ CloseApplications=yes
 ShowLanguageDialog=no
 
 [Languages]
-Name: "en"; MessagesFile: "compiler:Default.isl"
-Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
+; InfoBeforeFile: a page before installing that says what the app sends
+; where (see "Privacy" in the README).
+Name: "en"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "privacy-en.txt"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"; InfoBeforeFile: "privacy-tr.txt"
 
 [CustomMessages]
 en.DeleteData=Also delete your cards, texts and settings?%n%nChoose No to keep them for a later installation.

@@ -1,0 +1,13 @@
+﻿çevirgeç'in sunucusu ve hesap sistemi yoktur; senin hakkında hiçbir şey toplamaz.
+
+Başka sistemlere yalnız sen seçtiğinde bağlanır:
+
+- Yapay zekâ sağlayıcın, Ayarlar'a yazdığın adreste: hiçbir terim paketinin bilmediği bir kelimeye baktığında kelime, cümlesi ve iki dil oraya gönderilir. Sağlayıcı ayarlı değilse hiçbir şey gönderilmez.
+
+- GitHub, yeni sürümler için: yalnız çevirgeç ilk açılışta sorduğunda evet dersen. Günde en fazla bir kez GitHub'dan sürüm listesini ister; GitHub IP adresini görür. Ayarlar > Güncellemeler'den istediğin zaman kapatabilirsin.
+
+- GitHub, güncelleme için: Güncelle ya da İndir'e bastığında.
+
+Kartların, metinlerin ve ayarların bu bilgisayarda kalır.
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.

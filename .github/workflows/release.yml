@@ -152,7 +152,9 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           # Shown above the generated list of changes.
-          notes="**Windows:** download \`cevirgec-$TAG-windows-x64-setup.exe\` below and run it (no administrator rights needed). For a portable copy without installing, use \`cevirgec-$TAG-windows-x64.zip\`: unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
+          notes="çevirgeç lets you read texts in a foreign language, tap a word to see what it means in that sentence (from offline term packs, or your own AI provider), and keep it as a flash card with spaced repetition. No server, no account. [Privacy](https://github.com/semihturker0/cevirgec#privacy) · [Code signing policy](https://github.com/semihturker0/cevirgec/blob/main/CODE_SIGNING.md)
+
+          **Windows:** download \`cevirgec-$TAG-windows-x64-setup.exe\` below and run it (no administrator rights needed). For a portable copy without installing, use \`cevirgec-$TAG-windows-x64.zip\`: unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
 
           **Linux:** download \`cevirgec-$TAG-linux-x64.tar.gz\`, unpack it and run \`./install.sh\` to add cevirgec to your applications menu (or start \`./cevirgec\` directly)."
           flags="--prerelease"
