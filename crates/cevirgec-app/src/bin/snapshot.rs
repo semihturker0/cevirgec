@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--ui-lang 0|1|2] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--ask] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--settings [--ui-lang 0|1|2] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -286,6 +286,22 @@ fn main() -> Result<(), Box<dyn Error>> {
     if let Some(tag) = arg_value(&args, "--update-found") {
         ui.set_update_version(tag.into());
     }
+    // Updating in place, as an installed Windows copy would: --self-update
+    // shows the "Update" button; --install-state/--install-progress set a
+    // stage; --install really downloads the tag's installer from GitHub and
+    // checks its signature.
+    if args.iter().any(|a| a == "--self-update") {
+        ui.set_can_self_update(true);
+    }
+    if let Some(state) = arg_value(&args, "--install-state") {
+        ui.set_install_state(state.into());
+    }
+    if let Some(p) = arg_value(&args, "--install-progress").and_then(|p| p.parse().ok()) {
+        ui.set_install_progress(p);
+    }
+    if args.iter().any(|a| a == "--install") {
+        ui.global::<cevirgec_app::Logic>().invoke_install_update();
+    }
     if args.iter().any(|a| a == "--check-now") {
         ui.global::<cevirgec_app::Logic>().invoke_check_update_now();
     }
@@ -297,6 +313,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             || ui.get_test_state() == "running"
             || ui.get_pack_status() == "installing"
             || ui.get_update_status() == "checking"
+            || ui.get_install_state() == "downloading"
     };
     while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));

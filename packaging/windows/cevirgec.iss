@@ -70,8 +70,21 @@ Name: "{autodesktop}\çevirgeç"; Filename: "{app}\cevirgec.exe"; Tasks: desktop
 
 [Run]
 Filename: "{app}\cevirgec.exe"; Description: "{cm:LaunchProgram,çevirgeç}"; Flags: nowait postinstall skipifsilent
+; An update started from the app ("Restart and update") runs silently with
+; /RELAUNCH: open the new version when the files are in place.
+Filename: "{app}\cevirgec.exe"; Flags: nowait; Check: ShouldRelaunch
 
 [Code]
+function ShouldRelaunch: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/RELAUNCH') = 0 then
+      Result := True;
+end;
+
 // After the program files are gone, offer to remove the user's data too.
 // Default answer: No. A silent uninstall never deletes it.
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

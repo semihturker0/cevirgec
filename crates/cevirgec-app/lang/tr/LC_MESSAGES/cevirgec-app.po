@@ -787,3 +787,39 @@ msgstr "Sistemle aynı"
 msgctxt "AppWindow"
 msgid "The language of menus and buttons. The languages of your texts are set for each text."
 msgstr "Menülerin ve düğmelerin dili. Metinlerinin dilleri her metin için ayrı seçilir."
+
+msgctxt "AppWindow"
+msgid "Downloading… {}%"
+msgstr "İndiriliyor… %{}"
+
+msgctxt "AppWindow"
+msgid "Downloaded and checked. çevirgeç will close and open again in the new version."
+msgstr "İndirildi ve doğrulandı. çevirgeç kapanıp yeni sürümle yeniden açılacak."
+
+msgctxt "AppWindow"
+msgid "The download did not finish. Check the connection and try again."
+msgstr "İndirme tamamlanamadı. Bağlantını kontrol edip yeniden dene."
+
+msgctxt "AppWindow"
+msgid "The downloaded file could not be verified, so nothing was installed."
+msgstr "İndirilen dosya doğrulanamadı, bu yüzden hiçbir şey kurulmadı."
+
+msgctxt "AppWindow"
+msgid "The installer could not be started."
+msgstr "Kurulum başlatılamadı."
+
+msgctxt "AppWindow"
+msgid "You have {}. The update is checked against the project's signature before it is installed."
+msgstr "Sende {} var. Güncelleme kurulmadan önce projenin imzasıyla doğrulanır."
+
+msgctxt "AppWindow"
+msgid "Restart and update"
+msgstr "Yeniden başlat ve güncelle"
+
+msgctxt "AppWindow"
+msgid "Update"
+msgstr "Güncelle"
+
+msgctxt "AppWindow"
+msgid "Try again"
+msgstr "Yeniden dene"

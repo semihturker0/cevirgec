@@ -168,6 +168,14 @@ export global Logic {
     callback update-checked(manual: bool, ok: bool, tag: string, url: string);
     callback dismiss-update();
     callback open-update();
+    // Updating in place (installed Windows copies only, see
+    // AppWindow.can-self-update). install-update downloads the installer
+    // and its signature and checks them; update-downloaded is internal and
+    // reports "ready", "failed_download" or "failed_verify";
+    // restart-to-update runs the checked installer and quits.
+    callback install-update();
+    callback update-downloaded(state: string, path: string);
+    callback restart-to-update();
     callback open-packs();
     callback set-pack-enabled(id: string, enabled: bool);
     callback delete-pack(id: string);
@@ -608,6 +616,13 @@ export component AppWindow inherits Window {
     // Settings → Language (see Logic.set-ui-lang).
     in-out property <int> settings-ui-lang;
     in-out property <string> update-status;
+    // True when this copy can update itself (installed on Windows); false:
+    // the notice offers the release page instead. install-state: "" (not
+    // started), "downloading", "ready", "failed_download", "failed_verify",
+    // "failed_start"; install-progress: 0..1 while downloading.
+    in property <bool> can-self-update;
+    in-out property <string> install-state;
+    in-out property <float> install-progress;
     in property <string> app-version;
     // Exporting cards as a term pack (cards page).
     in-out property <bool> show-export;
@@ -719,6 +734,17 @@ export component AppWindow inherits Window {
         if (status != "cancelled") {
             root.pack-status = status;
         }
+    }
+
+    // The notice's second line, for a found release.
+    pure function install-message(state: string, progress: float) -> string {
+        if (state == "downloading") { return @tr("Downloading… {}%", Math.round(progress * 100)); }
+        if (state == "ready") { return @tr("Downloaded and checked. çevirgeç will close and open again in the new version."); }
+        if (state == "failed_download") { return @tr("The download did not finish. Check the connection and try again."); }
+        if (state == "failed_verify") { return @tr("The downloaded file could not be verified, so nothing was installed."); }
+        if (state == "failed_start") { return @tr("The installer could not be started."); }
+        if (root.can-self-update) { return @tr("You have {}. The update is checked against the project's signature before it is installed.", root.app-version); }
+        return @tr("You have {}. The release page has the download.", root.app-version);
     }
 
     pure function update-message(code: string) -> string {
@@ -1152,24 +1178,48 @@ export component AppWindow inherits Window {
                                     Text {
                                         text: root.update-ask
                                             ? @tr("Asks GitHub at most once a day. Nothing about you, your cards or your texts is sent. You can change this in Settings.")
-                                            : @tr("You have {}. The release page has the download.", root.app-version);
+                                            : root.install-message(root.install-state, root.install-progress);
                                         wrap: word-wrap;
                                         font-size: 12px;
-                                        color: Theme.ink-soft;
+                                        color: root.install-state == "failed_download" || root.install-state == "failed_verify" || root.install-state == "failed_start"
+                                            ? Theme.danger : Theme.ink-soft;
+                                    }
+                                    if !root.update-ask && root.install-state == "downloading": Rectangle {
+                                        height: 4px;
+                                        border-radius: 2px;
+                                        background: Theme.border;
+                                        Rectangle {
+                                            x: 0;
+                                            width: parent.width * root.install-progress;
+                                            height: parent.height;
+                                            border-radius: 2px;
+                                            background: Theme.accent;
+                                        }
                                     }
                                 }
                                 VerticalLayout {
+                                    // Only as wide as the buttons, so the text
+                                    // and the progress bar get the rest.
+                                    horizontal-stretch: 0;
                                     alignment: center;
-                                    HorizontalLayout {
+                                    if root.update-ask || root.install-state != "downloading": HorizontalLayout {
                                         spacing: 8px;
                                         Button {
-                                            text: root.update-ask ? @tr("Yes") : @tr("Download");
+                                            text: root.update-ask ? @tr("Yes")
+                                                : !root.can-self-update ? @tr("Download")
+                                                : root.install-state == "ready" ? @tr("Restart and update")
+                                                : root.install-state == "" ? @tr("Update")
+                                                : @tr("Try again");
                                             primary: true;
                                             clicked => {
                                                 if (root.update-ask) {
                                                     Logic.answer-update-question(true);
-                                                } else {
+                                                } else if (!root.can-self-update) {
                                                     Logic.open-update();
+                                                } else if (root.install-state == "ready") {
+                                                    Logic.restart-to-update();
+                                                } else {
+                                                    Logic.install-update();
                                                 }
                                             }
                                         }

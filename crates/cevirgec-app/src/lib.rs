@@ -30,7 +30,10 @@ use cevirgec_core::pack::{
 use cevirgec_core::review::{Rating, Scheduler};
 use cevirgec_core::store::{AddOutcome, CachedAnalysis, Document, NewDocument, Store};
 use cevirgec_core::text::{sentence_at, word_at};
-use cevirgec_core::update::{check_due, newer_release};
+use cevirgec_core::update::{
+    UPDATE_PUBLIC_KEY, VerifyError, check_due, newer_release, signature_name, verify_download,
+    windows_installer_name,
+};
 use slint::{ModelRc, SharedString, VecModel};
 
 use crate::secrets::Secrets;
@@ -88,6 +91,9 @@ struct App {
     /// The language pairs offered for exporting cards, in the order of
     /// AppWindow.export-pairs.
     export_pairs: RefCell<Vec<(String, String)>>,
+    /// A downloaded installer whose signature checked out, waiting for
+    /// "Restart and update".
+    ready_installer: RefCell<Option<std::path::PathBuf>>,
 }
 
 #[derive(Debug, Clone)]
@@ -143,6 +149,7 @@ pub fn build_ui(
         pending: RefCell::new(HashMap::new()),
         pack_slot: PackSlot::default(),
         export_pairs: RefCell::new(Vec::new()),
+        ready_installer: RefCell::new(None),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -642,6 +649,56 @@ pub fn build_ui(
         }
     });
 
+    logic.on_install_update({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            if ui.get_install_state() == "downloading" {
+                return;
+            }
+            app.ready_installer.replace(None);
+            ui.set_install_progress(0.0);
+            ui.set_install_state("downloading".into());
+            start_update_download(&ui_handle, ui.get_update_version().to_string());
+        }
+    });
+
+    logic.on_update_downloaded({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |state, path| {
+            if state == "ready" {
+                app.ready_installer.replace(Some(path.as_str().into()));
+            }
+            if let Some(ui) = ui_handle.upgrade() {
+                ui.set_install_state(state);
+            }
+        }
+    });
+
+    logic.on_restart_to_update({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move || {
+            let Some(path) = app.ready_installer.borrow().clone() else {
+                return;
+            };
+            match run_installer(&path) {
+                // The installer closes nothing we still need: quit now, and
+                // it opens the new version when it is done.
+                Ok(()) => {
+                    let _ = slint::quit_event_loop();
+                }
+                Err(e) => {
+                    report!("could not start the installer: {e}");
+                    if let Some(ui) = ui_handle.upgrade() {
+                        ui.set_install_state("failed_start".into());
+                    }
+                }
+            }
+        }
+    });
+
     logic.on_open_update({
         let ui_handle = ui.as_weak();
         move || {
@@ -701,6 +758,7 @@ pub fn build_ui(
 
     // The new-version notice: ask once, then check at most once a day.
     ui.set_app_version(APP_VERSION.into());
+    ui.set_can_self_update(installed_copy());
     let update_setting = app.store.borrow().setting(SET_UPDATE_CHECK).ok().flatten();
     match update_setting.as_deref() {
         None => ui.set_update_ask(true),
@@ -730,6 +788,118 @@ fn is_release_page(url: &str) -> bool {
         && url
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || "/:.-_".contains(c))
+}
+
+/// True when this copy was put here by the Windows installer, which leaves
+/// its uninstaller next to the exe; only such a copy updates itself. The
+/// portable zip, Linux and macOS keep the "Download" button.
+fn installed_copy() -> bool {
+    cfg!(windows)
+        && std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|dir| dir.join("unins000.exe").exists()))
+            .unwrap_or(false)
+}
+
+/// Downloads the release's installer and its signature on a background
+/// thread and checks one against the other. Reports progress through
+/// `install-progress`, and the outcome through `update-downloaded`:
+/// "ready" (with the file's path), "failed_download" or "failed_verify".
+/// A file that fails the check is never written to disk.
+fn start_update_download(ui: &slint::Weak<AppWindow>, tag: String) {
+    let ui = ui.clone();
+    std::thread::spawn(move || {
+        let name = windows_installer_name(&tag);
+        let mut shown = -1;
+        let progress_ui = ui.clone();
+        let installer =
+            cevirgec_ai::update::download_release_file(&tag, &name, APP_VERSION, |done, total| {
+                // Only when the percentage changes: a redraw per chunk would
+                // flood the UI thread.
+                let Some(total) = total.filter(|t| *t > 0) else {
+                    return;
+                };
+                let percent = (done * 100 / total) as i32;
+                if percent != shown {
+                    shown = percent;
+                    let ui = progress_ui.clone();
+                    let _ = slint::invoke_from_event_loop(move || {
+                        if let Some(ui) = ui.upgrade() {
+                            ui.set_install_progress(percent as f32 / 100.0);
+                        }
+                    });
+                }
+            });
+        let signature = cevirgec_ai::update::download_release_file(
+            &tag,
+            &signature_name(&name),
+            APP_VERSION,
+            |_, _| {},
+        );
+        let (state, path) = match (installer, signature) {
+            (Ok(bytes), Ok(sig)) => {
+                let sig = String::from_utf8_lossy(&sig);
+                match verify_download(UPDATE_PUBLIC_KEY, &bytes, &sig, &name) {
+                    Ok(()) => match save_installer(&name, &bytes) {
+                        Ok(path) => ("ready", path.to_string_lossy().into_owned()),
+                        Err(e) => {
+                            report!("could not save the installer: {e}");
+                            ("failed_download", String::new())
+                        }
+                    },
+                    Err(e) => {
+                        report!("update {tag} refused: {}", verify_error_text(e));
+                        ("failed_verify", String::new())
+                    }
+                }
+            }
+            (Err(e), _) | (_, Err(e)) => {
+                report!("update download failed: {e}");
+                ("failed_download", String::new())
+            }
+        };
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.global::<Logic>()
+                    .invoke_update_downloaded(state.into(), path.into());
+            }
+        });
+    });
+}
+
+/// For the log: why a download was refused.
+fn verify_error_text(e: VerifyError) -> &'static str {
+    match e {
+        VerifyError::Unreadable => "unreadable signature",
+        VerifyError::WrongKey => "signed with another key",
+        VerifyError::Invalid => "file does not match its signature",
+        VerifyError::WrongFile => "signature is for another file",
+    }
+}
+
+/// Writes a checked installer to a folder of its own under the temp folder.
+fn save_installer(name: &str, bytes: &[u8]) -> std::io::Result<std::path::PathBuf> {
+    let dir = std::env::temp_dir().join("cevirgec-update");
+    std::fs::create_dir_all(&dir)?;
+    let path = dir.join(name);
+    std::fs::write(&path, bytes)?;
+    Ok(path)
+}
+
+/// Starts the installer without its wizard. It closes çevirgeç if it is
+/// still running, replaces the files, and opens the new version
+/// (`/RELAUNCH`, see packaging/windows/cevirgec.iss).
+fn run_installer(path: &std::path::Path) -> std::io::Result<()> {
+    std::process::Command::new(path)
+        .args([
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART",
+            "/CLOSEAPPLICATIONS",
+            "/RELAUNCH",
+        ])
+        .spawn()
+        .map(|_| ())
 }
 
 /// Asks GitHub for the releases on a background thread; the answer comes
