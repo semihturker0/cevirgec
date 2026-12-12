@@ -157,8 +157,10 @@ jobs:
           **Windows:** download \`cevirgec-$TAG-windows-x64-setup.exe\` below and run it (no administrator rights needed). For a portable copy without installing, use \`cevirgec-$TAG-windows-x64.zip\`: unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
 
           **Linux:** download \`cevirgec-$TAG-linux-x64.tar.gz\`, unpack it and run \`./install.sh\` to add cevirgec to your applications menu (or start \`./cevirgec\` directly)."
-          flags="--prerelease"
-          case "$TAG" in v0.*|*-*) ;; *) flags="" ;; esac
+          # A normal release, shown as "Latest" on the repository page; only a
+          # tag with a suffix (v0.7.0-beta) is a pre-release.
+          flags="--latest"
+          case "$TAG" in *-*) flags="--prerelease" ;; esac
           gh release create "$TAG" \
             "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" \
             "cevirgec-$TAG-linux-x64.tar.gz" \
