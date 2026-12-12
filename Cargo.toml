@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.6.4"
+version = "0.7.0"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 
@@ -40,6 +40,12 @@ sys-locale = "0.3"
 # Checks the minisign signature of an update before it is installed. Small,
 # no C code, by minisign's author.
 minisign-verify = "0.3"
+# End-to-end encrypted sync (D17): passphrase → key, and the cipher. Pure
+# Rust (RustCrypto), independent of the TLS stack's crypto provider.
+argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+getrandom = "0.4"
+zeroize = { version = "1", features = ["derive"] }
 # Tests only: make minisign signatures with a throwaway key, so the checks
 # can be tested without the real secret key.
 ed25519-dalek = "3"
@@ -47,6 +53,11 @@ blake2 = "0.11"
 base64 = "0.23"
 # Puts the icon into the Windows exe (build time only).
 winresource = "0.1"
+
+# Argon2 unoptimised takes many seconds per passphrase: optimise it even in
+# debug builds, so trying the app and its tests stays quick.
+[profile.dev.package.argon2]
+opt-level = 3
 
 [profile.release]
 # Smaller, faster binaries for downloads. Debug symbols are not shipped.

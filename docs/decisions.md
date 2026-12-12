@@ -281,8 +281,35 @@ D6 in practice (v0.6.0):
   renamed). Connecting keeps the settings only after a first sync works.
 - A damaged file stops that device's sync without advancing past it, so
   nothing is skipped silently.
-- Not encrypted yet; end-to-end encryption (a passphrase, never stored on
-  the storage) is next.
+- End-to-end encryption: D17.
+
+### D17. End-to-end encrypted sync
+
+Decided 13 Dec 2026 (format `e1`):
+
+- On by default for a new connection: connecting asks for a passphrase. An
+  unencrypted sync stays possible (a folder of one's own), but has to be
+  chosen. A device already syncing unencrypted is invited once to switch.
+- A random data key encrypts the data. The passphrase (Argon2id, 64 MiB,
+  3 passes) and a recovery key each lock a copy of it in
+  `cevirgec-sync/e1/keys/NNNNNNNN.json`; the highest number is current. So a
+  new passphrase only writes a new keys file: nothing is re-encrypted, and
+  files are still never written over.
+- The recovery key (52 characters, shown once when encryption is set up)
+  resets a forgotten passphrase. Without either, the copy on the storage is
+  lost, but every device still has its own data and can upload it again.
+- Files: `cevirgec-sync/e1/<device>/NNNNNNNN.bin`, gzip as in v1, then
+  XChaCha20-Poly1305 with a random nonce. The file's own path is
+  authenticated with it, so files cannot be swapped or replayed under
+  another name.
+- Each device keeps the data key (not the passphrase) in the keychain, with
+  the key's id; a different id on the storage (sync reset) asks again.
+- Switching: everything is uploaded again encrypted, other devices' last
+  unencrypted files are read once more, and then, after the user says yes,
+  the unencrypted `cevirgec-sync/v1` folder is deleted. Devices still on an
+  older version keep writing v1: update all of them.
+- Crates: RustCrypto `argon2` and `chacha20poly1305`, pure Rust, so they do
+  not depend on the ring / aws-lc choice of the TLS stack.
 
 ## First release (MVP)
 

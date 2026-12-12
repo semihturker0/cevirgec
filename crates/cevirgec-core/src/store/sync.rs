@@ -143,6 +143,17 @@ impl Store {
         Ok(id)
     }
 
+    /// Puts everything on this device into the outbox again, as on the
+    /// upgrade that added sync: the next sync uploads it all. For a switch
+    /// to another sync format (encryption), where nothing sent before is
+    /// there. Events already waiting stay; receiving one twice is harmless.
+    pub fn refill_outbox(&mut self) -> Result<()> {
+        let tx = self.conn.transaction()?;
+        backfill(&tx)?;
+        tx.commit()?;
+        Ok(())
+    }
+
     /// Events not uploaded yet, oldest first, at most `limit`, with the
     /// outbox position of each (for `mark_sent`). Texts are filled in.
     pub fn pending_events(&self, limit: usize) -> Result<Vec<(i64, Event)>> {

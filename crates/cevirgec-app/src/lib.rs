@@ -110,6 +110,12 @@ struct App {
     db_path: Option<std::path::PathBuf>,
     /// The sync storage's password (keychain).
     sync_secret: Secrets,
+    /// The data key for encrypted sync (D17), from the keychain; `None`
+    /// until this device has one.
+    sync_key: RefCell<Option<cevirgec_core::sync::Encryption>>,
+    /// What the sync thread found, beyond its status code (a new key to keep,
+    /// a recovery key to show). Taken on the UI thread in `sync-finished`.
+    sync_outcome: std::sync::Arc<std::sync::Mutex<Option<syncing::Outcome>>>,
     /// A sync is running (only one at a time).
     syncing: Cell<bool>,
     /// What the user typed to connect, kept until the first sync works:
@@ -190,6 +196,8 @@ pub fn build_ui(
         ready_installer: RefCell::new(None),
         db_path,
         sync_secret: Secrets::sync_password(),
+        sync_key: RefCell::new(syncing::load_key()),
+        sync_outcome: std::sync::Arc::default(),
         syncing: Cell::new(false),
         pending_connection: RefCell::new(None),
         sync_timer: slint::Timer::default(),

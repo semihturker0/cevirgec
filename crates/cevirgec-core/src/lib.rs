@@ -6,6 +6,7 @@
 
 pub mod analysis;
 pub mod card;
+pub mod crypto;
 pub mod import;
 pub mod pack;
 pub mod review;

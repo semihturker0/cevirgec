@@ -901,10 +901,6 @@ msgid "Sync"
 msgstr "Senkron"
 
 msgctxt "AppWindow"
-msgid "Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. The files are not encrypted on the storage yet."
-msgstr "Kartların, tekrarların, metinlerin ve yapay zekâ cevapların her cihazda; zaten kullandığın bir depolama üzerinden. Ayarlar ve anahtarlar her cihazda ayrı kalır. Dosyalar depolamada henüz şifrelenmiyor."
-
-msgctxt "AppWindow"
 msgid "Folder"
 msgstr "Klasör"
 
@@ -1103,3 +1099,127 @@ msgstr "Yazıyor…"
 msgctxt "AppWindow"
 msgid "The model is thinking… {} s"
 msgstr "Model düşünüyor… {} sn"
+
+msgctxt "AppWindow"
+msgid "Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. With a passphrase, everything is encrypted before it leaves this device: the storage cannot read it."
+msgstr "Kartların, tekrarların, metinlerin ve yapay zekâ cevapların, zaten kullandığın depo üzerinden her cihazında. Ayarlar ve anahtarlar her cihazda kalır. Parolayla her şey bu cihazdan çıkmadan şifrelenir: depo okuyamaz."
+
+msgctxt "AppWindow"
+msgid "Choose a passphrase to encrypt your data, or turn encryption off."
+msgstr "Verilerini şifrelemek için bir parola seç ya da şifrelemeyi kapat."
+
+msgctxt "AppWindow"
+msgid "The data there is encrypted. Turn encryption on and type the passphrase you chose on your other device."
+msgstr "Oradaki veriler şifreli. Şifrelemeyi aç ve öteki cihazında seçtiğin parolayı yaz."
+
+msgctxt "AppWindow"
+msgid "That passphrase is not right."
+msgstr "Parola yanlış."
+
+msgctxt "AppWindow"
+msgid "That recovery key is not right."
+msgstr "Kurtarma anahtarı yanlış."
+
+msgctxt "AppWindow"
+msgid "Use at least 8 characters. A few plain words make a good passphrase."
+msgstr "En az 8 karakter kullan. Birkaç sıradan kelime iyi bir parola olur."
+
+msgctxt "AppWindow"
+msgid "The two passphrases are not the same."
+msgstr "İki parola aynı değil."
+
+msgctxt "AppWindow"
+msgid "Your synced data is encrypted. Type the passphrase to sync on this device."
+msgstr "Senkronlanan verilerin şifreli. Bu cihazda senkron için parolayı yaz."
+
+msgctxt "AppWindow"
+msgid "Encrypt end to end (recommended)"
+msgstr "Uçtan uca şifrele (önerilen)"
+
+msgctxt "AppWindow"
+msgid "Passphrase"
+msgstr "Parola"
+
+msgctxt "AppWindow"
+msgid "The same one on all your devices. It never leaves them; nobody can reset it for you."
+msgstr "Tüm cihazlarında aynı parola. Cihazlarından hiç çıkmaz; senin yerine kimse sıfırlayamaz."
+
+msgctxt "AppWindow"
+msgid "Passphrase again"
+msgstr "Parola (tekrar)"
+
+msgctxt "AppWindow"
+msgid "Not needed if another device already set up encryption there."
+msgstr "Şifrelemeyi orada başka bir cihaz kurduysa gerekmez."
+
+msgctxt "AppWindow"
+msgid "Encrypted end to end."
+msgstr "Uçtan uca şifreli."
+
+msgctxt "AppWindow"
+msgid "Recovery key"
+msgstr "Kurtarma anahtarı"
+
+msgctxt "AppWindow"
+msgid "New passphrase"
+msgstr "Yeni parola"
+
+msgctxt "AppWindow"
+msgid "New passphrase again"
+msgstr "Yeni parola (tekrar)"
+
+msgctxt "AppWindow"
+msgid "Set new passphrase"
+msgstr "Yeni parolayı kaydet"
+
+msgctxt "AppWindow"
+msgid "Unlock"
+msgstr "Kilidi aç"
+
+msgctxt "AppWindow"
+msgid "I know the passphrase"
+msgstr "Parolayı biliyorum"
+
+msgctxt "AppWindow"
+msgid "Forgot it? Use the recovery key"
+msgstr "Unuttun mu? Kurtarma anahtarını kullan"
+
+msgctxt "AppWindow"
+msgid "Encrypt what is synced? Your data is on the storage in the clear now. With a passphrase it is encrypted before it leaves this device, and the clear copy can then be deleted."
+msgstr "Senkronlananlar şifrelensin mi? Verilerin şu an depoda açık duruyor. Parolayla bu cihazdan çıkmadan şifrelenir; açık kopya sonra silinebilir."
+
+msgctxt "AppWindow"
+msgid "You will type it once on each of your other devices."
+msgstr "Öteki cihazlarının her birinde bir kez yazacaksın."
+
+msgctxt "AppWindow"
+msgid "Encrypt"
+msgstr "Şifrele"
+
+msgctxt "AppWindow"
+msgid "Not now"
+msgstr "Şimdi değil"
+
+msgctxt "AppWindow"
+msgid "Your recovery key"
+msgstr "Kurtarma anahtarın"
+
+msgctxt "AppWindow"
+msgid "Write it down or keep it in a password manager. It is shown only now. If you forget the passphrase, this key sets a new one; without either, the encrypted copy cannot be opened (your devices keep their own data)."
+msgstr "Bir yere yaz ya da parola yöneticinde sakla. Yalnız şimdi gösteriliyor. Parolayı unutursan bu anahtarla yenisini belirlersin; ikisi de yoksa şifreli kopya açılamaz (cihazların kendi verilerini korur)."
+
+msgctxt "AppWindow"
+msgid "Copy"
+msgstr "Kopyala"
+
+msgctxt "AppWindow"
+msgid "I have saved it"
+msgstr "Sakladım"
+
+msgctxt "AppWindow"
+msgid "The unencrypted copy from before is still on the storage. Update çevirgeç on all your devices and sync each once, then delete it."
+msgstr "Önceki şifresiz kopya hâlâ depoda. Tüm cihazlarında çevirgeç'i güncelle ve her birinde bir kez senkronla, sonra sil."
+
+msgctxt "AppWindow"
+msgid "Delete the unencrypted copy"
+msgstr "Şifresiz kopyayı sil"

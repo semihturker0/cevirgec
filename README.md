@@ -124,12 +124,21 @@ through storage you already have. In **Settings → Sync**:
 that cevirgec syncs a few seconds after it starts, every minute while there
 are changes to send, every five minutes otherwise, and on **Sync now**.
 
-Each device only adds new files to its own folder in `cevirgec-sync/v1/`, so
+Each device only adds new files to its own folder in `cevirgec-sync/`, so
 devices never overwrite each other. If the same card is edited on two
 devices, the later edit wins; a delete wins over edits; a word added as a card
 on two devices becomes one card with the answers from both. Settings, term
-packs and keys are not synced. **The files are not encrypted on the storage
-yet**; end-to-end encryption is planned.
+packs and keys are not synced.
+
+**End-to-end encryption** is on by default when you connect: choose a
+passphrase, and everything is encrypted on your device (XChaCha20-Poly1305,
+key from the passphrase with Argon2id) before it reaches the storage, which
+cannot read it. Type the same passphrase once on each of your devices. When
+encryption is set up you are shown a **recovery key** once: keep it, it sets
+a new passphrase if you forget yours. A sync that was unencrypted before is
+offered the switch; after it, the old unencrypted copy can be deleted from
+the storage (update çevirgeç on all your devices first). Details:
+[decisions D17](docs/decisions.md).
 
 ## Updates
 
@@ -173,7 +182,8 @@ connects to other systems only in these cases, each of which you choose:
   release files are downloaded from the project's release page.
 - **Your sync storage**, only if you connect one in **Settings → Sync**: your
   cards, reviews, texts and AI answers are copied to the WebDAV address or
-  folder you chose (not encrypted yet; see *Sync*).
+  folder you chose, encrypted end to end unless you turned that off (see
+  *Sync*).
 
 Cards, texts and settings stay on your computer, in the data folder named in
 *Install*. The API key stays in your operating system's keychain.

@@ -1,7 +1,8 @@
 //! WebDAV storage for sync (Koofr, Nextcloud, ownCloud and others).
 //!
-//! Implements `cevirgec_core::sync::Remote` with four requests: PROPFIND
-//! (list a folder), GET, PUT and MKCOL. Sign-in is HTTP Basic with the
+//! Implements `cevirgec_core::sync::Remote` with five requests: PROPFIND
+//! (list a folder), GET, PUT, MKCOL and DELETE (only to remove the old
+//! unencrypted folder, D17). Sign-in is HTTP Basic with the
 //! user name and an app password, so the connection must be HTTPS (or a
 //! server on this computer).
 
@@ -68,6 +69,10 @@ impl WebDav {
         for part in path.split('/').filter(|p| !p.is_empty()) {
             url.push('/');
             url.push_str(&percent_encode(part));
+        }
+        // A folder's address ends with "/" (some servers redirect otherwise).
+        if path.ends_with('/') {
+            url.push('/');
         }
         url
     }
@@ -188,6 +193,17 @@ impl Remote for WebDav {
             }
         }
         Ok(())
+    }
+
+    fn remove_dir(&self, dir: &str) -> Result<(), String> {
+        // DELETE on a folder removes everything in it. 207 would mean some
+        // of it could not be removed: an error, so the user is told.
+        let path = format!("{}/", dir.trim_end_matches('/'));
+        let response = self.send("DELETE", &path, &[], Vec::new())?;
+        match response.status().as_u16() {
+            200 | 202 | 204 | 404 => Ok(()),
+            status => Err(refused("DELETE", status)),
+        }
     }
 }
 

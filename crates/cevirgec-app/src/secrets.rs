@@ -14,6 +14,7 @@ const SERVICE: &str = "cevirgec";
 /// under its old name so that updating never loses it.
 const LEGACY_AI_KEY: &str = "ai-api-key";
 const SYNC_PASSWORD: &str = "sync-password";
+const SYNC_KEY: &str = "sync-data-key";
 /// The id the provider moved over from the old single-provider settings
 /// gets; its key stays under `LEGACY_AI_KEY`.
 pub const LEGACY_PROVIDER_ID: &str = "default";
@@ -73,6 +74,14 @@ impl Secrets {
     pub fn sync_password() -> Secrets {
         Secrets {
             account: SYNC_PASSWORD.to_owned(),
+        }
+    }
+
+    /// The data key of encrypted sync (D17), as "<key id>:<hex>". Not the
+    /// passphrase: that is never kept.
+    pub fn sync_key() -> Secrets {
+        Secrets {
+            account: SYNC_KEY.to_owned(),
         }
     }
 

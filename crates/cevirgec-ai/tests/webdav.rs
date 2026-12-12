@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 use cevirgec_ai::webdav::{WebDav, status_of};
 use cevirgec_core::card::NewCard;
 use cevirgec_core::store::{AddOutcome, Store};
-use cevirgec_core::sync::{Remote, SyncError, sync};
+use cevirgec_core::sync::{Remote, SyncError, remove_plain, set_up_encryption, sync, unlock};
 
 const PREFIX: &str = "/dav/Koofr";
 const USER: &str = "reader@example.org";
@@ -155,6 +155,13 @@ fn respond(
                 (201, Vec::new())
             }
         }
+        "DELETE" => {
+            if !files.contains_key(&dir) {
+                return (404, Vec::new());
+            }
+            files.retain(|k, _| !k.starts_with(&dir));
+            (204, Vec::new())
+        }
         _ => (405, Vec::new()),
     }
 }
@@ -194,10 +201,10 @@ fn two_devices_sync_through_webdav() {
     add(&mut a, "consensus");
     add(&mut b, "quorum");
 
-    assert_eq!(sync(&mut a, &dav).unwrap().sent, 1);
-    let report = sync(&mut b, &dav).unwrap();
+    assert_eq!(sync(&mut a, &dav, None).unwrap().sent, 1);
+    let report = sync(&mut b, &dav, None).unwrap();
     assert_eq!((report.sent, report.received), (1, 1));
-    assert_eq!(sync(&mut a, &dav).unwrap().received, 1);
+    assert_eq!(sync(&mut a, &dav, None).unwrap().received, 1);
     assert_eq!(lemmas(&a), ["consensus", "quorum"]);
     assert_eq!(lemmas(&a), lemmas(&b));
 
@@ -226,11 +233,39 @@ fn a_wrong_password_is_reported() {
     let dav = WebDav::new(&url, USER, "wrong").unwrap();
     let mut a = Store::open_in_memory().unwrap();
     add(&mut a, "consensus");
-    match sync(&mut a, &dav) {
+    match sync(&mut a, &dav, None) {
         Err(SyncError::Remote(e)) => assert_eq!(status_of(&e), Some(401)),
         other => panic!("{other:?}"),
     }
     // Nothing was lost: the change waits for the next, successful sync.
     let dav = WebDav::new(&url, USER, PASSWORD).unwrap();
-    assert_eq!(sync(&mut a, &dav).unwrap().sent, 1);
+    assert_eq!(sync(&mut a, &dav, None).unwrap().sent, 1);
+}
+
+#[test]
+fn an_encrypted_switch_through_webdav_deletes_the_old_folder() {
+    let (url, files) = serve();
+    let dav = WebDav::new(&url, USER, PASSWORD).unwrap();
+    let mut a = Store::open_in_memory().unwrap();
+    let mut b = Store::open_in_memory().unwrap();
+    add(&mut a, "consensus");
+    add(&mut b, "quorum");
+    sync(&mut a, &dav, None).unwrap();
+    sync(&mut b, &dav, None).unwrap();
+
+    set_up_encryption(&dav, "parola").unwrap();
+    let a_key = unlock(&dav, "parola").unwrap();
+    let b_key = unlock(&dav, "parola").unwrap();
+    sync(&mut a, &dav, Some(&a_key)).unwrap();
+    sync(&mut b, &dav, Some(&b_key)).unwrap();
+    remove_plain(&mut a, &dav, &a_key).unwrap();
+    sync(&mut a, &dav, Some(&a_key)).unwrap();
+    assert_eq!(lemmas(&a), ["consensus", "quorum"]);
+    assert_eq!(lemmas(&a), lemmas(&b));
+
+    let names: Vec<String> = files.lock().unwrap().keys().cloned().collect();
+    assert!(!names.iter().any(|n| n.contains("/v1/")), "{names:?}");
+    assert!(names.iter().any(|n| n.ends_with(".bin")));
+    // Deleting a folder that is gone is fine.
+    dav.remove_dir("cevirgec-sync/v1").unwrap();
 }

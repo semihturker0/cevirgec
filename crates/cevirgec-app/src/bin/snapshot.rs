@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -387,16 +387,53 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     // Sync with a folder, as Settings → Sync → Folder → Connect does (needs
     // --db). Shows the settings page with the outcome.
+    // --passphrase P: encrypted (set up, or joined with P).
     if let Some(folder) = arg_value(&args, "--sync-folder") {
         ui.invoke_open_settings();
+        let passphrase = arg_value(&args, "--passphrase").unwrap_or_default();
         let status = ui.global::<cevirgec_app::Logic>().invoke_connect_sync(
             "folder".into(),
             "".into(),
             "".into(),
             "".into(),
             folder.into(),
+            !passphrase.is_empty(),
+            passphrase.as_str().into(),
+            passphrase.as_str().into(),
         );
         ui.set_sync_status(status);
+    }
+    // --sync-panel form|locked|recover|invite|recovery|plain: the sync
+    // settings in one of their states, without a storage.
+    if let Some(panel) = arg_value(&args, "--sync-panel") {
+        ui.invoke_open_settings();
+        ui.set_sync_available(true);
+        if panel != "form" {
+            ui.set_sync_kind("folder".into());
+            ui.set_sync_folder("/home/ada/Sync".into());
+        }
+        match panel.as_str() {
+            "locked" => {
+                ui.set_sync_locked(true);
+                ui.set_sync_status("locked".into());
+            }
+            "recover" => {
+                ui.set_sync_locked(true);
+                ui.set_sync_recovery_mode(true);
+                ui.set_sync_status("wrong_recovery".into());
+            }
+            "recovery" => {
+                ui.set_sync_encrypted(true);
+                ui.set_sync_recovery(
+                    "7KQ2-M0XA-4D9F-HT3B-Q8WN-2C5E-VR1P-6YJZ-K0GS-9M4X-BE7T-3NQA-W8".into(),
+                );
+            }
+            "plain" => {
+                ui.set_sync_encrypted(true);
+                ui.set_sync_plain_left(true);
+            }
+            _ => {}
+        }
     }
     if args.iter().any(|a| a == "--check-now") {
         ui.global::<cevirgec_app::Logic>().invoke_check_update_now();

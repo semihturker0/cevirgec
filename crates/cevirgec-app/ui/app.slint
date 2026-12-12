@@ -219,7 +219,16 @@ export global Logic {
     // problem code ("missing", "insecure", "invalid", "no_folder"). The
     // outcome comes later in AppWindow.sync-status through sync-finished
     // (internal; `received`: other devices' changes applied).
-    callback connect-sync(kind: string, url: string, user: string, password: string, folder: string) -> string;
+    // `encrypt`: set up end-to-end encryption with `passphrase` (typed twice)
+    // if the storage has none; an encrypted storage is joined with it.
+    callback connect-sync(kind: string, url: string, user: string, password: string, folder: string,
+        encrypt: bool, passphrase: string, repeat: string) -> string;
+    // Encryption on a connected device (D17); outcomes through sync-finished.
+    callback unlock-sync(passphrase: string);
+    callback recover-sync(recovery: string, passphrase: string, repeat: string);
+    callback encrypt-sync(passphrase: string, repeat: string);
+    callback decline-encryption();
+    callback remove-plain-sync();
     callback pick-sync-folder() -> string;
     callback sync-now();
     callback disconnect-sync();
@@ -809,6 +818,19 @@ export component AppWindow inherits Window {
     in-out property <string> sync-status;
     in property <int> sync-minutes-ago: -1;
     in property <bool> sync-available: true;
+    // Encryption (D17): the form's switch and passphrase fields; whether this
+    // device has the key, said "Not now", or must type the passphrase; the
+    // recovery key to show once; the old unencrypted copy still there.
+    in-out property <bool> sync-encrypt: true;
+    in-out property <string> sync-passphrase;
+    in-out property <string> sync-repeat;
+    in-out property <bool> sync-recovery-mode;
+    in-out property <string> sync-recovery-input;
+    in property <bool> sync-encrypted;
+    in property <bool> sync-declined;
+    in-out property <bool> sync-locked;
+    in-out property <string> sync-recovery;
+    in property <bool> sync-plain-left;
     // Settings → Language (see Logic.set-ui-lang).
     in-out property <int> settings-ui-lang;
     in-out property <string> update-status;
@@ -997,6 +1019,13 @@ export component AppWindow inherits Window {
         if (code == "folder_error") { return @tr("çevirgeç cannot write to that folder."); }
         if (code == "damaged") { return @tr("A file in the sync folder is damaged; that device's changes wait until it is fixed. Nothing was lost."); }
         if (code == "failed") { return @tr("Sync failed. The log has the details."); }
+        if (code == "need_passphrase") { return @tr("Choose a passphrase to encrypt your data, or turn encryption off."); }
+        if (code == "storage_encrypted") { return @tr("The data there is encrypted. Turn encryption on and type the passphrase you chose on your other device."); }
+        if (code == "wrong_passphrase") { return @tr("That passphrase is not right."); }
+        if (code == "wrong_recovery") { return @tr("That recovery key is not right."); }
+        if (code == "short_passphrase") { return @tr("Use at least 8 characters. A few plain words make a good passphrase."); }
+        if (code == "mismatch") { return @tr("The two passphrases are not the same."); }
+        if (code == "locked") { return @tr("Your synced data is encrypted. Type the passphrase to sync on this device."); }
         if (root.sync-kind == "" || minutes < 0) { return ""; }
         if (minutes == 0) { return @tr("Synced just now."); }
         return @tr("Synced {n} minute ago." | "Synced {n} minutes ago." % minutes);
@@ -2575,7 +2604,7 @@ export component AppWindow inherits Window {
                                             color: Theme.ink;
                                         }
                                         Text {
-                                            text: @tr("Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. The files are not encrypted on the storage yet.");
+                                            text: @tr("Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. With a passphrase, everything is encrypted before it leaves this device: the storage cannot read it.");
                                             wrap: word-wrap;
                                             font-size: 14px;
                                             color: Theme.ink-soft;
@@ -2631,6 +2660,25 @@ export component AppWindow inherits Window {
                                                 color: root.sync-folder == "" ? Theme.muted : Theme.ink-soft;
                                             }
                                         }
+                                        Toggle {
+                                            label: @tr("Encrypt end to end (recommended)");
+                                            checked <=> root.sync-encrypt;
+                                        }
+                                        if root.sync-encrypt: VerticalLayout {
+                                            spacing: 16px;
+                                            Field {
+                                                label: @tr("Passphrase");
+                                                secret: true;
+                                                hint: @tr("The same one on all your devices. It never leaves them; nobody can reset it for you.");
+                                                text <=> root.sync-passphrase;
+                                            }
+                                            Field {
+                                                label: @tr("Passphrase again");
+                                                secret: true;
+                                                hint: @tr("Not needed if another device already set up encryption there.");
+                                                text <=> root.sync-repeat;
+                                            }
+                                        }
                                         HorizontalLayout {
                                             alignment: start;
                                             Button {
@@ -2641,7 +2689,8 @@ export component AppWindow inherits Window {
                                                     root.sync-status = Logic.connect-sync(
                                                         root.sync-form == 0 ? "webdav" : "folder",
                                                         root.sync-url, root.sync-user, root.sync-password,
-                                                        root.sync-folder);
+                                                        root.sync-folder, root.sync-encrypt,
+                                                        root.sync-passphrase, root.sync-repeat);
                                                 }
                                             }
                                         }
@@ -2670,6 +2719,165 @@ export component AppWindow inherits Window {
                                                 text: @tr("Disconnect");
                                                 enabled: root.sync-status != "syncing";
                                                 clicked => { Logic.disconnect-sync(); }
+                                            }
+                                        }
+                                        if root.sync-encrypted: Text {
+                                            text: @tr("Encrypted end to end.");
+                                            font-size: 13px;
+                                            color: Theme.accent-ink;
+                                        }
+                                    }
+
+                                    // The storage is encrypted and this device has no key.
+                                    if root.sync-kind != "" && root.sync-locked: VerticalLayout {
+                                        spacing: 16px;
+                                        if !root.sync-recovery-mode: Field {
+                                            label: @tr("Passphrase");
+                                            secret: true;
+                                            text <=> root.sync-passphrase;
+                                        }
+                                        if root.sync-recovery-mode: VerticalLayout {
+                                            spacing: 16px;
+                                            Field {
+                                                label: @tr("Recovery key");
+                                                placeholder: "XXXX-XXXX-…";
+                                                text <=> root.sync-recovery-input;
+                                            }
+                                            Field {
+                                                label: @tr("New passphrase");
+                                                secret: true;
+                                                text <=> root.sync-passphrase;
+                                            }
+                                            Field {
+                                                label: @tr("New passphrase again");
+                                                secret: true;
+                                                text <=> root.sync-repeat;
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: root.sync-recovery-mode ? @tr("Set new passphrase") : @tr("Unlock");
+                                                primary: true;
+                                                enabled: root.sync-status != "syncing";
+                                                clicked => {
+                                                    if (root.sync-recovery-mode) {
+                                                        Logic.recover-sync(root.sync-recovery-input, root.sync-passphrase, root.sync-repeat);
+                                                    } else {
+                                                        Logic.unlock-sync(root.sync-passphrase);
+                                                    }
+                                                }
+                                            }
+                                            Button {
+                                                text: root.sync-recovery-mode ? @tr("I know the passphrase") : @tr("Forgot it? Use the recovery key");
+                                                clicked => { root.sync-recovery-mode = !root.sync-recovery-mode; }
+                                            }
+                                        }
+                                    }
+
+                                    // Once, for a sync that has been unencrypted.
+                                    if root.sync-kind != "" && !root.sync-encrypted && !root.sync-locked && !root.sync-declined
+                                        && root.sync-recovery == "": VerticalLayout {
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("Encrypt what is synced? Your data is on the storage in the clear now. With a passphrase it is encrypted before it leaves this device, and the clear copy can then be deleted.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink;
+                                        }
+                                        Field {
+                                            label: @tr("Passphrase");
+                                            secret: true;
+                                            hint: @tr("You will type it once on each of your other devices.");
+                                            text <=> root.sync-passphrase;
+                                        }
+                                        Field {
+                                            label: @tr("Passphrase again");
+                                            secret: true;
+                                            text <=> root.sync-repeat;
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: @tr("Encrypt");
+                                                primary: true;
+                                                enabled: root.sync-status != "syncing";
+                                                clicked => { Logic.encrypt-sync(root.sync-passphrase, root.sync-repeat); }
+                                            }
+                                            Button {
+                                                text: @tr("Not now");
+                                                clicked => { Logic.decline-encryption(); }
+                                            }
+                                        }
+                                    }
+
+                                    // Shown once, right after encryption is set up.
+                                    if root.sync-recovery != "": Rectangle {
+                                        border-radius: 12px;
+                                        background: Theme.source-bg;
+                                        VerticalLayout {
+                                            padding: 16px;
+                                            spacing: 12px;
+                                            Text {
+                                                text: @tr("Your recovery key");
+                                                font-size: 14px;
+                                                font-weight: 600;
+                                                color: Theme.ink;
+                                            }
+                                            recovery-text := TextInput {
+                                                text: root.sync-recovery;
+                                                read-only: true;
+                                                single-line: false;
+                                                wrap: char-wrap;
+                                                font-size: 16px;
+                                                font-weight: 600;
+                                                color: Theme.ink;
+                                            }
+                                            Text {
+                                                text: @tr("Write it down or keep it in a password manager. It is shown only now. If you forget the passphrase, this key sets a new one; without either, the encrypted copy cannot be opened (your devices keep their own data).");
+                                                wrap: word-wrap;
+                                                font-size: 13px;
+                                                color: Theme.ink-soft;
+                                            }
+                                            HorizontalLayout {
+                                                alignment: start;
+                                                spacing: 12px;
+                                                Button {
+                                                    text: @tr("Copy");
+                                                    clicked => {
+                                                        recovery-text.select-all();
+                                                        recovery-text.copy();
+                                                        recovery-text.clear-selection();
+                                                    }
+                                                }
+                                                Button {
+                                                    text: @tr("I have saved it");
+                                                    primary: true;
+                                                    clicked => { root.sync-recovery = ""; }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    // The unencrypted copy from before is still on the storage.
+                                    if root.sync-kind != "" && root.sync-encrypted && root.sync-plain-left
+                                        && root.sync-recovery == "": VerticalLayout {
+                                        spacing: 12px;
+                                        Text {
+                                            text: @tr("The unencrypted copy from before is still on the storage. Update çevirgeç on all your devices and sync each once, then delete it.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink;
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            Button {
+                                                text: @tr("Delete the unencrypted copy");
+                                                danger: true;
+                                                enabled: root.sync-status != "syncing";
+                                                clicked => { Logic.remove-plain-sync(); }
                                             }
                                         }
                                     }
