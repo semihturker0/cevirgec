@@ -9,6 +9,7 @@ pub mod card;
 pub mod crypto;
 pub mod import;
 pub mod pack;
+pub mod practice;
 pub mod review;
 pub mod store;
 pub mod sync;

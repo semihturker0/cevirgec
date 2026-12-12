@@ -311,6 +311,49 @@ Decided 13 Dec 2026 (format `e1`):
 - Crates: RustCrypto `argon2` and `chacha20poly1305`, pure Rust, so they do
   not depend on the ring / aws-lc choice of the TLS stack.
 
+### D18. The reading text lays itself out
+
+Built 13 Dec 2026 (replaces the reading page's `TextInput`):
+
+- Slint's `TextInput` cannot set the line height, style single words or say
+  which word the mouse is over; its `StyledText` cannot report a mouse
+  selection. So the text is laid out in Rust with **parley**, the engine,
+  version (0.12) and settings Slint itself uses, with the same font file:
+  a line Slint draws as a plain `Text` (its own line box, centred) lands
+  where the layout put it. Checked on screen: selection and underlines sit
+  exactly under their letters.
+- The UI asks through pure callbacks inside its bindings (lines in view,
+  rectangles of a range, bars under words, the offset at a point), so it
+  asks again by itself when the text, width, scroll or selection change.
+  Only the lines in view are drawn; the layout is cached per text and width.
+- Selection is ours: press, drag, release. A click selects the word; a drag
+  is widened to whole words. Ctrl+C copies through a hidden field.
+- Words that already have a card (by term or lemma, same language pair) are
+  underlined. Inflected forms are not found yet (needs a lemmatiser), nor
+  multi-word cards.
+- Line height 1.65 × 19 px.
+- Now possible, not done: looking a word up when the mouse rests on it.
+
+### D19. Practice
+
+Built 13 Dec 2026:
+
+- A practice page beside review, with exercises made from the cards of the
+  open text's language pair: meaning (word → pick the meaning), word
+  (meaning → pick the word), matching (five pairs), fill the gap (the card's
+  own sentence, the word in the form it has there) and spelling (type the
+  word). Mixed takes turns. Ten questions a session.
+- **Separate from review:** nothing is saved and the FSRS schedule never
+  changes. FSRS is tuned for one kind of answer; an easy four-option
+  question would make cards look learnt too early.
+- Wrong options come from the user's other cards, so it is offline and
+  free. At least 4 usable cards (one per word, with a meaning). Each card
+  is asked once before any comes again.
+- Typed answers ignore case, spaces and punctuation (Turkish casing rules
+  for Turkish); a letter off (5-9 letters) or two (10+) counts as right,
+  and the right spelling is shown.
+- Later: listening and speaking exercises (to be researched).
+
 ## First release (MVP)
 
 1. Linux and Windows desktop.
@@ -322,9 +365,6 @@ Decided 13 Dec 2026 (format `e1`):
 ## Open questions
 
 - Android build of the Slint prototype (not tried yet).
-- Rich text: Slint's `TextInput` has no line-height or per-word styling (for
-  example, underlining words that already have a card). A custom text layout
-  may be needed.
 - TLS crypto provider: `ring` today (builds everywhere with only a C
   compiler). rustls now marks it deprecated because it has no post-quantum
   key exchange. Move to aws-lc once Windows and Android builds are set up and

@@ -28,6 +28,14 @@ pub fn word_at(text: &str, offset: usize) -> Option<Range<usize>> {
         .map(|(range, _)| range)
 }
 
+/// The byte ranges of all words in `text`, in order (the same words
+/// [`word_at`] finds).
+pub fn words(text: &str) -> impl Iterator<Item = Range<usize>> + '_ {
+    text.split_word_bound_indices()
+        .filter(|(_, piece)| piece.chars().any(char::is_alphanumeric))
+        .map(|(start, piece)| start..start + piece.len())
+}
+
 /// Returns the sentence that contains `offset`, without surrounding spaces.
 ///
 /// Used as the context saved with a card. Sentence boundaries follow
@@ -85,6 +93,13 @@ pub fn sentences_around(text: &str, start: usize, end: usize) -> Option<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn words_are_listed_without_spaces_or_punctuation() {
+        let text = "Bir kartı, iki-üç söz!";
+        let found: Vec<&str> = words(text).map(|r| &text[r]).collect();
+        assert_eq!(found, ["Bir", "kartı", "iki", "üç", "söz"]);
+    }
 
     #[test]
     fn words_and_short_phrases_are_terms_longer_selections_are_not() {

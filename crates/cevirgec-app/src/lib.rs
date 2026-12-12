@@ -11,7 +11,10 @@ slint::include_modules!();
 pub mod log;
 pub mod builtin;
 mod models_ui;
+mod practice_ui;
 mod providers_ui;
+mod reader_layout;
+mod reading;
 mod secrets;
 mod syncing;
 mod translating;
@@ -826,6 +829,8 @@ pub fn build_ui(
 
     providers_ui::show_in_use(&ui, &app);
     syncing::wire(&ui, &app);
+    reading::wire(&ui, &app);
+    practice_ui::wire(&ui, &app);
     models_ui::wire(&ui, &app);
     providers_ui::wire(&ui, &app);
     translating::wire(&ui, &app);

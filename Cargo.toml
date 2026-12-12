@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.7.0"
+version = "0.8.0"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 
@@ -11,6 +11,9 @@ license = "AGPL-3.0-or-later"
 cevirgec-core = { path = "crates/cevirgec-core" }
 cevirgec-ai = { path = "crates/cevirgec-ai" }
 slint = "1.19"
+# The reading page lays its text out itself (D18), with the same parley
+# version Slint uses internally, so both measure text the same way.
+parley = "0.12"
 slint-build = "1.19"
 unicode-segmentation = "1.13"
 png = "0.18"

@@ -11,9 +11,14 @@ import "fonts/Inter-Medium.ttf";
 import "fonts/Inter-SemiBold.ttf";
 import "fonts/Literata-Regular.ttf";
 import "fonts/Literata-Medium.ttf";
+// Only for the system's light or dark preference (Palette.color-scheme).
+import { Palette } from "std-widgets.slint";
 
 export global Theme {
     in-out property <bool> dark: false;
+    // Follow the system's light or dark setting, until the theme button is
+    // used in this session.
+    in-out property <bool> follow-system: true;
 
     out property <color> bg: dark ? #15171C : #F7F5F0;
     out property <color> surface: dark ? #1E2128 : #FFFFFF;
@@ -59,6 +64,41 @@ export struct SenseRow {
     example-translation: string,
     // Vulgar, offensive...: shown with a warning, never first.
     rude: bool,
+}
+
+// The reading text, laid out in Rust (reading.rs): one line to draw, and a
+// rectangle (selection, the bar under a word with a card).
+export struct ReaderLine {
+    top: length,
+    height: length,
+    x: length,
+    text: string,
+}
+
+export struct ReaderBox {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
+}
+
+// One practice exercise (practice_ui.rs). `kind`: "choice",
+// "choice_reverse", "cloze", "typing" or "matching". Choice and cloze:
+// options[answer] is right. Typing: type `solution` (in `lang`). Matching:
+// words[i] goes with options[pairs[i]]; options[k] belongs to words[owners[k]].
+export struct PracticeItem {
+    kind: string,
+    prompt: string,
+    options: [string],
+    answer: int,
+    before: string,
+    after: string,
+    hint: string,
+    solution: string,
+    lang: string,
+    words: [string],
+    pairs: [int],
+    owners: [int],
 }
 
 export struct Analysis {
@@ -124,6 +164,22 @@ export global Logic {
     // Internal: a background provider request finished. Rust both invokes
     // and handles it; it exists to get back onto the UI thread.
     callback ai-finished(request-id: int, result: Analysis);
+    // The reading text's layout (reading.rs), at a width: its height, the
+    // lines between two heights, the rectangles of a byte range, the bars
+    // under words with a card (again when card-count changes), and the
+    // byte offset at a point.
+    pure callback reader-height(text: string, width: length) -> length;
+    pure callback reader-lines(text: string, width: length, top: length, bottom: length) -> [ReaderLine];
+    pure callback reader-rects(text: string, width: length, start: int, end: int) -> [ReaderBox];
+    pure callback reader-marks(text: string, width: length, top: length, bottom: length, card-count: int) -> [ReaderBox];
+    pure callback reader-offset(text: string, width: length, x: length, y: length) -> int;
+    pure callback selected-text(text: string, start: int, end: int) -> string;
+    // Practice (practice_ui.rs): open the page, start a session of a kind
+    // ("choice", "choice_reverse", "matching", "cloze", "typing", "mixed"),
+    // judge a typed answer ("correct", "almost", "wrong").
+    callback open-practice();
+    callback start-practice(kind: string);
+    pure callback check-typed(answer: string, typed: string, lang: string) -> string;
     // Internal, the same way: part of an answer still being written.
     callback ai-progress(request-id: int, partial: Analysis);
     callback translation-progress(id: int, partial: string);
@@ -481,6 +537,149 @@ component Button inherits Rectangle {
     }
 }
 
+// A settings card that opens and closes by its title. Closed by default:
+// the page is a short list of what can be set. Strings come from AppWindow
+// (translations are keyed by component).
+component Section inherits Rectangle {
+    in property <string> title;
+    in property <bool> open;
+    callback toggle();
+
+    border-radius: 16px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.border;
+    VerticalLayout {
+        padding: 28px;
+        padding-top: 20px;
+        padding-bottom: root.open ? 28px : 20px;
+        spacing: root.open ? 16px : 0px;
+        Rectangle {
+            height: header.preferred-height;
+            header := HorizontalLayout {
+                spacing: 12px;
+                Text {
+                    horizontal-stretch: 1;
+                    text: root.title;
+                    vertical-alignment: center;
+                    font-size: 17px;
+                    font-weight: 600;
+                    color: Theme.ink;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Icon {
+                        width: 18px;
+                        height: 18px;
+                        commands: root.open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6";
+                        stroke: Theme.muted;
+                    }
+                }
+            }
+            // On top of the title row: the whole row opens and closes.
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { root.toggle(); }
+            }
+        }
+        // Always there (Slint allows @children only here), but with no
+        // height and not drawn while closed.
+        Rectangle {
+            visible: root.open;
+            height: root.open ? content.preferred-height : 0px;
+            clip: true;
+            content := VerticalLayout {
+                spacing: 16px;
+                @children
+            }
+        }
+    }
+}
+
+// One answer to pick in practice. state: 0 waiting, 1 chosen (matching),
+// 2 right, 3 picked and wrong, 4 out of play.
+component Choice inherits Rectangle {
+    in property <string> text;
+    in property <string> key;
+    in property <int> state;
+    callback clicked;
+
+    min-height: 52px;
+    border-radius: 12px;
+    border-width: 1px;
+    background: state == 2 ? Theme.accent-soft
+        : state == 3 ? Theme.danger.transparentize(0.85)
+        : state == 1 ? Theme.highlight
+        : touch.has-hover && state == 0 ? Theme.nav-hover
+        : Theme.surface;
+    border-color: state == 2 || state == 1 ? Theme.accent
+        : state == 3 ? Theme.danger
+        : Theme.border;
+    opacity: state == 4 ? 0.55 : 1;
+    touch := TouchArea {
+        mouse-cursor: root.state == 0 || root.state == 1 ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        spacing: 12px;
+        if root.key != "": Text {
+            text: root.key;
+            vertical-alignment: center;
+            font-size: 13px;
+            color: Theme.muted;
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: root.text;
+            vertical-alignment: center;
+            wrap: word-wrap;
+            font-size: 16px;
+            color: Theme.ink;
+        }
+    }
+}
+
+// A kind of exercise to start, on the practice page.
+component PracticeTile inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <bool> enabled: true;
+    callback clicked;
+
+    min-height: 96px;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: touch.has-hover && root.enabled ? Theme.accent : Theme.border;
+    background: Theme.surface;
+    opacity: root.enabled ? 1 : 0.5;
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    VerticalLayout {
+        padding: 18px;
+        spacing: 6px;
+        alignment: start;
+        Text {
+            text: root.title;
+            font-size: 16px;
+            font-weight: 600;
+            color: Theme.ink;
+        }
+        Text {
+            text: root.subtitle;
+            wrap: word-wrap;
+            font-size: 13px;
+            color: Theme.ink-soft;
+        }
+    }
+}
+
 component SectionLabel inherits Text {
     font-size: 12px;
     font-weight: 500;
@@ -787,6 +986,114 @@ export component AppWindow inherits Window {
     background: Theme.bg;
     default-font-family: "Inter";
 
+    // Practice (see PracticeItem): "" choosing, "running", "done" or
+    // "too_few"; the session, where it is and how it goes. picked: the
+    // option chosen in a choice or cloze (-1: not yet). verdict: a typed
+    // answer's ("" not checked). Matching: the word chosen, the words
+    // matched (a bit each) and wrong tries.
+    in-out property <string> practice-state;
+    in property <int> practice-usable;
+    in-out property <string> practice-kind;
+    in-out property <[PracticeItem]> practice-items;
+    in-out property <int> practice-index;
+    in-out property <int> practice-score;
+    in-out property <int> practice-picked: -1;
+    in-out property <string> practice-typed;
+    in-out property <string> practice-verdict;
+    in-out property <int> practice-word: -1;
+    in-out property <int> practice-matched;
+    in-out property <int> practice-mistakes;
+    property <PracticeItem> practice-item: root.practice-items[root.practice-index];
+    property <bool> practice-answered: root.practice-item.kind == "typing" ? root.practice-verdict != ""
+        : root.practice-item.kind == "matching" ? root.practice-matched == Math.pow(2, root.practice-item.words.length) - 1
+        : root.practice-picked >= 0;
+
+    public function practice-reset() {
+        root.practice-picked = -1;
+        root.practice-typed = "";
+        root.practice-verdict = "";
+        root.practice-word = -1;
+        root.practice-matched = 0;
+        root.practice-mistakes = 0;
+    }
+
+    function practice-next() {
+        if (!root.practice-answered) {
+            return;
+        }
+        if (root.practice-index + 1 >= root.practice-items.length) {
+            root.practice-state = "done";
+        } else {
+            root.practice-index += 1;
+            root.practice-reset();
+        }
+    }
+
+    function practice-pick(i: int) {
+        if (root.practice-picked >= 0 || i >= root.practice-item.options.length) {
+            return;
+        }
+        root.practice-picked = i;
+        if (i == root.practice-item.answer) {
+            root.practice-score += 1;
+        }
+    }
+
+    function practice-check() {
+        if (root.practice-verdict != "" || root.practice-typed == "") {
+            return;
+        }
+        root.practice-verdict = Logic.check-typed(root.practice-item.solution, root.practice-typed, root.practice-item.lang);
+        if (root.practice-verdict != "wrong") {
+            root.practice-score += 1;
+        }
+    }
+
+    pure function practice-is-matched(word: int) -> bool {
+        return Math.mod(Math.floor(root.practice-matched / Math.pow(2, word)), 2) == 1;
+    }
+
+    function practice-match(meaning: int) {
+        if (root.practice-word < 0 || root.practice-is-matched(root.practice-item.owners[meaning])) {
+            return;
+        }
+        if (root.practice-item.pairs[root.practice-word] == meaning) {
+            root.practice-matched += Math.pow(2, root.practice-word);
+            root.practice-word = -1;
+            // All matched with no wrong try: a point.
+            if (root.practice-answered && root.practice-mistakes == 0) {
+                root.practice-score += 1;
+            }
+        } else {
+            root.practice-mistakes += 1;
+        }
+    }
+
+    // A choice's option state (see Choice).
+    pure function practice-option-state(i: int) -> int {
+        if (root.practice-picked < 0) { return 0; }
+        if (i == root.practice-item.answer) { return 2; }
+        if (i == root.practice-picked) { return 3; }
+        return 4;
+    }
+
+    // Settings sections that are open (all closed when the app starts).
+    in-out property <bool> settings-open-language;
+    in-out property <bool> settings-open-ai;
+    in-out property <bool> settings-open-sync;
+    in-out property <bool> settings-open-updates;
+    // The system's light or dark setting; the theme follows it (Theme.follow-system).
+    property <bool> system-dark: Palette.color-scheme == ColorScheme.dark;
+    init => {
+        if (Theme.follow-system) {
+            Theme.dark = self.system-dark;
+        }
+    }
+    changed system-dark => {
+        if (Theme.follow-system) {
+            Theme.dark = self.system-dark;
+        }
+    }
     in-out property <string> document-eyebrow: "Lesson 4 · Distributed systems";
     in-out property <string> document-title: "Agreeing on one value";
     in-out property <string> document-text: "When several machines must act as one, they first need to agree. A cluster reaches consensus when a majority of its nodes accept the same value, even if some of them crash or the network drops messages.\n\nThe leader proposes an entry, followers acknowledge it, and only then is the entry considered committed. This small ritual is what keeps a replicated log from drifting apart.\n\nIf the leader goes silent, a follower waits for a randomized timeout and calls an election. Randomness keeps two candidates from splitting the vote forever.";
@@ -1122,7 +1429,6 @@ export component AppWindow inherits Window {
         root.editing-languages = false;
         root.sel-start = -1;
         root.sel-end = -1;
-        reader.clear-selection();
     }
 
     // Rust calls this after putting a new text on the reading page.
@@ -1130,7 +1436,6 @@ export component AppWindow inherits Window {
         root.editing-languages = false;
         root.sel-start = -1;
         root.sel-end = -1;
-        reader.clear-selection();
         reader-scroll.content-y = 0;
         root.page = 0;
     }
@@ -1273,24 +1578,6 @@ export component AppWindow inherits Window {
         return @tr("{n} y" | "{n} y" % n);
     }
 
-    // A plain click puts the caret somewhere in a word: grow it to the whole
-    // word. A drag already selected a phrase: analyse it as it is.
-    function on-caret-moved() {
-        if (reader.anchor-position-byte-offset != reader.cursor-position-byte-offset) {
-            let start = min(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
-            let end = max(reader.anchor-position-byte-offset, reader.cursor-position-byte-offset);
-            // select-word-at moves the selection itself, which lands here
-            // again. Same range: already analysed. Without this check every
-            // click asked the AI provider twice (and paid twice).
-            if (start == root.sel-start && end == root.sel-end) {
-                return;
-            }
-            root.select-range(start, end);
-        } else {
-            root.select-word-at(reader.cursor-position-byte-offset);
-        }
-    }
-
     // What a drag selection does: analyse the phrase, or translate it when
     // it is a sentence or more. Public for previews and tests.
     public function select-range(start: int, end: int) {
@@ -1309,8 +1596,6 @@ export component AppWindow inherits Window {
         if (span.start >= 0) {
             root.sel-start = span.start;
             root.sel-end = span.end;
-            reader.focus();
-            reader.set-selection-offsets(span.start, span.end);
             root.others-open = false;
             root.translation-state = "";
             root.analysis = Logic.analyze(root.document-text, span.start, span.end);
@@ -1455,6 +1740,12 @@ export component AppWindow inherits Window {
                     clicked => { root.open-review(); }
                 }
                 NavItem {
+                    label: @tr("Practice");
+                    icon: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z";
+                    active: root.page == 6;
+                    clicked => { Logic.open-practice(); }
+                }
+                NavItem {
                     label: @tr("Term packs");
                     icon: "M12 3L3 8l9 5 9-5z M3 13l9 5 9-5";
                     active: root.page == 5;
@@ -1466,7 +1757,10 @@ export component AppWindow inherits Window {
                     icon: Theme.dark
                         ? "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"
                         : "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z";
-                    clicked => { Theme.dark = !Theme.dark; }
+                    clicked => {
+                        Theme.follow-system = false;
+                        Theme.dark = !Theme.dark;
+                    }
                 }
                 NavItem {
                     label: @tr("Settings");
@@ -1719,24 +2013,110 @@ export component AppWindow inherits Window {
 
                         // Long texts scroll. A Flickable is not a layout, so the
                         // text's width may depend on it without a binding loop.
+                        // The text is laid out in Rust (reading.rs, D18) and drawn
+                        // here: only the lines in view, the selection under them
+                        // and a bar under words that already have a card.
                         reader-scroll := Flickable {
                             vertical-stretch: 1;
+                            // Dragging selects text; the wheel and the bar scroll.
+                            interactive: false;
                             content-height: reader.height + 24px;
-                            reader := TextInput {
+                            reader := Rectangle {
                                 x: 0;
                                 y: 0;
                                 width: min(640px, reader-scroll.width);
-                                height: self.preferred-height;
-                                text: root.document-text;
-                                read-only: true;
-                                single-line: false;
-                                wrap: word-wrap;
-                                font-family: "Literata";
-                                font-size: 19px;
-                                color: Theme.reading-ink;
-                                selection-background-color: Theme.highlight;
-                                selection-foreground-color: Theme.highlight-ink;
-                                cursor-position-changed => { root.on-caret-moved(); }
+                                height: Logic.reader-height(root.document-text, self.width);
+                                property <length> view-top: -reader-scroll.content-y;
+                                property <length> view-bottom: self.view-top + reader-scroll.height;
+                                // While dragging: where it started and where it is.
+                                property <int> drag-from: -1;
+                                property <int> drag-to: -1;
+                                property <bool> dragging;
+
+                                for b in Logic.reader-rects(root.document-text, self.width,
+                                        self.dragging ? self.drag-from : root.sel-start,
+                                        self.dragging ? self.drag-to : root.sel-end): Rectangle {
+                                    x: b.x;
+                                    y: b.y;
+                                    width: b.width;
+                                    height: b.height;
+                                    border-radius: 4px;
+                                    background: Theme.highlight;
+                                }
+                                for b in Logic.reader-marks(root.document-text, self.width,
+                                        self.view-top, self.view-bottom, root.card-count): Rectangle {
+                                    x: b.x;
+                                    y: b.y;
+                                    width: b.width;
+                                    height: b.height;
+                                    background: Theme.accent;
+                                    opacity: 0.6;
+                                }
+                                for line in Logic.reader-lines(root.document-text, self.width,
+                                        self.view-top, self.view-bottom): Text {
+                                    x: line.x;
+                                    y: line.top;
+                                    height: line.height;
+                                    text: line.text;
+                                    vertical-alignment: center;
+                                    wrap: no-wrap;
+                                    font-family: "Literata";
+                                    font-size: 19px;
+                                    color: Theme.reading-ink;
+                                }
+
+                                // Ctrl+C copies the selection, through a hidden field.
+                                keys := FocusScope {
+                                    key-pressed(event) => {
+                                        if (event.modifiers.control && (event.text == "c" || event.text == "C")
+                                                && root.sel-start >= 0) {
+                                            clipboard.text = Logic.selected-text(root.document-text, root.sel-start, root.sel-end);
+                                            clipboard.select-all();
+                                            clipboard.copy();
+                                            return accept;
+                                        }
+                                        reject
+                                    }
+                                }
+                                clipboard := TextInput {
+                                    visible: false;
+                                    read-only: true;
+                                }
+
+                                TouchArea {
+                                    mouse-cursor: text;
+                                    pointer-event(event) => {
+                                        if (event.button != PointerEventButton.left) {
+                                            return;
+                                        }
+                                        if (event.kind == PointerEventKind.down) {
+                                            reader.drag-from = Logic.reader-offset(root.document-text, reader.width, self.mouse-x, self.mouse-y);
+                                            reader.drag-to = reader.drag-from;
+                                            reader.dragging = true;
+                                            keys.focus();
+                                        } else if (event.kind == PointerEventKind.up && reader.dragging) {
+                                            reader.dragging = false;
+                                            if (reader.drag-from == reader.drag-to) {
+                                                root.select-word-at(reader.drag-to);
+                                            } else {
+                                                // Whole words: a drag that starts or ends
+                                                // inside one takes all of it.
+                                                let first = Logic.word-at(root.document-text, min(reader.drag-from, reader.drag-to));
+                                                let last = Logic.word-at(root.document-text, max(reader.drag-from, reader.drag-to));
+                                                let start = first.start >= 0 ? first.start : min(reader.drag-from, reader.drag-to);
+                                                let end = last.end >= 0 ? last.end : max(reader.drag-from, reader.drag-to);
+                                                if (start != root.sel-start || end != root.sel-end) {
+                                                    root.select-range(start, end);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    moved => {
+                                        if (reader.dragging) {
+                                            reader.drag-to = Logic.reader-offset(root.document-text, reader.width, self.mouse-x, self.mouse-y);
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -2326,6 +2706,322 @@ export component AppWindow inherits Window {
                     }
                 }
             }
+            // ── Practice page ──────────────────────────────────────────
+            // Exercises from the cards (D19); never changes review dates.
+            practice-keys := FocusScope {
+                visible: root.page == 6;
+                width: parent.width;
+                height: parent.height;
+
+                // 1-4 pick an option, Enter goes on.
+                key-pressed(event) => {
+                    if (root.practice-state != "running") { return reject; }
+                    if (event.text == Key.Return) {
+                        if (root.practice-item.kind == "typing" && root.practice-verdict == "") {
+                            root.practice-check();
+                        } else {
+                            root.practice-next();
+                        }
+                        return accept;
+                    }
+                    if (root.practice-item.kind == "typing" || root.practice-item.kind == "matching") {
+                        return reject;
+                    }
+                    if (event.text == "1") { root.practice-pick(0); return accept; }
+                    if (event.text == "2") { root.practice-pick(1); return accept; }
+                    if (event.text == "3") { root.practice-pick(2); return accept; }
+                    if (event.text == "4") { root.practice-pick(3); return accept; }
+                    return reject;
+                }
+
+                Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: practice-page.preferred-height;
+                    // A column at most 680px wide, centred by its padding (a
+                    // centring layout would shrink it to its content here).
+                    practice-page := VerticalLayout {
+                        width: parent.width;
+                        padding-top: 36px;
+                        padding-bottom: 32px;
+                        padding-left: max(56px, (self.width - 680px) / 2);
+                        padding-right: max(56px, (self.width - 680px) / 2);
+                        alignment: start;
+
+                        HorizontalLayout {
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 24px;
+
+                                HorizontalLayout {
+                                    Text {
+                                        horizontal-stretch: 1;
+                                        text: @tr("Practice");
+                                        font-family: "Literata";
+                                        font-size: 30px;
+                                        font-weight: 500;
+                                        color: Theme.ink;
+                                    }
+                                    if root.practice-state == "running": Text {
+                                        text: "\{root.practice-index + 1} / \{root.practice-items.length}";
+                                        vertical-alignment: center;
+                                        font-size: 14px;
+                                        color: Theme.muted;
+                                    }
+                                }
+
+                                // Choosing a kind.
+                                if root.practice-state == "" || root.practice-state == "too_few": VerticalLayout {
+                                    spacing: 20px;
+                                    Text {
+                                        text: @tr("Exercises made from your cards in this text's languages. Separate from review: they never change when a card comes up again.");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.ink-soft;
+                                    }
+                                    Text {
+                                        text: root.practice-usable < 4
+                                            ? @tr("Practice needs at least 4 cards in this language pair; you have {}. Add some from the reading page.", root.practice-usable)
+                                            : @tr("{n} card to practise with." | "{n} cards to practise with." % root.practice-usable);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: root.practice-usable < 4 ? Theme.danger : Theme.muted;
+                                    }
+                                    HorizontalLayout {
+                                        spacing: 16px;
+                                        PracticeTile {
+                                            horizontal-stretch: 1;
+                                            title: @tr("Meaning");
+                                            subtitle: @tr("See the word, pick its meaning.");
+                                            enabled: root.practice-usable >= 4;
+                                            clicked => { Logic.start-practice("choice"); practice-keys.focus(); }
+                                        }
+                                        PracticeTile {
+                                            horizontal-stretch: 1;
+                                            title: @tr("Word");
+                                            subtitle: @tr("See the meaning, pick the word.");
+                                            enabled: root.practice-usable >= 4;
+                                            clicked => { Logic.start-practice("choice_reverse"); practice-keys.focus(); }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        spacing: 16px;
+                                        PracticeTile {
+                                            horizontal-stretch: 1;
+                                            title: @tr("Matching");
+                                            subtitle: @tr("Pair five words with their meanings.");
+                                            enabled: root.practice-usable >= 4;
+                                            clicked => { Logic.start-practice("matching"); practice-keys.focus(); }
+                                        }
+                                        PracticeTile {
+                                            horizontal-stretch: 1;
+                                            title: @tr("Fill the gap");
+                                            subtitle: @tr("The sentence you found the word in, with the word left out.");
+                                            enabled: root.practice-usable >= 4;
+                                            clicked => { Logic.start-practice("cloze"); practice-keys.focus(); }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        spacing: 16px;
+                                        PracticeTile {
+                                            horizontal-stretch: 1;
+                                            title: @tr("Spelling");
+                                            subtitle: @tr("See the meaning, type the word.");
+                                            enabled: root.practice-usable >= 4;
+                                            clicked => { Logic.start-practice("typing"); practice-keys.focus(); }
+                                        }
+                                        PracticeTile {
+                                            horizontal-stretch: 1;
+                                            title: @tr("Mixed");
+                                            subtitle: @tr("A bit of everything.");
+                                            enabled: root.practice-usable >= 4;
+                                            clicked => { Logic.start-practice("mixed"); practice-keys.focus(); }
+                                        }
+                                    }
+                                    if root.practice-state == "too_few": Text {
+                                        text: @tr("Not enough different cards for that exercise yet.");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.danger;
+                                    }
+                                }
+
+                                // A question.
+                                if root.practice-state == "running": VerticalLayout {
+                                    spacing: 20px;
+
+                                    // Choice (both ways)
+                                    if root.practice-item.kind == "choice" || root.practice-item.kind == "choice_reverse": VerticalLayout {
+                                        spacing: 16px;
+                                        Text {
+                                            text: root.practice-item.kind == "choice" ? @tr("What does it mean?") : @tr("Which word means this?");
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        Text {
+                                            text: root.practice-item.prompt;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 28px;
+                                            color: Theme.ink;
+                                        }
+                                        for option[i] in root.practice-item.options: Choice {
+                                            text: option;
+                                            key: "\{i + 1}";
+                                            state: root.practice-option-state(i);
+                                            clicked => { root.practice-pick(i); }
+                                        }
+                                    }
+
+                                    // Fill the gap
+                                    if root.practice-item.kind == "cloze": VerticalLayout {
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("Which word fits? It means \"{}\".", root.practice-item.hint);
+                                            wrap: word-wrap;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        Text {
+                                            text: root.practice-item.before
+                                                + (root.practice-picked >= 0 ? root.practice-item.options[root.practice-item.answer] : "_____")
+                                                + root.practice-item.after;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 22px;
+                                            color: Theme.reading-ink;
+                                        }
+                                        for option[i] in root.practice-item.options: Choice {
+                                            text: option;
+                                            key: "\{i + 1}";
+                                            state: root.practice-option-state(i);
+                                            clicked => { root.practice-pick(i); }
+                                        }
+                                    }
+
+                                    // Spelling
+                                    if root.practice-item.kind == "typing": VerticalLayout {
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("Type the word that means:");
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        Text {
+                                            text: root.practice-item.prompt;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 28px;
+                                            color: Theme.ink;
+                                        }
+                                        Field {
+                                            label: @tr("Your answer");
+                                            text <=> root.practice-typed;
+                                        }
+                                        if root.practice-verdict == "": HorizontalLayout {
+                                            alignment: start;
+                                            Button {
+                                                text: @tr("Check");
+                                                primary: true;
+                                                enabled: root.practice-typed != "";
+                                                clicked => { root.practice-check(); practice-keys.focus(); }
+                                            }
+                                        }
+                                        if root.practice-verdict != "": Text {
+                                            text: root.practice-verdict == "correct" ? @tr("Right!")
+                                                : root.practice-verdict == "almost" ? @tr("Nearly: it is spelt \"{}\".", root.practice-item.solution)
+                                                : @tr("Not quite. The word is \"{}\".", root.practice-item.solution);
+                                            wrap: word-wrap;
+                                            font-size: 16px;
+                                            color: root.practice-verdict == "wrong" ? Theme.danger : Theme.accent-ink;
+                                        }
+                                    }
+
+                                    // Matching
+                                    if root.practice-item.kind == "matching": VerticalLayout {
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("Pick a word, then its meaning.");
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 16px;
+                                            VerticalLayout {
+                                                horizontal-stretch: 1;
+                                                spacing: 10px;
+                                                for word[i] in root.practice-item.words: Choice {
+                                                    text: word;
+                                                    state: root.practice-is-matched(i) ? 2 : root.practice-word == i ? 1 : 0;
+                                                    clicked => {
+                                                        if (!root.practice-is-matched(i)) {
+                                                            root.practice-word = i;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            VerticalLayout {
+                                                horizontal-stretch: 1;
+                                                spacing: 10px;
+                                                for meaning[k] in root.practice-item.options: Choice {
+                                                    text: meaning;
+                                                    state: root.practice-is-matched(root.practice-item.owners[k]) ? 2 : 0;
+                                                    clicked => { root.practice-match(k); }
+                                                }
+                                            }
+                                        }
+                                        if root.practice-mistakes > 0: Text {
+                                            text: @tr("{n} wrong try" | "{n} wrong tries" % root.practice-mistakes);
+                                            font-size: 13px;
+                                            color: Theme.danger;
+                                        }
+                                    }
+
+                                    if root.practice-answered: HorizontalLayout {
+                                        alignment: start;
+                                        Button {
+                                            text: root.practice-index + 1 >= root.practice-items.length ? @tr("See the result") : @tr("Next");
+                                            primary: true;
+                                            clicked => { root.practice-next(); practice-keys.focus(); }
+                                        }
+                                    }
+                                }
+
+                                // The end of a session.
+                                if root.practice-state == "done": VerticalLayout {
+                                    spacing: 20px;
+                                    Text {
+                                        text: @tr("{} of {} right.", root.practice-score, root.practice-items.length);
+                                        font-family: "Literata";
+                                        font-size: 28px;
+                                        color: Theme.ink;
+                                    }
+                                    Text {
+                                        text: @tr("Your review schedule is unchanged: practise as often as you like.");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.ink-soft;
+                                    }
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        spacing: 12px;
+                                        Button {
+                                            text: @tr("Practise again");
+                                            primary: true;
+                                            clicked => { Logic.start-practice(root.practice-kind); practice-keys.focus(); }
+                                        }
+                                        Button {
+                                            text: @tr("Other exercises");
+                                            clicked => { root.practice-state = ""; }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             // ── Settings page ──────────────────────────────────────────
             Rectangle {
                 visible: root.page == 2;
@@ -2361,20 +3057,12 @@ export component AppWindow inherits Window {
                                 color: Theme.ink;
                             }
 
-                            Rectangle {
-                                border-radius: 16px;
-                                background: Theme.surface;
-                                border-width: 1px;
-                                border-color: Theme.border;
+                            Section {
+                                title: @tr("Language");
+                                open: root.settings-open-language;
+                                toggle => { root.settings-open-language = !root.settings-open-language; }
                                 VerticalLayout {
-                                    padding: 28px;
                                     spacing: 16px;
-                                    Text {
-                                        text: @tr("Language");
-                                        font-size: 17px;
-                                        font-weight: 600;
-                                        color: Theme.ink;
-                                    }
                                     // Language names stay in their own language,
                                     // so each is found whatever the current one is.
                                     ChipGroup {
@@ -2391,23 +3079,15 @@ export component AppWindow inherits Window {
                                 }
                             }
 
-                            Rectangle {
-                                border-radius: 16px;
-                                background: Theme.surface;
-                                border-width: 1px;
-                                border-color: Theme.border;
+                            Section {
+                                title: @tr("AI provider");
+                                open: root.settings-open-ai;
+                                toggle => { root.settings-open-ai = !root.settings-open-ai; }
                                 VerticalLayout {
-                                    padding: 28px;
                                     spacing: 20px;
 
                                     VerticalLayout {
                                         spacing: 6px;
-                                        Text {
-                                            text: @tr("AI provider");
-                                            font-size: 17px;
-                                            font-weight: 600;
-                                            color: Theme.ink;
-                                        }
                                         Text {
                                             text: @tr("Words that are not in a term pack are sent here. Your provider bills you directly; this app has no server of its own.");
                                             wrap: word-wrap;
@@ -2587,22 +3267,16 @@ export component AppWindow inherits Window {
                                 }
                             }
 
-                            if root.sync-available: Rectangle {
-                                border-radius: 16px;
-                                background: Theme.surface;
-                                border-width: 1px;
-                                border-color: Theme.border;
+                            // Opens by itself when it needs the user: locked,
+                            // or a recovery key to save.
+                            if root.sync-available: Section {
+                                title: @tr("Sync");
+                                open: root.settings-open-sync || root.sync-locked || root.sync-recovery != "";
+                                toggle => { root.settings-open-sync = !root.settings-open-sync; }
                                 VerticalLayout {
-                                    padding: 28px;
                                     spacing: 16px;
                                     VerticalLayout {
                                         spacing: 6px;
-                                        Text {
-                                            text: @tr("Sync");
-                                            font-size: 17px;
-                                            font-weight: 600;
-                                            color: Theme.ink;
-                                        }
                                         Text {
                                             text: @tr("Your cards, reviews, texts and AI answers on every device, through storage you already have. Settings and keys stay on each device. With a passphrase, everything is encrypted before it leaves this device: the storage cannot read it.");
                                             wrap: word-wrap;
@@ -2892,20 +3566,12 @@ export component AppWindow inherits Window {
                                 }
                             }
 
-                            Rectangle {
-                                border-radius: 16px;
-                                background: Theme.surface;
-                                border-width: 1px;
-                                border-color: Theme.border;
+                            Section {
+                                title: @tr("Updates");
+                                open: root.settings-open-updates;
+                                toggle => { root.settings-open-updates = !root.settings-open-updates; }
                                 VerticalLayout {
-                                    padding: 28px;
                                     spacing: 16px;
-                                    Text {
-                                        text: @tr("Updates");
-                                        font-size: 17px;
-                                        font-weight: 600;
-                                        color: Theme.ink;
-                                    }
                                     Toggle {
                                         label: @tr("Tell me when a new version is out");
                                         checked: root.settings-update-check;

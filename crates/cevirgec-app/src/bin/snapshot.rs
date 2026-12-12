@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--collapsed] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -440,6 +440,63 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
 
     // Wait for a provider answer, running what its thread sends back.
+    // --practice menu|choice|choice_reverse|matching|cloze|typing|mixed:
+    // the practice page, and a session of that kind (needs --db with cards).
+    if let Some(kind) = arg_value(&args, "--practice") {
+        let logic = ui.global::<cevirgec_app::Logic>();
+        logic.invoke_open_practice();
+        if kind != "menu" {
+            logic.invoke_start_practice(kind.as_str().into());
+        }
+        if let Some(typed) = arg_value(&args, "--type") {
+            ui.set_practice_typed(typed.into());
+        }
+    }
+    // The settings page with every section open, to show what is in them;
+    // --collapsed shows it as the app opens it.
+    if !args.iter().any(|a| a == "--collapsed") {
+        ui.set_settings_open_language(true);
+        ui.set_settings_open_ai(true);
+        ui.set_settings_open_sync(true);
+        ui.set_settings_open_updates(true);
+    }
+    // --click X,Y / --drag X1,Y1,X2,Y2: real pointer events at window
+    // coordinates, through the reading text's own hit-testing.
+    let mut gestures: Vec<String> = arg_value(&args, "--drag")
+        .or_else(|| arg_value(&args, "--click").map(|c| format!("{c},{c}")))
+        .into_iter()
+        .collect();
+    // --clicks "X,Y X,Y ...": several clicks, one after another.
+    if let Some(list) = arg_value(&args, "--clicks") {
+        gestures.extend(list.split_whitespace().map(|c| format!("{c},{c}")));
+    }
+    for spec in gestures {
+        use slint::LogicalPosition;
+        use slint::platform::{PointerEventButton, WindowEvent};
+        let n: Vec<f32> = spec
+            .split(',')
+            .filter_map(|v| v.trim().parse().ok())
+            .collect();
+        if let [x0, y0, x1, y1] = n[..] {
+            let w = ui.window();
+            let at = |t: f32| LogicalPosition::new(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t);
+            let button = PointerEventButton::Left;
+            w.dispatch_event(WindowEvent::PointerMoved { position: at(0.0) });
+            w.dispatch_event(WindowEvent::PointerPressed {
+                position: at(0.0),
+                button,
+            });
+            for i in 1..=8 {
+                w.dispatch_event(WindowEvent::PointerMoved {
+                    position: at(i as f32 / 8.0),
+                });
+            }
+            w.dispatch_event(WindowEvent::PointerReleased {
+                position: at(1.0),
+                button,
+            });
+        }
+    }
     let deadline = Instant::now() + Duration::from_secs(60);
     let busy = |ui: &cevirgec_app::AppWindow| {
         (ui.get_analysis().loading && !waiting_shot)

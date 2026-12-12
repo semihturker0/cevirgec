@@ -1223,3 +1223,139 @@ msgstr "Önceki şifresiz kopya hâlâ depoda. Tüm cihazlarında çevirgeç'i g
 msgctxt "AppWindow"
 msgid "Delete the unencrypted copy"
 msgstr "Şifresiz kopyayı sil"
+
+msgctxt "AppWindow"
+msgid "Practice"
+msgstr "Alıştırma"
+
+msgctxt "AppWindow"
+msgid "Exercises made from your cards in this text's languages. Separate from review: they never change when a card comes up again."
+msgstr "Bu metnin dillerindeki kartlarından yapılan alıştırmalar. Tekrardan ayrıdır: bir kartın ne zaman tekrar geleceğini hiç değiştirmez."
+
+msgctxt "AppWindow"
+msgid "Practice needs at least 4 cards in this language pair; you have {}. Add some from the reading page."
+msgstr "Alıştırma için bu dil çiftinde en az 4 kart gerekir; sende {} var. Okuma sayfasından kart ekle."
+
+msgctxt "AppWindow"
+msgid "Word"
+msgstr "Kelime"
+
+msgctxt "AppWindow"
+msgid "See the word, pick its meaning."
+msgstr "Kelimeyi gör, anlamını seç."
+
+msgctxt "AppWindow"
+msgid "See the meaning, pick the word."
+msgstr "Anlamı gör, kelimeyi seç."
+
+msgctxt "AppWindow"
+msgid "Matching"
+msgstr "Eşleştirme"
+
+msgctxt "AppWindow"
+msgid "Pair five words with their meanings."
+msgstr "Beş kelimeyi anlamlarıyla eşleştir."
+
+msgctxt "AppWindow"
+msgid "Fill the gap"
+msgstr "Boşluğu doldur"
+
+msgctxt "AppWindow"
+msgid "The sentence you found the word in, with the word left out."
+msgstr "Kelimeyi bulduğun cümle, kelime çıkarılmış hâlde."
+
+msgctxt "AppWindow"
+msgid "Spelling"
+msgstr "Yazım"
+
+msgctxt "AppWindow"
+msgid "See the meaning, type the word."
+msgstr "Anlamı gör, kelimeyi yaz."
+
+msgctxt "AppWindow"
+msgid "Mixed"
+msgstr "Karışık"
+
+msgctxt "AppWindow"
+msgid "A bit of everything."
+msgstr "Hepsinden biraz."
+
+msgctxt "AppWindow"
+msgid "Not enough different cards for that exercise yet."
+msgstr "Bu alıştırma için henüz yeterince farklı kart yok."
+
+msgctxt "AppWindow"
+msgid "What does it mean?"
+msgstr "Anlamı ne?"
+
+msgctxt "AppWindow"
+msgid "Which word means this?"
+msgstr "Hangi kelime bu anlama geliyor?"
+
+msgctxt "AppWindow"
+msgid "Which word fits? It means \"{}\"."
+msgstr "Hangi kelime uyar? Anlamı: \"{}\"."
+
+msgctxt "AppWindow"
+msgid "Type the word that means:"
+msgstr "Şu anlama gelen kelimeyi yaz:"
+
+msgctxt "AppWindow"
+msgid "Your answer"
+msgstr "Cevabın"
+
+msgctxt "AppWindow"
+msgid "Check"
+msgstr "Kontrol et"
+
+msgctxt "AppWindow"
+msgid "Right!"
+msgstr "Doğru!"
+
+msgctxt "AppWindow"
+msgid "Nearly: it is spelt \"{}\"."
+msgstr "Az kaldı: doğru yazımı \"{}\"."
+
+msgctxt "AppWindow"
+msgid "Not quite. The word is \"{}\"."
+msgstr "Olmadı. Kelime: \"{}\"."
+
+msgctxt "AppWindow"
+msgid "Pick a word, then its meaning."
+msgstr "Önce bir kelime, sonra anlamını seç."
+
+msgctxt "AppWindow"
+msgid "See the result"
+msgstr "Sonucu gör"
+
+msgctxt "AppWindow"
+msgid "Next"
+msgstr "Sonraki"
+
+msgctxt "AppWindow"
+msgid "{} of {} right."
+msgstr "{} / {} doğru."
+
+msgctxt "AppWindow"
+msgid "Your review schedule is unchanged: practise as often as you like."
+msgstr "Tekrar takvimin değişmedi: istediğin kadar alıştırma yapabilirsin."
+
+msgctxt "AppWindow"
+msgid "Other exercises"
+msgstr "Başka alıştırma"
+
+msgctxt "AppWindow"
+msgid "{n} card to practise with."
+msgid_plural "{n} cards to practise with."
+msgstr[0] "Alıştırma için {n} kart var."
+msgstr[1] "Alıştırma için {n} kart var."
+
+msgctxt "AppWindow"
+msgid "{n} wrong try"
+msgid_plural "{n} wrong tries"
+msgstr[0] "{n} yanlış deneme"
+msgstr[1] "{n} yanlış deneme"
+
+msgctxt "AppWindow"
+msgid "Practise again"
+msgstr "Yeniden çalış"
