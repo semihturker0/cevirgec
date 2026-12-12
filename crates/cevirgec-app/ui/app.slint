@@ -78,6 +78,9 @@ export struct Analysis {
     tokens: int,
     // A provider request is on its way.
     loading: bool,
+    // While loading: the model is thinking, nothing written yet. What it
+    // has written shows in lemma and meaning before the answer is done.
+    thinking: bool,
     // Why there is no answer: "no_provider", "auth", "rate_limited",
     // "network", "http" or "bad_output". Empty when all is well.
     error: string,
@@ -121,6 +124,9 @@ export global Logic {
     // Internal: a background provider request finished. Rust both invokes
     // and handles it; it exists to get back onto the UI thread.
     callback ai-finished(request-id: int, result: Analysis);
+    // Internal, the same way: part of an answer still being written.
+    callback ai-progress(request-id: int, partial: Analysis);
+    callback translation-progress(id: int, partial: string);
     // Settings page. The key typed into the form goes to Rust once and is
     // never sent back: the page only learns whether a key is stored.
     callback open-settings();
@@ -1828,11 +1834,23 @@ export component AppWindow inherits Window {
                                         }
                                     }
 
+                                    // The answer as the model writes it.
+                                    if root.analysis.loading && root.analysis.meaning != "": Text {
+                                        text: root.analysis.lemma == "" ? root.analysis.meaning
+                                            : @tr("{} — {}", root.analysis.lemma, root.analysis.meaning);
+                                        wrap: word-wrap;
+                                        font-family: "Literata";
+                                        font-size: 16px;
+                                        color: Theme.reading-ink;
+                                    }
+
                                     if root.analysis.loading: HorizontalLayout {
                                         spacing: 10px;
                                         Text {
                                             horizontal-stretch: 1;
-                                            text: root.wait-seconds < 2 ? @tr("Asking your AI provider…")
+                                            text: root.analysis.meaning != "" || root.analysis.lemma != "" ? @tr("Writing…")
+                                                : root.analysis.thinking ? @tr("The model is thinking… {} s", root.wait-seconds)
+                                                : root.wait-seconds < 2 ? @tr("Asking your AI provider…")
                                                 : root.wait-seconds < 20 ? @tr("Asking your AI provider… {} s", root.wait-seconds)
                                                 : @tr("Still waiting… {} s. Reasoning models can take a minute.", root.wait-seconds);
                                             wrap: word-wrap;
@@ -1981,15 +1999,18 @@ export component AppWindow inherits Window {
                                 }
                                 Text {
                                     text: root.translation-state == "loading"
-                                            ? (root.wait-seconds < 2 ? @tr("Translating…") : @tr("Translating… {} s", root.wait-seconds))
+                                            ? (root.translation != "" ? root.translation
+                                                : root.wait-seconds < 2 ? @tr("Translating…") : @tr("Translating… {} s", root.wait-seconds))
                                         : root.translation-state == "ok" ? root.translation
                                         : root.translation-state == "too_long" ? @tr("That is too long to translate at once. Select a paragraph or less.")
                                         : root.translation-state == "no_provider" ? @tr("Set up an AI provider in Settings to translate sentences.")
                                         : root.error-message(root.translation-state);
                                     wrap: word-wrap;
-                                    font-family: root.translation-state == "ok" ? "Literata" : "Inter";
-                                    font-size: root.translation-state == "ok" ? 16px : 14px;
-                                    color: root.translation-state == "ok" ? Theme.reading-ink : Theme.ink-soft;
+                                    // Written so far (still loading) reads like the answer.
+                                    property <bool> answer: root.translation-state == "ok" || (root.translation-state == "loading" && root.translation != "");
+                                    font-family: self.answer ? "Literata" : "Inter";
+                                    font-size: self.answer ? 16px : 14px;
+                                    color: self.answer ? Theme.reading-ink : Theme.ink-soft;
                                 }
                                 if root.translation-state == "loading" && !root.analysis.loading: HorizontalLayout {
                                     alignment: start;

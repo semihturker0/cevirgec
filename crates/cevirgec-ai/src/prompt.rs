@@ -24,6 +24,46 @@ const MAX_TRANSLATION_CHARS: usize = 3 * TranslationRequest::MAX_CHARS;
 /// are paid for, so a higher cap costs nothing on a short answer.
 const MAX_OUTPUT_TOKENS: u32 = 2000;
 
+/// How much a "reasoning" model may think before it answers. A word lookup
+/// or a translation needs no thinking, and thinking is what makes such
+/// models take 10-20 seconds, so we ask for none. Not every model accepts
+/// that (some always think: Gemini 3, some OpenRouter models), and plain
+/// models may refuse the parameter itself, so on a refusal we step down:
+/// `Off` → `Low` → `ModelDefault` (parameter left out).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Thinking {
+    Off,
+    Low,
+    ModelDefault,
+}
+
+impl Thinking {
+    /// What to try after this one was refused; `None` at the bottom.
+    pub fn next(self) -> Option<Thinking> {
+        match self {
+            Thinking::Off => Some(Thinking::Low),
+            Thinking::Low => Some(Thinking::ModelDefault),
+            Thinking::ModelDefault => None,
+        }
+    }
+}
+
+/// Writes `thinking` into a chat-completions body. OpenRouter has its own
+/// `reasoning` object; everyone else (Gemini, Groq, Ollama...) uses
+/// OpenAI's `reasoning_effort`.
+pub fn set_thinking(body: &mut Value, base_url: &str, thinking: Thinking) {
+    let effort = match thinking {
+        Thinking::Off => "none",
+        Thinking::Low => "low",
+        Thinking::ModelDefault => return,
+    };
+    if base_url.contains("openrouter.ai") {
+        body["reasoning"] = json!({ "effort": effort });
+    } else {
+        body["reasoning_effort"] = json!(effort);
+    }
+}
+
 /// Longest value we accept per field, in characters. Longer means the model
 /// went off script, and the panel would overflow.
 const LIMITS: [(&str, usize); 6] = [
@@ -132,6 +172,75 @@ pub fn translation_body(model: &str, req: &TranslationRequest) -> Value {
     })
 }
 
+/// What can be shown of an analysis still being written: the fields whose
+/// value is complete, from the start of the unfinished JSON in `visible`
+/// (`client::Progress::Writing`). Nothing is checked yet: the full answer
+/// still goes through `parse_response`.
+pub fn partial_analysis(visible: &str) -> WordAnalysis {
+    let mut analysis = WordAnalysis::default();
+    let Some(start) = visible.find('{') else {
+        return analysis;
+    };
+    let mut rest = &visible[start + 1..];
+    loop {
+        rest = rest.trim_start().trim_start_matches(',').trim_start();
+        let Some((key, after)) = json_string(rest) else {
+            break;
+        };
+        let Some(after) = after.trim_start().strip_prefix(':') else {
+            break;
+        };
+        let Some((value, after)) = json_string(after.trim_start()) else {
+            break;
+        };
+        let field = match key.as_str() {
+            "lemma" => &mut analysis.lemma,
+            "part_of_speech" => &mut analysis.part_of_speech,
+            "pronunciation" => &mut analysis.pronunciation,
+            "meaning" => &mut analysis.meaning,
+            "explanation" => &mut analysis.explanation,
+            "example" => &mut analysis.example,
+            _ => {
+                rest = after;
+                continue;
+            }
+        };
+        *field = value;
+        rest = after;
+    }
+    analysis
+}
+
+/// A complete JSON string at the start of `s`, unescaped, and what follows
+/// it. `None` if `s` does not start with one, or it is not finished yet.
+fn json_string(s: &str) -> Option<(String, &str)> {
+    let bytes = s.as_bytes();
+    if bytes.first() != Some(&b'"') {
+        return None;
+    }
+    let mut i = 1;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'\\' => i += 2,
+            b'"' => {
+                let value = serde_json::from_str(&s[..=i]).ok()?;
+                return Some((value, &s[i + 1..]));
+            }
+            _ => i += 1,
+        }
+    }
+    None
+}
+
+/// What can be shown of a translation still being written.
+pub fn partial_translation(visible: &str) -> String {
+    let mut text = visible.trim_start();
+    if let Some(inner) = text.strip_prefix("```") {
+        text = inner.split_once('\n').map_or("", |(_, rest)| rest);
+    }
+    text.trim_start_matches(['"', '“', '«']).trim().to_owned()
+}
+
 /// Reads the answer to `translation_body`: the translation and the tokens
 /// used, if reported.
 pub fn parse_translation(body: &str) -> Result<(String, Option<u32>), AiError> {
@@ -203,7 +312,7 @@ pub fn parse_response(body: &str, term: &str) -> Result<(WordAnalysis, Option<u3
 /// The answer without the model's thinking: `<think>…</think>` (and the
 /// `<thinking>`, `<reasoning>` spellings) are removed. Some providers send
 /// only the closing tag; then everything up to it is thinking.
-fn strip_thinking(content: &str) -> String {
+pub(crate) fn strip_thinking(content: &str) -> String {
     const TAGS: [(&str, &str); 3] = [
         ("<think>", "</think>"),
         ("<thinking>", "</thinking>"),
@@ -305,6 +414,55 @@ fn clean(s: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_unfinished_analysis_shows_its_finished_fields() {
+        let partial = partial_analysis(r#"{"lemma": "commit", "meaning": "kayde\"dilmi"#);
+        assert_eq!(partial.lemma, "commit");
+        assert_eq!(partial.meaning, "");
+        let partial = partial_analysis(
+            r#"{"lemma":"commit","other":"x","meaning":"işlenmiş","explanation":"Ve"#,
+        );
+        assert_eq!(partial.meaning, "işlenmiş");
+        assert_eq!(partial.explanation, "");
+        assert_eq!(partial_analysis("").lemma, "");
+        assert_eq!(partial_analysis(r#"{"lemma": "a\"b""#).lemma, "a\"b");
+    }
+
+    #[test]
+    fn an_unfinished_translation_loses_its_wrapping() {
+        assert_eq!(partial_translation("```\nBu bir"), "Bu bir");
+        assert_eq!(partial_translation("“Bu bir"), "Bu bir");
+        assert_eq!(partial_translation("```"), "");
+    }
+
+    #[test]
+    fn thinking_is_asked_off_in_each_providers_words() {
+        let mut body = json!({ "model": "m" });
+        set_thinking(&mut body, "https://openrouter.ai/api/v1", Thinking::Off);
+        assert_eq!(body["reasoning"]["effort"], "none");
+        assert!(body.get("reasoning_effort").is_none());
+
+        let mut body = json!({ "model": "m" });
+        set_thinking(&mut body, "https://api.groq.com/openai/v1", Thinking::Low);
+        assert_eq!(body["reasoning_effort"], "low");
+        assert!(body.get("reasoning").is_none());
+
+        let mut body = json!({ "model": "m" });
+        set_thinking(
+            &mut body,
+            "https://api.groq.com/openai/v1",
+            Thinking::ModelDefault,
+        );
+        assert_eq!(body, json!({ "model": "m" }));
+    }
+
+    #[test]
+    fn a_refused_thinking_level_steps_down_to_the_models_default() {
+        assert_eq!(Thinking::Off.next(), Some(Thinking::Low));
+        assert_eq!(Thinking::Low.next(), Some(Thinking::ModelDefault));
+        assert_eq!(Thinking::ModelDefault.next(), None);
+    }
 
     fn req() -> AnalysisRequest {
         AnalysisRequest {

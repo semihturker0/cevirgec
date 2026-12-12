@@ -92,6 +92,15 @@ German**. More languages are added gradually.
   answer), the next one in the list is asked. A rejected key stops there and
   is reported: the user fixes it rather than having requests quietly go
   elsewhere. Answers are cached under the model that actually answered.
+- Speed: a lookup asks the model not to think (`reasoning_effort: none`,
+  OpenRouter's `reasoning.effort`), stepping down to "low" and then to no
+  parameter for models that refuse; what each model accepted is remembered
+  for the session. Answers are streamed, so the panel shows them as they are
+  written. When another provider is left to ask, one on the internet that
+  has not started answering within 15 s (queued, overloaded) counts as
+  failed and the next one is asked. With no other provider it is waited
+  for: slow beats failed. Local servers get no such limit: loading a model
+  can take longer.
 - Keys are stored in the operating system's keychain and are never synced.
   Where no keychain exists (a server without a desktop session; Android until
   its store is wired up), the key lives in memory for the session only. It is

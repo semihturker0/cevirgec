@@ -6,9 +6,11 @@
 //! sync like the rest of the cache.
 
 use std::rc::Rc;
+use std::time::{Duration, Instant};
 
+use cevirgec_ai::prompt::partial_translation;
 use cevirgec_ai::providers::first_answer;
-use cevirgec_ai::{TRANSLATION_PROMPT_VERSION, translate};
+use cevirgec_ai::{Progress, TRANSLATION_PROMPT_VERSION, translate_with};
 use cevirgec_core::analysis::{TranslationRequest, WordAnalysis, domain_for_prompt};
 use cevirgec_core::text::sentences_around;
 use slint::ComponentHandle;
@@ -36,6 +38,19 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
                 .set(app.last_request_id.get().wrapping_add(1));
             app.last_translation_id
                 .set(app.last_translation_id.get().wrapping_add(1));
+        }
+    });
+
+    // Part of a translation on its way, while still waiting for it.
+    logic.on_translation_progress({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |id, partial| {
+            if id == app.last_translation_id.get()
+                && let Some(ui) = ui_handle.upgrade()
+                && ui.get_translation_state() == "loading"
+            {
+                ui.set_translation(partial);
+            }
         }
     });
 
@@ -120,11 +135,16 @@ fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32
 
     let ui = ui.as_weak();
     std::thread::spawn(move || {
+        let mut show = translation_reporter(ui.clone(), id);
         // The provider in use, then the next ones if it fails (D4).
-        let answer = first_answer(&configs, |cfg| {
-            translate(cfg, &request)
+        let answer = first_answer(&configs, |cfg, another_waits| {
+            translate_with(cfg, &request, another_waits, &mut show)
                 .map(|(text, tokens)| (text, tokens, cfg.model.clone()))
-                .inspect_err(|e| report!("translation with {} failed: {e}", cfg.model))
+                .inspect_err(|e| {
+                    report!("translation with {} failed: {e}", cfg.model);
+                    // What a failed provider wrote is not the answer.
+                    show(Progress::Writing(String::new()));
+                })
         });
         let (state, translation, tokens, model) = match answer {
             Ok((text, tokens, model)) => (
@@ -147,4 +167,29 @@ fn start_translation(ui: &AppWindow, app: &App, text: &str, start: i32, end: i32
             }
         });
     });
+}
+
+/// Passes a translation on its way to the panel (`translation-progress`),
+/// at most ten times a second: a long one arrives in hundreds of pieces.
+fn translation_reporter(ui: slint::Weak<AppWindow>, id: i32) -> impl FnMut(Progress) {
+    const EVERY: Duration = Duration::from_millis(100);
+    let mut last: Option<Instant> = None;
+    move |progress| {
+        let Progress::Writing(text) = progress else {
+            return;
+        };
+        // Empty (a provider failed, the next is asked) always goes through.
+        if !text.is_empty() && last.is_some_and(|at| at.elapsed() < EVERY) {
+            return;
+        }
+        last = Some(Instant::now());
+        let text = partial_translation(&text);
+        let ui = ui.clone();
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.global::<Logic>()
+                    .invoke_translation_progress(id, text.into());
+            }
+        });
+    }
 }

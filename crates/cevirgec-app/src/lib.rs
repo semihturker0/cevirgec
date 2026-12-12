@@ -276,6 +276,21 @@ pub fn build_ui(
         }
     });
 
+    // Part of an answer on its way: shown only while the panel is still
+    // waiting for that same request (not after "Stop" or another word).
+    logic.on_ai_progress({
+        let app = app.clone();
+        let ui_handle = ui.as_weak();
+        move |request_id, partial| {
+            if request_id == app.last_request_id.get()
+                && let Some(ui) = ui_handle.upgrade()
+                && ui.get_analysis().loading
+            {
+                ui.set_analysis(partial);
+            }
+        }
+    });
+
     logic.on_add_card({
         let app = app.clone();
         let ui_handle = ui.as_weak();
@@ -1097,10 +1112,13 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
     std::thread::spawn(move || {
         // Plain data only: `Analysis` holds a UI model, which must not leave
         // the UI thread, so it is built there.
+        let mut show = progress_reporter(ui.clone(), id, request.term.clone());
         // The provider in use, then the next ones if it fails (D4).
-        let result = first_answer(&configs, |cfg| {
-            cevirgec_ai::analyze(cfg, &request).inspect_err(|e| {
+        let result = first_answer(&configs, |cfg, another_waits| {
+            cevirgec_ai::analyze_with(cfg, &request, another_waits, &mut show).inspect_err(|e| {
                 report!("AI lookup with {} failed: {e}", cfg.model);
+                // What a failed provider wrote is not the answer.
+                show(cevirgec_ai::Progress::Writing(String::new()));
             })
         })
         // Errors are logged above: they say what failed, never the key or
@@ -1130,6 +1148,47 @@ fn start_request(app: &App, ui: &slint::Weak<AppWindow>, request: AnalysisReques
     });
 
     loading
+}
+
+/// Passes an analysis on its way to the panel (`ai-progress`): "thinking",
+/// then the lemma and meaning as soon as the model has written them. Only
+/// changes are sent, so the UI thread is not flooded.
+fn progress_reporter(
+    ui: slint::Weak<AppWindow>,
+    id: i32,
+    term: String,
+) -> impl FnMut(cevirgec_ai::Progress) {
+    let mut shown = None;
+    move |progress| {
+        let (thinking, partial) = match &progress {
+            cevirgec_ai::Progress::Thinking => (true, WordAnalysis::default()),
+            cevirgec_ai::Progress::Writing(text) => {
+                (false, cevirgec_ai::prompt::partial_analysis(text))
+            }
+        };
+        let now = (thinking, partial.lemma, partial.meaning);
+        if shown.as_ref() == Some(&now) {
+            return;
+        }
+        shown = Some(now.clone());
+        let (ui, term) = (ui.clone(), term.clone());
+        let _ = slint::invoke_from_event_loop(move || {
+            let (thinking, lemma, meaning) = now;
+            if let Some(ui) = ui.upgrade() {
+                ui.global::<Logic>().invoke_ai_progress(
+                    id,
+                    Analysis {
+                        word: term.as_str().into(),
+                        loading: true,
+                        thinking,
+                        lemma: lemma.as_str().into(),
+                        meaning: meaning.as_str().into(),
+                        ..Default::default()
+                    },
+                );
+            }
+        });
+    }
 }
 
 /// Sends one real lookup with the values in the form (saved or not) and

@@ -142,14 +142,15 @@ pub fn falls_back(error: &AiError) -> bool {
 
 /// Tries `configs` in order until one answers. Returns the answer, or the
 /// error that ended the attempt: the first one that does not fall back,
-/// else the last one.
+/// else the last one. `ask` also learns whether another provider is left
+/// to try: only then is it worth giving up early on a slow one.
 pub fn first_answer<T>(
     configs: &[ProviderConfig],
-    mut ask: impl FnMut(&ProviderConfig) -> Result<T, AiError>,
+    mut ask: impl FnMut(&ProviderConfig, bool) -> Result<T, AiError>,
 ) -> Result<T, AiError> {
     let mut last = None;
-    for cfg in configs {
-        match ask(cfg) {
+    for (i, cfg) in configs.iter().enumerate() {
+        match ask(cfg, i + 1 < configs.len()) {
             Ok(answer) => return Ok(answer),
             Err(e) if falls_back(&e) => last = Some(e),
             Err(e) => return Err(e),
@@ -215,7 +216,7 @@ mod tests {
     fn a_failing_provider_hands_over_to_the_next() {
         let configs = [cfg("slow"), cfg("broken"), cfg("good")];
         let mut asked = Vec::new();
-        let answer = first_answer(&configs, |c| {
+        let answer = first_answer(&configs, |c, _| {
             asked.push(c.model.clone());
             match c.model.as_str() {
                 "slow" => Err(AiError::Network("timed out".into())),
@@ -231,7 +232,7 @@ mod tests {
     fn a_rejected_key_stops_and_is_reported() {
         let configs = [cfg("a"), cfg("b")];
         let mut asked = 0;
-        let answer: Result<(), _> = first_answer(&configs, |_| {
+        let answer: Result<(), _> = first_answer(&configs, |_, _| {
             asked += 1;
             Err(AiError::Auth)
         });
@@ -242,7 +243,7 @@ mod tests {
     #[test]
     fn when_all_fail_the_last_error_is_kept() {
         let configs = [cfg("a"), cfg("b")];
-        let answer: Result<(), _> = first_answer(&configs, |c| {
+        let answer: Result<(), _> = first_answer(&configs, |c, _| {
             if c.model == "a" {
                 Err(AiError::Network("down".into()))
             } else {
@@ -250,7 +251,7 @@ mod tests {
             }
         });
         assert_eq!(answer, Err(AiError::RateLimited));
-        let none: Result<(), _> = first_answer(&[], |_| Ok(()));
+        let none: Result<(), _> = first_answer(&[], |_, _| Ok(()));
         assert!(none.is_err());
     }
 

@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR]] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -67,6 +67,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let lang = arg_value(&args, "--lang").unwrap_or_else(|| "tr".into());
     let word = arg_value(&args, "--word").unwrap_or_else(|| "consensus".into());
     let waiting_shot = args.iter().any(|a| a == "--waiting");
+    let translating_shot = args.iter().any(|a| a == "--translating");
     let out = arg_value(&args, "--out").unwrap_or_else(|| "snapshot.png".into());
     let height: u32 = arg_value(&args, "--height")
         .and_then(|h| h.parse().ok())
@@ -321,6 +322,14 @@ fn main() -> Result<(), Box<dyn Error>> {
             let mut a = ui.get_analysis();
             a.loading = true;
             a.found = false;
+            // --thinking: the model said it is thinking. --partial
+            // "lemma|meaning": what it has written so far.
+            a.thinking = args.iter().any(|a| a == "--thinking");
+            if let Some(partial) = arg_value(&args, "--partial") {
+                let (lemma, meaning) = partial.split_once('|').unwrap_or(("", &partial));
+                a.lemma = lemma.into();
+                a.meaning = meaning.into();
+            }
             ui.set_analysis(a);
             if let Some(n) = arg_value(&args, "--waiting").and_then(|n| n.parse().ok()) {
                 ui.set_wait_seconds(n);
@@ -345,6 +354,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         // "Translate sentence" on the selection (needs --ai).
         if args.iter().any(|a| a == "--translate") {
             ui.invoke_translate_selection();
+        }
+        // --translating TEXT: a translation still being written.
+        if let Some(text) = arg_value(&args, "--translating") {
+            ui.set_translation_state("loading".into());
+            ui.set_translation(text.into());
         }
         if add && !use_ai {
             ui.invoke_add_selection_to_cards();
@@ -398,7 +412,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             || ui.get_install_state() == "downloading"
             || ui.get_sync_status() == "syncing"
             || ui.get_models_state() == "loading"
-            || ui.get_translation_state() == "loading"
+            || (ui.get_translation_state() == "loading" && !translating_shot)
     };
     while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));

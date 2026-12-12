@@ -1091,3 +1091,15 @@ msgstr "Model: {} · {}"
 msgctxt "AppWindow"
 msgid "This provider lists its models only with a key: add it in Settings → AI provider."
 msgstr "Bu sağlayıcı modellerini yalnız anahtarla listeliyor: anahtarı Ayarlar → Yapay zekâ sağlayıcısı'nda ekleyin."
+
+msgctxt "AppWindow"
+msgid "{} — {}"
+msgstr "{} — {}"
+
+msgctxt "AppWindow"
+msgid "Writing…"
+msgstr "Yazıyor…"
+
+msgctxt "AppWindow"
+msgid "The model is thinking… {} s"
+msgstr "Model düşünüyor… {} sn"
