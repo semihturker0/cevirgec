@@ -21,6 +21,8 @@ apk_name = "cevirgec"
 build_targets = ["aarch64-linux-android"]
 # MainActivity: the file picker and "Share" (see its comment).
 java_sources = "java"
+# The launcher icon (made by crates/cevirgec-app/ui/icon/build.sh).
+resources = "res"
 # fxtranslate's matrix kernel is C++ (D20).
 include_cplusplus_shared = true
 strip = "strip"
@@ -31,6 +33,7 @@ target_sdk_version = 36
 
 [package.metadata.android.application]
 label = "çevirgeç"
+icon = "@mipmap/ic_launcher"
 
 # The one screen: our NativeActivity (java/), which loads the library.
 [[package.metadata.android.application.activity]]
