@@ -75,6 +75,13 @@ pub enum Change {
     AnalysisSaved {
         analysis: AnalysisData,
     },
+    /// A lesson of the course finished (D22), with its score (0-100), or
+    /// `None` when passed by skipping a known level.
+    LessonDone {
+        lesson: String,
+        #[serde(default)]
+        score: Option<i64>,
+    },
 }
 
 /// A card as it was added (with its meaning and tags at that moment).
@@ -241,9 +248,10 @@ fn target(change: &Change) -> Option<(&'static str, &str)> {
         Change::DocumentLanguages { document, .. } | Change::DocumentDeleted { document } => {
             Some(("documents", document))
         }
-        Change::CardAdded { .. } | Change::DocumentAdded { .. } | Change::AnalysisSaved { .. } => {
-            None
-        }
+        Change::CardAdded { .. }
+        | Change::DocumentAdded { .. }
+        | Change::AnalysisSaved { .. }
+        | Change::LessonDone { .. } => None,
     }
 }
 
@@ -368,6 +376,9 @@ fn apply(tx: &Transaction<'_>, event: &Event) -> Result<()> {
                 params![document, event.at],
             )?;
         }
+        Change::LessonDone { lesson, score } => {
+            save_progress(tx, lesson, event.at, *score)?;
+        }
         Change::AnalysisSaved { analysis: a } => {
             // A newer answer for the same question replaces an older one.
             tx.execute(
@@ -397,6 +408,29 @@ fn apply(tx: &Transaction<'_>, event: &Event) -> Result<()> {
             )?;
         }
     }
+    Ok(())
+}
+
+/// Merges a finished lesson into `course_progress`: the earliest time and
+/// the best score win, whatever order the devices' events come in, and the
+/// same event twice changes nothing. A skip (no score) never hides a score.
+pub(super) fn save_progress(
+    conn: &rusqlite::Connection,
+    lesson: &str,
+    at: Timestamp,
+    score: Option<i64>,
+) -> Result<()> {
+    conn.execute(
+        "INSERT INTO course_progress (lesson_id, done_at, best_score) VALUES (?1, ?2, ?3)
+         ON CONFLICT (lesson_id) DO UPDATE SET
+            done_at = min(done_at, excluded.done_at),
+            best_score = CASE
+                WHEN best_score IS NULL THEN excluded.best_score
+                WHEN excluded.best_score IS NULL THEN best_score
+                ELSE max(best_score, excluded.best_score)
+            END",
+        params![lesson, at, score],
+    )?;
     Ok(())
 }
 
@@ -540,6 +574,23 @@ pub(super) fn backfill(tx: &Transaction<'_>) -> Result<()> {
         .collect::<rusqlite::Result<_>>()?;
     for (analysis, at) in answers {
         record(tx, at, Change::AnalysisSaved { analysis })?;
+    }
+
+    // Upgrading from before sync, this runs right after migration 8, when
+    // the course's table (migration 9) is not there yet.
+    let has_course: bool = tx.query_row(
+        "SELECT EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'course_progress')",
+        [],
+        |r| r.get(0),
+    )?;
+    if has_course {
+        let lessons: Vec<(String, Timestamp, Option<i64>)> = tx
+            .prepare("SELECT lesson_id, done_at, best_score FROM course_progress")?
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+            .collect::<rusqlite::Result<_>>()?;
+        for (lesson, at, score) in lessons {
+            record(tx, at, Change::LessonDone { lesson, score })?;
+        }
     }
     Ok(())
 }
@@ -901,5 +952,60 @@ mod tests {
             parse_event(line).map(|e| e.change),
             Some(Change::CardDeleted { card: "c".into() })
         );
+    }
+
+    #[test]
+    fn lesson_progress_converges_in_any_order() {
+        let a = Store::open_in_memory().unwrap();
+        let b = Store::open_in_memory().unwrap();
+        a.finish_lesson("a1.x", Some(60), NOW).unwrap();
+        a.finish_lesson("a1.x", Some(90), NOW + 100).unwrap();
+        b.finish_lesson("a1.x", Some(75), NOW - 50).unwrap();
+        // Skipped as known on one device, finished with a score on another.
+        b.finish_lesson("a1.y", None, NOW).unwrap();
+        a.finish_lesson("a1.y", Some(40), NOW + 10).unwrap();
+        let from_a = send(&a);
+        let from_b = send(&b);
+
+        let mut one = Store::open_in_memory().unwrap();
+        one.apply_events(&from_a).unwrap();
+        one.apply_events(&from_b).unwrap();
+        let mut two = Store::open_in_memory().unwrap();
+        two.apply_events(&from_b).unwrap();
+        two.apply_events(&from_a).unwrap();
+        // The same events again change nothing.
+        two.apply_events(&from_a).unwrap();
+
+        let progress = one.course_progress().unwrap();
+        assert_eq!(progress, two.course_progress().unwrap());
+        let x = progress["a1.x"];
+        assert_eq!((x.done_at, x.best_score), (NOW - 50, Some(90)));
+        // A skip never hides a real score.
+        assert_eq!(progress["a1.y"].best_score, Some(40));
+    }
+
+    #[test]
+    fn finishing_again_keeps_the_first_time_and_the_best_score() {
+        let store = Store::open_in_memory().unwrap();
+        store.finish_lesson("a1.x", Some(80), NOW).unwrap();
+        store.finish_lesson("a1.x", Some(50), NOW + 60).unwrap();
+        store.finish_lesson("a1.x", None, NOW + 70).unwrap();
+        let x = store.course_progress().unwrap()["a1.x"];
+        assert_eq!((x.done_at, x.best_score), (NOW, Some(80)));
+        // Both finishes go to the other devices.
+        assert_eq!(send(&store).len(), 3);
+    }
+
+    #[test]
+    fn a_new_sync_format_sends_the_course_progress_too() {
+        let mut store = Store::open_in_memory().unwrap();
+        store.finish_lesson("a1.x", Some(70), NOW).unwrap();
+        send(&store);
+        store.refill_outbox().unwrap();
+        let resent = send(&store);
+        assert!(resent.iter().any(|e| matches!(
+            &e.change,
+            Change::LessonDone { lesson, score: Some(70) } if lesson == "a1.x"
+        )));
     }
 }

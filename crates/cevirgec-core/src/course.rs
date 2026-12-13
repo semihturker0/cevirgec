@@ -226,6 +226,33 @@ impl Course {
         self.lessons().find(|l| l.id == id)
     }
 
+    /// The lessons the path lets the user open: the first, every finished
+    /// one, and the one after a finished one. (The topic list opens any
+    /// lesson; this is only the path's order.)
+    pub fn open_on_path(&self, done: impl Fn(&str) -> bool) -> HashSet<&str> {
+        let mut open = HashSet::new();
+        // The very first lesson is open from the start.
+        let mut previous_done = true;
+        for lesson in self.lessons() {
+            let finished = done(&lesson.id);
+            if previous_done || finished {
+                open.insert(lesson.id.as_str());
+            }
+            previous_done = finished;
+        }
+        open
+    }
+
+    /// Where the path goes on: the first lesson not finished yet.
+    pub fn next_lesson(&self, done: impl Fn(&str) -> bool) -> Option<&Lesson> {
+        self.lessons().find(|l| !done(&l.id))
+    }
+
+    /// The lessons of one level, for "I know this level already".
+    pub fn level_lessons<'a>(&'a self, level: &'a str) -> impl Iterator<Item = &'a Lesson> + 'a {
+        self.lessons().filter(move |l| l.level == level)
+    }
+
     /// Lessons by topic, topics in alphabetical order.
     pub fn topics(&self) -> BTreeMap<&str, Vec<&Lesson>> {
         let mut out: BTreeMap<&str, Vec<&Lesson>> = BTreeMap::new();
@@ -581,6 +608,42 @@ answer = "b"
             order_pieces("Nice to  meet you"),
             ["Nice", "to", "meet", "you"]
         );
+    }
+
+    #[test]
+    fn the_path_opens_one_lesson_after_another() {
+        let lesson =
+            |id: &str| format!("id = \"{id}\"\ntitle = \"x\"\n[[words]]\nen = \"a\"\ntr = \"b\"\n");
+        let course = Course::load(&[
+            file("a1/01-x/unit.toml", UNIT),
+            file("a1/01-x/01.toml", &lesson("one")),
+            file("a1/01-x/02.toml", &lesson("two")),
+            file("a1/01-x/03.toml", &lesson("three")),
+            file("a2/01-x/unit.toml", UNIT),
+            file("a2/01-x/01.toml", &lesson("four")),
+        ])
+        .unwrap();
+        let open = |done: &[&str]| {
+            let mut ids: Vec<&str> = course
+                .open_on_path(|id| done.contains(&id))
+                .into_iter()
+                .collect();
+            ids.sort();
+            ids
+        };
+        assert_eq!(open(&[]), ["one"]);
+        assert_eq!(open(&["one"]), ["one", "two"]);
+        // Finished from the topic list, out of order: it and its next open.
+        assert_eq!(open(&["one", "three"]), ["four", "one", "three", "two"]);
+        assert_eq!(
+            course
+                .next_lesson(|id| ["one", "three"].contains(&id))
+                .unwrap()
+                .id,
+            "two"
+        );
+        assert_eq!(course.level_lessons("a2").count(), 1);
+        assert!(course.next_lesson(|_| true).is_none());
     }
 
     /// The real course in the repository must load without a problem.

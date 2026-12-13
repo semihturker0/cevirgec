@@ -142,6 +142,14 @@ const MIGRATIONS: &[&str] = &[
     DROP INDEX cards_one_per_lemma;
     CREATE INDEX cards_by_lemma ON cards (source_lang, target_lang, lemma_key)
         WHERE deleted_at IS NULL;",
+    // 9: the course (D22). One row per finished lesson: when it was first
+    // finished, and the best score (0-100; NULL when it was passed by
+    // skipping a level the user already knows). Synced as LessonDone.
+    "CREATE TABLE course_progress (
+        lesson_id  TEXT PRIMARY KEY,
+        done_at    INTEGER NOT NULL,
+        best_score INTEGER
+    );",
 ];
 
 /// The migration that added sync; data older than it is copied to the
@@ -191,6 +199,15 @@ pub struct NewDocument {
     pub source_lang: String,
     pub target_lang: String,
     pub domain: String,
+}
+
+/// A finished lesson of the course.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LessonProgress {
+    /// When it was first finished, on any device.
+    pub done_at: Timestamp,
+    /// The best score, 0-100; `None` if it was skipped as already known.
+    pub best_score: Option<u8>,
 }
 
 /// An answer from the cache, with where it came from.
@@ -276,6 +293,42 @@ impl Store {
         }
         tx.commit()?;
         Ok(())
+    }
+
+    /// Notes a finished lesson (and the change for sync). Finishing it again
+    /// keeps the first time and the best score; `score` is 0-100, or `None`
+    /// for a lesson passed by skipping its level.
+    pub fn finish_lesson(&self, lesson: &str, score: Option<u8>, now: Timestamp) -> Result<()> {
+        let tx = self.conn.unchecked_transaction()?;
+        let score = score.map(|s| i64::from(s.min(100)));
+        sync::save_progress(&tx, lesson, now, score)?;
+        record(
+            &tx,
+            now,
+            Change::LessonDone {
+                lesson: lesson.to_owned(),
+                score,
+            },
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Every finished lesson, by id.
+    pub fn course_progress(&self) -> Result<std::collections::HashMap<String, LessonProgress>> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT lesson_id, done_at, best_score FROM course_progress")?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                LessonProgress {
+                    done_at: r.get(1)?,
+                    best_score: r.get::<_, Option<i64>>(2)?.map(|s| s.clamp(0, 100) as u8),
+                },
+            ))
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
     /// Saves a card unless the same lemma already has a live card.

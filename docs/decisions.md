@@ -273,8 +273,9 @@ D6 in practice (v0.6.0):
   whose card or text has not arrived waits. Two cards for the same word (added
   on two devices) are both kept; reading shows the one added first and counts
   the answers of both, and deleting removes both.
-- Synced: cards, reviews, texts, cached AI answers. Not synced: settings,
-  term packs, keys.
+- Synced: cards, reviews, texts, cached AI answers, course progress (D22).
+  Not synced: settings, term packs, keys. A kind of event an older version
+  does not know is skipped, not an error.
 - Storage: WebDAV (PROPFIND/GET/PUT/MKCOL, `If-None-Match: *` so nothing is
   overwritten, HTTPS only except to this computer, app password in the
   keychain) and a local folder (written under a temporary name, then
@@ -444,6 +445,42 @@ Built 13 Dec 2026. The same app as on the desktop, as an APK.
   not turned on, so they are kept for the session only, as on a desktop
   without a keychain); term packs from files and exporting cards (no save
   dialog); showing the log; Google Play and F-Droid (D8).
+
+### D22. The course
+
+Planned for 1.1 (Dec 2026): an English course for Turkish speakers, A1 to
+C2, with the fox from the app icon keeping the learner company. Written by
+the project, not generated at run time, so it works offline and every user
+sees the same lessons.
+
+- **Content:** one TOML file per lesson under `course/en-tr/<level>/<unit>/`,
+  a `unit.toml` naming each unit; file names give the order. A lesson has
+  words (English, Turkish, an example sentence), a short grammar note, and
+  exercises written by hand: put words in order, choose, fill a gap,
+  translate. Answers are written out, not numbered, so a reviewer reads them
+  and options can move. Words come from openly licensed sources (no Oxford
+  3000/5000 or English Vocabulary Profile, which are not); drafts are
+  written with help and reviewed by the maintainer.
+- **Checked like code:** `course::Course::load` reports every problem with
+  its file (unknown fields included, so a misspelt one is never ignored); a
+  test loads the real course, so a broken lesson fails CI.
+- **Exercises from words** reuse practice (D19): the lesson's words become
+  cards for the moment, never stored.
+- **Progress** is kept per lesson id (each file carries a stable `id`, so
+  renaming a file keeps progress): when it was first finished and the best
+  score. It syncs as `LessonDone`; merging takes the earliest time and the
+  best score, so devices agree in any order. "I know this level" marks its
+  lessons done without a score; a skip never hides a real score.
+- **Order:** on the path a lesson opens after the one before it; from the
+  topic list every lesson opens.
+- **Words to cards:** at the end of a lesson its words are listed, all
+  ticked; the user unticks what they do not want and adds the rest.
+- **The fox** (`ui/fox.slint`) is generated from `ui/icon/fox-mascot.svg`
+  by `ui/icon/make_fox.py`. Slint's software renderer cannot rotate
+  elements, so the script turns each part corner by corner (sin/cos) in
+  Slint; positions are written as whole numbers, since Slint formats
+  fractions in the user's language ("202,4"). Animations run on events (a
+  blink every few seconds, joy on a right answer), never every frame.
 
 ## First release (MVP)
 
