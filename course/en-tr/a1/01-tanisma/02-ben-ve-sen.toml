@@ -59,6 +59,8 @@ Türkçede "öğrenciyim", "öğretmensin" derken -im, -sin eklerini kullanırı
 I (ben) ile am, you (sen, siz) ile are kullanılır. Konuşurken genellikle kısaltılır: I am → I'm, you are → you're.
 
 Olumsuz için not eklenir: I am not a teacher. Soru için fiil başa geçer: Are you a student?
+
+Örneklerde "My name is Ali" gibi cümlelerde is'i de gördün. is'i bir sonraki derste anlatacağız; şimdilik "My name is …" kalıbını olduğu gibi ezberle.
 """
 examples = [
   { en = "I'm a student.", tr = "Ben öğrenciyim." },

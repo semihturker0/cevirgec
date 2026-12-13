@@ -604,6 +604,15 @@ answer = "b"
         assert_eq!(check_translation(&answers, "  Thanks. "), Verdict::Correct);
         assert_eq!(check_translation(&answers, "thank yuo"), Verdict::Almost);
         assert_eq!(check_translation(&answers, "good night"), Verdict::Wrong);
+        let greeting = vec!["Good morning, Ece".to_owned()];
+        assert_eq!(
+            check_translation(&greeting, "good morning ece"),
+            Verdict::Correct
+        );
+        assert_eq!(
+            check_translation(&greeting, "Good morning , Ece."),
+            Verdict::Correct
+        );
         assert_eq!(
             order_pieces("Nice to  meet you"),
             ["Nice", "to", "meet", "you"]
