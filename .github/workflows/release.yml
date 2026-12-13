@@ -3,8 +3,9 @@
 #   git tag -a v0.1.0 -m "First preview"
 #   git push origin v0.1.0
 #
-# Builds the Windows and Linux apps, packs each with the licenses (Windows:
-# an installer and a portable zip), then publishes them in one release.
+# Builds the Windows, Linux and Android apps, packs each with the licenses
+# (Windows: an installer and a portable zip; Android: an APK), then
+# publishes them in one release.
 # Tags with a "-" (v0.2.0-rc1) are marked pre-release; the rest are the
 # "Latest" release.
 name: release
@@ -85,8 +86,44 @@ jobs:
           path: cevirgec-${{ github.ref_name }}-linux-x64.tar.gz
           if-no-files-found: error
 
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+      - run: ./packaging/android/ci-setup.sh
+      # Android installs an update only if it is signed with the same key as
+      # the copy on the phone, so every release uses this one key. It lives
+      # in the repository's secrets (base64 of the keystore file) and in the
+      # maintainer's backup; losing it means users must reinstall. A release
+      # without it fails instead of going out with another key.
+      - name: APK
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then
+            echo "::error::ANDROID_KEYSTORE or ANDROID_KEYSTORE_PASSWORD is not set: refusing to sign with another key"
+            exit 1
+          fi
+          umask 077
+          keystore="$RUNNER_TEMP/release.keystore"
+          printf '%s' "$ANDROID_KEYSTORE" | base64 -d > "$keystore"
+          CARGO_APK_RELEASE_KEYSTORE="$keystore" CARGO_APK_RELEASE_KEYSTORE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD" \
+            cargo apk2 build -p cevirgec-android --release
+          rm -f "$keystore"
+          cp target/release/apk/cevirgec.apk "cevirgec-${{ github.ref_name }}-android-arm64.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-android
+          path: cevirgec-${{ github.ref_name }}-android-arm64.apk
+          if-no-files-found: error
+
   publish:
-    needs: [windows, linux]
+    needs: [windows, linux, android]
     runs-on: ubuntu-latest
     steps:
       # Only for packaging/minisign.pub, used to check the signatures.
@@ -127,7 +164,7 @@ jobs:
           umask 077
           key="$RUNNER_TEMP/minisign.key"
           printf '%s\n' "$MINISIGN_SECRET_KEY" > "$key"
-          for f in "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" "cevirgec-$TAG-linux-x64.tar.gz"; do
+          for f in "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" "cevirgec-$TAG-linux-x64.tar.gz" "cevirgec-$TAG-android-arm64.apk"; do
             printf '%s\n' "$MINISIGN_PASSWORD" | "$minisign" -S -s "$key" -m "$f" -t "file:$f"
           done
           rm -f "$key"
@@ -157,13 +194,15 @@ jobs:
 
           **Windows:** download \`cevirgec-$TAG-windows-x64-setup.exe\` below and run it (no administrator rights needed). For a portable copy without installing, use \`cevirgec-$TAG-windows-x64.zip\`: unzip it and run \`cevirgec.exe\`. The app is not signed yet: if SmartScreen warns, choose *More info*, then *Run anyway*.
 
-          **Linux:** download \`cevirgec-$TAG-linux-x64.tar.gz\`, unpack it and run \`./install.sh\` to add cevirgec to your applications menu (or start \`./cevirgec\` directly)."
+          **Linux:** download \`cevirgec-$TAG-linux-x64.tar.gz\`, unpack it and run \`./install.sh\` to add cevirgec to your applications menu (or start \`./cevirgec\` directly).
+
+          **Android** (8.0 or newer, 64-bit ARM): download \`cevirgec-$TAG-android-arm64.apk\` on the phone and open it; Android asks once to allow installing apps from your browser or file manager."
           # A normal release, shown as "Latest" on the repository page; only a
           # tag with a suffix (v0.7.0-beta) is a pre-release.
           flags="--latest"
           case "$TAG" in *-*) flags="--prerelease" ;; esac
           gh release create "$TAG" \
             "cevirgec-$TAG-windows-x64-setup.exe" "cevirgec-$TAG-windows-x64.zip" \
-            "cevirgec-$TAG-linux-x64.tar.gz" \
+            "cevirgec-$TAG-linux-x64.tar.gz" "cevirgec-$TAG-android-arm64.apk" \
             cevirgec-*.minisig \
             --title "cevirgec $TAG" --notes "$notes" --generate-notes $flags

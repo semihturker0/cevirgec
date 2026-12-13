@@ -2,6 +2,9 @@
 # - checks: formatting, lints and tests on Linux
 # - windows: builds cevirgec.exe and its installer, and attaches both to the
 #   run as downloads (for trying a change on Windows before a release)
+# - android: lints for Android, then an APK as a download. It is signed with
+#   a key made for that run alone, so it installs on a phone that has no
+#   cevirgec yet, but not over a release (Android wants the same key).
 name: build
 
 on:
@@ -46,4 +49,31 @@ jobs:
           path: |
             target/release/cevirgec.exe
             packaging/windows/cevirgec-dev-windows-x64-setup.exe
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: ./packaging/android/ci-setup.sh
+      # The checks job lints the desktop; this is what only Android compiles.
+      - run: cargo clippy --target aarch64-linux-android -p cevirgec-app -p cevirgec-android -- -D warnings
+      - name: APK
+        run: |
+          keystore="$RUNNER_TEMP/dev.keystore"
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$keystore" -storetype PKCS12 \
+            -storepass android -alias dev -keyalg RSA -keysize 2048 -validity 30 \
+            -dname "CN=cevirgec development build"
+          CARGO_APK_RELEASE_KEYSTORE="$keystore" CARGO_APK_RELEASE_KEYSTORE_PASSWORD=android \
+            cargo apk2 build -p cevirgec-android --release
+          cp target/release/apk/cevirgec.apk cevirgec-dev-android-arm64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cevirgec-android
+          path: cevirgec-dev-android-arm64.apk
           if-no-files-found: error
