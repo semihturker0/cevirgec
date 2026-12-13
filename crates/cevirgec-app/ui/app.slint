@@ -13,6 +13,7 @@ import "fonts/Literata-Regular.ttf";
 import "fonts/Literata-Medium.ttf";
 // Only for the system's light or dark preference (Palette.color-scheme).
 import { Palette } from "std-widgets.slint";
+import { Fox } from "fox.slint";
 
 export global Theme {
     in-out property <bool> dark: false;
@@ -1304,6 +1305,8 @@ export component AppWindow inherits Window {
     // Settings sections that are open (all closed when the app starts).
     in-out property <bool> settings-open-language;
     in-out property <bool> settings-open-help;
+    // Development only: the fox gallery (snapshot --fox-gallery).
+    in property <bool> fox-gallery;
     in-out property <bool> settings-open-ai;
     in-out property <bool> settings-open-sync;
     in-out property <bool> settings-open-updates;
@@ -5168,5 +5171,42 @@ export component AppWindow inherits Window {
             }
         } // pages
         } // main area
+    }
+
+    // The fox in each mood, and two animations frame by frame, at fixed
+    // places so the frames can be cut out (snapshot --fox-gallery); never
+    // shown in the app.
+    if root.fox-gallery: Rectangle {
+        background: Theme.bg;
+        for mood[i] in ["idle", "happy", "thinking", "sad", "talking"]: Fox {
+            x: 40px + i * 170px;
+            y: 70px;
+            width: 150px;
+            height: 150px;
+            mood: mood;
+            still: true;
+            say: mood == "talking" ? "Merhaba!" : "";
+        }
+        // Joy: a jump with a wagging tail.
+        for f[i] in [{ j: 0, t: 0 }, { j: -14, t: 12 }, { j: -28, t: -8 }, { j: -14, t: 12 }, { j: 0, t: -8 }, { j: 0, t: 12 }, { j: 0, t: 0 }]: Fox {
+            x: 40px + i * 170px;
+            y: 330px;
+            width: 150px;
+            height: 150px;
+            mood: "happy";
+            still: true;
+            jump: f.j * 1px;
+            tail-angle: f.t * 1deg;
+        }
+        // Waiting: a blink, then a little wag.
+        for f[i] in [{ e: 1, t: 0 }, { e: 0.4, t: 0 }, { e: 0, t: 0 }, { e: 1, t: 0 }, { e: 1, t: 12 }, { e: 1, t: -8 }, { e: 1, t: 0 }]: Fox {
+            x: 40px + i * 170px;
+            y: 580px;
+            width: 150px;
+            height: 150px;
+            still: true;
+            eye-open: f.e;
+            tail-angle: f.t * 1deg;
+        }
     }
 }
