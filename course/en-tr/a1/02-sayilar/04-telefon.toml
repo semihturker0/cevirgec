@@ -1,0 +1,130 @@
+id = "a1.sayilar.telefon"
+title = "Telefon numaran ne?"
+topics = ["Sayılar", "Kendini tanıtma"]
+fox = "Yeni arkadaşına numaranı vermek ister misin? Rakamları İngilizce söylemeyi öğrenelim."
+
+[[words]]
+en = "phone"
+tr = "telefon"
+example = "What is your phone number?"
+example_tr = "Telefon numaran ne?"
+
+[[words]]
+en = "number"
+tr = "numara, sayı"
+example = "My number is five three two."
+example_tr = "Numaram beş üç iki."
+
+[[words]]
+en = "what"
+tr = "ne"
+example = "What is your name?"
+example_tr = "Adın ne?"
+
+[[words]]
+en = "oh"
+tr = "sıfır (numara okurken)"
+example = "It is oh five oh five."
+example_tr = "Sıfır beş sıfır beş."
+
+[[words]]
+en = "double"
+tr = "çift, iki kez"
+example = "It is five double four."
+example_tr = "Beş dört dört."
+
+[[words]]
+en = "again"
+tr = "tekrar"
+example = "Again, please."
+example_tr = "Tekrar, lütfen."
+
+[[words]]
+en = "slowly"
+tr = "yavaşça"
+example = "Slowly, please."
+example_tr = "Yavaş, lütfen."
+
+[[words]]
+en = "email"
+tr = "e-posta"
+example = "What is your email?"
+example_tr = "E-postan ne?"
+
+[[words]]
+en = "at"
+tr = "@ işareti (e-postada)"
+example = "It is ali at mail dot com."
+example_tr = "ali@mail.com"
+
+[[words]]
+en = "dot"
+tr = "nokta (adreste)"
+example = "It is ece at mail dot net."
+example_tr = "ece@mail.net"
+
+[grammar]
+title = "Numara okumak"
+text = """
+Numara sorulurken What's your phone number? denir. What's, what is'in kısasıdır. Cevap: It's... ya da My number is...
+
+Telefon numarası rakam rakam okunur: 532 "five three two" olur, "five hundred thirty-two" değil. 0 numara okurken çoğunlukla oh diye söylenir (zero da olur).
+
+Yan yana iki aynı rakam için double: 44 "double four". 0544: "oh five double four".
+
+E-postada @ at, nokta dot diye okunur: ali@mail.com "ali at mail dot com".
+
+Anlamadıysan çekinme: Again, please. Slowly, please.
+"""
+examples = [
+  { en = "What's your phone number?", tr = "Telefon numaran ne?" },
+  { en = "It's oh five three two.", tr = "Sıfır beş üç iki." },
+  { en = "Double seven, double one.", tr = "Yedi yedi, bir bir." },
+  { en = "Again, please. Slowly, please.", tr = "Tekrar lütfen. Yavaş lütfen." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ your phone number?"
+options = ["is", "are", "am"]
+answer = "is"
+tr = "Telefon numaran ne?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Numara okurken 0 çoğunlukla nasıl söylenir?"
+options = ["oh", "one", "no"]
+answer = "oh"
+
+[[exercises]]
+kind = "choice"
+prompt = "Numarada 44 nasıl söylenir?"
+options = ["double four", "four double", "two four"]
+answer = "double four"
+
+[[exercises]]
+kind = "choice"
+prompt = "Numarada 532 nasıl okunur?"
+options = ["five three two", "five hundred thirty-two", "fifty-three two"]
+answer = "five three two"
+
+[[exercises]]
+kind = "choice"
+prompt = "E-postadaki @ işareti nasıl okunur?"
+options = ["at", "dot", "and"]
+answer = "at"
+
+[[exercises]]
+kind = "order"
+answer = "What is your email?"
+tr = "E-postan ne?"
+
+[[exercises]]
+kind = "translate"
+tr = "Tekrar, lütfen."
+answers = ["Again, please"]
+
+[[exercises]]
+kind = "translate"
+tr = "Senin telefon numaran ne?"
+answers = ["What is your phone number?", "What's your phone number?"]

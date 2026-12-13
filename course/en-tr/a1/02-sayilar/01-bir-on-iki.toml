@@ -1,0 +1,137 @@
+id = "a1.sayilar.bir-on-iki"
+title = "Sayılar: zero'dan twelve'e"
+topics = ["Sayılar"]
+fox = "Bir, iki, üç... Bugün saymayı öğreniyoruz. Parmakların hazır mı?"
+
+[[words]]
+en = "zero"
+tr = "sıfır"
+example = "Zero is a number."
+example_tr = "Sıfır bir sayıdır."
+
+[[words]]
+en = "one"
+tr = "bir"
+example = "One tea, please."
+example_tr = "Bir çay, lütfen."
+
+[[words]]
+en = "two"
+tr = "iki"
+example = "Two teas, please."
+example_tr = "İki çay, lütfen."
+
+[[words]]
+en = "three"
+tr = "üç"
+example = "Three teachers, please."
+example_tr = "Üç öğretmen, lütfen."
+
+[[words]]
+en = "four"
+tr = "dört"
+example = "Ali is four."
+example_tr = "Ali dört yaşında."
+
+[[words]]
+en = "five"
+tr = "beş"
+example = "Ece is five."
+example_tr = "Ece beş yaşında."
+
+[[words]]
+en = "six"
+tr = "altı"
+example = "Six students are here."
+example_tr = "Altı öğrenci burada."
+
+[[words]]
+en = "seven"
+tr = "yedi"
+example = "I am seven."
+example_tr = "Ben yedi yaşındayım."
+
+[[words]]
+en = "eight"
+tr = "sekiz"
+example = "Anna is eight."
+example_tr = "Anna sekiz yaşında."
+
+[[words]]
+en = "nine"
+tr = "dokuz"
+example = "Tom is nine."
+example_tr = "Tom dokuz yaşında."
+
+[[words]]
+en = "ten"
+tr = "on"
+example = "Ten friends, ten names!"
+example_tr = "On arkadaş, on isim!"
+
+[[words]]
+en = "eleven"
+tr = "on bir"
+example = "The boy is eleven."
+example_tr = "Oğlan on bir yaşında."
+
+[[words]]
+en = "twelve"
+tr = "on iki"
+example = "The girl is twelve."
+example_tr = "Kız on iki yaşında."
+
+[grammar]
+title = "Bir çay, iki çay: one tea, two teas"
+text = """
+Türkçede sayıdan sonra isim tekil kalır: iki çay, üç öğretmen. İngilizcede birden fazlaysa ismin sonuna -s gelir: one tea, two teas, three teachers. Çoğulun ayrıntılarını 4. ünitede göreceğiz.
+
+Yaş söylerken yalnız sayı da yeter: Ali is four (Ali dört yaşında). Yaşı bir sonraki derslerde daha ayrıntılı öğreneceğiz.
+
+On birden on ikiye kadar sayıların ayrı adları vardır: eleven, twelve. "One-ten" ya da "ten-one" denmez.
+"""
+examples = [
+  { en = "One student.", tr = "Bir öğrenci." },
+  { en = "Two students.", tr = "İki öğrenci." },
+  { en = "Ece is eleven.", tr = "Ece on bir yaşında." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Two ___, please."
+options = ["teas", "tea"]
+answer = "teas"
+tr = "İki çay, lütfen."
+
+[[exercises]]
+kind = "choice"
+prompt = "5 + 3 = ?"
+options = ["eight", "six", "nine"]
+answer = "eight"
+
+[[exercises]]
+kind = "choice"
+prompt = "12 nasıl yazılır?"
+options = ["twelve", "ten-two", "eleven"]
+answer = "twelve"
+
+[[exercises]]
+kind = "choice"
+prompt = "10 − 4 = ?"
+options = ["six", "seven", "four"]
+answer = "six"
+
+[[exercises]]
+kind = "order"
+answer = "Three teas, please"
+tr = "Üç çay, lütfen"
+
+[[exercises]]
+kind = "translate"
+tr = "Ali dokuz yaşında."
+answers = ["Ali is nine", "Ali's nine", "Ali is 9"]
+
+[[exercises]]
+kind = "translate"
+tr = "İki çay, lütfen."
+answers = ["Two teas, please", "2 teas, please"]

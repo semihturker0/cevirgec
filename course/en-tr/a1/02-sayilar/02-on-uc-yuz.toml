@@ -1,0 +1,164 @@
+id = "a1.sayilar.on-uc-yuz"
+title = "13'ten 100'e: -teen ve -ty"
+topics = ["Sayılar"]
+fox = "Büyük sayılar geliyor! İki küçük ek öğrenirsen hepsi kolaylaşır: -teen ve -ty."
+
+[[words]]
+en = "thirteen"
+tr = "on üç"
+example = "Ece is thirteen."
+example_tr = "Ece on üç yaşında."
+
+[[words]]
+en = "fourteen"
+tr = "on dört"
+example = "Tom is fourteen."
+example_tr = "Tom on dört yaşında."
+
+[[words]]
+en = "fifteen"
+tr = "on beş"
+example = "I am fifteen."
+example_tr = "Ben on beş yaşındayım."
+
+[[words]]
+en = "sixteen"
+tr = "on altı"
+example = "Anna is sixteen."
+example_tr = "Anna on altı yaşında."
+
+[[words]]
+en = "seventeen"
+tr = "on yedi"
+example = "You are seventeen."
+example_tr = "Sen on yedi yaşındasın."
+
+[[words]]
+en = "eighteen"
+tr = "on sekiz"
+example = "Ali is eighteen."
+example_tr = "Ali on sekiz yaşında."
+
+[[words]]
+en = "nineteen"
+tr = "on dokuz"
+example = "The student is nineteen."
+example_tr = "Öğrenci on dokuz yaşında."
+
+[[words]]
+en = "twenty"
+tr = "yirmi"
+example = "Twenty students are here."
+example_tr = "Yirmi öğrenci burada."
+
+[[words]]
+en = "thirty"
+tr = "otuz"
+example = "My teacher is thirty."
+example_tr = "Öğretmenim otuz yaşında."
+
+[[words]]
+en = "forty"
+tr = "kırk"
+example = "The doctor is forty."
+example_tr = "Doktor kırk yaşında."
+
+[[words]]
+en = "fifty"
+tr = "elli"
+example = "Mr Smith is fifty."
+example_tr = "Bay Smith elli yaşında."
+
+[[words]]
+en = "sixty"
+tr = "altmış"
+example = "The man is sixty."
+example_tr = "Adam altmış yaşında."
+
+[[words]]
+en = "seventy"
+tr = "yetmiş"
+example = "The woman is seventy."
+example_tr = "Kadın yetmiş yaşında."
+
+[[words]]
+en = "eighty"
+tr = "seksen"
+example = "Eighty teas, please!"
+example_tr = "Seksen çay, lütfen!"
+
+[[words]]
+en = "ninety"
+tr = "doksan"
+example = "He is ninety."
+example_tr = "O doksan yaşında."
+
+[[words]]
+en = "hundred"
+tr = "yüz"
+example = "One hundred students are here."
+example_tr = "Yüz öğrenci burada."
+
+[grammar]
+title = "-teen ve -ty"
+text = """
+13'ten 19'a kadar sayılar -teen ile biter: thirteen, fourteen, fifteen... Onlar ise -ty ile biter: twenty, thirty, forty...
+
+Karıştırmamak için vurguya dikkat et: thirTEEN (13) sonda vurgulanır, THIRty (30) başta.
+
+Yazımda üç tuzak var: fifteen ve fifty (fiveteen, fivety değil), forty (fourty değil), eighteen (tek t ile).
+
+Arada kalan sayılar kısa çizgiyle yazılır: 21 twenty-one, 35 thirty-five, 99 ninety-nine. 100 ise one hundred ya da a hundred.
+"""
+examples = [
+  { en = "Tom is thirteen.", tr = "Tom on üç yaşında." },
+  { en = "Mr Smith is thirty.", tr = "Bay Smith otuz yaşında." },
+  { en = "Ali is twenty-one.", tr = "Ali yirmi bir yaşında." },
+  { en = "A hundred teas, please!", tr = "Yüz çay, lütfen!" },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "40 nasıl yazılır?"
+options = ["forty", "fourty", "fourteen"]
+answer = "forty"
+
+[[exercises]]
+kind = "choice"
+prompt = "15 nasıl yazılır?"
+options = ["fifteen", "fiveteen", "fifty"]
+answer = "fifteen"
+
+[[exercises]]
+kind = "gap"
+sentence = "Ali is ___. (18)"
+options = ["eighteen", "eighty", "eightteen"]
+answer = "eighteen"
+tr = "Ali on sekiz yaşında."
+
+[[exercises]]
+kind = "choice"
+prompt = "35 nasıl yazılır?"
+options = ["thirty-five", "thirteen-five", "fifty-three"]
+answer = "thirty-five"
+
+[[exercises]]
+kind = "choice"
+prompt = "13 hangisi? (İpucu: vurgusu sonda olan)"
+options = ["thirteen", "thirty"]
+answer = "thirteen"
+
+[[exercises]]
+kind = "order"
+answer = "My teacher is forty"
+tr = "Öğretmenim kırk yaşında"
+
+[[exercises]]
+kind = "translate"
+tr = "yirmi bir"
+answers = ["twenty-one", "twenty one"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bay Smith elli yaşında."
+answers = ["Mr Smith is fifty", "Mr. Smith is fifty", "Mr Smith is 50", "Mr. Smith is 50"]

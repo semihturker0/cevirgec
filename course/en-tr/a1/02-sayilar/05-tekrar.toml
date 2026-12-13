@@ -1,0 +1,77 @@
+id = "a1.sayilar.tekrar"
+title = "Tekrar: Sayılar ve yaş"
+topics = ["Tekrar"]
+fox = "Saymayı bitirdik! Bakalım sayılar aklında kalmış mı."
+
+[[exercises]]
+kind = "choice"
+prompt = "7 + 5 = ?"
+options = ["twelve", "eleven", "thirteen"]
+answer = "twelve"
+
+[[exercises]]
+kind = "gap"
+sentence = "Mr Smith is ___. (30)"
+options = ["thirty", "thirteen", "three"]
+answer = "thirty"
+tr = "Bay Smith otuz yaşında."
+
+[[exercises]]
+kind = "choice"
+prompt = "60 nasıl yazılır?"
+options = ["sixty", "sixteen", "sixy"]
+answer = "sixty"
+
+[[exercises]]
+kind = "gap"
+sentence = "How ___ is Ece?"
+options = ["old", "young", "year"]
+answer = "old"
+tr = "Ece kaç yaşında?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She is nine years old.", "She is nine year old.", "She has nine years."]
+answer = "She is nine years old."
+
+[[exercises]]
+kind = "choice"
+prompt = "Numarada 55 nasıl söylenir?"
+options = ["double five", "five double", "fifty-five five"]
+answer = "double five"
+
+[[exercises]]
+kind = "gap"
+sentence = "Three ___, please."
+options = ["teas", "tea"]
+answer = "teas"
+tr = "Üç çay, lütfen."
+
+[[exercises]]
+kind = "order"
+answer = "My phone number is oh five three two"
+tr = "Telefon numaram sıfır beş üç iki"
+
+[[exercises]]
+kind = "translate"
+tr = "Ben yirmi beş yaşındayım."
+answers = [
+  "I am twenty-five",
+  "I'm twenty-five",
+  "I am twenty five",
+  "I'm twenty five",
+  "I am twenty-five years old",
+  "I'm twenty-five years old",
+  "I am twenty five years old",
+  "I'm twenty five years old",
+  "I am 25",
+  "I'm 25",
+  "I am 25 years old",
+  "I'm 25 years old",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "elli"
+answers = ["fifty", "50"]

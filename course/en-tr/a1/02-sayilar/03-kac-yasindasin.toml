@@ -1,0 +1,125 @@
+id = "a1.sayilar.kac-yasindasin"
+title = "Kaç yaşındasın? How old are you?"
+topics = ["Yaş", "To be"]
+fox = "Ben bir yaşındayım, tilkiler için gencim! Peki sen kaç yaşındasın?"
+
+[[words]]
+en = "how"
+tr = "nasıl; ne kadar"
+example = "How are you?"
+example_tr = "Nasılsın?"
+
+[[words]]
+en = "old"
+tr = "yaşında; yaşlı, eski"
+example = "How old are you?"
+example_tr = "Kaç yaşındasın?"
+
+[[words]]
+en = "year"
+tr = "yıl, yaş"
+example = "The baby is one year old."
+example_tr = "Bebek bir yaşında."
+
+[[words]]
+en = "young"
+tr = "genç"
+example = "You are very young."
+example_tr = "Sen çok gençsin."
+
+[[words]]
+en = "very"
+tr = "çok"
+example = "Mr Smith is very old."
+example_tr = "Bay Smith çok yaşlı."
+
+[[words]]
+en = "baby"
+tr = "bebek"
+example = "Is the baby happy?"
+example_tr = "Bebek mutlu mu?"
+
+[[words]]
+en = "birthday"
+tr = "doğum günü"
+example = "Happy birthday, Ali!"
+example_tr = "Doğum günün kutlu olsun, Ali!"
+
+[[words]]
+en = "today"
+tr = "bugün"
+example = "Today is my birthday."
+example_tr = "Bugün benim doğum günüm."
+
+[grammar]
+title = "Yaş: I am twelve (years old)"
+text = """
+Yaş sorusu How old ile başlar: How old are you? (Kaç yaşındasın?) How old is Tom? (Tom kaç yaşında?)
+
+Cevapta to be kullanılır, "have" değil: I am twelve. Uzun hali: I am twelve years old. "I have twelve years" yanlıştır.
+
+years old ya ikisi birlikte gelir ya hiç gelmez: "I am twelve years" denmez. Bir yaş için year tekildir: one year old. Birden fazlaysa years: two years old.
+
+old tek başına "yaşlı" ya da "eski" de demektir: He is very old (O çok yaşlı).
+"""
+examples = [
+  { en = "How old are you? I'm fifteen.", tr = "Kaç yaşındasın? On beş yaşındayım." },
+  { en = "Ece is ten years old.", tr = "Ece on yaşında." },
+  { en = "The baby is one year old.", tr = "Bebek bir yaşında." },
+  { en = "Is she twenty?", tr = "O yirmi yaşında mı?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "How ___ are you?"
+options = ["old", "year", "young"]
+answer = "old"
+tr = "Kaç yaşındasın?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"On iki yaşındayım\" hangisi?"
+options = ["I am twelve.", "I have twelve years.", "I am twelve years."]
+answer = "I am twelve."
+
+[[exercises]]
+kind = "choice"
+prompt = "How old is Tom? Hangi cevap doğru?"
+options = ["He's ten years old.", "He's ten year old.", "He has ten years."]
+answer = "He's ten years old."
+
+[[exercises]]
+kind = "gap"
+sentence = "The baby is one ___ old."
+options = ["year", "years"]
+answer = "year"
+tr = "Bebek bir yaşında."
+
+[[exercises]]
+kind = "order"
+answer = "How old is your teacher?"
+tr = "Öğretmenin kaç yaşında?"
+
+[[exercises]]
+kind = "order"
+answer = "Today is my birthday"
+tr = "Bugün benim doğum günüm"
+
+[[exercises]]
+kind = "translate"
+tr = "Ben on beş yaşındayım."
+answers = [
+  "I am fifteen",
+  "I'm fifteen",
+  "I am fifteen years old",
+  "I'm fifteen years old",
+  "I am 15",
+  "I'm 15",
+  "I am 15 years old",
+  "I'm 15 years old",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "Sen kaç yaşındasın?"
+answers = ["How old are you?"]
