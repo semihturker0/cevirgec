@@ -8,7 +8,6 @@ use std::error::Error;
 use std::path::PathBuf;
 
 use cevirgec_app::report;
-use cevirgec_core::store::Store;
 use slint::ComponentHandle; // brings `run()` into scope
 
 fn main() {
@@ -35,27 +34,7 @@ fn data_dir() -> Option<PathBuf> {
 
 fn run(dir: Option<PathBuf>) -> Result<(), Box<dyn Error>> {
     let dir = dir.ok_or("no data directory on this system")?;
-    let db = dir.join("cevirgec.db");
-    let mut store = Store::open(&db)?;
-    // First start, or a new pack version in this release: under a second.
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs() as i64);
-    cevirgec_app::builtin::install_builtin_packs(&mut store, now);
-
-    // Developers can override the saved provider with CEVIRGEC_AI_*
-    // variables; see cevirgec_ai::ProviderConfig::from_env.
-    let ai = cevirgec_ai::ProviderConfig::from_env();
-    if let Some(cfg) = &ai {
-        report!(
-            "AI provider from the environment: {} ({})",
-            cfg.base_url,
-            cfg.model
-        );
-    }
-
-    let ui = cevirgec_app::build_ui(&cevirgec_app::system_lang(), store, Some(db), ai)?;
-    ui.run()?;
+    cevirgec_app::open_app(&dir)?.run()?;
     Ok(())
 }
 

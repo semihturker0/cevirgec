@@ -158,6 +158,32 @@ impl Default for Languages {
     }
 }
 
+/// Opens the app on the data in `dir`: the database (made on first start),
+/// the built-in packs, then the window. Shared by the desktop binary and the
+/// Android library, which only differ in where `dir` is.
+pub fn open_app(dir: &std::path::Path) -> Result<AppWindow, Box<dyn std::error::Error>> {
+    let db = dir.join("cevirgec.db");
+    let mut store = Store::open(&db)?;
+    // First start, or a new pack version in this release: under a second.
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64);
+    builtin::install_builtin_packs(&mut store, now);
+
+    // Developers can override the saved provider with CEVIRGEC_AI_*
+    // variables; see cevirgec_ai::ProviderConfig::from_env.
+    let ai = ProviderConfig::from_env();
+    if let Some(cfg) = &ai {
+        report!(
+            "AI provider from the environment: {} ({})",
+            cfg.base_url,
+            cfg.model
+        );
+    }
+
+    Ok(build_ui(&system_lang(), store, Some(db), ai)?)
+}
+
 /// Builds the main window with every callback connected.
 ///
 /// `db_path` is the database file behind `store` (sync opens a second
@@ -1045,8 +1071,9 @@ fn open_in_browser(url: &str) {
     #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
     let result = std::process::Command::new("xdg-open").arg(url).spawn();
     #[cfg(target_os = "android")]
-    let result: std::io::Result<std::process::Child> =
-        Err(std::io::Error::other("opening links is not supported yet"));
+    let result: std::io::Result<std::process::Child> = Err(std::io::Error::other(format!(
+        "opening links is not supported yet ({url})"
+    )));
     if let Err(e) = result {
         report!("could not open the browser: {e}");
     }
