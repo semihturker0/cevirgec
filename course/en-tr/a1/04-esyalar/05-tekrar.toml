@@ -1,0 +1,67 @@
+id = "a1.esyalar.tekrar"
+title = "Tekrar: Eşyalar"
+topics = ["Tekrar"]
+fox = "Kutular, renkler, bunlar, şunlar... Hepsini toplayalım bakalım!"
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ idea."
+options = ["an", "a"]
+answer = "an"
+tr = "Bu bir fikir."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["a university", "an university"]
+answer = "a university"
+
+[[exercises]]
+kind = "choice"
+prompt = "person kelimesinin çoğulu hangisi?"
+options = ["people", "persons", "peoples"]
+answer = "people"
+
+[[exercises]]
+kind = "gap"
+sentence = "Three ___, please."
+options = ["watches", "watchs", "watch"]
+answer = "watches"
+tr = "Üç kol saati, lütfen."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ are my keys."
+options = ["These", "This"]
+answer = "These"
+tr = "Bunlar benim anahtarlarım."
+
+[[exercises]]
+kind = "gap"
+sentence = "That car ___ expensive."
+options = ["is", "are"]
+answer = "is"
+tr = "Şu araba pahalı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Bu yeşil sandalyeler\" hangisi?"
+options = ["these green chairs", "this green chairs", "these greens chairs"]
+answer = "these green chairs"
+
+[[exercises]]
+kind = "gap"
+sentence = "My ___ are white."
+options = ["teeth", "tooths", "tooth"]
+answer = "teeth"
+tr = "Dişlerim beyaz."
+
+[[exercises]]
+kind = "order"
+answer = "What colour is your new car?"
+tr = "Yeni araban ne renk?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bunlar ucuz kalemler."
+answers = ["These are cheap pens"]

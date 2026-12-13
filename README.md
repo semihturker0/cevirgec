@@ -284,9 +284,9 @@ See [CODE_SIGNING.md](CODE_SIGNING.md). Free code signing provided by
 AGPL-3.0-or-later. Fonts: Inter and Literata, SIL Open Font License 1.1
 (`crates/cevirgec-app/ui/fonts/`). The built-in term pack is content from
 Wiktionary under CC BY-SA 4.0, a separate work shipped alongside the app
-(`packs/ATTRIBUTION.md`). The course's words are chosen from the New
-General Service List (Browne, Culligan and Phillips, CC BY-SA 4.0;
-`course/ATTRIBUTION.md`). Offline translation uses `fxtranslate` (MPL-2.0)
+(`packs/ATTRIBUTION.md`). The course (`course/`) is likewise a separate
+work under CC BY-SA 4.0; its words are chosen from the New General Service
+List by Browne, Culligan and Phillips (CC BY-SA 4.0, `course/ATTRIBUTION.md`). Offline translation uses `fxtranslate` (MPL-2.0)
 and downloads Mozilla's Firefox Translations models (MPL-2.0) on request;
 they are not shipped with the app. Contributions are welcome via pull
 request; please sign off your commits (`git commit -s`, DCO).

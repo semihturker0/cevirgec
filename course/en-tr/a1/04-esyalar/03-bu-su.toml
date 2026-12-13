@@ -1,0 +1,124 @@
+id = "a1.esyalar.bu-su"
+title = "Bu, şu: this, that, these, those"
+topics = ["Eşyalar", "this / that"]
+fox = "Bu benim kuyruğum, şu senin kalemin! Yakın ve uzak şeyleri göstermeyi öğrenelim."
+
+[[words]]
+en = "this"
+tr = "bu"
+example = "This is my brother."
+example_tr = "Bu benim abim."
+
+[[words]]
+en = "that"
+tr = "şu, o"
+example = "That is my house."
+example_tr = "Şu benim evim."
+
+[[words]]
+en = "these"
+tr = "bunlar"
+example = "These are my books."
+example_tr = "Bunlar benim kitaplarım."
+
+[[words]]
+en = "those"
+tr = "şunlar, onlar"
+example = "Those are my cousins."
+example_tr = "Şunlar benim kuzenlerim."
+
+[[words]]
+en = "here"
+tr = "burada, buraya"
+example = "My bag is here."
+example_tr = "Çantam burada."
+
+[[words]]
+en = "there"
+tr = "orada, oraya"
+example = "Your book is there."
+example_tr = "Kitabın orada."
+
+[[words]]
+en = "new"
+tr = "yeni"
+example = "This is a new car."
+example_tr = "Bu yeni bir araba."
+
+[[words]]
+en = "cheap"
+tr = "ucuz"
+example = "This bag is cheap."
+example_tr = "Bu çanta ucuz."
+
+[[words]]
+en = "expensive"
+tr = "pahalı"
+example = "That watch is expensive."
+example_tr = "Şu saat pahalı."
+
+[grammar]
+title = "Yakın ve uzak, tek ve çok"
+text = """
+Yakındaki şey için this (bu), uzaktaki için that (şu, o). Birden fazlaysa: these (bunlar), those (şunlar).
+
+Tekiller is, çoğullar are ile gelir: This is my pen. These are my pens. That is a cat. Those are cats.
+
+İsimden önce de gelirler: this bag (bu çanta), that car (şu araba), these books (bu kitaplar), those chairs (şu sandalyeler). Türkçede "bu kitaplar" deriz, "bunlar kitaplar" değil; İngilizcede de isimle birlikte these books.
+
+Birini tanıştırırken This is... denir: This is Ali (Bu Ali). Soru için: What is this? (Bu ne?) Is that your car? (Şu senin araban mı?)
+"""
+examples = [
+  { en = "What's this? It's a key.", tr = "Bu ne? Bir anahtar." },
+  { en = "This is Anna. She's my friend.", tr = "Bu Anna. O benim arkadaşım." },
+  { en = "These chairs are new.", tr = "Bu sandalyeler yeni." },
+  { en = "Are those your cats?", tr = "Şunlar senin kedilerin mi?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ are my books."
+options = ["These", "This", "That"]
+answer = "These"
+tr = "Bunlar benim kitaplarım."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ is my car."
+options = ["That", "Those", "These"]
+answer = "That"
+tr = "Şu benim arabam."
+
+[[exercises]]
+kind = "gap"
+sentence = "These ___ my friends."
+options = ["are", "is"]
+answer = "are"
+tr = "Bunlar benim arkadaşlarım."
+
+[[exercises]]
+kind = "choice"
+prompt = "these kelimesinin tekili hangisi?"
+options = ["this", "that", "those"]
+answer = "this"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["This is my brother.", "These is my brother.", "That are my brother."]
+answer = "This is my brother."
+
+[[exercises]]
+kind = "order"
+answer = "Is that your new car?"
+tr = "Şu senin yeni araban mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu çanta pahalı."
+answers = ["This bag is expensive"]
+
+[[exercises]]
+kind = "translate"
+tr = "Şunlar benim kuzenlerim."
+answers = ["Those are my cousins"]

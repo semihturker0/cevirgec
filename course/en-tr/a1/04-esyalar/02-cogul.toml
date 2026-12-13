@@ -1,0 +1,132 @@
+id = "a1.esyalar.cogul"
+title = "Çoğul: boxes, cities, children"
+topics = ["Eşyalar", "Çoğul"]
+fox = "Bir kutu, iki kutu... İngilizcede çoğul -s ile yapılır. Ama birkaç kural ve birkaç da kaçak var!"
+
+[[words]]
+en = "thing"
+tr = "şey"
+example = "It is a nice thing."
+example_tr = "O güzel bir şey."
+
+[[words]]
+en = "box"
+tr = "kutu"
+example = "One box, two boxes."
+example_tr = "Bir kutu, iki kutu."
+
+[[words]]
+en = "glass"
+tr = "bardak; cam"
+example = "One glass, two glasses."
+example_tr = "Bir bardak, iki bardak."
+
+[[words]]
+en = "watch"
+tr = "kol saati"
+example = "It is my watch."
+example_tr = "O benim saatim."
+
+[[words]]
+en = "cup"
+tr = "fincan"
+example = "Is it your cup?"
+example_tr = "O senin fincanın mı?"
+
+[[words]]
+en = "bottle"
+tr = "şişe"
+example = "The bottle is small."
+example_tr = "Şişe küçük."
+
+[[words]]
+en = "person"
+tr = "kişi, insan"
+example = "He is a nice person."
+example_tr = "O iyi bir insan."
+
+[[words]]
+en = "foot"
+tr = "ayak"
+example = "My foot is small."
+example_tr = "Ayağım küçük."
+
+[[words]]
+en = "tooth"
+tr = "diş"
+example = "The baby's tooth is small."
+example_tr = "Bebeğin dişi küçük."
+
+[grammar]
+title = "-s, -es, -ies ve kaçaklar"
+text = """
+Çoğu kelimeye -s eklenir: pen → pens, cup → cups. Türkçede "iki kalem" dendiği yerde İngilizcede two pens denir.
+
+Kelime s, sh, ch ya da x ile bitiyorsa -es: box → boxes, glass → glasses, watch → watches.
+
+Ünsüz + y ile bitiyorsa y düşer, -ies gelir: city → cities, baby → babies. Ama ünlü + y'de yalnız -s: boy → boys, key → keys.
+
+Bazı kelimeler kurala uymaz, ezberlemek gerekir: man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth.
+
+Çoğul özneyle fiil de çoğul olur: The box is big ama The boxes are big.
+"""
+examples = [
+  { en = "Two cups, please.", tr = "İki fincan, lütfen." },
+  { en = "The watches are new.", tr = "Saatler yeni." },
+  { en = "Three babies are happy.", tr = "Üç bebek mutlu." },
+  { en = "The children are tired.", tr = "Çocuklar yorgun." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Two ___, please."
+options = ["boxes", "boxs", "box"]
+answer = "boxes"
+tr = "İki kutu, lütfen."
+
+[[exercises]]
+kind = "choice"
+prompt = "child kelimesinin çoğulu hangisi?"
+options = ["children", "childs", "childes"]
+answer = "children"
+
+[[exercises]]
+kind = "choice"
+prompt = "city kelimesinin çoğulu hangisi?"
+options = ["cities", "citys", "cityes"]
+answer = "cities"
+
+[[exercises]]
+kind = "choice"
+prompt = "key kelimesinin çoğulu hangisi?"
+options = ["keys", "kies", "keyes"]
+answer = "keys"
+
+[[exercises]]
+kind = "gap"
+sentence = "My ___ are tired."
+options = ["feet", "foots", "foot"]
+answer = "feet"
+tr = "Ayaklarım yorgun."
+
+[[exercises]]
+kind = "gap"
+sentence = "The cups ___ small."
+options = ["are", "is"]
+answer = "are"
+tr = "Fincanlar küçük."
+
+[[exercises]]
+kind = "order"
+answer = "The children are happy"
+tr = "Çocuklar mutlu"
+
+[[exercises]]
+kind = "translate"
+tr = "İki bardak, lütfen."
+answers = ["Two glasses, please"]
+
+[[exercises]]
+kind = "translate"
+tr = "Onlar iyi insanlar."
+answers = ["They are nice people", "They're nice people", "They are good people", "They're good people"]

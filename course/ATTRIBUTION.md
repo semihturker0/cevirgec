@@ -1,4 +1,4 @@
-# Course attribution
+# Course attribution and license
 
 The lessons in `course/` (explanations, example sentences, exercises and
 Turkish meanings) are written for cevirgec.
@@ -14,3 +14,7 @@ Turkish meanings) are written for cevirgec.
   sentences. A few words a lesson needs are not on the list (names of
   countries and languages, and a handful such as goodbye, zero, birthday,
   grandfather).
+
+The course is shared under the same license, CC BY-SA 4.0. The rest of
+cevirgec is under AGPL-3.0-or-later (see LICENSE); the course is a separate
+work distributed alongside it, like the term pack (`packs/ATTRIBUTION.md`).

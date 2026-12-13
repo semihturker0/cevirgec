@@ -1,0 +1,155 @@
+id = "a1.esyalar.renkler"
+title = "Renkler: red, blue, green..."
+topics = ["Renkler", "Sıfatlar"]
+fox = "Ben turuncuyum, biliyorsun! Peki İngilizcede turuncu ne? Renkleri öğreniyoruz."
+
+[[words]]
+en = "colour"
+tr = "renk"
+example = "What colour is it?"
+example_tr = "O ne renk?"
+
+[[words]]
+en = "red"
+tr = "kırmızı"
+example = "My car is red."
+example_tr = "Arabam kırmızı."
+
+[[words]]
+en = "blue"
+tr = "mavi"
+example = "My bag is blue."
+example_tr = "Çantam mavi."
+
+[[words]]
+en = "green"
+tr = "yeşil"
+example = "The door is green."
+example_tr = "Kapı yeşil."
+
+[[words]]
+en = "yellow"
+tr = "sarı"
+example = "The box is yellow."
+example_tr = "Kutu sarı."
+
+[[words]]
+en = "black"
+tr = "siyah"
+example = "That cat is black."
+example_tr = "Şu kedi siyah."
+
+[[words]]
+en = "white"
+tr = "beyaz"
+example = "Is the cup white?"
+example_tr = "Fincan beyaz mı?"
+
+[[words]]
+en = "brown"
+tr = "kahverengi"
+example = "His dog is brown."
+example_tr = "Onun köpeği kahverengi."
+
+[[words]]
+en = "grey"
+tr = "gri"
+example = "My grandfather's car is grey."
+example_tr = "Dedemin arabası gri."
+
+[[words]]
+en = "orange"
+tr = "turuncu; portakal"
+example = "The chair is orange."
+example_tr = "Sandalye turuncu."
+
+[[words]]
+en = "pink"
+tr = "pembe"
+example = "Her bag is pink."
+example_tr = "Onun çantası pembe."
+
+[[words]]
+en = "dark"
+tr = "koyu; karanlık"
+example = "My car is dark blue."
+example_tr = "Arabam lacivert."
+
+[[words]]
+en = "light"
+tr = "açık (renk); ışık"
+example = "The window is light green."
+example_tr = "Pencere açık yeşil."
+
+[[words]]
+en = "favourite"
+tr = "en sevdiği, favori"
+example = "Blue is my favourite colour."
+example_tr = "Mavi en sevdiğim renk."
+
+[grammar]
+title = "Renk isimden önce gelir"
+text = """
+Renkler ve diğer sıfatlar, Türkçedeki gibi, isimden önce gelir: a red car (kırmızı bir araba), a big house (büyük bir ev). "a car red" denmez.
+
+Sıfat çoğul olmaz: two black cats (iki siyah kedi). "blacks cats" denmez.
+
+a/an sıfata göre seçilir: an orange box (turuncu bir kutu), an old car (eski bir araba), ama a new car.
+
+Rengi sormak için What colour is it? (O ne renk?) Cevap: It's blue. Koyu için dark, açık için light: dark blue (lacivert), light blue (açık mavi).
+
+Yazım: İngiliz İngilizcesinde colour ve favourite, Amerikan İngilizcesinde color ve favorite yazılır. İkisi de doğrudur; biz İngiliz yazımını kullanıyoruz.
+"""
+examples = [
+  { en = "It's a white cat.", tr = "Beyaz bir kedi." },
+  { en = "These are red chairs.", tr = "Bunlar kırmızı sandalyeler." },
+  { en = "It's an orange box.", tr = "Turuncu bir kutu." },
+  { en = "What's your favourite colour?", tr = "En sevdiğin renk ne?" },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Lacivert\" hangisi?"
+options = ["dark blue", "light blue", "blue dark"]
+answer = "dark blue"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Kırmızı bir araba\" hangisi?"
+options = ["a red car", "a car red", "red a car"]
+answer = "a red car"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"İki siyah kedi\" hangisi?"
+options = ["two black cats", "two blacks cats", "two black cat"]
+answer = "two black cats"
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ orange box."
+options = ["an", "a"]
+answer = "an"
+tr = "O turuncu bir kutu."
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ is your bag?"
+options = ["colour", "name", "old"]
+answer = "colour"
+tr = "Çantan ne renk?"
+
+[[exercises]]
+kind = "order"
+answer = "Blue is my favourite colour"
+tr = "Mavi en sevdiğim renk"
+
+[[exercises]]
+kind = "translate"
+tr = "Benim arabam beyaz."
+answers = ["My car is white"]
+
+[[exercises]]
+kind = "translate"
+tr = "Siyah bir kedi."
+answers = ["A black cat", "It is a black cat", "It's a black cat"]

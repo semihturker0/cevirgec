@@ -1,0 +1,136 @@
+id = "a1.esyalar.a-an"
+title = "Bir: a ve an"
+topics = ["Eşyalar", "a / an"]
+fox = "Bir kalem, bir yumurta, bir fikir! İngilizcede \"bir\" iki türlü söylenir. Hangisi ne zaman?"
+
+[[words]]
+en = "pen"
+tr = "kalem (tükenmez)"
+example = "It is a pen."
+example_tr = "O bir kalem."
+
+[[words]]
+en = "key"
+tr = "anahtar"
+example = "Is it your key?"
+example_tr = "O senin anahtarın mı?"
+
+[[words]]
+en = "table"
+tr = "masa"
+example = "The table is big."
+example_tr = "Masa büyük."
+
+[[words]]
+en = "chair"
+tr = "sandalye"
+example = "The chair is small."
+example_tr = "Sandalye küçük."
+
+[[words]]
+en = "door"
+tr = "kapı"
+example = "It is a big door."
+example_tr = "O büyük bir kapı."
+
+[[words]]
+en = "window"
+tr = "pencere"
+example = "The window is small."
+example_tr = "Pencere küçük."
+
+[[words]]
+en = "computer"
+tr = "bilgisayar"
+example = "Is it your computer?"
+example_tr = "O senin bilgisayarın mı?"
+
+[[words]]
+en = "egg"
+tr = "yumurta"
+example = "It is an egg."
+example_tr = "O bir yumurta."
+
+[[words]]
+en = "idea"
+tr = "fikir"
+example = "It is a good idea."
+example_tr = "Bu iyi bir fikir."
+
+[[words]]
+en = "hour"
+tr = "saat (süre)"
+example = "An hour is sixty minutes."
+example_tr = "Bir saat altmış dakikadır."
+
+[[words]]
+en = "university"
+tr = "üniversite"
+example = "It is a big university."
+example_tr = "O büyük bir üniversite."
+
+[grammar]
+title = "a mı, an mı?"
+text = """
+"Bir" anlamında iki kelime var: a ve an. Kelime ünsüz bir sesle başlıyorsa a, ünlü bir sesle başlıyorsa an kullanılır: a pen, a key, an egg, an idea.
+
+Önemli olan yazılan harf değil, söylenen sestir. hour kelimesinde h okunmaz, "aur" diye başlar: an hour. university ise "yu" sesiyle başlar: a university.
+
+Tek bir şeyden söz ederken a/an'ı atlama: I am a student (I am student değil). Türkçede "öğrenciyim" yeter, İngilizcede a şart.
+
+Birden fazla şey için a/an kullanılmaz: a pen, ama two pens.
+"""
+examples = [
+  { en = "It's a chair.", tr = "O bir sandalye." },
+  { en = "It's an egg.", tr = "O bir yumurta." },
+  { en = "An hour, please.", tr = "Bir saat, lütfen." },
+  { en = "Ece is a student at a university.", tr = "Ece bir üniversitede öğrenci." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ egg."
+options = ["an", "a"]
+answer = "an"
+tr = "O bir yumurta."
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ key."
+options = ["a", "an"]
+answer = "a"
+tr = "O bir anahtar."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ hour is sixty minutes."
+options = ["An", "A"]
+answer = "An"
+tr = "Bir saat altmış dakikadır."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["a university", "an university"]
+answer = "a university"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She is a doctor.", "She is doctor.", "She is an doctor."]
+answer = "She is a doctor."
+
+[[exercises]]
+kind = "order"
+answer = "It is a good idea"
+tr = "Bu iyi bir fikir"
+
+[[exercises]]
+kind = "translate"
+tr = "O bir bilgisayar."
+answers = ["It is a computer", "It's a computer"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ben bir öğrenciyim."
+answers = ["I am a student", "I'm a student"]
