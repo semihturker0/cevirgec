@@ -9,6 +9,8 @@ slint::include_modules!();
 // First, so `report!` can be used in the modules below.
 #[macro_use]
 pub mod log;
+#[cfg(target_os = "android")]
+mod android;
 pub mod builtin;
 mod local_ui;
 mod models_ui;
@@ -1071,9 +1073,7 @@ fn open_in_browser(url: &str) {
     #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
     let result = std::process::Command::new("xdg-open").arg(url).spawn();
     #[cfg(target_os = "android")]
-    let result: std::io::Result<std::process::Child> = Err(std::io::Error::other(format!(
-        "opening links is not supported yet ({url})"
-    )));
+    let result = android::open_url(url);
     if let Err(e) = result {
         report!("could not open the browser: {e}");
     }
