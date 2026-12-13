@@ -10,7 +10,8 @@ and keep it with spaced repetition. Written entirely in Rust.
 - **Sync through storage you already have** (WebDAV, a synced folder).
 - Linux, Windows, macOS and Android; iOS later.
 
-> Status: early prototype. Nothing is stable yet.
+> Status: 1.0 for Windows and Linux. Android builds, but is not released
+> yet: it still needs a layout for phones.
 
 ## Install
 
@@ -30,14 +31,12 @@ the applications menu; `./install.sh --uninstall` removes it again and keeps
 your data. You can also start `./cevirgec` straight from the folder. The API
 key is kept in the Secret Service (GNOME Keyring, KWallet) when one runs.
 
-Android (8.0 or newer, 64-bit ARM, which is nearly every phone from the
-last years): download `cevirgec-<version>-android-arm64.apk` on the phone and
-open it; Android asks once to allow installing apps from your browser or
-file manager. Every release is signed with the same key, so a new version
-installs over the old one and keeps your cards. API keys and the sync
-passphrase are not saved on Android yet: the app keeps them until it is
-closed, then asks again. This is the first Android version: it has not been
-tried on many phones yet, please report what does not work.
+Android (8.0 or newer, 64-bit ARM): not in the releases yet, as the app still
+lays itself out for a desktop window. To try it anyway, every build on
+[Actions](https://github.com/semihturker0/cevirgec/actions/workflows/build.yml)
+leaves a `cevirgec-android` APK (signed with a key made for that build, so
+remove an earlier one first). API keys and the sync passphrase are not saved
+on Android yet: the app keeps them until it is closed, then asks again.
 
 Other systems: build from source (below).
 

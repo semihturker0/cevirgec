@@ -437,6 +437,9 @@ Built 13 Dec 2026. The same app as on the desktop, as an APK.
   with the key it was first installed with. The release fails without it.
   The APK also gets a minisign signature, like the other files. Builds on
   every push are signed with a key made for that run, for trying only.
+- **Not in releases until the phone layout:** the window is laid out for a
+  desktop (at least 960 px wide), so 1.0 ships Windows and Linux only; the
+  release job comes back (commit ef53be7) once phones have their layout.
 - **Not yet:** saving API keys and the sync key (keyring's Android store is
   not turned on, so they are kept for the session only, as on a desktop
   without a keychain); term packs from files and exporting cards (no save
