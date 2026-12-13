@@ -12,12 +12,15 @@ crate-type = ["cdylib"]
 # Only on Android: elsewhere this crate is empty.
 [target.'cfg(target_os = "android")'.dependencies]
 cevirgec-app = { path = "../cevirgec-app" }
+jni = "0.22"
 slint = { workspace = true, features = ["backend-android-activity-06"] }
 
 [package.metadata.android]
 package = "io.github.semihturker0.cevirgec"
 apk_name = "cevirgec"
 build_targets = ["aarch64-linux-android"]
+# MainActivity: the file picker and "Share" (see its comment).
+java_sources = "java"
 # fxtranslate's matrix kernel is C++ (D20).
 include_cplusplus_shared = true
 strip = "strip"
@@ -29,9 +32,12 @@ target_sdk_version = 36
 [package.metadata.android.application]
 label = "çevirgeç"
 
-# The one screen: Android's NativeActivity, which loads our library.
+# The one screen: our NativeActivity (java/), which loads the library.
 [[package.metadata.android.application.activity]]
-name = "android.app.NativeActivity"
+name = "io.github.semihturker0.cevirgec.MainActivity"
+# One window only: a text shared while the app is open goes to it
+# (onNewIntent), instead of starting a second copy of the app.
+launch_mode = "singleTask"
 # Rotating, a keyboard or a theme change would otherwise restart the
 # activity; the app redraws itself instead.
 config_changes = "orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
@@ -44,6 +50,12 @@ name = "android.app.lib_name"
 [[package.metadata.android.application.activity.intent_filter]]
 actions = ["android.intent.action.MAIN"]
 categories = ["android.intent.category.LAUNCHER"]
+
+# "Share → çevirgeç" for plain text from other apps.
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.SEND"]
+categories = ["android.intent.category.DEFAULT"]
+data = [{ mime_type = "text/plain" }]
 
 [[package.metadata.android.uses_permission]]
 name = "android.permission.INTERNET"

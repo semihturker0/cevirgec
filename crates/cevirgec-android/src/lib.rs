@@ -30,3 +30,43 @@ fn android_main(app: slint::android::AndroidApp) {
         cevirgec_app::report!("cevirgec could not start: {e}");
     }
 }
+
+// The native methods of MainActivity.java. The names follow JNI's rule
+// (Java_<package>_<class>_<method>), so Java finds them on its own.
+
+/// `MainActivity.nativeTextFile(String path)`: "" when reading failed.
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+extern "system" fn Java_io_github_semihturker0_cevirgec_MainActivity_nativeTextFile<'local>(
+    mut env: jni::EnvUnowned<'local>,
+    _class: jni::objects::JClass<'local>,
+    path: jni::objects::JString<'local>,
+) {
+    use cevirgec_app::android::{Incoming, deliver};
+    env.with_env(|_env| -> jni::errors::Result<()> {
+        let path = path.to_string();
+        deliver(Incoming::TextFile((!path.is_empty()).then(|| path.into())));
+        Ok(())
+    })
+    .resolve::<jni::errors::LogErrorAndDefault>()
+}
+
+/// `MainActivity.nativeSharedText(String title, String text)`.
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+extern "system" fn Java_io_github_semihturker0_cevirgec_MainActivity_nativeSharedText<'local>(
+    mut env: jni::EnvUnowned<'local>,
+    _class: jni::objects::JClass<'local>,
+    title: jni::objects::JString<'local>,
+    text: jni::objects::JString<'local>,
+) {
+    use cevirgec_app::android::{Incoming, deliver};
+    env.with_env(|_env| -> jni::errors::Result<()> {
+        deliver(Incoming::SharedText {
+            title: title.to_string(),
+            text: text.to_string(),
+        });
+        Ok(())
+    })
+    .resolve::<jni::errors::LogErrorAndDefault>()
+}

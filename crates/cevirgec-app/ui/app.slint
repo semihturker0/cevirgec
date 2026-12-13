@@ -1300,6 +1300,9 @@ export component AppWindow inherits Window {
     in-out property <string> import-status;
     // The system file picker exists (desktop) or not (Android, iOS).
     in property <bool> can-open-files: true;
+    // "Open a file…" for texts: also on Android, whose picker gives files
+    // but cannot save or install term packs yet.
+    in property <bool> can-open-texts: true;
     // Choices for a new text: indexes into the language and domain lists,
     // which Rust keeps in the same order (cevirgec_core::analysis).
     in-out property <int> import-source: 0;
@@ -1586,7 +1589,8 @@ export component AppWindow inherits Window {
         root.page = 0;
     }
 
-    function finish-import(status: string) {
+    // Also called by Rust, when Android's file picker answers.
+    public function finish-import(status: string) {
         root.import-status = status;
         if (status == "") {
             root.import-title = "";
@@ -4259,7 +4263,7 @@ export component AppWindow inherits Window {
                                                 enabled: root.import-body != "";
                                                 clicked => { root.finish-import(Logic.import-text(root.import-title, root.import-body)); }
                                             }
-                                            if root.can-open-files: Button {
+                                            if root.can-open-texts: Button {
                                                 text: @tr("Open a file…");
                                                 clicked => {
                                                     let status = Logic.open-file();

@@ -10,7 +10,7 @@ slint::include_modules!();
 #[macro_use]
 pub mod log;
 #[cfg(target_os = "android")]
-mod android;
+pub mod android;
 pub mod builtin;
 mod local_ui;
 mod models_ui;
@@ -252,6 +252,8 @@ pub fn build_ui(
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
     ui.set_can_open_files(cfg!(not(any(target_os = "android", target_os = "ios"))));
+    // Texts, also on Android (its own picker, see `pick_file`).
+    ui.set_can_open_texts(cfg!(not(target_os = "ios")));
     fill_import_choices(&ui, &app);
     show_languages(&ui, &app.languages.borrow());
     // Reopen the last text; with none yet, the built-in sample stays.
@@ -890,8 +892,44 @@ pub fn build_ui(
     providers_ui::wire(&ui, &app);
     translating::wire(&ui, &app);
     local_ui::wire(&ui, &app);
+    #[cfg(target_os = "android")]
+    take_from_android(&ui);
 
     Ok(ui)
+}
+
+/// Files picked in Android's file picker and texts shared to the app arrive
+/// on Java's threads; they are handled on the UI thread, through the same
+/// callbacks the import form uses.
+#[cfg(target_os = "android")]
+fn take_from_android(ui: &AppWindow) {
+    let ui_handle = ui.as_weak();
+    android::on_incoming(move |item| {
+        let ui_handle = ui_handle.clone();
+        let queued = slint::invoke_from_event_loop(move || {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            match item {
+                android::Incoming::TextFile(Some(path)) => {
+                    let path = path.to_string_lossy().to_string();
+                    let status = ui.global::<Logic>().invoke_import_path(path.into());
+                    ui.invoke_finish_import(status);
+                }
+                android::Incoming::TextFile(None) => ui.invoke_finish_import("unreadable".into()),
+                android::Incoming::SharedText { title, text } => {
+                    // Into the form, not saved yet: the languages may need
+                    // choosing first.
+                    ui.invoke_open_library();
+                    ui.set_import_title(title.into());
+                    ui.set_import_body(text.into());
+                }
+            }
+        });
+        if let Err(e) = queued {
+            report!("could not hand over what Android sent: {e}");
+        }
+    });
 }
 
 /// True for the project's own release pages, the only addresses the update
@@ -1883,7 +1921,18 @@ fn pick_file() -> Option<std::path::PathBuf> {
         .pick_file()
 }
 
-#[cfg(any(target_os = "android", target_os = "ios"))]
+/// Android's picker answers later, as `android::Incoming::TextFile`; until
+/// then the form stays as it is ("cancelled").
+#[cfg(target_os = "android")]
+fn pick_file() -> Option<std::path::PathBuf> {
+    if let Err(e) = android::pick_text_file() {
+        report!("could not open the file picker: {e}");
+        android::deliver(android::Incoming::TextFile(None));
+    }
+    None
+}
+
+#[cfg(target_os = "ios")]
 fn pick_file() -> Option<std::path::PathBuf> {
     None
 }
