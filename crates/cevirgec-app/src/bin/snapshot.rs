@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--local-install PAIR] [--local-remove PAIR] [--local-tab N [--local-phone]] [--collapsed] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--local-install PAIR] [--local-remove PAIR] [--local-tab N [--local-phone]] [--collapsed] [--tour NAME [--tour-step N]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -455,6 +455,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     // The settings page with every section open, to show what is in them;
     // --collapsed shows it as the app opens it.
     if !args.iter().any(|a| a == "--collapsed") {
+        ui.set_settings_open_help(true);
         ui.set_settings_open_language(true);
         ui.set_settings_open_ai(true);
         ui.set_settings_open_sync(true);
@@ -468,6 +469,17 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     if let Some(tab) = arg_value(&args, "--local-tab").and_then(|t| t.parse().ok()) {
         ui.set_local_tab(tab);
+    }
+    // --tour NAME [--tour-step N]: a tutorial tour, at its step N (from 0),
+    // reached with Next as a user would.
+    if let Some(name) = arg_value(&args, "--tour") {
+        ui.invoke_start_tour(name.into());
+        let steps: usize = arg_value(&args, "--tour-step")
+            .and_then(|n| n.parse().ok())
+            .unwrap_or(0);
+        for _ in 0..steps {
+            ui.invoke_tour_next();
+        }
     }
     // --click X,Y / --drag X1,Y1,X2,Y2: real pointer events at window
     // coordinates, through the reading text's own hit-testing.

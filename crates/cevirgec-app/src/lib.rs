@@ -183,7 +183,23 @@ pub fn open_app(dir: &std::path::Path) -> Result<AppWindow, Box<dyn std::error::
         );
     }
 
-    Ok(build_ui(&system_lang(), store, Some(db), ai)?)
+    // The basics tour opens by itself only for someone new: no cards yet,
+    // and never closed it before (an update must not show it again).
+    let basics_unseen = store
+        .setting(&tour_setting("basics"))
+        .ok()
+        .flatten()
+        .is_none();
+    let ui = build_ui(&system_lang(), store, Some(db), ai)?;
+    if basics_unseen && ui.get_card_count() == 0 {
+        ui.invoke_start_tour("basics".into());
+    }
+    Ok(ui)
+}
+
+/// The setting that remembers a finished or closed tutorial tour.
+fn tour_setting(name: &str) -> String {
+    format!("tutorial.{name}")
 }
 
 /// Builds the main window with every callback connected.
@@ -461,6 +477,15 @@ pub fn build_ui(
             match pick_file() {
                 Some(path) => import_path(&ui, &app, &path).into(),
                 None => "cancelled".into(),
+            }
+        }
+    });
+
+    logic.on_tour_seen({
+        let app = app.clone();
+        move |name| {
+            if let Err(e) = app.store.borrow().set_setting(&tour_setting(&name), "seen") {
+                report!("could not remember the tour: {e}");
             }
         }
     });

@@ -86,6 +86,19 @@ export struct ReaderBox {
 // "choice_reverse", "cloze", "typing" or "matching". Choice and cloze:
 // options[answer] is right. Typing: type `solution` (in `lang`). Matching:
 // words[i] goes with options[pairs[i]]; options[k] belongs to words[owners[k]].
+// One step of a tutorial tour (see AppWindow.tour-steps-of).
+export struct TourStep {
+    title: string,
+    text: string,
+    // The page the step shows (AppWindow.page), or -1 to stay.
+    page: int,
+    // A settings section to open: "ai", "local", "sync" or "".
+    section: string,
+    // What finishes the step by itself: "word" (a word looked up), "card"
+    // (a card added), "document" (a text saved), or "" (Next only).
+    done: string,
+}
+
 export struct PracticeItem {
     kind: string,
     prompt: string,
@@ -200,6 +213,8 @@ export global Logic {
     callback try-libretranslate(url: string);
     callback use-libretranslate(url: string);
     callback libretranslate-tried(state: string);
+    // A tutorial tour was finished or closed: not started again by itself.
+    callback tour-seen(name: string);
     // Settings page. The key typed into the form goes to Rust once and is
     // never sent back: the page only learns whether a key is stored.
     callback open-settings();
@@ -788,6 +803,107 @@ component Step inherits HorizontalLayout {
     }
 }
 
+// A small text button for the tutorial bar (Button is too big for it).
+component TourButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary;
+    callback clicked;
+
+    min-height: 32px;
+    preferred-width: label.preferred-width + 24px;
+    border-radius: 8px;
+    background: primary ? (touch.pressed ? Theme.accent.darker(0.15) : Theme.accent)
+        : touch.has-hover ? Theme.surface : transparent;
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    label := Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.text;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        font-size: 13px;
+        font-weight: 500;
+        color: primary ? Theme.on-accent : Theme.accent-ink;
+    }
+}
+
+// The tutorial: a strip above every page, one step at a time. Strings come
+// from AppWindow (translations are keyed by component).
+component TutorialBar inherits Rectangle {
+    in property <TourStep> step;
+    in property <int> index;
+    in property <int> count;
+    in property <string> back-label;
+    in property <string> next-label;
+    in property <string> close-label;
+    callback back();
+    callback next();
+    callback close();
+
+    background: Theme.accent-soft;
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        background: Theme.border;
+    }
+    // Wraps under itself when the window is narrow (phones).
+    VerticalLayout {
+        padding-left: 24px;
+        padding-right: 16px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        spacing: 6px;
+        HorizontalLayout {
+            spacing: 14px;
+            HorizontalLayout {
+                horizontal-stretch: 0;
+                spacing: 5px;
+                for i in root.count: VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: i == root.index ? 16px : 6px;
+                        height: 6px;
+                        border-radius: 3px;
+                        background: i <= root.index ? Theme.accent : Theme.accent.with-alpha(0.25);
+                    }
+                }
+            }
+            Text {
+                horizontal-stretch: 1;
+                text: root.step.title;
+                horizontal-alignment: left;
+                vertical-alignment: center;
+                font-size: 14px;
+                font-weight: 600;
+                color: Theme.accent-ink;
+                overflow: elide;
+            }
+            if root.index > 0: TourButton {
+                text: root.back-label;
+                clicked => { root.back(); }
+            }
+            TourButton {
+                text: root.next-label;
+                primary: true;
+                clicked => { root.next(); }
+            }
+            TourButton {
+                text: root.close-label;
+                clicked => { root.close(); }
+            }
+        }
+        Text {
+            text: root.step.text;
+            wrap: word-wrap;
+            font-size: 13px;
+            color: Theme.ink-soft;
+        }
+    }
+}
+
 component SectionLabel inherits Text {
     font-size: 12px;
     font-weight: 500;
@@ -1187,6 +1303,7 @@ export component AppWindow inherits Window {
 
     // Settings sections that are open (all closed when the app starts).
     in-out property <bool> settings-open-language;
+    in-out property <bool> settings-open-help;
     in-out property <bool> settings-open-ai;
     in-out property <bool> settings-open-sync;
     in-out property <bool> settings-open-updates;
@@ -1619,6 +1736,202 @@ export component AppWindow inherits Window {
         Logic.add-local-provider(name);
     }
 
+    // ── Tutorial ────────────────────────────────────────────────
+    // A tour is a list of steps shown in the bar above the pages. Rust
+    // starts "basics" on a first start and remembers finished tours
+    // (Logic.tour-seen); Settings → How to use starts any of them again.
+    in-out property <string> tour;
+    in-out property <int> tour-step;
+    // "Show all in order": the next tour follows when one ends.
+    in-out property <bool> tour-all;
+    property <[TourStep]> tour-steps: root.tour-steps-of(root.tour);
+    // Where things stood when the step began, to see the user did it.
+    property <int> tour-mark;
+    property <string> tour-mark-word;
+    out property <bool> tour-step-done: root.tour != "" && root.tour-done(root.tour-steps[root.tour-step].done);
+    changed tour-step-done => {
+        if (self.tour-step-done) {
+            root.tour-next();
+        }
+    }
+    // The tours, in the order "Show all" goes through them.
+    out property <[string]> tour-names: ["basics", "practice", "ai", "sync", "packs"];
+
+    pure function tour-steps-of(name: string) -> [TourStep] {
+        if (name == "basics") {
+            return [
+                { title: @tr("Welcome to çevirgeç"), page: 0, section: "", done: "",
+                  text: @tr("A one-minute tour: read a text, look up a word, keep it as a card. The sample text here is enough to try it.") },
+                { title: @tr("Tap a word"), page: 0, section: "", done: "word",
+                  text: @tr("Tap any word in the text. Its meaning, as used in that sentence, opens beside it.") },
+                { title: @tr("Keep it as a card"), page: 0, section: "", done: "card",
+                  text: @tr("Want to remember it? Press Add to cards. Dragging over several words looks up a phrase.") },
+                { title: @tr("Your cards"), page: 4, section: "", done: "",
+                  text: @tr("Every word you keep is here. Search them, or open one to change its meaning or tags.") },
+                { title: @tr("Review"), page: 1, section: "", done: "",
+                  text: @tr("Cards come back here just before you would forget them. Recall the meaning, show the answer, then say how well you knew it.") },
+                { title: @tr("Your own texts"), page: 3, section: "", done: "document",
+                  text: @tr("Paste a text or open a file (.txt, .md, .srt, .vtt), choose its language and the language to explain it in, then Save and read.") },
+                { title: @tr("That is all"), page: -1, section: "", done: "",
+                  text: @tr("Tours on practice, AI and offline translation, sync and term packs are in Settings → How to use.") },
+            ];
+        }
+        if (name == "practice") {
+            return [
+                { title: @tr("Practice"), page: 6, section: "", done: "",
+                  text: @tr("Extra exercises with your cards. They never change when a card is due for review, so practise as much as you like.") },
+                { title: @tr("Four kinds"), page: 6, section: "", done: "",
+                  text: @tr("Multiple choice (word to meaning, or meaning to word), matching five pairs, filling the gap in the card's sentence, and typing the word.") },
+                { title: @tr("Keys"), page: 6, section: "", done: "",
+                  text: @tr("Answer with the keys 1 to 4, and Enter to go on. Practice needs at least four cards; add some while reading.") },
+            ];
+        }
+        if (name == "ai") {
+            return [
+                { title: @tr("Translate without a key"), page: 2, section: "local", done: "",
+                  text: @tr("Download a built-in model for your languages (about 20 MB each). Then Translate sentence works offline, and words no term pack knows get a rough guess.") },
+                { title: @tr("A model on your computer"), page: 2, section: "local", done: "",
+                  text: @tr("Ollama, LM Studio, llama.cpp or LibreTranslate also run on your own computer, for free. Each tab shows how to install it and connect it here.") },
+                { title: @tr("An AI provider"), page: 2, section: "ai", done: "",
+                  text: @tr("For full explanations of words, add a provider with your own key (OpenRouter, Gemini, Groq, ...). You pay it directly; nothing goes through us.") },
+                { title: @tr("Asking"), page: 0, section: "", done: "",
+                  text: @tr("When no term pack knows a word, choose Ask the AI about this sentence. For whole sentences, choose Translate sentence.") },
+            ];
+        }
+        if (name == "sync") {
+            return [
+                { title: @tr("Sync"), page: 2, section: "sync", done: "",
+                  text: @tr("Keep cards, reviews and texts the same on all your devices, through WebDAV storage (Koofr, Nextcloud, ...) or a folder you already sync. No account with us.") },
+                { title: @tr("Encrypted"), page: 2, section: "sync", done: "",
+                  text: @tr("With encryption on, the storage only sees scrambled files. Keep your passphrase safe: the recovery key you are shown once replaces it if you forget.") },
+                { title: @tr("Your other devices"), page: 2, section: "sync", done: "",
+                  text: @tr("Connect them to the same place with the same passphrase. Changes travel every few minutes, or at once with Sync now.") },
+            ];
+        }
+        if (name == "packs") {
+            return [
+                { title: @tr("Term packs"), page: 5, section: "", done: "",
+                  text: @tr("Offline dictionaries: the words they know open at once and cost no AI. The English → Turkish pack comes built in.") },
+                { title: @tr("More packs"), page: 5, section: "", done: "",
+                  text: @tr("Open a pack file (.gz) someone shared to install it; turn packs on and off here.") },
+                { title: @tr("Share your cards"), page: 4, section: "", done: "",
+                  text: @tr("On Cards, Share as a term pack makes a pack of your cards (word and meaning only), for friends or a class to install.") },
+            ];
+        }
+        return [];
+    }
+
+    pure function tour-title(name: string) -> string {
+        if (name == "basics") { return @tr("The basics"); }
+        if (name == "practice") { return @tr("Practice"); }
+        if (name == "ai") { return @tr("AI and offline translation"); }
+        if (name == "sync") { return @tr("Sync"); }
+        if (name == "packs") { return @tr("Term packs and sharing cards"); }
+        return name;
+    }
+
+    pure function tour-summary(name: string) -> string {
+        if (name == "basics") { return @tr("Read, look up a word, keep it as a card, review."); }
+        if (name == "practice") { return @tr("Four kinds of exercises with your cards."); }
+        if (name == "ai") { return @tr("Built-in models, a model on your computer, your own AI key."); }
+        if (name == "sync") { return @tr("The same cards on all your devices, encrypted."); }
+        if (name == "packs") { return @tr("Offline dictionaries, and packs made from your cards."); }
+        return "";
+    }
+
+    pure function tour-done(what: string) -> bool {
+        if (what == "word") {
+            return root.analysis.word != "" && root.analysis.word != root.tour-mark-word;
+        }
+        if (what == "card") {
+            return root.card-count > root.tour-mark;
+        }
+        if (what == "document") {
+            return root.documents.length > root.tour-mark;
+        }
+        return false;
+    }
+
+    public function start-tour(name: string) {
+        root.tour = name;
+        root.tour-step = 0;
+        root.tour-enter();
+    }
+
+    // Shows the step's page (and settings section), and notes how things
+    // stand, so the step ends only once the user did what it asks.
+    function tour-enter() {
+        let step = root.tour-steps[root.tour-step];
+        if (step.page == 0) {
+            root.page = 0;
+        } else if (step.page == 1) {
+            root.open-review();
+        } else if (step.page == 2) {
+            if (root.page != 2) {
+                root.open-settings();
+            }
+        } else if (step.page == 3) {
+            root.open-library();
+        } else if (step.page == 4) {
+            root.open-cards();
+        } else if (step.page == 5) {
+            root.open-packs();
+        } else if (step.page == 6) {
+            Logic.open-practice();
+        }
+        if (step.section == "ai") {
+            root.settings-open-ai = true;
+        } else if (step.section == "local") {
+            root.settings-open-local = true;
+        } else if (step.section == "sync") {
+            root.settings-open-sync = true;
+        }
+        root.tour-mark = step.done == "card" ? root.card-count : root.documents.length;
+        root.tour-mark-word = root.analysis.word;
+    }
+
+    // Public for the snapshot tool (--tour-step).
+    public function tour-next() {
+        if (root.tour-step + 1 < root.tour-steps.length) {
+            root.tour-step += 1;
+            root.tour-enter();
+            return;
+        }
+        // The last step: this tour is done.
+        Logic.tour-seen(root.tour);
+        if (root.tour-all) {
+            let next = root.tour-after(root.tour);
+            if (next != "") {
+                root.start-tour(next);
+                return;
+            }
+        }
+        root.tour-close();
+    }
+
+    function tour-back() {
+        if (root.tour-step > 0) {
+            root.tour-step -= 1;
+            root.tour-enter();
+        }
+    }
+
+    function tour-close() {
+        if (root.tour != "") {
+            Logic.tour-seen(root.tour);
+        }
+        root.tour = "";
+        root.tour-all = false;
+    }
+
+    pure function tour-after(name: string) -> string {
+        if (name == "basics") { return "practice"; }
+        if (name == "practice") { return "ai"; }
+        if (name == "ai") { return "sync"; }
+        if (name == "sync") { return "packs"; }
+        return "";
+    }
+
     public function open-settings() {
         root.page = 2;
         root.settings-status = "";
@@ -1944,9 +2257,25 @@ export component AppWindow inherits Window {
             }
         }
 
-        // ── Main area: one page at a time ──────────────────────────
-        Rectangle {
+        // ── Main area: the tutorial bar, then one page at a time ───
+        VerticalLayout {
             horizontal-stretch: 1;
+            if root.tour != "": TutorialBar {
+                step: root.tour-steps[root.tour-step];
+                index: root.tour-step;
+                count: root.tour-steps.length;
+                back-label: @tr("Back");
+                next-label: root.tour-step + 1 < root.tour-steps.length ? @tr("Next")
+                    : root.tour-all && root.tour-after(root.tour) != "" ? @tr("Next tour") : @tr("Done");
+                close-label: @tr("Close");
+                back => { root.tour-back(); }
+                next => { root.tour-next(); }
+                close => { root.tour-close(); }
+            }
+        // The pages (one level deeper than their indentation shows: not
+        // re-indented, to keep the history readable).
+        Rectangle {
+            vertical-stretch: 1;
 
             // Reading page. Hidden instead of removed with `if`, so the
             // functions above can keep talking to `reader`.
@@ -3237,6 +3566,59 @@ export component AppWindow inherits Window {
                                 font-size: 30px;
                                 font-weight: 500;
                                 color: Theme.ink;
+                            }
+
+                            Section {
+                                title: @tr("How to use");
+                                open: root.settings-open-help;
+                                toggle => { root.settings-open-help = !root.settings-open-help; }
+                                Text {
+                                    text: @tr("Short tours in a bar above the page. Each shows where things are and moves on when you have done what it asks.");
+                                    wrap: word-wrap;
+                                    font-size: 14px;
+                                    color: Theme.muted;
+                                }
+                                for name in root.tour-names: HorizontalLayout {
+                                    spacing: 16px;
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        alignment: center;
+                                        spacing: 2px;
+                                        Text {
+                                            text: root.tour-title(name);
+                                            font-size: 15px;
+                                            font-weight: 500;
+                                            color: Theme.ink;
+                                        }
+                                        Text {
+                                            text: root.tour-summary(name);
+                                            wrap: word-wrap;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                    }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        Button {
+                                            text: @tr("Start");
+                                            clicked => {
+                                                root.tour-all = false;
+                                                root.start-tour(name);
+                                            }
+                                        }
+                                    }
+                                }
+                                HorizontalLayout {
+                                    alignment: start;
+                                    Button {
+                                        text: @tr("Show all in order");
+                                        primary: true;
+                                        clicked => {
+                                            root.tour-all = true;
+                                            root.start-tour("basics");
+                                        }
+                                    }
+                                }
                             }
 
                             Section {
@@ -4784,6 +5166,7 @@ export component AppWindow inherits Window {
                     }
                 }
             }
+        } // pages
         } // main area
     }
 }

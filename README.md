@@ -71,6 +71,14 @@ A release build (`--release`) needs a keystore of your own:
 Android part lives in `crates/cevirgec-android`: the entry point, and a small
 Java activity for the file picker and sharing.
 
+## First steps
+
+On first start a short tour runs in a bar above the page: tap a word, keep it
+as a card, find your cards and reviews, add your own text. It moves on by
+itself when you have done what it asks. **Settings → How to use** starts it
+again, or the tours on practice, AI and offline translation, sync, and term
+packs.
+
 ## Texts
 
 Open **Texts** to paste a text or open a file (`.txt`, `.md`, `.srt`,

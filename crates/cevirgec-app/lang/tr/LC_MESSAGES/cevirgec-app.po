@@ -1575,3 +1575,207 @@ msgstr "Bu bilgisayarda · kaba bir tahmin"
 msgctxt "AppWindow"
 msgid "The model on this computer could not tell which part of the translation is this word. Try “Translate sentence”, or set up an AI provider."
 msgstr "Bu bilgisayardaki model, çevirinin hangi kısmının bu kelime olduğunu bulamadı. “Cümleyi çevir”i dene ya da bir yapay zekâ sağlayıcısı ayarla."
+
+msgctxt "AppWindow"
+msgid "A model on your computer"
+msgstr "Bilgisayarındaki model"
+
+msgctxt "AppWindow"
+msgid "A one-minute tour: read a text, look up a word, keep it as a card. The sample text here is enough to try it."
+msgstr "Bir dakikalık tur: bir metin oku, bir kelimeye bak, onu kart olarak sakla. Buradaki örnek metin denemek için yeter."
+
+msgctxt "AppWindow"
+msgid "AI and offline translation"
+msgstr "Yapay zekâ ve çevrimdışı çeviri"
+
+msgctxt "AppWindow"
+msgid "An AI provider"
+msgstr "Yapay zekâ sağlayıcısı"
+
+msgctxt "AppWindow"
+msgid "Answer with the keys 1 to 4, and Enter to go on. Practice needs at least four cards; add some while reading."
+msgstr "1-4 tuşlarıyla cevapla, Enter ile devam et. Alıştırma için en az dört kart gerekir; okurken ekleyebilirsin."
+
+msgctxt "AppWindow"
+msgid "Asking"
+msgstr "Sormak"
+
+msgctxt "AppWindow"
+msgid "Back"
+msgstr "Geri"
+
+msgctxt "AppWindow"
+msgid "Built-in models, a model on your computer, your own AI key."
+msgstr "Gömülü modeller, bilgisayarındaki model, kendi yapay zekâ anahtarın."
+
+msgctxt "AppWindow"
+msgid "Cards come back here just before you would forget them. Recall the meaning, show the answer, then say how well you knew it."
+msgstr "Kartlar, unutmak üzereyken buraya geri gelir. Anlamını hatırla, Cevabı göster'e bas, sonra ne kadar iyi bildiğini seç."
+
+msgctxt "AppWindow"
+msgid "Connect them to the same place with the same passphrase. Changes travel every few minutes, or at once with Sync now."
+msgstr "Onları aynı yere aynı parolayla bağla. Değişiklikler birkaç dakikada bir, ya da Şimdi senkronla ile hemen geçer."
+
+msgctxt "AppWindow"
+msgid "Done"
+msgstr "Bitti"
+
+msgctxt "AppWindow"
+msgid "Download a built-in model for your languages (about 20 MB each). Then Translate sentence works offline, and words no term pack knows get a rough guess."
+msgstr "Dillerin için gömülü bir model indir (her biri 20 MB kadar). Sonra Cümleyi çevir internetsiz çalışır, terim paketinin bilmediği kelimeler için de kaba bir tahmin gelir."
+
+msgctxt "AppWindow"
+msgid "Encrypted"
+msgstr "Şifreli"
+
+msgctxt "AppWindow"
+msgid "Every word you keep is here. Search them, or open one to change its meaning or tags."
+msgstr "Sakladığın her kelime burada. Ara ya da birini açıp anlamını veya etiketlerini değiştir."
+
+msgctxt "AppWindow"
+msgid "Extra exercises with your cards. They never change when a card is due for review, so practise as much as you like."
+msgstr "Kartlarınla ek alıştırmalar. Kartların tekrar zamanını hiç değiştirmez; istediğin kadar çalış."
+
+msgctxt "AppWindow"
+msgid "For full explanations of words, add a provider with your own key (OpenRouter, Gemini, Groq, ...). You pay it directly; nothing goes through us."
+msgstr "Kelimelerin tam açıklaması için kendi anahtarınla bir sağlayıcı ekle (OpenRouter, Gemini, Groq, ...). Ücreti ona doğrudan ödersin; hiçbir şey bizden geçmez."
+
+msgctxt "AppWindow"
+msgid "Four kinds"
+msgstr "Dört tür"
+
+msgctxt "AppWindow"
+msgid "Four kinds of exercises with your cards."
+msgstr "Kartlarınla dört tür alıştırma."
+
+msgctxt "AppWindow"
+msgid "How to use"
+msgstr "Nasıl kullanılır"
+
+msgctxt "AppWindow"
+msgid "Keep cards, reviews and texts the same on all your devices, through WebDAV storage (Koofr, Nextcloud, ...) or a folder you already sync. No account with us."
+msgstr "Kartları, tekrarları ve metinleri tüm cihazlarında aynı tut: bir WebDAV depolama (Koofr, Nextcloud, ...) ya da zaten eşitlediğin bir klasör üzerinden. Bizde hesap yok."
+
+msgctxt "AppWindow"
+msgid "Keep it as a card"
+msgstr "Kart olarak sakla"
+
+msgctxt "AppWindow"
+msgid "Keys"
+msgstr "Tuşlar"
+
+msgctxt "AppWindow"
+msgid "More packs"
+msgstr "Başka paketler"
+
+msgctxt "AppWindow"
+msgid "Multiple choice (word to meaning, or meaning to word), matching five pairs, filling the gap in the card's sentence, and typing the word."
+msgstr "Çoktan seçmeli (kelimeden anlama ya da anlamdan kelimeye), beş çifti eşleştirme, kartın cümlesindeki boşluğu doldurma ve kelimeyi yazma."
+
+msgctxt "AppWindow"
+msgid "Next tour"
+msgstr "Sonraki tur"
+
+msgctxt "AppWindow"
+msgid "Offline dictionaries, and packs made from your cards."
+msgstr "Çevrimdışı sözlükler ve kartlarından yapılan paketler."
+
+msgctxt "AppWindow"
+msgid "Offline dictionaries: the words they know open at once and cost no AI. The English → Turkish pack comes built in."
+msgstr "Çevrimdışı sözlükler: bildikleri kelimeler anında açılır, yapay zekâ gerektirmez. İngilizce → Türkçe paketi hazır gelir."
+
+msgctxt "AppWindow"
+msgid "Ollama, LM Studio, llama.cpp or LibreTranslate also run on your own computer, for free. Each tab shows how to install it and connect it here."
+msgstr "Ollama, LM Studio, llama.cpp ya da LibreTranslate da kendi bilgisayarında ücretsiz çalışır. Her sekme nasıl kurulacağını ve buraya nasıl bağlanacağını gösterir."
+
+msgctxt "AppWindow"
+msgid "On Cards, Share as a term pack makes a pack of your cards (word and meaning only), for friends or a class to install."
+msgstr "Kartlar sayfasında Terim paketi olarak paylaş, kartlarından (yalnız kelime ve anlam) arkadaşlarının ya da sınıfının kurabileceği bir paket yapar."
+
+msgctxt "AppWindow"
+msgid "Open a pack file (.gz) someone shared to install it; turn packs on and off here."
+msgstr "Birinin paylaştığı paket dosyasını (.gz) açıp kur; paketleri buradan aç ya da kapat."
+
+msgctxt "AppWindow"
+msgid "Paste a text or open a file (.txt, .md, .srt, .vtt), choose its language and the language to explain it in, then Save and read."
+msgstr "Bir metin yapıştır ya da dosya aç (.txt, .md, .srt, .vtt), metnin dilini ve açıklama dilini seç, sonra Kaydet ve oku."
+
+msgctxt "AppWindow"
+msgid "Read, look up a word, keep it as a card, review."
+msgstr "Oku, bir kelimeye bak, kart olarak sakla, tekrar et."
+
+msgctxt "AppWindow"
+msgid "Share your cards"
+msgstr "Kartlarını paylaş"
+
+msgctxt "AppWindow"
+msgid "Short tours in a bar above the page. Each shows where things are and moves on when you have done what it asks."
+msgstr "Sayfanın üstünde bir çubukta kısa turlar. Her biri neyin nerede olduğunu gösterir, istediğini yapınca kendiliğinden ilerler."
+
+msgctxt "AppWindow"
+msgid "Show all in order"
+msgstr "Hepsini sırayla göster"
+
+msgctxt "AppWindow"
+msgid "Start"
+msgstr "Başlat"
+
+msgctxt "AppWindow"
+msgid "Tap a word"
+msgstr "Bir kelimeye dokun"
+
+msgctxt "AppWindow"
+msgid "Tap any word in the text. Its meaning, as used in that sentence, opens beside it."
+msgstr "Metinde herhangi bir kelimeye dokun. O cümledeki anlamı yanında açılır."
+
+msgctxt "AppWindow"
+msgid "Term packs and sharing cards"
+msgstr "Terim paketleri ve kart paylaşma"
+
+msgctxt "AppWindow"
+msgid "That is all"
+msgstr "Hepsi bu"
+
+msgctxt "AppWindow"
+msgid "The basics"
+msgstr "Temel kullanım"
+
+msgctxt "AppWindow"
+msgid "The same cards on all your devices, encrypted."
+msgstr "Tüm cihazlarında aynı kartlar, şifreli."
+
+msgctxt "AppWindow"
+msgid "Tours on practice, AI and offline translation, sync and term packs are in Settings → How to use."
+msgstr "Alıştırma, yapay zekâ ve çevrimdışı çeviri, senkron ve terim paketleri turları Ayarlar → Nasıl kullanılır'da."
+
+msgctxt "AppWindow"
+msgid "Translate without a key"
+msgstr "Anahtarsız çeviri"
+
+msgctxt "AppWindow"
+msgid "Want to remember it? Press Add to cards. Dragging over several words looks up a phrase."
+msgstr "Aklında kalsın mı? Karta ekle'ye bas. Birkaç kelimenin üstünden sürüklersen öbeğe bakar."
+
+msgctxt "AppWindow"
+msgid "Welcome to çevirgeç"
+msgstr "çevirgeç'e hoş geldin"
+
+msgctxt "AppWindow"
+msgid "When no term pack knows a word, choose Ask the AI about this sentence. For whole sentences, choose Translate sentence."
+msgstr "Bir kelimeyi hiçbir terim paketi bilmiyorsa Bu cümle için yapay zekâya sor'u seç. Bütün cümleler için Cümleyi çevir'i seç."
+
+msgctxt "AppWindow"
+msgid "With encryption on, the storage only sees scrambled files. Keep your passphrase safe: the recovery key you are shown once replaces it if you forget."
+msgstr "Şifreleme açıkken depolama yalnız karışık dosyalar görür. Parolanı iyi sakla: unutursan, bir kez gösterilen kurtarma anahtarı onun yerini tutar."
+
+msgctxt "AppWindow"
+msgid "Your cards"
+msgstr "Kartların"
+
+msgctxt "AppWindow"
+msgid "Your other devices"
+msgstr "Diğer cihazların"
+
+msgctxt "AppWindow"
+msgid "Your own texts"
+msgstr "Kendi metinlerin"
