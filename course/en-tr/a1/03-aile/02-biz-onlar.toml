@@ -1,0 +1,124 @@
+id = "a1.aile.biz-onlar"
+title = "Biz ve onlar: we are, they are"
+topics = ["To be", "Aile"]
+fox = "Am, is, are... Bugün to be'nin son iki parçasını tamamlıyoruz: we ve they!"
+
+[[words]]
+en = "we"
+tr = "biz"
+example = "We are a family."
+example_tr = "Biz bir aileyiz."
+
+[[words]]
+en = "they"
+tr = "onlar"
+example = "They are my parents."
+example_tr = "Onlar benim annemle babam."
+
+[[words]]
+en = "people"
+tr = "insanlar"
+example = "They are nice people."
+example_tr = "Onlar iyi insanlar."
+
+[[words]]
+en = "grandmother"
+tr = "büyükanne, nine"
+example = "My grandmother is seventy."
+example_tr = "Büyükannem yetmiş yaşında."
+
+[[words]]
+en = "grandfather"
+tr = "büyükbaba, dede"
+example = "My grandfather is eighty."
+example_tr = "Dedem seksen yaşında."
+
+[[words]]
+en = "aunt"
+tr = "teyze, hala, yenge"
+example = "My aunt is a doctor."
+example_tr = "Teyzem doktor."
+
+[[words]]
+en = "uncle"
+tr = "amca, dayı, enişte"
+example = "My uncle is from Germany."
+example_tr = "Amcam Almanya'dan."
+
+[[words]]
+en = "cousin"
+tr = "kuzen"
+example = "Ece is my cousin."
+example_tr = "Ece benim kuzenim."
+
+[grammar]
+title = "we are, they are"
+text = """
+Biz için we, onlar için they kullanılır. İkisi de are ile gelir: we are, they are. Kısaltmalar: we're, they're.
+
+you hem "sen" hem "siz" demektir; ikisinde de are: You are my friends (Siz benim arkadaşlarımsınız).
+
+Olumsuz: are not, kısası aren't: We aren't tired. Soru: Are they your parents?
+
+to be tamamlandı: I am · you are · he, she, it is · we are · they are.
+
+Akrabalarda İngilizce daha az kelime kullanır: teyze, hala ve yenge aunt; amca, dayı ve enişte uncle. Kuzen kız da olsa erkek de olsa cousin.
+"""
+examples = [
+  { en = "We're brothers.", tr = "Biz kardeşiz." },
+  { en = "They aren't my cousins.", tr = "Onlar benim kuzenlerim değil." },
+  { en = "Are you sisters?", tr = "Siz kız kardeş misiniz?" },
+  { en = "My uncle and my aunt are doctors.", tr = "Amcam ve yengem doktor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ a family."
+options = ["are", "is", "am"]
+answer = "are"
+tr = "Biz bir aileyiz."
+
+[[exercises]]
+kind = "gap"
+sentence = "They ___ my grandparents."
+options = ["are", "is", "am"]
+answer = "are"
+tr = "Onlar benim büyükannem ve büyükbabam."
+
+[[exercises]]
+kind = "choice"
+prompt = "Teyze, hala ve yenge İngilizcede nedir?"
+options = ["aunt", "uncle", "cousin"]
+answer = "aunt"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"They are not\" nasıl kısaltılır?"
+options = ["They aren't", "They isn't", "They not"]
+answer = "They aren't"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["We are cousins.", "We is cousins.", "We am cousins."]
+answer = "We are cousins."
+
+[[exercises]]
+kind = "order"
+answer = "Are they your parents?"
+tr = "Onlar senin annenle baban mı?"
+
+[[exercises]]
+kind = "order"
+answer = "We are not tired"
+tr = "Biz yorgun değiliz"
+
+[[exercises]]
+kind = "translate"
+tr = "Biz arkadaşız."
+answers = ["We are friends", "We're friends"]
+
+[[exercises]]
+kind = "translate"
+tr = "Onlar benim kuzenlerim."
+answers = ["They are my cousins", "They're my cousins"]

@@ -1,0 +1,127 @@
+id = "a1.aile.ailem"
+title = "Ailem: mother, father, brother..."
+topics = ["Aile"]
+fox = "Benim ailem kalabalık: annem, babam ve yedi kardeşim! Seninkini anlatır mısın?"
+
+[[words]]
+en = "family"
+tr = "aile"
+example = "My family is happy."
+example_tr = "Ailem mutlu."
+
+[[words]]
+en = "mother"
+tr = "anne"
+example = "My mother is a doctor."
+example_tr = "Annem doktor."
+
+[[words]]
+en = "father"
+tr = "baba"
+example = "My father is a teacher."
+example_tr = "Babam öğretmen."
+
+[[words]]
+en = "parent"
+tr = "ebeveyn (anne ya da baba)"
+example = "Ali is a good parent."
+example_tr = "Ali iyi bir ebeveyn."
+
+[[words]]
+en = "brother"
+tr = "erkek kardeş, abi"
+example = "Tom is my brother."
+example_tr = "Tom benim erkek kardeşim."
+
+[[words]]
+en = "sister"
+tr = "kız kardeş, abla"
+example = "Ece is my sister."
+example_tr = "Ece benim kız kardeşim."
+
+[[words]]
+en = "son"
+tr = "oğul"
+example = "My son is five."
+example_tr = "Oğlum beş yaşında."
+
+[[words]]
+en = "daughter"
+tr = "kız evlat"
+example = "My daughter is twelve."
+example_tr = "Kızım on iki yaşında."
+
+[[words]]
+en = "child"
+tr = "çocuk"
+example = "The child is happy."
+example_tr = "Çocuk mutlu."
+
+[[words]]
+en = "wife"
+tr = "eş (kadın), karı"
+example = "Anna is my wife."
+example_tr = "Anna benim eşim."
+
+[[words]]
+en = "husband"
+tr = "eş (erkek), koca"
+example = "My husband is a doctor."
+example_tr = "Eşim doktor."
+
+[grammar]
+title = "Annem: my mother · Abim: my older brother"
+text = """
+Türkçede "annem" tek kelimedir; İngilizcede iki kelime: my mother. "Benim" anlamı my ile başa gelir: my father (babam), your sister (kız kardeşin).
+
+İngilizcede abi, abla ve kardeş için ayrı kelime yoktur. Yalnız cinsiyet söylenir: brother erkek, sister kız. Büyük mü küçük mü olduğunu söylemek istersen older (daha büyük) ya da younger (daha küçük) eklenir: my older brother (abim), my younger sister (kız kardeşim).
+
+Evlat için son (oğul) ve daughter (kız evlat) kullanılır: kızım → my daughter. girl ise genel olarak "kız çocuk" demektir.
+"""
+examples = [
+  { en = "Tom is my older brother.", tr = "Tom benim abim." },
+  { en = "Ece is my younger sister.", tr = "Ece benim kız kardeşim." },
+  { en = "My mother is a teacher.", tr = "Annem öğretmen." },
+  { en = "Is he your son?", tr = "O senin oğlun mu?" },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Abim\" hangisi?"
+options = ["my older brother", "my younger brother", "my older sister"]
+answer = "my older brother"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Kızım\" (kız evladım) hangisi?"
+options = ["my daughter", "my son", "my sister"]
+answer = "my daughter"
+
+[[exercises]]
+kind = "gap"
+sentence = "Anna is my ___."
+options = ["wife", "husband", "brother"]
+answer = "wife"
+tr = "Anna benim eşim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ali is my ___."
+options = ["son", "daughter", "sister"]
+answer = "son"
+tr = "Ali benim oğlum."
+
+[[exercises]]
+kind = "order"
+answer = "My father is a doctor"
+tr = "Babam doktor"
+
+[[exercises]]
+kind = "translate"
+tr = "Annem bir öğretmen."
+answers = ["My mother is a teacher", "My mother's a teacher"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ece benim ablam."
+answers = ["Ece is my older sister", "Ece's my older sister", "Ece is my sister", "Ece's my sister"]

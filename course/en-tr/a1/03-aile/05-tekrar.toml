@@ -1,0 +1,72 @@
+id = "a1.aile.tekrar"
+title = "Tekrar: Aile"
+topics = ["Tekrar"]
+fox = "Aile ünitesi bitti! Annem, babam, kuzenlerim... hepsi seni izliyor. Hadi bakalım!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Amca, dayı ve enişte İngilizcede nedir?"
+options = ["uncle", "aunt", "cousin"]
+answer = "uncle"
+
+[[exercises]]
+kind = "gap"
+sentence = "They ___ my cousins."
+options = ["are", "is", "am"]
+answer = "are"
+tr = "Onlar benim kuzenlerim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Anna is married. ___ husband is Tom."
+options = ["Her", "His", "Their"]
+answer = "Her"
+tr = "Anna evli. Kocası Tom."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ali is my brother. ___ wife is a doctor."
+options = ["His", "Her", "Its"]
+answer = "His"
+tr = "Ali benim abim. Eşi doktor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Babamın arabası\" hangisi?"
+options = ["my father's car", "my car's father", "my father car"]
+answer = "my father's car"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Kız kardeşim\" (benden küçük) hangisi?"
+options = ["my younger sister", "my older sister", "my younger brother"]
+answer = "my younger sister"
+
+[[exercises]]
+kind = "gap"
+sentence = "We are a big family. ___ house is small!"
+options = ["Our", "Their", "We"]
+answer = "Our"
+tr = "Biz büyük bir aileyiz. Evimiz küçük!"
+
+[[exercises]]
+kind = "order"
+answer = "My mother's sister is my aunt"
+tr = "Annemin kız kardeşi teyzem"
+
+[[exercises]]
+kind = "translate"
+tr = "Onlar benim büyükannem ve büyükbabam."
+answers = [
+  "They are my grandmother and my grandfather",
+  "They're my grandmother and my grandfather",
+  "They are my grandmother and grandfather",
+  "They're my grandmother and grandfather",
+  "They are my grandparents",
+  "They're my grandparents",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "Ece'nin kedisi küçük."
+answers = ["Ece's cat is small"]

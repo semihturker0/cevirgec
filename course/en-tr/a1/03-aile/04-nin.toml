@@ -1,0 +1,110 @@
+id = "a1.aile.nin"
+title = "Ali'nin annesi: Ali's mother"
+topics = ["Aile", "İyelik"]
+fox = "Bu benim dedemin kuyruğu... yok, kendi kuyruğum! İngilizcede \"-nin\" nasıl denir, görelim."
+
+[[words]]
+en = "dog"
+tr = "köpek"
+example = "Ali's dog is big."
+example_tr = "Ali'nin köpeği büyük."
+
+[[words]]
+en = "cat"
+tr = "kedi"
+example = "Ece's cat is small."
+example_tr = "Ece'nin kedisi küçük."
+
+[[words]]
+en = "car"
+tr = "araba"
+example = "My father's car is old."
+example_tr = "Babamın arabası eski."
+
+[[words]]
+en = "house"
+tr = "ev"
+example = "My grandmother's house is big."
+example_tr = "Büyükannemin evi büyük."
+
+[[words]]
+en = "book"
+tr = "kitap"
+example = "It is Tom's book."
+example_tr = "O Tom'un kitabı."
+
+[[words]]
+en = "bag"
+tr = "çanta"
+example = "Is it your bag?"
+example_tr = "O senin çantan mı?"
+
+[[words]]
+en = "photo"
+tr = "fotoğraf"
+example = "It is a family photo."
+example_tr = "O bir aile fotoğrafı."
+
+[grammar]
+title = "'s: Ali's mother"
+text = """
+Türkçedeki "-nin" eki İngilizcede 's ile yapılır: Ali'nin annesi → Ali's mother. Önce sahip, sonra 's, en son sahip olunan gelir. Türkçedeki sıra ile aynı!
+
+Zincir de kurulabilir: my mother's sister (annemin kız kardeşi, yani teyzem).
+
+Sahip -s ile biten bir çoğulsa yalnız kesme işareti eklenir: my parents' house (anne babamın evi).
+
+Dikkat: 's bazen is'in kısasıdır. Ali's tired = Ali is tired. Ali's dog ise "Ali'nin köpeği". Arkasından bir isim geliyorsa sahiplik, değilse is'tir.
+"""
+examples = [
+  { en = "Tom's sister is Anna.", tr = "Tom'un kız kardeşi Anna." },
+  { en = "My mother's sister is my aunt.", tr = "Annemin kız kardeşi teyzemdir." },
+  { en = "My parents' car is big.", tr = "Anne babamın arabası büyük." },
+  { en = "Ali's happy. (Ali is happy.)", tr = "Ali mutlu." },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Ali'nin köpeği\" hangisi?"
+options = ["Ali's dog", "Dog's Ali", "Ali dog's"]
+answer = "Ali's dog"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Ali's tired\" cümlesindeki 's nedir?"
+options = ["is'in kısası", "Ali'nin (sahiplik)"]
+answer = "is'in kısası"
+
+[[exercises]]
+kind = "gap"
+sentence = "It is my ___ car."
+options = ["father's", "father", "fathers"]
+answer = "father's"
+tr = "O babamın arabası."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Annemin kız kardeşi\" (teyzem) hangisi?"
+options = ["my mother's sister", "my sister's mother", "my mother sister"]
+answer = "my mother's sister"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Anne babamın evi\" hangisi?"
+options = ["my parents' house", "my parents house's", "my house's parents"]
+answer = "my parents' house"
+
+[[exercises]]
+kind = "order"
+answer = "Ece's cat is small"
+tr = "Ece'nin kedisi küçük"
+
+[[exercises]]
+kind = "translate"
+tr = "Tom'un köpeği büyük."
+answers = ["Tom's dog is big"]
+
+[[exercises]]
+kind = "translate"
+tr = "O Anna'nın çantası."
+answers = ["It is Anna's bag", "It's Anna's bag"]

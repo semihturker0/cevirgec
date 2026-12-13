@@ -1,0 +1,125 @@
+id = "a1.aile.onun"
+title = "Onun, bizim: his, her, our, their"
+topics = ["Aile", "İyelik"]
+fox = "\"Onun\" İngilizcede üç tane: his, her, its. Hangisi ne zaman? Gel bakalım."
+
+[[words]]
+en = "his"
+tr = "onun (erkek)"
+example = "His name is Tom."
+example_tr = "Onun adı Tom."
+
+[[words]]
+en = "her"
+tr = "onun (kadın)"
+example = "Her name is Ece."
+example_tr = "Onun adı Ece."
+
+[[words]]
+en = "its"
+tr = "onun (eşya, hayvan)"
+example = "Its name is Max."
+example_tr = "Onun adı Max."
+
+[[words]]
+en = "our"
+tr = "bizim"
+example = "Our teacher is nice."
+example_tr = "Öğretmenimiz iyi."
+
+[[words]]
+en = "their"
+tr = "onların"
+example = "Their son is ten."
+example_tr = "Onların oğlu on yaşında."
+
+[[words]]
+en = "married"
+tr = "evli"
+example = "My sister is married."
+example_tr = "Ablam evli."
+
+[[words]]
+en = "big"
+tr = "büyük"
+example = "Our family is big."
+example_tr = "Ailemiz büyük."
+
+[[words]]
+en = "small"
+tr = "küçük"
+example = "Their family is small."
+example_tr = "Onların ailesi küçük."
+
+[grammar]
+title = "my, your, his, her, its, our, their"
+text = """
+Her kişinin kendi "-in" kelimesi var: I → my, you → your, he → his, she → her, it → its, we → our, they → their.
+
+Türkçede "onun" tektir. İngilizcede sahibine bakılır: sahip erkekse his, kadınsa her, eşya ya da hayvansa its. Sahip olunan şeye bakılmaz: Ece'nin babası her father olur (babası erkek olsa da).
+
+its ile it's'i karıştırma: its "onun" demektir, it's ise it is'in kısası.
+
+Dikkat: İngilizcedeki her, Türkçedeki "her gün"deki "her" değildir; "onun (kadın)" demektir.
+"""
+examples = [
+  { en = "Ece is my friend. Her father is a doctor.", tr = "Ece arkadaşım. Babası doktor." },
+  { en = "Tom is married. His wife is Anna.", tr = "Tom evli. Eşi Anna." },
+  { en = "We are cousins. Our grandmother is eighty.", tr = "Biz kuzeniz. Büyükannemiz seksen yaşında." },
+  { en = "They are married. Their daughter is two.", tr = "Onlar evli. Kızları iki yaşında." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Ece is my friend. ___ father is a doctor."
+options = ["Her", "His", "Its"]
+answer = "Her"
+tr = "Ece arkadaşım. Onun babası doktor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Tom is my cousin. ___ mother is my aunt."
+options = ["His", "Her", "Their"]
+answer = "His"
+tr = "Tom kuzenim. Onun annesi teyzem."
+
+[[exercises]]
+kind = "gap"
+sentence = "We are brothers. ___ father is a teacher."
+options = ["Our", "Their", "We"]
+answer = "Our"
+tr = "Biz kardeşiz. Babamız öğretmen."
+
+[[exercises]]
+kind = "gap"
+sentence = "They are my parents. ___ names are Ali and Ece."
+options = ["Their", "They", "Our"]
+answer = "Their"
+tr = "Onlar annemle babam. Onların adları Ali ve Ece."
+
+[[exercises]]
+kind = "choice"
+prompt = "its ile it's arasındaki fark nedir?"
+options = ["its = onun, it's = it is", "İkisi aynı", "its = it is, it's = onun"]
+answer = "its = onun, it's = it is"
+
+[[exercises]]
+kind = "order"
+answer = "Her husband is a doctor"
+tr = "Onun kocası doktor"
+
+[[exercises]]
+kind = "translate"
+tr = "Onların kızı on yaşında."
+answers = [
+  "Their daughter is ten",
+  "Their daughter's ten",
+  "Their daughter is ten years old",
+  "Their daughter is 10",
+  "Their daughter is 10 years old",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "Bizim ailemiz büyük."
+answers = ["Our family is big"]
