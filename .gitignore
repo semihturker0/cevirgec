@@ -9,4 +9,5 @@
 *.png
 !docs/**/*.png
 !crates/cevirgec-app/ui/icon/*.png
+!crates/cevirgec-android/res/**/*.png
 .env
