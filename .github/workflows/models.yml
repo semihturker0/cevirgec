@@ -1,0 +1,52 @@
+# The translation models the app downloads (decisions.md, D20): Firefox's
+# models, copied once into the "models-v1" release of this repository, so
+# the app never depends on Mozilla's CDN and nobody runs a server.
+#
+# Runs with every version tag, and by hand; does nothing once models-v1
+# is published (an unfinished draft of it is deleted and made again). To refresh the models, publish them as models-v2 (and point the
+# app at it): files in a release the app uses are never replaced.
+name: models
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create the release
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: models-v1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Already there?
+        id: check
+        run: |
+          # A draft is a run that stopped halfway: start again.
+          draft=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || true)
+          if [ "$draft" = "false" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "$TAG exists: nothing to do."
+          elif [ "$draft" = "true" ]; then
+            echo "Unfinished draft of $TAG: deleting it."
+            gh release delete "$TAG" --yes
+          fi
+      - name: Copy the models
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          mkdir out
+          python3 .github/scripts/mirror_models.py out
+      - name: Publish
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          notes="Translation models for çevirgeç's offline translation, downloaded by the app when you choose a language pair. These are Firefox's translation models by Mozilla (https://github.com/mozilla/translations), under the Mozilla Public License 2.0, copied here unchanged so the app does not depend on Firefox's hosting. Not an app release."
+          # A draft until every file is up: the app never sees half a set.
+          # Not "Latest": the app's own release keeps that place.
+          gh release create "$TAG" out/* --title "Translation models (v1)" \
+            --notes "$notes" --latest=false --draft --target "$GITHUB_SHA"
+          gh release edit "$TAG" --draft=false --latest=false

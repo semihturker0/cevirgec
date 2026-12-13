@@ -4,11 +4,15 @@ Başka sistemlere yalnız sen seçtiğinde bağlanır:
 
 - Yapay zekâ sağlayıcın, Ayarlar'a yazdığın adreste: hiçbir terim paketinin bilmediği bir kelimeye baktığında kelime, cümlesi ve iki dil oraya gönderilir. Sağlayıcı ayarlı değilse hiçbir şey gönderilmez.
 
+- GitHub, çeviri modelleri için: Ayarlar'ı açtığında (model listesi) ve Ayarlar > Çevrimdışı çeviri'den bir model indirdiğinde. Modellerle çeviri yapmak hiçbir yere bir şey göndermez.
+
+- Kendi çeviri sunucun (LibreTranslate), Ayarlar > Çevrimdışı çeviri'den ayarlarsan: çevirdiğin cümleler o adrese gönderilir.
+
 - GitHub, yeni sürümler için: yalnız çevirgeç ilk açılışta sorduğunda evet dersen. Günde en fazla bir kez GitHub'dan sürüm listesini ister; GitHub IP adresini görür. Ayarlar > Güncellemeler'den istediğin zaman kapatabilirsin.
 
 - GitHub, güncelleme için: Güncelle ya da İndir'e bastığında.
 
-- Senkron depolaman, yalnız Ayarlar > Senkron'dan bağlarsan: kartların, tekrarların, metinlerin ve yapay zekâ cevapların seçtiğin WebDAV adresine ya da klasöre kopyalanır (orada henüz şifrelenmez).
+- Senkron depolaman, yalnız Ayarlar > Senkron'dan bağlarsan: kartların, tekrarların, metinlerin ve yapay zekâ cevapların seçtiğin WebDAV adresine ya da klasöre kopyalanır (sen kapatmadıkça uçtan uca şifrelenir).
 
 Kartların, metinlerin ve ayarların bu bilgisayarda kalır.
 

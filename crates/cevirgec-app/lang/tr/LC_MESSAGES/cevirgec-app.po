@@ -261,8 +261,8 @@ msgid "The AI answer could not be used. Try again, or choose another model."
 msgstr "Yapay zekânın cevabı kullanılamadı. Tekrar dene ya da başka bir model seç."
 
 msgctxt "AppWindow"
-msgid "Not in the term pack. Set up an AI provider to look up any word."
-msgstr "Terim paketinde yok. Her kelimeye bakabilmek için bir yapay zekâ sağlayıcısı ayarla."
+msgid "Not in the term pack. To look up any word, set up an AI provider or download an offline translation model in Settings."
+msgstr "Terim paketinde yok. Her kelimeye bakabilmek için Ayarlar'dan bir yapay zekâ sağlayıcısı ayarla ya da bir çevrimdışı çeviri modeli indir."
 
 msgctxt "AppWindow"
 msgid "AI provider"
@@ -1009,8 +1009,8 @@ msgid "That is too long to translate at once. Select a paragraph or less."
 msgstr "Bu, tek seferde çevirmek için çok uzun. Bir paragraf ya da daha azını seç."
 
 msgctxt "AppWindow"
-msgid "Set up an AI provider in Settings to translate sentences."
-msgstr "Cümle çevirmek için Ayarlar'dan bir yapay zekâ sağlayıcısı ayarla."
+msgid "To translate sentences, download an offline translation model or set up an AI provider in Settings."
+msgstr "Cümle çevirmek için Ayarlar'dan bir çevrimdışı çeviri modeli indir ya da bir yapay zekâ sağlayıcısı ayarla."
 
 msgctxt "AppWindow"
 msgid "That is more than a word or a short phrase, so here is its translation. Select a single word to look it up."
@@ -1359,3 +1359,219 @@ msgstr[1] "{n} yanlış deneme"
 msgctxt "AppWindow"
 msgid "Practise again"
 msgstr "Yeniden çalış"
+
+msgctxt "AppWindow"
+msgid "The translation model on this computer could not translate this. Try again, or delete and download the model again in Settings."
+msgstr "Bu bilgisayardaki çeviri modeli bunu çeviremedi. Yeniden dene ya da Ayarlar'da modeli silip yeniden indir."
+
+msgctxt "AppWindow"
+msgid "Translated on this computer · Firefox Translations model"
+msgstr "Bu bilgisayarda çevrildi · Firefox Translations modeli"
+
+msgctxt "AppWindow"
+msgid "Offline translation"
+msgstr "Çevrimdışı çeviri"
+
+msgctxt "AppWindow"
+msgid "Translate sentences on this computer: no internet, no AI provider, nothing leaves your computer. Download a model for each direction you need. Languages other than English go through English: German → Turkish uses German → English and English → Turkish."
+msgstr "Cümleleri bu bilgisayarda çevir: internet yok, yapay zekâ sağlayıcısı yok, bilgisayarından hiçbir şey çıkmaz. Gereken her yön için bir model indir. İngilizce dışındaki diller İngilizce üzerinden çevrilir: Almanca → Türkçe için Almanca → İngilizce ve İngilizce → Türkçe gerekir."
+
+msgctxt "AppWindow"
+msgid "{} → {}"
+msgstr "{} → {}"
+
+msgctxt "AppWindow"
+msgid "Your text ({}) is translated on this computer."
+msgstr "Metnin ({}) bu bilgisayarda çevriliyor."
+
+msgctxt "AppWindow"
+msgid "To translate your text ({}) on this computer, download the models marked “needed”."
+msgstr "Metnini ({}) bu bilgisayarda çevirmek için “gerekli” işaretli modelleri indir."
+
+msgctxt "AppWindow"
+msgid "There is no model for {} yet."
+msgstr "{} için henüz bir model yok."
+
+msgctxt "AppWindow"
+msgid "Getting the list of models…"
+msgstr "Model listesi alınıyor…"
+
+msgctxt "AppWindow"
+msgid "Could not get the list of models. Check the connection and try again."
+msgstr "Model listesi alınamadı. Bağlantını denetleyip yeniden dene."
+
+msgctxt "AppWindow"
+msgid "needed"
+msgstr "gerekli"
+
+msgctxt "AppWindow"
+msgid "Could not delete it."
+msgstr "Silinemedi."
+
+msgctxt "AppWindow"
+msgid "The download failed. Try again."
+msgstr "İndirme başarısız oldu. Yeniden dene."
+
+msgctxt "AppWindow"
+msgid "On this computer"
+msgstr "Bu bilgisayarda"
+
+msgctxt "AppWindow"
+msgid "Models by Mozilla (Firefox Translations), MPL-2.0, run inside çevirgeç. They need no graphics card and about 150 MB of memory while translating. They are downloaded from this project's releases on GitHub, which sees your IP address as with any web page."
+msgstr "Modeller Mozilla'nın (Firefox Translations, MPL-2.0) modelleridir ve çevirgeç'in içinde çalışır. Ekran kartı gerekmez; çeviri sırasında yaklaşık 150 MB bellek kullanır. Bu projenin GitHub'daki sürümlerinden indirilir; GitHub, her web sayfasında olduğu gibi IP adresini görür."
+
+msgctxt "AppWindow"
+msgid "Translated by your LibreTranslate server"
+msgstr "LibreTranslate sunucunla çevrildi"
+
+msgctxt "AppWindow"
+msgid "Your LibreTranslate server did not translate this. Check that it is running (Settings → Offline translation → LibreTranslate → Try)."
+msgstr "LibreTranslate sunucun bunu çeviremedi. Çalıştığını denetle (Ayarlar → Çevrimdışı çeviri → LibreTranslate → Dene)."
+
+msgctxt "AppWindow"
+msgid "Translate without a cloud service: with a model built into çevirgeç, or with a program you run yourself."
+msgstr "Bulut hizmeti olmadan çevir: çevirgeç'e gömülü bir modelle ya da kendi çalıştırdığın bir programla."
+
+msgctxt "AppWindow"
+msgid "Built-in"
+msgstr "Gömülü"
+
+msgctxt "AppWindow"
+msgid "Model on your computer"
+msgstr "Bilgisayarındaki model"
+
+msgctxt "AppWindow"
+msgid "Runs open models (Gemma, Qwen, Llama…) on your computer, free, on Windows, macOS and Linux. Unlike the built-in models it also explains words, but it needs a stronger computer: plan for about 8 GB of memory for a 4B model such as gemma3:4b (a 3.4 GB download). gemma3:1b (0.8 GB) needs less and answers worse."
+msgstr "Açık modelleri (Gemma, Qwen, Llama…) bilgisayarında çalıştırır; ücretsiz, Windows, macOS ve Linux'ta. Gömülü modellerden farklı olarak kelimeleri de açıklar, ama daha güçlü bir bilgisayar ister: gemma3:4b gibi 4B bir model için yaklaşık 8 GB bellek düşün (3,4 GB indirme). gemma3:1b (0,8 GB) daha azıyla yetinir ama daha kötü cevaplar."
+
+msgctxt "AppWindow"
+msgid "Install Ollama. On Windows and macOS, download it from its website. On Linux, run:"
+msgstr "Ollama'yı kur. Windows ve macOS'ta web sitesinden indir. Linux'ta şunu çalıştır:"
+
+msgctxt "AppWindow"
+msgid "Download a model, once:"
+msgstr "Bir kez model indir:"
+
+msgctxt "AppWindow"
+msgid "Ollama keeps running in the background. Add it as an AI provider, pick the model in the form above and save."
+msgstr "Ollama arka planda çalışmaya devam eder. Yapay zekâ sağlayıcısı olarak ekle, yukarıdaki formda modeli seç ve kaydet."
+
+msgctxt "AppWindow"
+msgid "Add as AI provider"
+msgstr "Yapay zekâ sağlayıcısı olarak ekle"
+
+msgctxt "AppWindow"
+msgid "Open website"
+msgstr "Web sitesini aç"
+
+msgctxt "AppWindow"
+msgid "A desktop app that downloads and runs models in a window, without commands. Free, on Windows, macOS (Apple silicon) and Linux. It needs about as much memory as Ollama, and also explains words."
+msgstr "Modelleri komut yazmadan, bir pencerede indirip çalıştıran masaüstü uygulaması. Ücretsiz; Windows, macOS (Apple silicon) ve Linux'ta. Ollama kadar bellek ister ve kelimeleri de açıklar."
+
+msgctxt "AppWindow"
+msgid "Download LM Studio from its website and install it."
+msgstr "LM Studio'yu web sitesinden indirip kur."
+
+msgctxt "AppWindow"
+msgid "In LM Studio, search for a model and download it, for example Gemma 3 4B."
+msgstr "LM Studio'da bir model ara ve indir, örneğin Gemma 3 4B."
+
+msgctxt "AppWindow"
+msgid "Start its local server:"
+msgstr "Yerel sunucusunu başlat:"
+
+msgctxt "AppWindow"
+msgid "Add it as an AI provider, pick the model in the form above and save."
+msgstr "Yapay zekâ sağlayıcısı olarak ekle, yukarıdaki formda modeli seç ve kaydet."
+
+msgctxt "AppWindow"
+msgid "The engine under many of these tools, run directly from a terminal: the lightest on memory. It also explains words."
+msgstr "Bu araçların çoğunun altındaki motor, doğrudan uçbirimden çalıştırılır: bellekte en hafifi. Kelimeleri de açıklar."
+
+msgctxt "AppWindow"
+msgid "Install it. On macOS and Linux:"
+msgstr "Kur. macOS ve Linux'ta:"
+
+msgctxt "AppWindow"
+msgid "On Windows, in PowerShell:"
+msgstr "Windows'ta, PowerShell'de:"
+
+msgctxt "AppWindow"
+msgid "Start the server with a model (the first start downloads it):"
+msgstr "Sunucuyu bir modelle başlat (ilk başlatmada model iner):"
+
+msgctxt "AppWindow"
+msgid "A free, open-source translation server (Argos Translate models). It translates sentences only; for word explanations you still need an AI provider. It needs Python and runs on the processor."
+msgstr "Ücretsiz, açık kaynak bir çeviri sunucusu (Argos Translate modelleri). Yalnız cümle çevirir; kelime açıklamaları için yine bir yapay zekâ sağlayıcısı gerekir. Python ister ve işlemcide çalışır."
+
+msgctxt "AppWindow"
+msgid "Install it with Python's pip:"
+msgstr "Python'un pip'iyle kur:"
+
+msgctxt "AppWindow"
+msgid "Start it with your languages (the first start downloads them):"
+msgstr "Dillerinle başlat (ilk başlatmada diller iner):"
+
+msgctxt "AppWindow"
+msgid "Enter its address, try it, and use it:"
+msgstr "Adresini yaz, dene ve kullan:"
+
+msgctxt "AppWindow"
+msgid "Try"
+msgstr "Dene"
+
+msgctxt "AppWindow"
+msgid "Stop using it"
+msgstr "Kullanmayı bırak"
+
+msgctxt "AppWindow"
+msgid "Use it"
+msgstr "Kullan"
+
+msgctxt "AppWindow"
+msgid "Trying…"
+msgstr "Deneniyor…"
+
+msgctxt "AppWindow"
+msgid "It works: “Hello” came back translated."
+msgstr "Çalışıyor: “Hello” çevrilmiş olarak geldi."
+
+msgctxt "AppWindow"
+msgid "No answer from that address. Is LibreTranslate running, and are your languages loaded?"
+msgstr "O adresten cevap gelmedi. LibreTranslate çalışıyor mu, dillerin yüklü mü?"
+
+msgctxt "AppWindow"
+msgid "In use: sentences are translated by your LibreTranslate server when no built-in model can."
+msgstr "Kullanımda: gömülü model çeviremediğinde cümleleri LibreTranslate sunucun çevirir."
+
+msgctxt "AppWindow"
+msgid "Your phone can use a model that runs on your computer, over the same Wi-Fi."
+msgstr "Telefonun, aynı Wi-Fi üzerinden bilgisayarında çalışan bir modeli kullanabilir."
+
+msgctxt "AppWindow"
+msgid "Set up Ollama on your computer (see ollama.com, or Settings → Offline translation in çevirgeç on the computer)."
+msgstr "Bilgisayarına Ollama'yı kur (ollama.com'a ya da bilgisayardaki çevirgeç'te Ayarlar → Çevrimdışı çeviri'ye bak)."
+
+msgctxt "AppWindow"
+msgid "Let it accept connections from your network: set this environment variable on the computer, then restart Ollama. Your firewall must allow port 11434."
+msgstr "Ağından gelen bağlantıları kabul etsin: bilgisayarda bu ortam değişkenini ayarla, sonra Ollama'yı yeniden başlat. Güvenlik duvarın 11434 numaralı porta izin vermeli."
+
+msgctxt "AppWindow"
+msgid "Add it as an AI provider, and in the address replace localhost with your computer's address on the Wi-Fi, for example http://192.168.1.20:11434/v1."
+msgstr "Yapay zekâ sağlayıcısı olarak ekle ve adreste localhost yerine bilgisayarının Wi-Fi'deki adresini yaz, örneğin http://192.168.1.20:11434/v1."
+
+msgctxt "AppWindow"
+msgid "Anyone on the same network can then use the model too."
+msgstr "Bundan sonra aynı ağdaki herkes de modeli kullanabilir."
+
+msgctxt "AppWindow"
+msgid "The AI provider form above is filled in for {}. Pick a model there and save."
+msgstr "Yukarıdaki yapay zekâ sağlayıcısı formu {} için dolduruldu. Orada bir model seç ve kaydet."
+
+msgctxt "AppWindow"
+msgid "On this computer · a rough guess"
+msgstr "Bu bilgisayarda · kaba bir tahmin"
+
+msgctxt "AppWindow"
+msgid "The model on this computer could not tell which part of the translation is this word. Try “Translate sentence”, or set up an AI provider."
+msgstr "Bu bilgisayardaki model, çevirinin hangi kısmının bu kelime olduğunu bulamadı. “Cümleyi çevir”i dene ya da bir yapay zekâ sağlayıcısı ayarla."

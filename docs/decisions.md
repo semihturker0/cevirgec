@@ -354,6 +354,60 @@ Built 13 Dec 2026:
   and the right spelling is shown.
 - Later: listening and speaking exercises (to be researched).
 
+### D20. Offline translation
+
+Built 13 Dec 2026. Translating without a cloud service, in two ways:
+
+- **Built in:** Firefox's translation models (Mozilla, MPL-2.0), run inside
+  the app by `fxtranslate` 0.5 (MPL-2.0), a Rust port of Firefox's engine. No
+  server, no key, no GPU; one small model per direction (en→tr is 17 MB,
+  about 150 MB of memory while translating, a sentence in 15-35 ms on one
+  core). Every model translates to or from English; other pairs go through
+  English (de→tr = de→en, then en→tr). `fxtranslate` is young (since July
+  2026, one maintainer) but checked against the C++ engine by its author;
+  its `fast` feature builds a small C++ shim, so a C++ compiler is needed to
+  build çevirgeç (as `ring` already needs a C one).
+- **Run by the user:** Ollama, LM Studio and llama.cpp are OpenAI-compatible,
+  so they are AI providers with their addresses filled in (LM Studio
+  `localhost:1234/v1`, llama.cpp `localhost:9931/v1`, from their docs in
+  December 2026; Ollama was already a preset). LibreTranslate is not: it has
+  its own small client (`POST /translate`) and translates sentences only.
+
+Why both: the built-in models need nothing from the user but only
+translate; the user's own LLM also explains words, but needs installing and
+a stronger computer (about 8 GB of memory for a 4B model). The user asked
+for no extra setup where it can be avoided, and step-by-step guides where it
+cannot.
+
+- **Downloads:** models come from this repository's `models-v1` release, not
+  from Mozilla's CDN (the engine's author asks users to host them).
+  `.github/workflows/models.yml` mirrors Mozilla's registry there (the
+  smallest model of each pair, gzipped, with `models.json`: sizes and
+  SHA-256). The app downloads a pair, checks every file, and moves it into
+  place only when whole. A published release is never changed: new models
+  go into a new release. `CEVIRGEC_MODEL_MIRROR=<folder>` serves the same
+  files from a folder, for development.
+- **Order for "Translate sentence":** a cached AI translation (free, and
+  better), then the built-in models, then LibreTranslate if set, then the AI
+  providers. A local translation that fails goes on to the next.
+- **Words:** with no AI provider, a word no term pack knows is translated
+  in its sentence and found in the translation through the model's
+  attention (`translate_aligned`): the target pieces that look most at the
+  word, or give it at least 30% of their attention, in the run that gives it
+  the most. Shown as "a rough guess" with the whole sentence's translation.
+  Tried on en→tr: right or close for most words (consensus → fikir
+  birliğine, silent → sessiz); none for phrasal verbs (took off).
+- **Not cached:** local translations are quick to make again, and the AI
+  cache syncs to the user's other devices.
+- **One thread** owns the loaded models (the engine cannot move between
+  threads) and takes jobs from a channel; deleting a model waits until it
+  has let go of the files (Windows cannot delete a file in use).
+- **Phones:** only the built-in models and "a model on your computer" (an
+  Ollama on the same Wi-Fi). Not built for Android yet.
+- Rejected: CTranslate2 (C++ and CMake), Helsinki OPUS-MT through candle
+  (470 MB per direction, few converted pairs), NLLB-200 (CC-BY-NC), MADLAD
+  (3B parameters, too heavy for this use).
+
 ## First release (MVP)
 
 1. Linux and Windows desktop.
@@ -369,5 +423,7 @@ Built 13 Dec 2026:
   compiler). rustls now marks it deprecated because it has no post-quantum
   key exchange. Move to aws-lc once Windows and Android builds are set up and
   it is known to build there.
+- The `models-v1` release is made by the first `v*` tag after D20; the
+  download from it has not been tried yet.
 - Words Wiktionary has no Turkish for (for example "commit") are not in
   the pack; hand-made field packs could fill such gaps.

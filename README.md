@@ -80,7 +80,8 @@ file. The format is in [docs/term-packs.md](docs/term-packs.md).
 ## AI provider
 
 Words that are not in a term pack go to your own OpenAI-compatible
-provider (OpenRouter, Gemini, Groq, a local Ollama or LM Studio...). Set it
+provider (OpenRouter, Gemini, Groq, or one on your computer: see *Offline
+translation*). Set it
 up in **Settings**: address, model id and API key, then **Try it**.
 
 You can add several providers, each with its own key (**Add provider**
@@ -106,6 +107,28 @@ export CEVIRGEC_AI_BASE_URL="https://openrouter.ai/api/v1"   # the default
 read -rs CEVIRGEC_AI_KEY && export CEVIRGEC_AI_KEY            # typed, not echoed or kept in history
 cargo run -p cevirgec-ai --bin ai-probe                       # one real lookup: answer, tokens, time
 ```
+
+## Offline translation
+
+**Settings → Offline translation** translates without a cloud service:
+
+- **Built-in:** download a translation model for each direction you need
+  (English → Turkish is 16 MB). Sentences are then translated on your
+  computer, with no internet and no AI provider; with no AI provider, a word
+  no term pack knows is translated in its sentence too, as a rough guess.
+  Pairs without English go through English (German → Turkish needs
+  German → English and English → Turkish). The models are Mozilla's
+  Firefox Translations models (MPL-2.0), run inside çevirgeç; no graphics
+  card needed, about 150 MB of memory while translating.
+- **Ollama, LM Studio, llama.cpp:** step-by-step setup, then **Add as AI
+  provider** fills in its address. These run a language model on your
+  computer, which also explains words; they need a stronger computer (about
+  8 GB of memory for a 4B model).
+- **LibreTranslate:** a translation server you run yourself; enter its
+  address and **Use it**. Sentences only.
+
+On a phone, the same section offers the built-in models and a model running
+on your computer over the same Wi-Fi.
 
 ## Sync
 
@@ -174,6 +197,12 @@ connects to other systems only in these cases, each of which you choose:
   sentence and the two languages are sent to the one in use (and, if it
   fails, to the next one you set up). The provider's own privacy
   policy applies. With no provider set, nothing is sent.
+- **GitHub, for translation models**, when you open **Settings** (the list
+  of models) and when you press **Download** there: the files come from
+  this project's releases. Translating with them sends nothing anywhere.
+- **Your own translation server**, if you set one in **Settings → Offline
+  translation** (LibreTranslate): sentences you translate are sent to the
+  address you entered. A server on your computer keeps them there.
 - **GitHub, for new versions**, only if you said yes to the question on first
   start (or turned it on in **Settings → Updates**): at most once a day it
   asks GitHub for the list of releases. GitHub sees your IP address, as with
@@ -196,7 +225,7 @@ operating it.
 
 ```
 crates/cevirgec-core   UI-independent logic (text, cards, scheduling, cache)
-crates/cevirgec-ai     AI providers: prompt, HTTP request, answer checks
+crates/cevirgec-ai     AI providers (prompt, HTTP request, answer checks), offline translation
 crates/cevirgec-app    Slint front end; translations in lang/
 crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.md)
 packs/                 Term packs built into the app (CC BY-SA, see packs/README.md)
@@ -214,5 +243,7 @@ See [CODE_SIGNING.md](CODE_SIGNING.md). Free code signing provided by
 AGPL-3.0-or-later. Fonts: Inter and Literata, SIL Open Font License 1.1
 (`crates/cevirgec-app/ui/fonts/`). The built-in term pack is content from
 Wiktionary under CC BY-SA 4.0, a separate work shipped alongside the app
-(`packs/ATTRIBUTION.md`). Contributions are welcome via pull
+(`packs/ATTRIBUTION.md`). Offline translation uses `fxtranslate` (MPL-2.0)
+and downloads Mozilla's Firefox Translations models (MPL-2.0) on request;
+they are not shipped with the app. Contributions are welcome via pull
 request; please sign off your commits (`git commit -s`, DCO).

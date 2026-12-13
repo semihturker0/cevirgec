@@ -41,13 +41,23 @@ pub fn words(text: &str) -> impl Iterator<Item = Range<usize>> + '_ {
 /// Used as the context saved with a card. Sentence boundaries follow
 /// Unicode UAX #29; abbreviations like "e.g." can still split a sentence.
 pub fn sentence_at(text: &str, offset: usize) -> Option<&str> {
+    sentence_range_at(text, offset).map(|range| &text[range])
+}
+
+/// Where [`sentence_at`]'s sentence is in `text` (a byte range).
+pub fn sentence_range_at(text: &str, offset: usize) -> Option<Range<usize>> {
     if offset > text.len() {
         return None;
     }
-    text.split_sentence_bound_indices()
-        .find(|(start, piece)| *start <= offset && offset < start + piece.len())
-        .map(|(_, piece)| piece.trim())
-        .filter(|s| !s.is_empty())
+    let (start, piece) = text
+        .split_sentence_bound_indices()
+        .find(|(start, piece)| *start <= offset && offset < start + piece.len())?;
+    let lead = piece.len() - piece.trim_start().len();
+    let trimmed = piece.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    Some(start + lead..start + lead + trimmed.len())
 }
 
 /// The most words a selection may have and still be looked up as a term.
@@ -92,6 +102,15 @@ pub fn sentences_around(text: &str, start: usize, end: usize) -> Option<&str> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_sentence_range_matches_the_sentence() {
+        let text = "First one.  Second one here. Third.";
+        let at = text.find("one here").unwrap();
+        let range = super::sentence_range_at(text, at).unwrap();
+        assert_eq!(&text[range], "Second one here.");
+        assert_eq!(super::sentence_at(text, at), Some("Second one here."));
+    }
+
     use super::*;
 
     #[test]

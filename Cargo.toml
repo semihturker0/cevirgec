@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.8.0"
+version = "0.9.0"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 
@@ -43,11 +43,17 @@ sys-locale = "0.3"
 # Checks the minisign signature of an update before it is installed. Small,
 # no C code, by minisign's author.
 minisign-verify = "0.3"
+# Offline translation with Firefox's translation models (D20): a Rust port
+# of their engine. "fast" builds a small C++ matrix kernel (cc); the rest is
+# Rust. Model downloads are ours (our own mirror), not its "net" feature.
+fxtranslate = { version = "0.5", default-features = false, features = ["fast", "icu-segmenter"] }
 # End-to-end encrypted sync (D17): passphrase → key, and the cipher. Pure
 # Rust (RustCrypto), independent of the TLS stack's crypto provider.
 argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
 chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
 getrandom = "0.4"
+# Checks downloaded translation models (D20).
+sha2 = "0.11"
 zeroize = { version = "1", features = ["derive"] }
 # Tests only: make minisign signatures with a throwaway key, so the checks
 # can be tested without the real secret key.

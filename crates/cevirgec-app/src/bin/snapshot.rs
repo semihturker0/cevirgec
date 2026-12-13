@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--collapsed] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--local-install PAIR] [--local-remove PAIR] [--local-tab N [--local-phone]] [--collapsed] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -459,6 +459,15 @@ fn main() -> Result<(), Box<dyn Error>> {
         ui.set_settings_open_ai(true);
         ui.set_settings_open_sync(true);
         ui.set_settings_open_updates(true);
+        ui.set_settings_open_local(true);
+    }
+    // --local-tab N [--local-phone]: a tab of Settings → Offline translation
+    // (as on a phone: the phone's tabs).
+    if args.iter().any(|a| a == "--local-phone") {
+        ui.set_local_phone(true);
+    }
+    if let Some(tab) = arg_value(&args, "--local-tab").and_then(|t| t.parse().ok()) {
+        ui.set_local_tab(tab);
     }
     // --click X,Y / --drag X1,Y1,X2,Y2: real pointer events at window
     // coordinates, through the reading text's own hit-testing.
@@ -507,6 +516,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             || ui.get_sync_status() == "syncing"
             || ui.get_models_state() == "loading"
             || (ui.get_translation_state() == "loading" && !translating_shot)
+            || ui.get_local_catalog_state() == "loading"
+            || ui.get_local_busy()
     };
     while busy(&ui) && Instant::now() < deadline {
         std::thread::sleep(Duration::from_millis(50));
@@ -515,7 +526,34 @@ fn main() -> Result<(), Box<dyn Error>> {
             job();
         }
     }
-    if use_ai && add {
+    // --local-install PAIR / --local-remove PAIR: Settings → Offline
+    // translation, once the model list is there (CEVIRGEC_MODEL_MIRROR
+    // serves it from a folder).
+    let local_actions = [("--local-install", true), ("--local-remove", false)];
+    for (flag, install) in local_actions {
+        let Some(pair) = arg_value(&args, flag) else {
+            continue;
+        };
+        let logic = ui.global::<cevirgec_app::Logic>();
+        if install {
+            logic.invoke_local_install(pair.into());
+        } else {
+            logic.invoke_local_remove(pair.into());
+        }
+        // A removal reports back from another thread.
+        let until = Instant::now() + Duration::from_secs(60);
+        let mut quiet = 0;
+        while Instant::now() < until && (busy(&ui) || quiet < 10) {
+            std::thread::sleep(Duration::from_millis(50));
+            let jobs: Vec<_> = std::mem::take(&mut *queue.lock().expect("queue lock"));
+            quiet = if jobs.is_empty() { quiet + 1 } else { 0 };
+            for job in jobs {
+                job();
+            }
+        }
+    }
+    // An answer that had to be waited for (AI, or a model on this computer).
+    if add && (use_ai || ui.get_analysis().origin == "local") {
         ui.invoke_add_selection_to_cards();
     }
 

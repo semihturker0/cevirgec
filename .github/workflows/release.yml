@@ -5,7 +5,8 @@
 #
 # Builds the Windows and Linux apps, packs each with the licenses (Windows:
 # an installer and a portable zip), then publishes them in one release.
-# Tags with a "-" (v0.2.0-rc1) and all 0.x versions are marked pre-release.
+# Tags with a "-" (v0.2.0-rc1) are marked pre-release; the rest are the
+# "Latest" release.
 name: release
 
 # Started by hand from the Actions tab ("Run workflow" on main), it does

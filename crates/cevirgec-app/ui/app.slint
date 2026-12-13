@@ -183,6 +183,23 @@ export global Logic {
     // Internal, the same way: part of an answer still being written.
     callback ai-progress(request-id: int, partial: Analysis);
     callback translation-progress(id: int, partial: string);
+    // Settings → Offline translation. local-catalog-loaded, local-progress
+    // and local-finished are internal (background threads).
+    callback local-reload();
+    callback local-install(pair: string);
+    callback local-remove(pair: string);
+    callback local-catalog-loaded(json: string, error: string);
+    callback local-progress(pair: string, done: float);
+    callback local-finished(pair: string, error: string);
+    // Opens a tool's website: "ollama", "lmstudio", "llamacpp",
+    // "libretranslate" (fixed addresses, in local_ui.rs).
+    callback open-website(site: string);
+    // Fills the AI provider form with a preset ("Ollama", "LM Studio"...).
+    callback add-local-provider(name: string);
+    // LibreTranslate: try the address, use it ("" stops using it).
+    callback try-libretranslate(url: string);
+    callback use-libretranslate(url: string);
+    callback libretranslate-tried(state: string);
     // Settings page. The key typed into the form goes to Rust once and is
     // never sent back: the page only learns whether a key is stored.
     callback open-settings();
@@ -342,6 +359,22 @@ export struct PackRow {
 }
 
 // One AI provider the user set up (Settings → AI provider).
+// A translation model in Settings → Offline translation (D20).
+export struct LocalModelRow {
+    pair: string,
+    // Language codes, named in the UI.
+    from: string,
+    to: string,
+    // Download size, "13 MB"; "" if the model list is not there.
+    size: string,
+    installed: bool,
+    // The current text's languages need it.
+    needed: bool,
+    // "", "downloading", "failed".
+    state: string,
+    progress: float,
+}
+
 export struct ProviderTab {
     id: string,
     name: string,
@@ -677,6 +710,81 @@ component PracticeTile inherits Rectangle {
             font-size: 13px;
             color: Theme.ink-soft;
         }
+    }
+}
+
+// A command to type in a terminal, with a button that copies it.
+component CommandBox inherits Rectangle {
+    in property <string> command;
+    // From AppWindow: strings are translated there.
+    in property <string> copy-label;
+
+    border-radius: 10px;
+    background: Theme.tag-bg;
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 6px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        spacing: 8px;
+        command-text := TextInput {
+            horizontal-stretch: 1;
+            text: root.command;
+            read-only: true;
+            single-line: false;
+            wrap: char-wrap;
+            vertical-alignment: center;
+            font-size: 13px;
+            color: Theme.ink;
+        }
+        Rectangle {
+            width: copy.preferred-width + 20px;
+            border-radius: 8px;
+            background: copy-touch.has-hover ? Theme.nav-hover : transparent;
+            copy-touch := TouchArea {
+                mouse-cursor: pointer;
+                clicked => {
+                    command-text.select-all();
+                    command-text.copy();
+                    command-text.clear-selection();
+                }
+            }
+            copy := Text {
+                text: root.copy-label;
+                vertical-alignment: center;
+                font-size: 13px;
+                font-weight: 500;
+                color: Theme.accent;
+            }
+        }
+    }
+}
+
+// A numbered step of a setup guide.
+component Step inherits HorizontalLayout {
+    in property <int> number;
+    in property <string> text;
+
+    spacing: 10px;
+    Rectangle {
+        width: 22px;
+        height: 22px;
+        y: 0;
+        border-radius: 11px;
+        background: Theme.accent-soft;
+        Text {
+            text: root.number;
+            font-size: 12px;
+            font-weight: 600;
+            color: Theme.accent;
+        }
+    }
+    Text {
+        horizontal-stretch: 1;
+        text: root.text;
+        wrap: word-wrap;
+        font-size: 14px;
+        color: Theme.ink;
     }
 }
 
@@ -1082,6 +1190,29 @@ export component AppWindow inherits Window {
     in-out property <bool> settings-open-ai;
     in-out property <bool> settings-open-sync;
     in-out property <bool> settings-open-updates;
+    in-out property <bool> settings-open-local;
+    // Settings → Offline translation (filled by local_ui.rs).
+    in property <bool> local-available;
+    in property <[LocalModelRow]> local-models;
+    // "", "loading", "ok", "failed".
+    in property <string> local-catalog-state;
+    // For the current text: "", "ready", "missing", "unavailable".
+    in property <string> local-route;
+    // The current text's languages (codes).
+    in property <string> local-from;
+    in property <string> local-to;
+    in property <bool> local-busy;
+    // Which way: 0 built-in; on a computer 1 Ollama, 2 LM Studio, 3 llama.cpp,
+    // 4 LibreTranslate; on a phone 1 a model on the user's computer.
+    in-out property <int> local-tab;
+    in property <bool> local-phone;
+    // A server added as AI provider from here (its name), for the note.
+    in-out property <string> local-added;
+    // LibreTranslate: the address typed, whether it is in use, and the
+    // last "Try": "", "trying", "ok" or an error code.
+    in-out property <string> libretranslate-url;
+    in property <bool> libretranslate-on;
+    in property <string> libretranslate-state;
     // The system's light or dark setting; the theme follows it (Theme.follow-system).
     property <bool> system-dark: Palette.color-scheme == ColorScheme.dark;
     init => {
@@ -1193,6 +1324,18 @@ export component AppWindow inherits Window {
     // Same order as DOMAINS.
     property <[string]> domain-names: [@tr("General / academic"), @tr("Software"), @tr("Medicine"), @tr("Law")];
 
+    pure function lang-name(code: string) -> string {
+        if (code == "en") { return @tr("English"); }
+        if (code == "tr") { return @tr("Turkish"); }
+        if (code == "es") { return @tr("Spanish"); }
+        if (code == "it") { return @tr("Italian"); }
+        if (code == "ru") { return @tr("Russian"); }
+        if (code == "zh") { return @tr("Chinese"); }
+        if (code == "ja") { return @tr("Japanese"); }
+        if (code == "de") { return @tr("German"); }
+        return code;
+    }
+
     pure function domain-name(code: string) -> string {
         if (code == "software") { return @tr("Software"); }
         if (code == "medicine") { return @tr("Medicine"); }
@@ -1228,6 +1371,9 @@ export component AppWindow inherits Window {
     // "no_provider", or an AI error code (see error-message).
     in-out property <string> translation;
     in-out property <string> translation-state;
+    // Who made the translation when not AI (D20): "local" (a model on this
+    // computer), "libretranslate", or "".
+    in property <string> translation-by;
     // The model in use ("" without a provider) and its provider's name,
     // and the panel's picker with its provider tab.
     in property <string> ai-model;
@@ -1458,6 +1604,17 @@ export component AppWindow inherits Window {
         return "";
     }
 
+    // Settings → Offline translation: fills the AI provider form with a
+    // local server and opens that section.
+    function add-local(name: string) {
+        root.adding-provider = false;
+        root.settings-status = "";
+        root.test-state = "";
+        root.settings-open-ai = true;
+        root.local-added = name;
+        Logic.add-local-provider(name);
+    }
+
     public function open-settings() {
         root.page = 2;
         root.settings-status = "";
@@ -1523,6 +1680,9 @@ export component AppWindow inherits Window {
         if (a.origin == "pack") {
             return @tr("{} · 0 tokens", a.pack-name);
         }
+        if (a.origin == "local") {
+            return @tr("On this computer · a rough guess");
+        }
         if (a.origin == "cache") {
             return @tr("Asked before · {} · 0 tokens", a.model);
         }
@@ -1549,10 +1709,19 @@ export component AppWindow inherits Window {
         if (code == "long_selection") {
             return @tr("That is more than a word or a short phrase, so here is its translation. Select a single word to look it up.");
         }
+        if (code == "libretranslate_failed") {
+            return @tr("Your LibreTranslate server did not translate this. Check that it is running (Settings → Offline translation → LibreTranslate → Try).");
+        }
+        if (code == "local_no_word") {
+            return @tr("The model on this computer could not tell which part of the translation is this word. Try “Translate sentence”, or set up an AI provider.");
+        }
+        if (code == "local_failed") {
+            return @tr("The translation model on this computer could not translate this. Try again, or delete and download the model again in Settings.");
+        }
         if (code == "http" || code == "bad_output") {
             return @tr("The AI answer could not be used. Try again, or choose another model.");
         }
-        return @tr("Not in the term pack. Set up an AI provider to look up any word.");
+        return @tr("Not in the term pack. To look up any word, set up an AI provider or download an offline translation model in Settings.");
     }
 
     // "10 min", "5 h", "4 days", "3 mo", "2 y". Rounded: this is a hint,
@@ -2183,7 +2352,9 @@ export component AppWindow inherits Window {
                                             font-size: 14px;
                                             color: Theme.muted;
                                         }
-                                        if root.analysis.found: HorizontalLayout {
+                                        // Not for a word translated on this computer: it
+                                        // has no part of speech, and its "lemma" is the word.
+                                        if root.analysis.found && root.analysis.origin != "local": HorizontalLayout {
                                             alignment: start;
                                             spacing: 8px;
                                             Tag {
@@ -2412,7 +2583,7 @@ export component AppWindow inherits Window {
                                                 : root.wait-seconds < 2 ? @tr("Translating…") : @tr("Translating… {} s", root.wait-seconds))
                                         : root.translation-state == "ok" ? root.translation
                                         : root.translation-state == "too_long" ? @tr("That is too long to translate at once. Select a paragraph or less.")
-                                        : root.translation-state == "no_provider" ? @tr("Set up an AI provider in Settings to translate sentences.")
+                                        : root.translation-state == "no_provider" ? @tr("To translate sentences, download an offline translation model or set up an AI provider in Settings.")
                                         : root.error-message(root.translation-state);
                                     wrap: word-wrap;
                                     // Written so far (still loading) reads like the answer.
@@ -2420,6 +2591,13 @@ export component AppWindow inherits Window {
                                     font-family: self.answer ? "Literata" : "Inter";
                                     font-size: self.answer ? 16px : 14px;
                                     color: self.answer ? Theme.reading-ink : Theme.ink-soft;
+                                }
+                                if root.translation-state == "ok" && root.translation-by != "": Text {
+                                    text: root.translation-by == "local" ? @tr("Translated on this computer · Firefox Translations model")
+                                        : @tr("Translated by your LibreTranslate server");
+                                    font-size: 12px;
+                                    color: Theme.muted;
+                                    wrap: word-wrap;
                                 }
                                 if root.translation-state == "loading" && !root.analysis.loading: HorizontalLayout {
                                     alignment: start;
@@ -3562,6 +3740,315 @@ export component AppWindow inherits Window {
                                         font-size: 14px;
                                         color: root.sync-status == "syncing" || root.sync-status == "ok" || root.sync-status == ""
                                             ? Theme.ink-soft : Theme.danger;
+                                    }
+                                }
+                            }
+
+                            if root.local-available: Section {
+                                title: @tr("Offline translation");
+                                open: root.settings-open-local;
+                                toggle => { root.settings-open-local = !root.settings-open-local; }
+                                VerticalLayout {
+                                    spacing: 16px;
+                                    Text {
+                                        text: @tr("Translate without a cloud service: with a model built into çevirgeç, or with a program you run yourself.");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.ink-soft;
+                                    }
+                                    ChipGroup {
+                                        options: root.local-phone
+                                            ? [@tr("Built-in"), @tr("Model on your computer")]
+                                            : [@tr("Built-in"), "Ollama", "LM Studio", "llama.cpp", "LibreTranslate"];
+                                        selected <=> root.local-tab;
+                                        picked => { root.local-added = ""; }
+                                    }
+
+                                    // ── Built-in (Firefox models) ──
+                                    if root.local-tab == 0: VerticalLayout {
+                                    spacing: 16px;
+                                    Text {
+                                        text: @tr("Translate sentences on this computer: no internet, no AI provider, nothing leaves your computer. Download a model for each direction you need. Languages other than English go through English: German → Turkish uses German → English and English → Turkish.");
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        color: Theme.ink-soft;
+                                    }
+                                    if root.local-route != "": Text {
+                                        property <string> pair: @tr("{} → {}", root.lang-name(root.local-from), root.lang-name(root.local-to));
+                                        text: root.local-route == "ready" ? @tr("Your text ({}) is translated on this computer.", self.pair)
+                                            : root.local-route == "missing" ? @tr("To translate your text ({}) on this computer, download the models marked “needed”.", self.pair)
+                                            : @tr("There is no model for {} yet.", self.pair);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: root.local-route == "ready" ? Theme.accent : Theme.ink;
+                                    }
+                                    if root.local-catalog-state == "loading": Text {
+                                        text: @tr("Getting the list of models…");
+                                        font-size: 14px;
+                                        color: Theme.muted;
+                                    }
+                                    if root.local-catalog-state == "failed": HorizontalLayout {
+                                        spacing: 12px;
+                                        Text {
+                                            horizontal-stretch: 1;
+                                            text: @tr("Could not get the list of models. Check the connection and try again.");
+                                            wrap: word-wrap;
+                                            vertical-alignment: center;
+                                            font-size: 14px;
+                                            color: Theme.danger;
+                                        }
+                                        Button {
+                                            text: @tr("Try again");
+                                            clicked => { Logic.local-reload(); }
+                                        }
+                                    }
+                                    VerticalLayout {
+                                        spacing: 0px;
+                                        for row[i] in root.local-models: Rectangle {
+                                            height: line.preferred-height;
+                                            if i > 0: Rectangle {
+                                                y: 0;
+                                                height: 1px;
+                                                background: Theme.border;
+                                            }
+                                            line := HorizontalLayout {
+                                                padding-top: 10px;
+                                                padding-bottom: 10px;
+                                                spacing: 12px;
+                                                VerticalLayout {
+                                                    horizontal-stretch: 1;
+                                                    alignment: center;
+                                                    spacing: 2px;
+                                                    HorizontalLayout {
+                                                        spacing: 8px;
+                                                        alignment: start;
+                                                        Text {
+                                                            text: @tr("{} → {}", root.lang-name(row.from), root.lang-name(row.to));
+                                                            vertical-alignment: center;
+                                                            font-size: 15px;
+                                                            color: Theme.ink;
+                                                        }
+                                                        if row.needed: Rectangle {
+                                                            border-radius: 8px;
+                                                            background: Theme.accent-soft;
+                                                            width: tag.preferred-width + 14px;
+                                                            height: tag.preferred-height + 4px;
+                                                            tag := Text {
+                                                                text: @tr("needed");
+                                                                font-size: 12px;
+                                                                color: Theme.accent;
+                                                            }
+                                                        }
+                                                    }
+                                                    Text {
+                                                        text: row.state == "downloading" ? @tr("Downloading… {}%", Math.round(row.progress * 100))
+                                                            : row.state == "failed" ? (row.installed ? @tr("Could not delete it.") : @tr("The download failed. Try again."))
+                                                            : row.installed ? @tr("On this computer") : row.size;
+                                                        font-size: 12px;
+                                                        color: row.state == "failed" ? Theme.danger : Theme.muted;
+                                                    }
+                                                }
+                                                VerticalLayout {
+                                                    alignment: center;
+                                                    if row.installed && row.state != "downloading": Button {
+                                                        text: @tr("Delete");
+                                                        clicked => { Logic.local-remove(row.pair); }
+                                                    }
+                                                    if !row.installed && row.state != "downloading": Button {
+                                                        text: @tr("Download");
+                                                        primary: row.needed;
+                                                        enabled: !root.local-busy && root.local-catalog-state == "ok";
+                                                        clicked => { Logic.local-install(row.pair); }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    Text {
+                                        text: @tr("Models by Mozilla (Firefox Translations), MPL-2.0, run inside çevirgeç. They need no graphics card and about 150 MB of memory while translating. They are downloaded from this project's releases on GitHub, which sees your IP address as with any web page.");
+                                        wrap: word-wrap;
+                                        font-size: 12px;
+                                        color: Theme.muted;
+                                    }
+                                    }
+
+                                    // ── Ollama ──
+                                    if !root.local-phone && root.local-tab == 1: VerticalLayout {
+                                        spacing: 14px;
+                                        Text {
+                                            text: @tr("Runs open models (Gemma, Qwen, Llama…) on your computer, free, on Windows, macOS and Linux. Unlike the built-in models it also explains words, but it needs a stronger computer: plan for about 8 GB of memory for a 4B model such as gemma3:4b (a 3.4 GB download). gemma3:1b (0.8 GB) needs less and answers worse.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        Step { number: 1; text: @tr("Install Ollama. On Windows and macOS, download it from its website. On Linux, run:"); }
+                                        CommandBox { command: "curl -fsSL https://ollama.com/install.sh | sh"; copy-label: @tr("Copy"); }
+                                        Step { number: 2; text: @tr("Download a model, once:"); }
+                                        CommandBox { command: "ollama pull gemma3:4b"; copy-label: @tr("Copy"); }
+                                        Step { number: 3; text: @tr("Ollama keeps running in the background. Add it as an AI provider, pick the model in the form above and save."); }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: @tr("Add as AI provider");
+                                                primary: true;
+                                                clicked => { root.add-local("Ollama"); }
+                                            }
+                                            Button {
+                                                text: @tr("Open website");
+                                                clicked => { Logic.open-website("ollama"); }
+                                            }
+                                        }
+                                    }
+
+                                    // ── LM Studio ──
+                                    if !root.local-phone && root.local-tab == 2: VerticalLayout {
+                                        spacing: 14px;
+                                        Text {
+                                            text: @tr("A desktop app that downloads and runs models in a window, without commands. Free, on Windows, macOS (Apple silicon) and Linux. It needs about as much memory as Ollama, and also explains words.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        Step { number: 1; text: @tr("Download LM Studio from its website and install it."); }
+                                        Step { number: 2; text: @tr("In LM Studio, search for a model and download it, for example Gemma 3 4B."); }
+                                        Step { number: 3; text: @tr("Start its local server:"); }
+                                        CommandBox { command: "lms server start --port 1234"; copy-label: @tr("Copy"); }
+                                        Step { number: 4; text: @tr("Add it as an AI provider, pick the model in the form above and save."); }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: @tr("Add as AI provider");
+                                                primary: true;
+                                                clicked => { root.add-local("LM Studio"); }
+                                            }
+                                            Button {
+                                                text: @tr("Open website");
+                                                clicked => { Logic.open-website("lmstudio"); }
+                                            }
+                                        }
+                                    }
+
+                                    // ── llama.cpp ──
+                                    if !root.local-phone && root.local-tab == 3: VerticalLayout {
+                                        spacing: 14px;
+                                        Text {
+                                            text: @tr("The engine under many of these tools, run directly from a terminal: the lightest on memory. It also explains words.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        Step { number: 1; text: @tr("Install it. On macOS and Linux:"); }
+                                        CommandBox { command: "curl -LsSf https://llama.app/install.sh | sh"; copy-label: @tr("Copy"); }
+                                        Text {
+                                            text: @tr("On Windows, in PowerShell:");
+                                            font-size: 14px;
+                                            color: Theme.ink;
+                                        }
+                                        CommandBox { command: "irm https://llama.app/install.ps1 | iex"; copy-label: @tr("Copy"); }
+                                        Step { number: 2; text: @tr("Start the server with a model (the first start downloads it):"); }
+                                        CommandBox { command: "llama serve -hf ggml-org/gemma-3-4b-it-GGUF"; copy-label: @tr("Copy"); }
+                                        Step { number: 3; text: @tr("Add it as an AI provider, pick the model in the form above and save."); }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: @tr("Add as AI provider");
+                                                primary: true;
+                                                clicked => { root.add-local("llama.cpp"); }
+                                            }
+                                            Button {
+                                                text: @tr("Open website");
+                                                clicked => { Logic.open-website("llamacpp"); }
+                                            }
+                                        }
+                                    }
+
+                                    // ── LibreTranslate ──
+                                    if !root.local-phone && root.local-tab == 4: VerticalLayout {
+                                        spacing: 14px;
+                                        Text {
+                                            text: @tr("A free, open-source translation server (Argos Translate models). It translates sentences only; for word explanations you still need an AI provider. It needs Python and runs on the processor.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        Step { number: 1; text: @tr("Install it with Python's pip:"); }
+                                        CommandBox { command: "pip install libretranslate"; copy-label: @tr("Copy"); }
+                                        Step { number: 2; text: @tr("Start it with your languages (the first start downloads them):"); }
+                                        CommandBox { command: "libretranslate --load-only en,tr"; copy-label: @tr("Copy"); }
+                                        Step { number: 3; text: @tr("Enter its address, try it, and use it:"); }
+                                        Field {
+                                            label: @tr("Address");
+                                            placeholder: "http://localhost:5000";
+                                            text <=> root.libretranslate-url;
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            spacing: 12px;
+                                            Button {
+                                                text: @tr("Try");
+                                                enabled: root.libretranslate-state != "trying";
+                                                clicked => { Logic.try-libretranslate(root.libretranslate-url); }
+                                            }
+                                            Button {
+                                                text: root.libretranslate-on ? @tr("Stop using it") : @tr("Use it");
+                                                primary: !root.libretranslate-on;
+                                                clicked => { Logic.use-libretranslate(root.libretranslate-on ? "" : root.libretranslate-url); }
+                                            }
+                                            Button {
+                                                text: @tr("Open website");
+                                                clicked => { Logic.open-website("libretranslate"); }
+                                            }
+                                        }
+                                        if root.libretranslate-state != "" || root.libretranslate-on: Text {
+                                            text: root.libretranslate-state == "trying" ? @tr("Trying…")
+                                                : root.libretranslate-state == "ok" ? @tr("It works: “Hello” came back translated.")
+                                                : root.libretranslate-state != "" ? @tr("No answer from that address. Is LibreTranslate running, and are your languages loaded?")
+                                                : @tr("In use: sentences are translated by your LibreTranslate server when no built-in model can.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: root.libretranslate-state == "" || root.libretranslate-state == "ok" || root.libretranslate-state == "trying" ? Theme.ink-soft : Theme.danger;
+                                        }
+                                    }
+
+                                    // ── Phone: a model on the user's computer ──
+                                    if root.local-phone && root.local-tab == 1: VerticalLayout {
+                                        spacing: 14px;
+                                        Text {
+                                            text: @tr("Your phone can use a model that runs on your computer, over the same Wi-Fi.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink-soft;
+                                        }
+                                        Step { number: 1; text: @tr("Set up Ollama on your computer (see ollama.com, or Settings → Offline translation in çevirgeç on the computer)."); }
+                                        Step { number: 2; text: @tr("Let it accept connections from your network: set this environment variable on the computer, then restart Ollama. Your firewall must allow port 11434."); }
+                                        CommandBox { command: "OLLAMA_HOST=0.0.0.0:11434"; copy-label: @tr("Copy"); }
+                                        Step { number: 3; text: @tr("Add it as an AI provider, and in the address replace localhost with your computer's address on the Wi-Fi, for example http://192.168.1.20:11434/v1."); }
+                                        Text {
+                                            text: @tr("Anyone on the same network can then use the model too.");
+                                            wrap: word-wrap;
+                                            font-size: 12px;
+                                            color: Theme.muted;
+                                        }
+                                        HorizontalLayout {
+                                            alignment: start;
+                                            Button {
+                                                text: @tr("Add as AI provider");
+                                                primary: true;
+                                                clicked => { root.add-local("Ollama"); }
+                                            }
+                                        }
+                                    }
+
+                                    if root.local-added != "" && root.local-tab != 0: Text {
+                                        text: @tr("The AI provider form above is filled in for {}. Pick a model there and save.", root.local-added);
+                                        wrap: word-wrap;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        color: Theme.accent;
                                     }
                                 }
                             }

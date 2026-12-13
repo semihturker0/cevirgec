@@ -10,6 +10,7 @@ slint::include_modules!();
 #[macro_use]
 pub mod log;
 pub mod builtin;
+mod local_ui;
 mod models_ui;
 mod practice_ui;
 mod providers_ui;
@@ -134,6 +135,10 @@ struct App {
     /// still on its way (its cache key needs the model that answers).
     last_translation_id: Cell<i32>,
     pending_translations: RefCell<HashMap<i32, TranslationRequest>>,
+    /// Translation with the models on this computer (D20).
+    local: translating::Local,
+    /// Settings → Offline translation.
+    local_ui: RefCell<local_ui::State>,
 }
 
 #[derive(Debug, Clone)]
@@ -184,6 +189,11 @@ pub fn build_ui(
         Some(cfg) => vec![cfg],
         None => providers.configs(),
     };
+    // Downloaded translation models live beside the database.
+    let models_root = db_path
+        .as_deref()
+        .and_then(|db| db.parent())
+        .map(|dir| dir.join("models"));
     let app = Rc::new(App {
         store: RefCell::new(store),
         scheduler: Scheduler::default(),
@@ -208,6 +218,8 @@ pub fn build_ui(
         models_timer: slint::Timer::default(),
         last_translation_id: Cell::new(0),
         pending_translations: RefCell::new(HashMap::new()),
+        local: translating::Local::new(models_root),
+        local_ui: local_ui::new_state(),
     });
     refresh_card_count(&ui, &app);
     refresh_due(&ui, &app);
@@ -243,6 +255,7 @@ pub fn build_ui(
         move |text, start, end| match lookup(&app, &text, start, end, true) {
             Lookup::Ready(analysis) => analysis,
             Lookup::AskProvider(request) => start_request(&app, &ui_handle, request),
+            Lookup::AskLocal(s, e) => translating::start_word(&app, &ui_handle, &text, s, e),
         }
     });
 
@@ -254,6 +267,7 @@ pub fn build_ui(
         move |text, start, end| match lookup(&app, &text, start, end, false) {
             Lookup::Ready(analysis) => analysis,
             Lookup::AskProvider(request) => start_request(&app, &ui_handle, request),
+            Lookup::AskLocal(s, e) => translating::start_word(&app, &ui_handle, &text, s, e),
         }
     });
 
@@ -265,7 +279,13 @@ pub fn build_ui(
             // Cached under the model that answered: with fallback, maybe
             // not the one in use.
             let key = request.map(|r| r.cache_key(&result.model, PROMPT_VERSION));
-            if let (true, Some(key)) = (result.found, key) {
+            // Words translated on this computer are not cached (they are
+            // quick to make again, and the cache syncs).
+            let local = result.origin == translating::LOCAL_MODEL;
+            if local && result.found {
+                result.saved = has_card(&app, &result.lemma);
+            }
+            if let (true, false, Some(key)) = (result.found, local, key) {
                 let saved = app.store.borrow().save_analysis(
                     &key,
                     &word_analysis(&result),
@@ -313,6 +333,12 @@ pub fn build_ui(
             let analysis = match lookup(&app, &text, start, end, true) {
                 Lookup::Ready(analysis) if analysis.found => analysis,
                 Lookup::Ready(other) => return other,
+                // Translated on this computer: not cached, so the card is
+                // made from what the panel shows.
+                Lookup::AskLocal(..) => match ui_handle.upgrade().map(|ui| ui.get_analysis()) {
+                    Some(shown) if shown.found && shown.origin == translating::LOCAL_MODEL => shown,
+                    shown => return shown.unwrap_or_default(),
+                },
                 // Not answered yet (the button should be disabled): leave
                 // the panel as it is.
                 Lookup::AskProvider(_) => {
@@ -607,6 +633,7 @@ pub fn build_ui(
             if let Some(ui) = ui_handle.upgrade() {
                 providers_ui::fill_settings(&ui, &app);
                 models_ui::load(&ui, &app);
+                local_ui::load(&ui, &app);
             }
         }
     });
@@ -834,6 +861,7 @@ pub fn build_ui(
     models_ui::wire(&ui, &app);
     providers_ui::wire(&ui, &app);
     translating::wire(&ui, &app);
+    local_ui::wire(&ui, &app);
 
     Ok(ui)
 }
@@ -1002,6 +1030,12 @@ fn open_release_page(url: &str) {
         report!("refused to open {url:?}: not a cevirgec release page");
         return;
     }
+    open_in_browser(url);
+}
+
+/// Opens `url` in the browser. Only for addresses checked by the caller
+/// (no spaces or quotes: the address is passed to a program).
+fn open_in_browser(url: &str) {
     #[cfg(windows)]
     let result = std::process::Command::new("rundll32")
         .args(["url.dll,FileProtocolHandler", url])
@@ -1023,6 +1057,9 @@ enum Lookup {
     Ready(Analysis),
     /// Not known locally; the provider has to be asked.
     AskProvider(AnalysisRequest),
+    /// No provider, but a model on this computer translates the word in
+    /// its sentence (D20): the byte range of the word in the text.
+    AskLocal(usize, usize),
 }
 
 /// Term pack first, then the cache, then (if configured) the provider:
@@ -1064,6 +1101,16 @@ fn lookup(app: &App, text: &str, start: i32, end: i32, packs: bool) -> Lookup {
     }
 
     let ai = app.ai.borrow();
+    let local = {
+        let l = app.languages.borrow();
+        app.local.can_translate(&l.source, &l.target)
+    };
+    if ai.is_empty()
+        && local
+        && let Some((s, e)) = to_usize(start).zip(to_usize(end))
+    {
+        return Lookup::AskLocal(s, e);
+    }
     if ai.is_empty() {
         return Lookup::Ready(Analysis {
             word: piece.into(),

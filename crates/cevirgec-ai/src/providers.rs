@@ -82,10 +82,37 @@ pub const PRESETS: [Preset; 4] = [
     },
 ];
 
+/// Servers on this computer, added from Settings → Offline translation
+/// rather than the "Add" menu (D20). Default addresses from their docs
+/// (lmstudio.ai/docs, llama.cpp tools/server/README.md, December 2026).
+pub const LOCAL_PRESETS: [Preset; 2] = [
+    Preset {
+        name: "LM Studio",
+        base_url: "http://localhost:1234/v1",
+        needs_key: false,
+    },
+    Preset {
+        name: "llama.cpp",
+        base_url: "http://localhost:9931/v1",
+        needs_key: false,
+    },
+];
+
 /// The preset at this address, if it is one.
 pub fn preset_for(base_url: &str) -> Option<&'static Preset> {
     let url = base_url.trim().trim_end_matches('/');
-    PRESETS.iter().find(|p| p.base_url == url)
+    PRESETS
+        .iter()
+        .chain(&LOCAL_PRESETS)
+        .find(|p| p.base_url == url)
+}
+
+/// A preset by its name ("Ollama", "LM Studio"...).
+pub fn preset_named(name: &str) -> Option<&'static Preset> {
+    PRESETS
+        .iter()
+        .chain(&LOCAL_PRESETS)
+        .find(|p| p.name == name)
 }
 
 /// A name for an address: the preset's, else the host ("api.example.com").
@@ -264,7 +291,12 @@ mod tests {
         );
         assert_eq!(name_for("https://api.example.com/v1"), "api.example.com");
         assert_eq!(name_for(""), "AI");
-        for preset in PRESETS {
+        assert_eq!(name_for("http://localhost:9931/v1"), "llama.cpp");
+        assert_eq!(
+            preset_named("LM Studio").map(|p| p.base_url),
+            Some("http://localhost:1234/v1")
+        );
+        for preset in PRESETS.iter().chain(&LOCAL_PRESETS) {
             assert_eq!(crate::check_base_url(preset.base_url, false), Ok(()));
         }
     }

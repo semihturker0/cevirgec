@@ -9,6 +9,8 @@
 //! - The API key is never logged, printed or put in an error message.
 
 pub mod client;
+pub mod libretranslate;
+pub mod local;
 pub mod models;
 pub mod prompt;
 pub mod providers;

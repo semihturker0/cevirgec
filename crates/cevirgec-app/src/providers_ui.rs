@@ -8,7 +8,8 @@
 use std::rc::Rc;
 
 use cevirgec_ai::providers::{
-    PRESETS, Provider, chain, list_json, name_for, new_id, parse_list, preset_for,
+    PRESETS, Preset, Provider, chain, list_json, name_for, new_id, parse_list, preset_for,
+    preset_named,
 };
 use cevirgec_ai::{JsonMode, ProviderConfig, check_base_url};
 use cevirgec_core::store::Store;
@@ -154,6 +155,23 @@ pub(crate) fn fill_settings(ui: &AppWindow, app: &App) {
     ui.set_provider_presets(ModelRc::new(VecModel::from(presets)));
 }
 
+/// The form for a new provider, filled in from `preset` if there is one.
+fn start_new(ui: &AppWindow, app: &App, preset: Option<&Preset>) {
+    app.editing.replace(String::new());
+    show_form(
+        ui,
+        app,
+        &Provider {
+            id: String::new(),
+            name: preset.map(|p| p.name.to_owned()).unwrap_or_default(),
+            base_url: preset.map(|p| p.base_url.to_owned()).unwrap_or_default(),
+            model: String::new(),
+            json_none: false,
+        },
+    );
+    models_ui::load(ui, app);
+}
+
 /// Shows one provider in the form ("" = a new one, with a default address).
 /// The key itself never goes back to the page: only whether one is stored.
 fn edit(ui: &AppWindow, app: &App, id: &str) {
@@ -282,23 +300,20 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
     logic.on_add_provider({
         let (app, ui_handle) = (app.clone(), ui.as_weak());
         move |index| {
-            let Some(ui) = ui_handle.upgrade() else {
-                return;
-            };
-            app.editing.replace(String::new());
-            let preset = usize::try_from(index).ok().and_then(|i| PRESETS.get(i));
-            show_form(
-                &ui,
-                &app,
-                &Provider {
-                    id: String::new(),
-                    name: preset.map(|p| p.name.to_owned()).unwrap_or_default(),
-                    base_url: preset.map(|p| p.base_url.to_owned()).unwrap_or_default(),
-                    model: String::new(),
-                    json_none: false,
-                },
-            );
-            models_ui::load(&ui, &app);
+            if let Some(ui) = ui_handle.upgrade() {
+                let preset = usize::try_from(index).ok().and_then(|i| PRESETS.get(i));
+                start_new(&ui, &app, preset);
+            }
+        }
+    });
+
+    // From Settings → Offline translation: a server on this computer.
+    logic.on_add_local_provider({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |name| {
+            if let Some(ui) = ui_handle.upgrade() {
+                start_new(&ui, &app, preset_named(&name));
+            }
         }
     });
 

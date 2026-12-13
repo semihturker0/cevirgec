@@ -4,11 +4,15 @@ It connects to other systems only when you choose to:
 
 - Your AI provider, at the address you enter in Settings: when you look up a word no term pack knows, the word, its sentence and the two languages are sent there. With no provider set, nothing is sent.
 
+- GitHub, for translation models: when you open Settings (the list of models) and when you download one in Settings > Offline translation. Translating with them sends nothing anywhere.
+
+- Your own translation server (LibreTranslate), if you set one in Settings > Offline translation: the sentences you translate are sent to that address.
+
 - GitHub, for new versions: only if you say yes when çevirgeç first asks. At most once a day it asks GitHub for the list of releases; GitHub sees your IP address. You can turn this off at any time in Settings > Updates.
 
 - GitHub, for an update: when you press Update or Download.
 
-- Your sync storage, only if you connect one in Settings > Sync: your cards, reviews, texts and AI answers are copied to the WebDAV address or folder you choose (not encrypted there yet).
+- Your sync storage, only if you connect one in Settings > Sync: your cards, reviews, texts and AI answers are copied to the WebDAV address or folder you choose (encrypted end to end unless you turn that off).
 
 Your cards, texts and settings stay on this computer.
 
