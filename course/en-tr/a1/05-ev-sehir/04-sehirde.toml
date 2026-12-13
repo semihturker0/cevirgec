@@ -1,0 +1,155 @@
+id = "a1.ev-sehir.sehirde"
+title = "Şehirde: Excuse me, where is the bank?"
+topics = ["Şehir", "Yol sormak"]
+fox = "Yeni bir şehirde kayboldun mu? Merak etme, yol sormayı öğreneceğiz!"
+
+[[words]]
+en = "street"
+tr = "sokak, cadde"
+example = "There is a mosque on my street."
+example_tr = "Sokağımda bir cami var."
+
+[[words]]
+en = "shop"
+tr = "dükkân, mağaza"
+example = "There is a shop near here."
+example_tr = "Buralarda bir dükkân var."
+
+[[words]]
+en = "bank"
+tr = "banka"
+example = "Where is the bank?"
+example_tr = "Banka nerede?"
+
+[[words]]
+en = "hospital"
+tr = "hastane"
+example = "The hospital is next to the park."
+example_tr = "Hastane parkın yanında."
+
+[[words]]
+en = "school"
+tr = "okul"
+example = "Is your school far?"
+example_tr = "Okulun uzak mı?"
+
+[[words]]
+en = "park"
+tr = "park"
+example = "There is a big park in our city."
+example_tr = "Şehrimizde büyük bir park var."
+
+[[words]]
+en = "station"
+tr = "istasyon, gar"
+example = "The station is behind the hotel."
+example_tr = "İstasyon otelin arkasında."
+
+[[words]]
+en = "restaurant"
+tr = "restoran, lokanta"
+example = "This restaurant is expensive."
+example_tr = "Bu restoran pahalı."
+
+[[words]]
+en = "hotel"
+tr = "otel"
+example = "Our hotel is near the station."
+example_tr = "Otelimiz istasyona yakın."
+
+[[words]]
+en = "library"
+tr = "kütüphane"
+example = "The library is between the bank and the school."
+example_tr = "Kütüphane bankayla okulun arasında."
+
+[[words]]
+en = "mosque"
+tr = "cami"
+example = "The mosque is very old."
+example_tr = "Cami çok eski."
+
+[[words]]
+en = "excuse me"
+tr = "affedersiniz (dikkat çekerken)"
+example = "Excuse me, is there a bank near here?"
+example_tr = "Affedersiniz, buralarda banka var mı?"
+
+[[words]]
+en = "left"
+tr = "sol"
+example = "The bank is on the left."
+example_tr = "Banka solda."
+
+[[words]]
+en = "right"
+tr = "sağ; doğru"
+example = "The shop is on the right."
+example_tr = "Dükkân sağda."
+
+[[words]]
+en = "far"
+tr = "uzak"
+example = "The station isn't far."
+example_tr = "İstasyon uzak değil."
+
+[grammar]
+title = "Yol sormak"
+text = """
+Yabancı birine bir şey sormadan önce Excuse me (Affedersiniz) denir. Sorry ise özür dilerken kullanılır.
+
+Yer sormanın iki yolu var: Where is the bank? (Banka nerede?) ya da Is there a bank near here? (Buralarda banka var mı?)
+
+Cevaplar: It's on the left (solda), It's on the right (sağda), It's next to the hotel (otelin yanında), It's near here (buraya yakın), It's far (uzak), It isn't far (uzak değil).
+
+Sokakta bir yer için on kullanılır: on my street (sokağımda), on this street (bu sokakta).
+
+Sonunda teşekkür etmeyi unutma: Thank you!
+"""
+examples = [
+  { en = "Excuse me, where's the station?", tr = "Affedersiniz, istasyon nerede?" },
+  { en = "It's on the left, next to the hotel.", tr = "Solda, otelin yanında." },
+  { en = "Is there a restaurant near here?", tr = "Buralarda bir restoran var mı?" },
+  { en = "Yes, there is. It isn't far.", tr = "Evet, var. Uzak değil." },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "Yoldan geçen birine soru sormadan önce ne dersin?"
+options = ["Excuse me", "Sorry", "Goodbye"]
+answer = "Excuse me"
+
+[[exercises]]
+kind = "gap"
+sentence = "The bank is on the ___."
+options = ["left", "far", "near"]
+answer = "left"
+tr = "Banka solda."
+
+[[exercises]]
+kind = "gap"
+sentence = "Is there a hotel ___ here?"
+options = ["near", "next", "between"]
+answer = "near"
+tr = "Buralarda bir otel var mı?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Hastane uzak değil\" hangisi?"
+options = ["The hospital isn't far.", "The hospital isn't near.", "The hospital far isn't."]
+answer = "The hospital isn't far."
+
+[[exercises]]
+kind = "order"
+answer = "Excuse me, where is the station?"
+tr = "Affedersiniz, istasyon nerede?"
+
+[[exercises]]
+kind = "translate"
+tr = "Kütüphane okulun yanında."
+answers = ["The library is next to the school", "The library's next to the school"]
+
+[[exercises]]
+kind = "translate"
+tr = "Banka sağda."
+answers = ["The bank is on the right", "The bank's on the right"]

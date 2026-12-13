@@ -1,0 +1,65 @@
+id = "a1.ev-sehir.tekrar"
+title = "Tekrar: Ev ve şehir"
+topics = ["Tekrar"]
+fox = "Evini gezdik, şehri dolaştık. Şimdi bakalım yolu bulabilecek misin!"
+
+[[exercises]]
+kind = "gap"
+sentence = "Where is ___ kitchen?"
+options = ["the", "a"]
+answer = "the"
+tr = "Mutfak nerede?"
+
+[[exercises]]
+kind = "gap"
+sentence = "The pen is ___ the box."
+options = ["in", "on", "between"]
+answer = "in"
+tr = "Kalem kutunun içinde."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Okulun arkasında\" hangisi?"
+options = ["behind the school", "in front of the school", "the school behind"]
+answer = "behind the school"
+
+[[exercises]]
+kind = "gap"
+sentence = "There ___ two plants in my room."
+options = ["are", "is"]
+answer = "are"
+tr = "Odamda iki bitki var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Are there ___ shops near here?"
+options = ["any", "a"]
+answer = "any"
+tr = "Buralarda hiç dükkân var mı?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Is there a park?\" sorusuna olumlu kısa cevap hangisi?"
+options = ["Yes, there is.", "Yes, it is.", "Yes, there are."]
+answer = "Yes, there is."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Evdeyim\" hangisi?"
+options = ["I'm at home.", "I'm in home.", "I'm on home."]
+answer = "I'm at home."
+
+[[exercises]]
+kind = "order"
+answer = "Is there a bank near here?"
+tr = "Buralarda banka var mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Duvarda bir resim var."
+answers = ["There is a picture on the wall", "There's a picture on the wall"]
+
+[[exercises]]
+kind = "translate"
+tr = "Affedersiniz, cami nerede?"
+answers = ["Excuse me, where is the mosque?", "Excuse me, where's the mosque?"]

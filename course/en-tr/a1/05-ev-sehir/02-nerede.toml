@@ -1,0 +1,120 @@
+id = "a1.ev-sehir.nerede"
+title = "Nerede? in, on, under"
+topics = ["Ev", "Yer bildiren edatlar"]
+fox = "Kuyruğum nerede? Ah, arkamda! Bir şeyin yerini söylemeyi öğrenelim."
+
+[[words]]
+en = "in"
+tr = "içinde, -de"
+example = "My keys are in my bag."
+example_tr = "Anahtarlarım çantamda."
+
+[[words]]
+en = "on"
+tr = "üstünde, -de"
+example = "The cat is on the bed."
+example_tr = "Kedi yatağın üstünde."
+
+[[words]]
+en = "under"
+tr = "altında"
+example = "The dog is under the table."
+example_tr = "Köpek masanın altında."
+
+[[words]]
+en = "next to"
+tr = "yanında"
+example = "The bathroom is next to the bedroom."
+example_tr = "Banyo yatak odasının yanında."
+
+[[words]]
+en = "behind"
+tr = "arkasında"
+example = "The garden is behind the house."
+example_tr = "Bahçe evin arkasında."
+
+[[words]]
+en = "in front of"
+tr = "önünde"
+example = "The car is in front of the house."
+example_tr = "Araba evin önünde."
+
+[[words]]
+en = "between"
+tr = "arasında"
+example = "The kitchen is between the living room and the bathroom."
+example_tr = "Mutfak salonla banyonun arasında."
+
+[[words]]
+en = "near"
+tr = "yakınında"
+example = "My flat is near here."
+example_tr = "Dairem buraya yakın."
+
+[grammar]
+title = "Türkçede ek, İngilizcede kelime"
+text = """
+Türkçede yeri eklerle söyleriz: masada, masanın altında. İngilizcede ek yerine ismin önüne ayrı bir kelime gelir: on the table, under the table. Sıra Türkçenin tersidir: önce yer kelimesi, sonra isim.
+
+Türkçedeki -de iki şey olabilir: içindeyse in (in the box: kutuda), üstündeyse on (on the table: masada).
+
+Diğerleri: under (altında), next to (yanında), behind (arkasında), in front of (önünde), near (yakınında). between iki şey arasında, and ile: between the bed and the window.
+
+Yer sorusu Where ile sorulur: Where is my phone? It's on the table.
+
+Kalıp olarak öğren: at home (evde), at school (okulda).
+"""
+examples = [
+  { en = "Where's the cat? It's under the bed.", tr = "Kedi nerede? Yatağın altında." },
+  { en = "The books are on the table.", tr = "Kitaplar masanın üstünde." },
+  { en = "The pen is in the box.", tr = "Kalem kutunun içinde." },
+  { en = "The chair is between the bed and the window.", tr = "Sandalye yatakla pencerenin arasında." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The cat is ___ the bed."
+options = ["on", "in", "under"]
+answer = "on"
+tr = "Kedi yatağın üstünde."
+
+[[exercises]]
+kind = "gap"
+sentence = "My keys are ___ my bag."
+options = ["in", "on", "under"]
+answer = "in"
+tr = "Anahtarlarım çantamın içinde."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Masanın altında\" hangisi?"
+options = ["under the table", "the table under", "table's under"]
+answer = "under the table"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Evin önünde\" hangisi?"
+options = ["in front of the house", "behind the house", "next to the house"]
+answer = "in front of the house"
+
+[[exercises]]
+kind = "gap"
+sentence = "The kitchen is ___ the bedroom and the bathroom."
+options = ["between", "behind", "under"]
+answer = "between"
+tr = "Mutfak yatak odasıyla banyonun arasında."
+
+[[exercises]]
+kind = "order"
+answer = "The dog is under the table"
+tr = "Köpek masanın altında"
+
+[[exercises]]
+kind = "translate"
+tr = "Kedi kutuda."
+answers = ["The cat is in the box", "The cat's in the box"]
+
+[[exercises]]
+kind = "translate"
+tr = "Telefonum nerede?"
+answers = ["Where is my phone?", "Where's my phone?"]

@@ -1,0 +1,131 @@
+id = "a1.ev-sehir.odalar"
+title = "Evim: odalar ve the"
+topics = ["Ev", "a / the"]
+fox = "Benim inim küçük ama rahat! Hadi senin evini gezelim: mutfak, yatak odası, bahçe..."
+
+[[words]]
+en = "home"
+tr = "ev, yuva"
+example = "This is my home."
+example_tr = "Burası benim evim."
+
+[[words]]
+en = "flat"
+tr = "daire"
+example = "Our flat is small."
+example_tr = "Dairemiz küçük."
+
+[[words]]
+en = "room"
+tr = "oda"
+example = "This room is big."
+example_tr = "Bu oda büyük."
+
+[[words]]
+en = "kitchen"
+tr = "mutfak"
+example = "The kitchen is small."
+example_tr = "Mutfak küçük."
+
+[[words]]
+en = "bedroom"
+tr = "yatak odası"
+example = "Is this your bedroom?"
+example_tr = "Burası senin yatak odan mı?"
+
+[[words]]
+en = "bathroom"
+tr = "banyo, tuvalet"
+example = "Where is the bathroom?"
+example_tr = "Banyo nerede?"
+
+[[words]]
+en = "living room"
+tr = "oturma odası, salon"
+example = "The living room is big."
+example_tr = "Salon büyük."
+
+[[words]]
+en = "garden"
+tr = "bahçe"
+example = "Their garden is green."
+example_tr = "Onların bahçesi yeşil."
+
+[[words]]
+en = "bed"
+tr = "yatak"
+example = "This bed is new."
+example_tr = "Bu yatak yeni."
+
+[[words]]
+en = "wall"
+tr = "duvar"
+example = "The wall is white."
+example_tr = "Duvar beyaz."
+
+[[words]]
+en = "floor"
+tr = "zemin, yer; kat"
+example = "The floor is grey."
+example_tr = "Zemin gri."
+
+[grammar]
+title = "a mı, the mı?"
+text = """
+a/an "bir" demektir: herhangi biri ya da ilk kez söz edilen. the ise "o bilinen" demektir: ikimizin de hangisi olduğunu bildiği şey.
+
+It's a kitchen (Bu bir mutfak). The kitchen is small (Mutfak küçük: evdeki o belli mutfak). Türkçede çoğu zaman the'nin karşılığı yoktur, ama İngilizcede atlanmaz.
+
+Tek olan şeyler de the ile söylenir: the bathroom (evin banyosu), the door (odanın kapısı). the hem tekil hem çoğul isimle gelir: the rooms.
+
+house ile home farkı: house bina olarak ev, home ise insanın yaşadığı yer, yuva. "Evde" at home diye söylenir.
+
+İngiliz İngilizcesinde daire flat, Amerikan İngilizcesinde apartment.
+"""
+examples = [
+  { en = "It's a big flat. The kitchen is new.", tr = "Büyük bir daire. Mutfağı yeni." },
+  { en = "Where is the bathroom?", tr = "Banyo nerede?" },
+  { en = "I'm at home.", tr = "Evdeyim." },
+  { en = "The bedrooms are small.", tr = "Yatak odaları küçük." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Where is ___ bathroom?"
+options = ["the", "a"]
+answer = "the"
+tr = "Banyo nerede?"
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ big house."
+options = ["a", "the"]
+answer = "a"
+tr = "Bu büyük bir ev."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Evdeyim\" hangisi?"
+options = ["I'm at home.", "I'm at house.", "I'm home at."]
+answer = "I'm at home."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Salon\" (oturma odası) hangisi?"
+options = ["living room", "bedroom", "kitchen"]
+answer = "living room"
+
+[[exercises]]
+kind = "order"
+answer = "Is this your bedroom?"
+tr = "Burası senin yatak odan mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Mutfak küçük."
+answers = ["The kitchen is small", "The kitchen's small"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bizim dairemiz büyük."
+answers = ["Our flat is big", "Our apartment is big"]

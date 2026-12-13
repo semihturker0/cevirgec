@@ -1,0 +1,145 @@
+id = "a1.ev-sehir.there-is"
+title = "Var, yok: there is, there are"
+topics = ["Ev", "There is / there are"]
+fox = "Benim odamda bir yatak, iki yastık ve bir sürü kitap var! Senin odanda neler var?"
+
+[[words]]
+en = "picture"
+tr = "resim, fotoğraf"
+example = "There is a picture on the wall."
+example_tr = "Duvarda bir resim var."
+
+[[words]]
+en = "clock"
+tr = "saat (duvar saati)"
+example = "There is a clock in the kitchen."
+example_tr = "Mutfakta bir saat var."
+
+[[words]]
+en = "mirror"
+tr = "ayna"
+example = "There is a mirror in the bathroom."
+example_tr = "Banyoda bir ayna var."
+
+[[words]]
+en = "plant"
+tr = "bitki, çiçek"
+example = "There is a plant next to the window."
+example_tr = "Pencerenin yanında bir bitki var."
+
+[[words]]
+en = "television"
+tr = "televizyon"
+example = "Is there a television in your room?"
+example_tr = "Odanda televizyon var mı?"
+
+[[words]]
+en = "carpet"
+tr = "halı"
+example = "There is a red carpet on the floor."
+example_tr = "Yerde kırmızı bir halı var."
+
+[[words]]
+en = "shelf"
+tr = "raf"
+example = "There is a book on the shelf."
+example_tr = "Rafta bir kitap var."
+
+[[words]]
+en = "shower"
+tr = "duş"
+example = "There isn't a shower in the bathroom."
+example_tr = "Banyoda duş yok."
+
+[[words]]
+en = "some"
+tr = "birkaç, biraz"
+example = "There are some books on the table."
+example_tr = "Masada birkaç kitap var."
+
+[[words]]
+en = "any"
+tr = "hiç (olumsuz ve soruda)"
+example = "There aren't any chairs in the kitchen."
+example_tr = "Mutfakta hiç sandalye yok."
+
+[[words]]
+en = "many"
+tr = "çok; kaç (how many)"
+example = "How many rooms are there?"
+example_tr = "Kaç oda var?"
+
+[grammar]
+title = "var: there is · yok: there isn't"
+text = """
+Türkçedeki "var" İngilizcede there is (tek şey) ve there are (birden çok şey) ile söylenir: There is a bed in my room (Odamda bir yatak var). There are two chairs (İki sandalye var). Kısaltma: there's.
+
+"Yok" için not eklenir: There isn't a shower (Duş yok). There aren't any chairs (Hiç sandalye yok).
+
+Soru için is/are başa geçer: Is there a bank near here? Are there any plants? Kısa cevap: Yes, there is. / No, there aren't.
+
+Sayı sormak için How many: How many rooms are there? (Kaç oda var?)
+
+some olumlu cümlede "birkaç" demektir: There are some books. Olumsuz ve soru cümlesinde any kullanılır: There aren't any books. Are there any books?
+
+Karıştırma: tek başına there "orada" demektir (Your bag is there), there is ise "var".
+"""
+examples = [
+  { en = "There's a big bed in my room.", tr = "Odamda büyük bir yatak var." },
+  { en = "There are three bedrooms.", tr = "Üç yatak odası var." },
+  { en = "Is there a garden? No, there isn't.", tr = "Bahçe var mı? Hayır, yok." },
+  { en = "Are there any pictures? Yes, there are.", tr = "Hiç resim var mı? Evet, var." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "There ___ a clock in the kitchen."
+options = ["is", "are"]
+answer = "is"
+tr = "Mutfakta bir saat var."
+
+[[exercises]]
+kind = "gap"
+sentence = "There ___ three bedrooms."
+options = ["are", "is"]
+answer = "are"
+tr = "Üç yatak odası var."
+
+[[exercises]]
+kind = "gap"
+sentence = "There aren't ___ chairs."
+options = ["any", "some"]
+answer = "any"
+tr = "Hiç sandalye yok."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Bahçede bir köpek var\" hangisi?"
+options = ["There is a dog in the garden.", "There are a dog in the garden.", "A dog there in the garden."]
+answer = "There is a dog in the garden."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Is there a shower?\" sorusuna olumsuz kısa cevap hangisi?"
+options = ["No, there isn't.", "No, there aren't.", "No, it isn't there."]
+answer = "No, there isn't."
+
+[[exercises]]
+kind = "order"
+answer = "How many rooms are there?"
+tr = "Kaç oda var?"
+
+[[exercises]]
+kind = "translate"
+tr = "Odada bir televizyon var."
+answers = [
+  "There is a television in the room",
+  "There's a television in the room",
+  "There is a TV in the room",
+  "There's a TV in the room",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "Mutfakta hiç sandalye yok."
+answers = ["There aren't any chairs in the kitchen", "There are no chairs in the kitchen"]
