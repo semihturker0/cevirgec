@@ -1,0 +1,134 @@
+id = "a1.gunluk.saat"
+title = "Saat kaç? What time is it?"
+topics = ["Saat", "Zaman"]
+fox = "Tik tak, tik tak! Saati İngilizce söylemek sandığından kolay. Buçuk, çeyrek, geçe, kala..."
+
+[[words]]
+en = "time"
+tr = "zaman; saat"
+example = "What time is it?"
+example_tr = "Saat kaç?"
+
+[[words]]
+en = "o'clock"
+tr = "saat (tam saatte)"
+example = "It is three o'clock."
+example_tr = "Saat üç."
+
+[[words]]
+en = "half"
+tr = "yarım, buçuk"
+example = "It is half past six."
+example_tr = "Saat altı buçuk."
+
+[[words]]
+en = "past"
+tr = "geçe"
+example = "It is ten past five."
+example_tr = "Saat beşi on geçiyor."
+
+[[words]]
+en = "quarter"
+tr = "çeyrek"
+example = "It is a quarter to nine."
+example_tr = "Saat dokuza çeyrek var."
+
+[[words]]
+en = "to"
+tr = "kala (saatte)"
+example = "It is twenty to four."
+example_tr = "Saat dörde yirmi var."
+
+[[words]]
+en = "minute"
+tr = "dakika"
+example = "One minute, please."
+example_tr = "Bir dakika, lütfen."
+
+[[words]]
+en = "morning"
+tr = "sabah"
+example = "It is eight in the morning."
+example_tr = "Saat sabah sekiz."
+
+[[words]]
+en = "afternoon"
+tr = "öğleden sonra"
+example = "It is three in the afternoon."
+example_tr = "Saat öğleden sonra üç."
+
+[[words]]
+en = "night"
+tr = "gece"
+example = "It is eleven at night."
+example_tr = "Saat gece on bir."
+
+[grammar]
+title = "Saati söylemek"
+text = """
+Saat What time is it? diye sorulur. Cevap It's ile başlar.
+
+Tam saatte o'clock: It's three o'clock (Saat üç). Buçukta half past: half past three (üç buçuk). past "geçe", to "kala" demektir: ten past five (beşi on geçe), twenty to four (dörde yirmi var). Çeyrek için a quarter: a quarter past seven (yediyi çeyrek geçe), a quarter to nine (dokuza çeyrek var).
+
+Türkçedeki gibi önce dakika, sonra saat gelir: ten past five. Kolay yol da var: rakamları sırayla söylemek. 5:10 five ten, 3:30 three thirty.
+
+Günün bölümü için in the morning (sabah), in the afternoon (öğleden sonra), in the evening (akşam), ama at night (gece).
+"""
+examples = [
+  { en = "What time is it? It's half past two.", tr = "Saat kaç? İki buçuk." },
+  { en = "It's a quarter past ten.", tr = "Saat onu çeyrek geçiyor." },
+  { en = "It's five to six.", tr = "Saat altıya beş var." },
+  { en = "It's seven thirty in the morning.", tr = "Saat sabah yedi otuz." },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "3:30 nasıl söylenir?"
+options = ["half past three", "half past four", "three half"]
+answer = "half past three"
+
+[[exercises]]
+kind = "choice"
+prompt = "7:15 nasıl söylenir?"
+options = ["a quarter past seven", "a quarter to seven", "seven quarter"]
+answer = "a quarter past seven"
+
+[[exercises]]
+kind = "choice"
+prompt = "8:45 nasıl söylenir?"
+options = ["a quarter to nine", "a quarter past eight", "a quarter to eight"]
+answer = "a quarter to nine"
+
+[[exercises]]
+kind = "gap"
+sentence = "It is five ___."
+options = ["o'clock", "half", "past"]
+answer = "o'clock"
+tr = "Saat beş."
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ten ___ two. (1:50)"
+options = ["to", "past"]
+answer = "to"
+tr = "Saat ikiye on var."
+
+[[exercises]]
+kind = "order"
+answer = "What time is it?"
+tr = "Saat kaç?"
+
+[[exercises]]
+kind = "translate"
+tr = "Saat dört buçuk."
+answers = ["It is half past four", "It's half past four", "It is four thirty", "It's four thirty"]
+
+[[exercises]]
+kind = "translate"
+tr = "Saat sabah yedi."
+answers = [
+  "It is seven in the morning",
+  "It's seven in the morning",
+  "It is seven o'clock in the morning",
+  "It's seven o'clock in the morning",
+]

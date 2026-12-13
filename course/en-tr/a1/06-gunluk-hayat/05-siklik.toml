@@ -1,0 +1,119 @@
+id = "a1.gunluk.siklik"
+title = "Ne sıklıkla? always, sometimes, never"
+topics = ["Present simple", "Sıklık"]
+fox = "Ben her zaman erken kalkarım, bazen kitap okurum, asla balık yemem... şaka şaka, balığa bayılırım!"
+
+[[words]]
+en = "always"
+tr = "her zaman"
+example = "I always drink tea in the morning."
+example_tr = "Sabahları her zaman çay içerim."
+
+[[words]]
+en = "usually"
+tr = "genellikle"
+example = "She usually walks to work."
+example_tr = "Genellikle işe yürüyerek gider."
+
+[[words]]
+en = "often"
+tr = "sık sık"
+example = "We often eat at home."
+example_tr = "Sık sık evde yemek yeriz."
+
+[[words]]
+en = "sometimes"
+tr = "bazen"
+example = "They sometimes cook on Sunday."
+example_tr = "Pazar günleri bazen yemek pişirirler."
+
+[[words]]
+en = "never"
+tr = "asla, hiç"
+example = "He never gets up late."
+example_tr = "Asla geç kalkmaz."
+
+[[words]]
+en = "every"
+tr = "her"
+example = "I go to school every day."
+example_tr = "Her gün okula giderim."
+
+[[words]]
+en = "early"
+tr = "erken"
+example = "My father gets up early."
+example_tr = "Babam erken kalkar."
+
+[[words]]
+en = "late"
+tr = "geç"
+example = "Ece is never late."
+example_tr = "Ece asla geç kalmaz."
+
+[grammar]
+title = "Sıklık kelimeleri nereye gelir?"
+text = """
+Bir şeyi ne sıklıkla yaptığını söyleyen kelimeler: always (her zaman), usually (genellikle), often (sık sık), sometimes (bazen), never (asla).
+
+Yerleri: fiilden önce gelirler: I always get up early. She never drinks coffee. Ama am/is/are'den sonra gelirler: She is always happy. I am never late.
+
+never zaten olumsuzdur, yanına don't gelmez: I never drink coffee ("I don't never" değil).
+
+every + zaman cümlenin sonuna gelir: every day (her gün), every week (her hafta), every Sunday (her pazar).
+
+Sıklığı sormak için How often: How often do you cook? (Ne sıklıkla yemek pişirirsin?)
+"""
+examples = [
+  { en = "I usually have breakfast at eight.", tr = "Genellikle saat sekizde kahvaltı yaparım." },
+  { en = "Tom is always tired on Monday.", tr = "Tom pazartesi günleri hep yorgundur." },
+  { en = "We sometimes go to the park.", tr = "Bazen parka gideriz." },
+  { en = "How often do you read? Every day.", tr = "Ne sıklıkla okursun? Her gün." },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I always get up early.", "I get up always early.", "Always I get up early."]
+answer = "I always get up early."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She is always happy.", "She always is happy.", "Always she is happy."]
+answer = "She is always happy."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ drink coffee."
+options = ["never", "always", "usually"]
+answer = "never"
+tr = "Asla kahve içmem."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Bazen\" hangisi?"
+options = ["sometimes", "never", "always"]
+answer = "sometimes"
+
+[[exercises]]
+kind = "gap"
+sentence = "We go to the park ___ Sunday."
+options = ["every", "always", "never"]
+answer = "every"
+tr = "Her pazar parka gideriz."
+
+[[exercises]]
+kind = "order"
+answer = "He is never late"
+tr = "O asla geç kalmaz"
+
+[[exercises]]
+kind = "translate"
+tr = "Genellikle evde yemek yerim."
+answers = ["I usually eat at home"]
+
+[[exercises]]
+kind = "translate"
+tr = "Her gün okula giderim."
+answers = ["I go to school every day", "Every day I go to school", "Every day, I go to school"]

@@ -1,0 +1,152 @@
+id = "a1.gunluk.o-calisir"
+title = "O çalışır: she works, he doesn't"
+topics = ["Present simple", "Günlük hayat"]
+fox = "Dikkat, küçük bir tuzak var: he, she ve it ile fiile bir -s gelir. Tilki uyur değil, tilki sleeps!"
+
+[[words]]
+en = "have"
+tr = "sahip olmak; (yemek) yemek"
+example = "Does he have a car?"
+example_tr = "Onun arabası var mı?"
+
+[[words]]
+en = "breakfast"
+tr = "kahvaltı"
+example = "We have breakfast at eight."
+example_tr = "Saat sekizde kahvaltı yaparız."
+
+[[words]]
+en = "lunch"
+tr = "öğle yemeği"
+example = "Lunch is at one o'clock."
+example_tr = "Öğle yemeği saat birde."
+
+[[words]]
+en = "dinner"
+tr = "akşam yemeği"
+example = "Dinner is at seven."
+example_tr = "Akşam yemeği saat yedide."
+
+[[words]]
+en = "sleep"
+tr = "uyumak"
+example = "The baby doesn't sleep at night."
+example_tr = "Bebek gece uyumuyor."
+
+[[words]]
+en = "start"
+tr = "başlamak"
+example = "What time does the lesson start?"
+example_tr = "Ders saat kaçta başlıyor?"
+
+[[words]]
+en = "finish"
+tr = "bitirmek, bitmek"
+example = "Does she finish work at five?"
+example_tr = "İşi saat beşte mi bitiyor?"
+
+[[words]]
+en = "come"
+tr = "gelmek"
+example = "He doesn't come to school on Friday."
+example_tr = "Cuma günü okula gelmiyor."
+
+[[words]]
+en = "walk"
+tr = "yürümek"
+example = "Does Ali walk to work?"
+example_tr = "Ali işe yürüyerek mi gidiyor?"
+
+[[words]]
+en = "listen"
+tr = "dinlemek"
+example = "She doesn't listen to the teacher."
+example_tr = "Öğretmeni dinlemiyor."
+
+[[words]]
+en = "music"
+tr = "müzik"
+example = "Do you listen to music?"
+example_tr = "Müzik dinler misin?"
+
+[[words]]
+en = "job"
+tr = "iş, meslek"
+example = "What is your job?"
+example_tr = "Mesleğin ne?"
+
+[grammar]
+title = "he, she, it: fiile -s"
+text = """
+he, she, it (ve tek bir kişi, Ali gibi) ile geniş zamanda fiilin sonuna -s gelir: she works, he lives, Ali sleeps. I, you, we, they ile -s gelmez.
+
+Çoğulun kuralları burada da geçerli: go → goes, watch → watches, do → does; ünsüz + y'de study → studies. Tek kaçak have: he has.
+
+Olumsuz için doesn't (does not) + yalın fiil: She doesn't work. -s artık doesn't'ta olduğu için fiile bir daha gelmez: "She doesn't works" yanlıştır.
+
+Soru için Does başa gelir, fiil yine yalın: Does he speak English? Kısa cevap: Yes, he does. / No, he doesn't.
+
+Yemeklerde have kullanılır: have breakfast (kahvaltı yapmak), have lunch, have dinner.
+"""
+examples = [
+  { en = "My mother works in a hospital.", tr = "Annem bir hastanede çalışır." },
+  { en = "Ece goes to school. She studies English.", tr = "Ece okula gider. İngilizce çalışır." },
+  { en = "He has breakfast at seven.", tr = "Saat yedide kahvaltı yapar." },
+  { en = "Does Tom speak Turkish? No, he doesn't.", tr = "Tom Türkçe konuşur mu? Hayır." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ in a hospital."
+options = ["works", "work", "working"]
+answer = "works"
+tr = "O bir hastanede çalışır."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ali ___ to school."
+options = ["goes", "go", "gos"]
+answer = "goes"
+tr = "Ali okula gider."
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ a car."
+options = ["has", "have", "haves"]
+answer = "has"
+tr = "Onun bir arabası var."
+
+[[exercises]]
+kind = "gap"
+sentence = "She doesn't ___ coffee."
+options = ["drink", "drinks"]
+answer = "drink"
+tr = "O kahve içmez."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ your father speak English?"
+options = ["Does", "Do", "Is"]
+answer = "Does"
+tr = "Baban İngilizce konuşur mu?"
+
+[[exercises]]
+kind = "choice"
+prompt = "study fiili he ile nasıl olur?"
+options = ["he studies", "he studys", "he studyes"]
+answer = "he studies"
+
+[[exercises]]
+kind = "order"
+answer = "What time does the lesson start?"
+tr = "Ders saat kaçta başlıyor?"
+
+[[exercises]]
+kind = "translate"
+tr = "Annem bir hastanede çalışır."
+answers = ["My mother works in a hospital", "My mother works at a hospital"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ali kahve içmez."
+answers = ["Ali doesn't drink coffee", "Ali does not drink coffee"]

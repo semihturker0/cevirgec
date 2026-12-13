@@ -1,0 +1,137 @@
+id = "a1.gunluk.genis-zaman"
+title = "Her gün: I live, I work (geniş zaman)"
+topics = ["Present simple", "Günlük hayat"]
+fox = "Sonunda fiiller geldi! Ben ormanda yaşarım, sabah erken kalkarım. Ya sen?"
+
+[[words]]
+en = "live"
+tr = "yaşamak, oturmak"
+example = "I live in Ankara."
+example_tr = "Ankara'da yaşıyorum."
+
+[[words]]
+en = "work"
+tr = "çalışmak; iş"
+example = "We work in a bank."
+example_tr = "Bir bankada çalışıyoruz."
+
+[[words]]
+en = "go"
+tr = "gitmek"
+example = "They go to school."
+example_tr = "Onlar okula gider."
+
+[[words]]
+en = "get up"
+tr = "kalkmak (yataktan)"
+example = "I get up at seven."
+example_tr = "Saat yedide kalkarım."
+
+[[words]]
+en = "eat"
+tr = "yemek (yemek yemek)"
+example = "We eat at home."
+example_tr = "Evde yemek yeriz."
+
+[[words]]
+en = "drink"
+tr = "içmek"
+example = "I drink tea in the morning."
+example_tr = "Sabah çay içerim."
+
+[[words]]
+en = "read"
+tr = "okumak"
+example = "They read books."
+example_tr = "Onlar kitap okur."
+
+[[words]]
+en = "study"
+tr = "ders çalışmak, okumak"
+example = "You study English."
+example_tr = "Sen İngilizce çalışıyorsun."
+
+[[words]]
+en = "speak"
+tr = "konuşmak"
+example = "I speak Turkish."
+example_tr = "Türkçe konuşurum."
+
+[[words]]
+en = "cook"
+tr = "yemek pişirmek"
+example = "My parents cook on Sunday."
+example_tr = "Annemle babam pazar günü yemek pişirir."
+
+[grammar]
+title = "Geniş zaman: I work, you work"
+text = """
+Her zaman, her gün olan şeyler, alışkanlıklar geniş zamanla söylenir. Türkçede "çalışırım, yaşarım" deriz; İngilizcede fiilin yalın hali yeter: I work, you live, we eat, they go.
+
+am/is/are ile karıştırma: "I am work" yanlıştır, I work doğrudur. am/is/are "olmak" demektir; başka fiil varsa gelmez.
+
+Olumsuz için don't (do not) + fiil: I don't drink coffee (Kahve içmem).
+
+Soru için Do başa gelir: Do you speak English? (İngilizce konuşur musun?) Kısa cevap: Yes, I do. / No, I don't.
+
+Soru kelimesiyle: Where do you live? (Nerede yaşıyorsun?) What time do you get up? (Saat kaçta kalkarsın?)
+"""
+examples = [
+  { en = "I live in Izmir. I work in a hospital.", tr = "İzmir'de yaşıyorum. Bir hastanede çalışıyorum." },
+  { en = "We don't eat at home on Friday.", tr = "Cuma günü evde yemeyiz." },
+  { en = "Do you get up early? Yes, I do.", tr = "Erken kalkar mısın? Evet." },
+  { en = "Where do they live?", tr = "Onlar nerede yaşıyor?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ in Izmir."
+options = ["live", "am live", "lives"]
+answer = "live"
+tr = "İzmir'de yaşıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ drink coffee."
+options = ["don't", "aren't", "not"]
+answer = "don't"
+tr = "Biz kahve içmeyiz."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Do you speak English?\" sorusuna olumsuz kısa cevap hangisi?"
+options = ["No, I don't.", "No, I'm not.", "No, I not."]
+answer = "No, I don't."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I work in a bank.", "I am work in a bank.", "I working in a bank."]
+answer = "I work in a bank."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you get up early?"
+options = ["Do", "Are", "Is"]
+answer = "Do"
+tr = "Erken kalkar mısın?"
+
+[[exercises]]
+kind = "order"
+answer = "Where do you live?"
+tr = "Nerede yaşıyorsun?"
+
+[[exercises]]
+kind = "order"
+answer = "They don't speak Turkish"
+tr = "Onlar Türkçe konuşmaz"
+
+[[exercises]]
+kind = "translate"
+tr = "Sabah çay içerim."
+answers = ["I drink tea in the morning", "In the morning I drink tea", "In the morning, I drink tea"]
+
+[[exercises]]
+kind = "translate"
+tr = "İngilizce konuşur musun?"
+answers = ["Do you speak English?"]

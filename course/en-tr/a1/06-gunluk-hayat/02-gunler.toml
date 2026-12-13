@@ -1,0 +1,139 @@
+id = "a1.gunluk.gunler"
+title = "Günler: Monday, Tuesday..."
+topics = ["Günler", "Zaman"]
+fox = "En sevdiğim gün cumartesi: bütün gün uyurum! Haftanın günlerini öğrenelim."
+
+[[words]]
+en = "Monday"
+tr = "pazartesi"
+example = "Today is Monday."
+example_tr = "Bugün pazartesi."
+
+[[words]]
+en = "Tuesday"
+tr = "salı"
+example = "Tomorrow is Tuesday."
+example_tr = "Yarın salı."
+
+[[words]]
+en = "Wednesday"
+tr = "çarşamba"
+example = "Is it Wednesday today?"
+example_tr = "Bugün çarşamba mı?"
+
+[[words]]
+en = "Thursday"
+tr = "perşembe"
+example = "My birthday is on Thursday."
+example_tr = "Doğum günüm perşembe."
+
+[[words]]
+en = "Friday"
+tr = "cuma"
+example = "Friday is my favourite day."
+example_tr = "Cuma en sevdiğim gün."
+
+[[words]]
+en = "Saturday"
+tr = "cumartesi"
+example = "Our lesson is on Saturday."
+example_tr = "Dersimiz cumartesi."
+
+[[words]]
+en = "Sunday"
+tr = "pazar"
+example = "On Sunday we are at home."
+example_tr = "Pazar günü evdeyiz."
+
+[[words]]
+en = "day"
+tr = "gün"
+example = "What day is it today?"
+example_tr = "Bugün günlerden ne?"
+
+[[words]]
+en = "week"
+tr = "hafta"
+example = "There are seven days in a week."
+example_tr = "Bir haftada yedi gün var."
+
+[[words]]
+en = "weekend"
+tr = "hafta sonu"
+example = "The weekend is Saturday and Sunday."
+example_tr = "Hafta sonu cumartesi ve pazardır."
+
+[[words]]
+en = "tomorrow"
+tr = "yarın"
+example = "See you tomorrow!"
+example_tr = "Yarın görüşürüz!"
+
+[grammar]
+title = "on Monday, at seven, in the morning"
+text = """
+Gün adları İngilizcede her zaman büyük harfle başlar: Monday, Friday.
+
+Zaman söylerken üç küçük kelime kullanılır:
+on gün için: on Monday (pazartesi günü), on Friday.
+at saat için: at seven o'clock (saat yedide), at half past two. Bir de at night (gece).
+in günün bölümü için: in the morning (sabah), in the afternoon, in the evening.
+
+Hafta sonu İngiliz İngilizcesinde at the weekend, Amerikan İngilizcesinde on the weekend.
+
+Günü sormak için: What day is it today? (Bugün günlerden ne?) Cevap: It's Friday.
+"""
+examples = [
+  { en = "The lesson is on Monday at ten.", tr = "Ders pazartesi saat onda." },
+  { en = "I'm at home in the evening.", tr = "Akşam evdeyim." },
+  { en = "What day is it today? It's Sunday.", tr = "Bugün günlerden ne? Pazar." },
+  { en = "See you on Saturday!", tr = "Cumartesi görüşürüz!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My birthday is ___ Friday."
+options = ["on", "in", "at"]
+answer = "on"
+tr = "Doğum günüm cuma."
+
+[[exercises]]
+kind = "gap"
+sentence = "The lesson is ___ seven o'clock."
+options = ["at", "on", "in"]
+answer = "at"
+tr = "Ders saat yedide."
+
+[[exercises]]
+kind = "gap"
+sentence = "I am at home ___ the morning."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "Sabah evdeyim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Pazartesiden sonra hangi gün gelir?"
+options = ["Tuesday", "Thursday", "Sunday"]
+answer = "Tuesday"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hafta sonu hangi günlerdir?"
+options = ["Saturday and Sunday", "Friday and Saturday", "Sunday and Monday"]
+answer = "Saturday and Sunday"
+
+[[exercises]]
+kind = "order"
+answer = "What day is it today?"
+tr = "Bugün günlerden ne?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bugün cuma."
+answers = ["Today is Friday", "It is Friday today", "It's Friday today", "It is Friday", "It's Friday"]
+
+[[exercises]]
+kind = "translate"
+tr = "Yarın görüşürüz!"
+answers = ["See you tomorrow"]

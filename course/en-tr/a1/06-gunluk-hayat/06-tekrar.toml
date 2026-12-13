@@ -1,0 +1,67 @@
+id = "a1.gunluk.tekrar"
+title = "Tekrar: Günlük hayat"
+topics = ["Tekrar"]
+fox = "Saatler, günler, fiiller... Bu ünite uzundu, aferin sana! Son bir tur atalım."
+
+[[exercises]]
+kind = "choice"
+prompt = "6:30 nasıl söylenir?"
+options = ["half past six", "half past seven", "six half"]
+answer = "half past six"
+
+[[exercises]]
+kind = "gap"
+sentence = "See you ___ Monday!"
+options = ["on", "at", "in"]
+answer = "on"
+tr = "Pazartesi görüşürüz!"
+
+[[exercises]]
+kind = "gap"
+sentence = "They ___ in Germany."
+options = ["live", "lives", "are live"]
+answer = "live"
+tr = "Onlar Almanya'da yaşıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "My sister ___ English."
+options = ["studies", "study", "studys"]
+answer = "studies"
+tr = "Ablam İngilizce okuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ eat at home."
+options = ["doesn't", "don't", "isn't"]
+answer = "doesn't"
+tr = "O evde yemek yemez."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ they get up early?"
+options = ["Do", "Does", "Are"]
+answer = "Do"
+tr = "Onlar erken kalkar mı?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["We often have dinner at seven.", "We have often dinner at seven.", "Often we have dinner seven."]
+answer = "We often have dinner at seven."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Does she work on Saturday?\" sorusuna olumlu kısa cevap hangisi?"
+options = ["Yes, she does.", "Yes, she works.", "Yes, she is."]
+answer = "Yes, she does."
+
+[[exercises]]
+kind = "order"
+answer = "What time do you have breakfast?"
+tr = "Saat kaçta kahvaltı yaparsın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Babam saat yedide kalkar."
+answers = ["My father gets up at seven", "My father gets up at seven o'clock", "My dad gets up at seven"]
