@@ -1,6 +1,6 @@
 id = "a1.tanisma.selamlasma"
 title = "Selamlaşma"
-topics = ["selamlaşma", "günlük konuşma"]
+topics = ["Selamlaşma", "Günlük konuşma"]
 fox = "Merhaba! Bugün İngilizcede nasıl selam verildiğini öğreniyoruz."
 
 [[words]]

@@ -1,6 +1,6 @@
 //! Renders the main window to a PNG without a display.
 //!
-//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--local-install PAIR] [--local-remove PAIR] [--local-tab N [--local-phone]] [--collapsed] [--tour NAME [--tour-step N]] [--fox-gallery] [--height N] [--out file.png]
+//! cargo run -p cevirgec-app --bin snapshot -- [--dark] [--lang tr] [--update-ask] [--update-found TAG [--self-update] [--install-state S] [--install-progress 0.4] [--install]] [--check-now] [--builtin] [--pack FILE] [--packs [--install FILE] [--disable ID] [--remove ID]] [--word consensus] [--others] [--choose N] [--select TEXT] [--click X,Y] [--clicks "X,Y X,Y"] [--drag X1,Y1,X2,Y2] [--panel-models] [--waiting N [--thinking] [--partial LEMMA|MEANING]] [--translating TEXT] [--ask] [--translate] [--add] [--review [--reveal]] [--cards [--search Q] [--open] [--confirm] [--export [--author NAME] [--export-to FILE]]] [--ai] [--source es] [--target tr] [--domain medicine] [--import FILE]... [--library] [--edit-languages] [--relang es:tr:medicine] [--db FILE [--sync-folder DIR [--passphrase P]]] [--sync-panel form|locked|recover|invite|recovery|plain] [--providers] [--providers-json JSON] [--settings [--edit-provider ID] [--add-provider N|-1] [--ui-lang 0|1|2] [--model-search Q [--free-only]] [--base URL] [--model ID] [--key FAKE] [--save] [--try]] [--practice KIND [--type TEXT]] [--local-install PAIR] [--local-remove PAIR] [--local-tab N [--local-phone]] [--collapsed] [--tour NAME [--tour-step N]] [--fox-gallery] [--course [--course-level N] [--course-topics] [--course-done ID,ID]] [--course-lesson ID [--course-stage S] [--course-step N]] [--height N] [--out file.png]
 //!
 //! It swaps Slint's normal windowing backend for the software renderer and
 //! draws one frame into a pixel buffer. Useful on servers and in CI.
@@ -125,6 +125,13 @@ fn main() -> Result<(), Box<dyn Error>> {
     } else {
         None
     };
+    // --course-done ID,ID: course lessons finished before the window opens
+    // (with 80 %), to show the path part of the way along.
+    if let Some(ids) = arg_value(&args, "--course-done") {
+        for id in ids.split(',').filter(|id| !id.is_empty()) {
+            store.finish_lesson(id, Some(80), 1_796_500_000)?;
+        }
+    }
     let ui = cevirgec_app::build_ui(&lang, store, db_path, ai)?;
     ui.global::<cevirgec_app::Theme>().set_dark(dark);
     window.set_size(slint::PhysicalSize::new(WIDTH, height));
@@ -469,6 +476,34 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     if let Some(tab) = arg_value(&args, "--local-tab").and_then(|t| t.parse().ok()) {
         ui.set_local_tab(tab);
+    }
+    // --course [--course-level N] [--course-topics]: the course page.
+    if args.iter().any(|a| a == "--course") {
+        ui.global::<cevirgec_app::Logic>().invoke_open_course();
+        if let Some(level) = arg_value(&args, "--course-level").and_then(|l| l.parse().ok()) {
+            ui.set_course_level(level);
+            ui.global::<cevirgec_app::Logic>()
+                .invoke_course_pick_level(level);
+        }
+        if args.iter().any(|a| a == "--course-topics") {
+            ui.set_course_tab(1);
+        }
+    }
+    // --course-lesson ID [--course-stage words|grammar] [--course-step N]:
+    // a lesson, at its words, its grammar, or its exercise N (from 0).
+    if let Some(id) = arg_value(&args, "--course-lesson") {
+        ui.global::<cevirgec_app::Logic>()
+            .invoke_course_open_lesson(id.into());
+        if let Some(stage) = arg_value(&args, "--course-stage") {
+            ui.set_course_stage(stage.into());
+        }
+        if let Some(step) = arg_value(&args, "--course-step").and_then(|n| n.parse().ok()) {
+            ui.set_course_stage("".into());
+            ui.set_practice_index(step);
+        }
+        if let Some(typed) = arg_value(&args, "--type") {
+            ui.set_practice_typed(typed.into());
+        }
     }
     if args.iter().any(|a| a == "--fox-gallery") {
         ui.set_fox_gallery(true);

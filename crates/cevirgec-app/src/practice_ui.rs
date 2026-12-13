@@ -22,6 +22,8 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
         let (app, ui_handle) = (app.clone(), ui.as_weak());
         move || {
             if let Some(ui) = ui_handle.upgrade() {
+                ui.set_practice_course(false);
+                ui.set_course_stage("".into());
                 ui.set_practice_state("".into());
                 ui.set_practice_usable(usable(&pair_cards(&app)).len() as i32);
                 ui.set_page(6);
@@ -81,7 +83,7 @@ fn pair_cards(app: &App) -> Vec<Card> {
     }
 }
 
-fn strings(items: Vec<String>) -> ModelRc<SharedString> {
+pub(crate) fn strings(items: Vec<String>) -> ModelRc<SharedString> {
     let items: Vec<SharedString> = items.into_iter().map(Into::into).collect();
     ModelRc::new(VecModel::from(items))
 }
@@ -91,8 +93,9 @@ fn ints(items: Vec<usize>) -> ModelRc<i32> {
     ModelRc::new(VecModel::from(items))
 }
 
-/// An exercise as the page shows it (one struct for all kinds).
-fn item(exercise: Exercise) -> PracticeItem {
+/// An exercise as the page shows it (one struct for all kinds). Course
+/// lessons use it too (see course_ui).
+pub(crate) fn item(exercise: Exercise) -> PracticeItem {
     match exercise {
         Exercise::Choice {
             prompt,

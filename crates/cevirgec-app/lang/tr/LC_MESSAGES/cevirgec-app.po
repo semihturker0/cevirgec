@@ -1779,3 +1779,147 @@ msgstr "Diğer cihazların"
 msgctxt "AppWindow"
 msgid "Your own texts"
 msgstr "Kendi metinlerin"
+
+msgctxt "AppWindow"
+msgid "Continue"
+msgstr "Devam et"
+
+msgctxt "AppWindow"
+msgid "Course"
+msgstr "Kurs"
+
+msgctxt "AppWindow"
+msgid "English course"
+msgstr "İngilizce kursu"
+
+msgctxt "AppWindow"
+msgid "From A1 to C2, for Turkish speakers. Words, grammar and exercises, with the fox beside you."
+msgstr "Türkçe konuşanlar için A1'den C2'ye. Kelimeler, gramer ve alıştırmalar; yanında tilkiyle."
+
+msgctxt "AppWindow"
+msgid "Grammar"
+msgstr "Gramer"
+
+msgctxt "AppWindow"
+msgid "I know this level"
+msgstr "Bu seviyeyi biliyorum"
+
+msgctxt "AppWindow"
+msgid "Mark as done"
+msgstr "Bitmiş say"
+
+msgctxt "AppWindow"
+msgid "Mark every lesson of {} as done? You can still open them."
+msgstr "{} seviyesinin bütün dersleri bitmiş sayılsın mı? Yine de açabilirsin."
+
+msgctxt "AppWindow"
+msgid "Next lesson"
+msgstr "Sıradaki ders"
+
+msgctxt "AppWindow"
+msgid "Path"
+msgstr "Yol"
+
+msgctxt "AppWindow"
+msgid "Start here"
+msgstr "Buradan başla"
+
+msgctxt "AppWindow"
+msgid "The lessons of this level are being written. Until then, the levels before it are waiting for you."
+msgstr "Bu seviyenin dersleri yazılıyor. O zamana kadar önceki seviyeler seni bekliyor."
+
+msgctxt "AppWindow"
+msgid "Topics"
+msgstr "Konular"
+
+msgctxt "AppWindow"
+msgid "You have finished every lesson so far."
+msgstr "Şimdiye kadar yazılan bütün dersleri bitirdin."
+
+msgctxt "AppWindow"
+msgid "soon"
+msgstr "yakında"
+
+msgctxt "AppWindow"
+msgid "{} words"
+msgstr "{} kelime"
+
+msgctxt "AppWindow"
+msgid "{}%"
+msgstr "%{}"
+
+msgctxt "AppWindow"
+msgid "A good start. Try it again whenever you like; your best score is kept."
+msgstr "İyi bir başlangıç. İstediğin zaman tekrar dene; en iyi puanın saklanır."
+
+msgctxt "AppWindow"
+msgid "Back to the course"
+msgstr "Kursa dön"
+
+msgctxt "AppWindow"
+msgid "Choose the right answer."
+msgstr "Doğru cevabı seç."
+
+msgctxt "AppWindow"
+msgid "Do it again"
+msgstr "Tekrar yap"
+
+msgctxt "AppWindow"
+msgid "Here are this lesson's words. Read them through, then we practise."
+msgstr "İşte bu dersin kelimeleri. Bir göz at, sonra alıştırma yapalım."
+
+msgctxt "AppWindow"
+msgid "Lesson done!"
+msgstr "Ders bitti!"
+
+msgctxt "AppWindow"
+msgid "Nearly: \"{}\"."
+msgstr "Az kaldı: \"{}\"."
+
+msgctxt "AppWindow"
+msgid "Not quite. One way to say it: \"{}\"."
+msgstr "Tam değil. Şöyle denebilir: \"{}\"."
+
+msgctxt "AppWindow"
+msgid "Not quite. The sentence is \"{}\"."
+msgstr "Tam değil. Cümle şöyle: \"{}\"."
+
+msgctxt "AppWindow"
+msgid "On to the grammar"
+msgstr "Gramere geç"
+
+msgctxt "AppWindow"
+msgid "Put the words in order:"
+msgstr "Kelimeleri sıraya diz:"
+
+msgctxt "AppWindow"
+msgid "Say it in English:"
+msgstr "İngilizce söyle:"
+
+msgctxt "AppWindow"
+msgid "Start over"
+msgstr "Baştan başla"
+
+msgctxt "AppWindow"
+msgid "Start the exercises"
+msgstr "Alıştırmalara başla"
+
+msgctxt "AppWindow"
+msgid "Tap the words below, one after another."
+msgstr "Aşağıdaki kelimelere sırayla dokun."
+
+msgctxt "AppWindow"
+msgid "Well done. The next lesson is open."
+msgstr "Aferin! Sıradaki ders açıldı."
+
+msgctxt "AppWindow"
+msgid "Which word fits?"
+msgstr "Hangi kelime uyar?"
+
+msgctxt "AppWindow"
+msgid "Which word fits? In Turkish: {}"
+msgstr "Hangi kelime uyar? Türkçesi: {}"
+
+msgctxt "AppWindow"
+msgid "{} of {} right ({}%)."
+msgstr "{1} sorudan {0} doğru (%{2})."

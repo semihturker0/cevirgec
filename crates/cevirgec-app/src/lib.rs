@@ -12,6 +12,7 @@ pub mod log;
 #[cfg(target_os = "android")]
 pub mod android;
 pub mod builtin;
+mod course_ui;
 mod local_ui;
 mod models_ui;
 mod practice_ui;
@@ -913,6 +914,7 @@ pub fn build_ui(
     syncing::wire(&ui, &app);
     reading::wire(&ui, &app);
     practice_ui::wire(&ui, &app);
+    course_ui::wire(&ui, &app);
     models_ui::wire(&ui, &app);
     providers_ui::wire(&ui, &app);
     translating::wire(&ui, &app);

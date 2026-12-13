@@ -87,6 +87,51 @@ export struct ReaderBox {
 // "choice_reverse", "cloze", "typing" or "matching". Choice and cloze:
 // options[answer] is right. Typing: type `solution` (in `lang`). Matching:
 // words[i] goes with options[pairs[i]]; options[k] belongs to words[owners[k]].
+// One lesson on the course's path (D22).
+export struct CourseRow {
+    id: string,
+    title: string,
+    // The unit's title on its first lesson, to head a group; "" otherwise.
+    unit: string,
+    words: int,
+    // "done", "open" or "locked".
+    state: string,
+    // Best score 0-100; -1 for none (not done, or skipped as known).
+    score: int,
+}
+
+// A word of the lesson being played, as shown before its exercises.
+export struct CourseWord {
+    en: string,
+    tr: string,
+    example: string,
+    example-tr: string,
+}
+
+export struct CourseExample {
+    en: string,
+    tr: string,
+}
+
+// A level tab: "A1", with how many of its lessons are done.
+export struct CourseLevel {
+    code: string,
+    lessons: int,
+    done: int,
+}
+
+export struct CourseTopicLesson {
+    id: string,
+    title: string,
+    level: string,
+    done: bool,
+}
+
+export struct CourseTopic {
+    name: string,
+    lessons: [CourseTopicLesson],
+}
+
 // One step of a tutorial tour (see AppWindow.tour-steps-of).
 export struct TourStep {
     title: string,
@@ -194,6 +239,11 @@ export global Logic {
     callback open-practice();
     callback start-practice(kind: string);
     pure callback check-typed(answer: string, typed: string, lang: string) -> string;
+    // A typed translation against its right answers: "correct", "almost"
+    // or "wrong" (course lessons, D22).
+    pure callback check-translation(answers: [string], typed: string) -> string;
+    // The lesson being played ended with this score (0-100).
+    callback course-finished(score: int);
     // Internal, the same way: part of an answer still being written.
     callback ai-progress(request-id: int, partial: Analysis);
     callback translation-progress(id: int, partial: string);
@@ -214,6 +264,12 @@ export global Logic {
     callback try-libretranslate(url: string);
     callback use-libretranslate(url: string);
     callback libretranslate-tried(state: string);
+    // The course (D22). open-course fills the page; course-pick-level shows
+    // another level's path; course-skip-level marks the shown level known.
+    callback open-course();
+    callback course-pick-level(level: int);
+    callback course-skip-level();
+    callback course-open-lesson(id: string);
     // A tutorial tour was finished or closed: not started again by itself.
     callback tour-seen(name: string);
     // Settings page. The key typed into the form goes to Rust once and is
@@ -1228,8 +1284,31 @@ export component AppWindow inherits Window {
     in-out property <int> practice-word: -1;
     in-out property <int> practice-matched;
     in-out property <int> practice-mistakes;
+    // Course mode (D22): the practice page plays a lesson. Its words come
+    // first, then its grammar note (course-stage "words", "grammar"; ""
+    // once the questions start). Lessons add the kinds "question" (a
+    // written question), "gap" (a written gap), "translate" (`words` holds
+    // the right answers) and "order" (`options` are the shuffled pieces;
+    // `practice-built` is the sentence so far, `practice-matched` the
+    // pieces used).
+    in-out property <bool> practice-course;
+    in-out property <string> course-stage;
+    in property <string> course-lesson-id;
+    in property <string> course-lesson-title;
+    in property <string> course-lesson-where;
+    in property <string> course-lesson-fox;
+    in property <[CourseWord]> course-words;
+    in property <string> course-grammar-title;
+    in property <[string]> course-grammar-text;
+    in property <[CourseExample]> course-grammar-examples;
+    in-out property <string> practice-built;
     property <PracticeItem> practice-item: root.practice-items[root.practice-index];
-    property <bool> practice-answered: root.practice-item.kind == "typing" ? root.practice-verdict != ""
+    property <bool> practice-typed-kind: root.practice-item.kind == "typing" || root.practice-item.kind == "translate";
+    // Whether the answer just given was right (the fox reacts to it).
+    property <bool> practice-right: root.practice-typed-kind || root.practice-item.kind == "order" ? root.practice-verdict != "wrong"
+        : root.practice-item.kind == "matching" ? root.practice-mistakes == 0
+        : root.practice-picked == root.practice-item.answer;
+    property <bool> practice-answered: root.practice-typed-kind || root.practice-item.kind == "order" ? root.practice-verdict != ""
         : root.practice-item.kind == "matching" ? root.practice-matched == Math.pow(2, root.practice-item.words.length) - 1
         : root.practice-picked >= 0;
 
@@ -1240,6 +1319,7 @@ export component AppWindow inherits Window {
         root.practice-word = -1;
         root.practice-matched = 0;
         root.practice-mistakes = 0;
+        root.practice-built = "";
     }
 
     function practice-next() {
@@ -1248,6 +1328,9 @@ export component AppWindow inherits Window {
         }
         if (root.practice-index + 1 >= root.practice-items.length) {
             root.practice-state = "done";
+            if (root.practice-course) {
+                Logic.course-finished(Math.round(root.practice-score * 100 / max(1, root.practice-items.length)));
+            }
         } else {
             root.practice-index += 1;
             root.practice-reset();
@@ -1268,9 +1351,29 @@ export component AppWindow inherits Window {
         if (root.practice-verdict != "" || root.practice-typed == "") {
             return;
         }
-        root.practice-verdict = Logic.check-typed(root.practice-item.solution, root.practice-typed, root.practice-item.lang);
+        root.practice-verdict = root.practice-item.kind == "translate"
+            ? Logic.check-translation(root.practice-item.words, root.practice-typed)
+            : Logic.check-typed(root.practice-item.solution, root.practice-typed, root.practice-item.lang);
         if (root.practice-verdict != "wrong") {
             root.practice-score += 1;
+        }
+    }
+
+    // Putting words in order: a piece goes to the end of the sentence; with
+    // the last one, the sentence is checked (pieces are the answer's own
+    // words, so it is right or wrong, no slack).
+    function practice-place(piece: int) {
+        if (root.practice-verdict != "" || root.practice-is-matched(piece)) {
+            return;
+        }
+        let word = root.practice-item.options[piece];
+        root.practice-built = root.practice-built == "" ? word : root.practice-built + " " + word;
+        root.practice-matched += Math.pow(2, piece);
+        if (root.practice-matched == Math.pow(2, root.practice-item.options.length) - 1) {
+            root.practice-verdict = root.practice-built == root.practice-item.solution ? "correct" : "wrong";
+            if (root.practice-verdict == "correct") {
+                root.practice-score += 1;
+            }
         }
     }
 
@@ -1304,6 +1407,21 @@ export component AppWindow inherits Window {
 
     // Settings sections that are open (all closed when the app starts).
     in-out property <bool> settings-open-language;
+    // Course page.
+    in property <[CourseLevel]> course-levels;
+    in-out property <int> course-level;
+    in property <[CourseRow]> course-rows;
+    in property <[CourseTopic]> course-topics;
+    // 0 = the path, 1 = topics.
+    in-out property <int> course-tab;
+    // The next lesson on the path; empty when all are done.
+    in property <string> course-next-id;
+    in property <string> course-next-title;
+    in property <string> course-next-where;
+    in property <bool> course-started;
+    // Every lesson written so far is done: the fox celebrates.
+    in property <bool> course-all-done;
+    in-out property <bool> course-confirm-skip;
     in-out property <bool> settings-open-help;
     // Development only: the fox gallery (snapshot --fox-gallery).
     in property <bool> fox-gallery;
@@ -2208,6 +2326,12 @@ export component AppWindow inherits Window {
                     clicked => { root.page = 0; }
                 }
                 NavItem {
+                    label: @tr("Course");
+                    icon: "M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5 M22 9v6";
+                    active: root.page == 7 || (root.page == 6 && root.practice-course);
+                    clicked => { Logic.open-course(); }
+                }
+                NavItem {
                     label: @tr("Texts");
                     icon: "M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M14 3v5h5 M9 13h6 M9 17h6";
                     badge: root.documents.length > 0 ? "\{root.documents.length}" : "";
@@ -2231,7 +2355,7 @@ export component AppWindow inherits Window {
                 NavItem {
                     label: @tr("Practice");
                     icon: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z";
-                    active: root.page == 6;
+                    active: root.page == 6 && !root.practice-course;
                     clicked => { Logic.open-practice(); }
                 }
                 NavItem {
@@ -3220,6 +3344,322 @@ export component AppWindow inherits Window {
                     }
                 }
             }
+            // ── Course page ────────────────────────────────────────────
+            // The path from A1 to C2 and the topic list (D22).
+            Rectangle {
+                visible: root.page == 7;
+                width: parent.width;
+                height: parent.height;
+
+                Flickable {
+                    width: parent.width;
+                    height: parent.height;
+                    content-height: course-page.preferred-height;
+
+                    course-page := VerticalLayout {
+                    width: parent.width;
+                    padding-top: 36px;
+                    padding-bottom: 40px;
+                    padding-left: 56px;
+                    padding-right: 56px;
+                    alignment: start;
+
+                    HorizontalLayout {
+                        alignment: center;
+                        // A fixed width, so switching tabs or levels does
+                        // not move the page sideways.
+                        VerticalLayout {
+                            width: min(720px, parent.width);
+                            spacing: 20px;
+
+                            VerticalLayout {
+                                spacing: 4px;
+                                Text {
+                                    text: @tr("English course");
+                                    font-family: "Literata";
+                                    font-size: 30px;
+                                    font-weight: 500;
+                                    color: Theme.ink;
+                                }
+                                Text {
+                                    text: @tr("From A1 to C2, for Turkish speakers. Words, grammar and exercises, with the fox beside you.");
+                                    wrap: word-wrap;
+                                    font-size: 14px;
+                                    color: Theme.muted;
+                                }
+                            }
+
+                            // Where to go on, with the fox.
+                            Rectangle {
+                                border-radius: 16px;
+                                background: Theme.surface;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                HorizontalLayout {
+                                    padding: 20px;
+                                    padding-top: 28px;
+                                    spacing: 20px;
+                                    Fox {
+                                        width: 120px;
+                                        height: 120px;
+                                        mood: root.course-all-done ? "happy" : "idle";
+                                    }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        spacing: 6px;
+                                        horizontal-stretch: 1;
+                                        Text {
+                                            text: root.course-next-id == "" ? @tr("You have finished every lesson so far.")
+                                                : root.course-started ? @tr("Next lesson") : @tr("Start here");
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        if root.course-next-id != "": Text {
+                                            text: root.course-next-title;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 22px;
+                                            font-weight: 500;
+                                            color: Theme.ink;
+                                        }
+                                        if root.course-next-id != "": Text {
+                                            text: root.course-next-where;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        if root.course-next-id != "": HorizontalLayout {
+                                            alignment: start;
+                                            padding-top: 6px;
+                                            Button {
+                                                text: root.course-started ? @tr("Continue") : @tr("Start");
+                                                primary: true;
+                                                clicked => { Logic.course-open-lesson(root.course-next-id); }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            ChipGroup {
+                                options: [@tr("Path"), @tr("Topics")];
+                                selected <=> root.course-tab;
+                            }
+
+                            // ── The path, one level at a time
+                            if root.course-tab == 0: VerticalLayout {
+                                spacing: 14px;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    alignment: start;
+                                    for level[i] in root.course-levels: Rectangle {
+                                        width: 64px;
+                                        height: 52px;
+                                        border-radius: 12px;
+                                        background: root.course-level == i ? Theme.accent
+                                            : level-touch.has-hover ? Theme.nav-hover : transparent;
+                                        border-width: root.course-level == i ? 0 : 1px;
+                                        border-color: Theme.border;
+                                        level-touch := TouchArea {
+                                            mouse-cursor: pointer;
+                                            clicked => {
+                                                root.course-level = i;
+                                                root.course-confirm-skip = false;
+                                                Logic.course-pick-level(i);
+                                            }
+                                        }
+                                        VerticalLayout {
+                                            alignment: center;
+                                            Text {
+                                                text: level.code;
+                                                horizontal-alignment: center;
+                                                font-size: 15px;
+                                                font-weight: 600;
+                                                color: root.course-level == i ? Theme.on-accent : Theme.ink;
+                                            }
+                                            Text {
+                                                text: level.lessons == 0 ? @tr("soon") : "\{level.done}/\{level.lessons}";
+                                                horizontal-alignment: center;
+                                                font-size: 11px;
+                                                color: root.course-level == i ? Theme.on-accent : Theme.muted;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if root.course-rows.length == 0: HorizontalLayout {
+                                    spacing: 16px;
+                                    padding-top: 30px;
+                                    Fox {
+                                        width: 100px;
+                                        height: 100px;
+                                        mood: "thinking";
+                                    }
+                                    Text {
+                                        text: @tr("The lessons of this level are being written. Until then, the levels before it are waiting for you.");
+                                        wrap: word-wrap;
+                                        vertical-alignment: center;
+                                        font-size: 14px;
+                                        color: Theme.muted;
+                                    }
+                                }
+
+                                for row in root.course-rows: VerticalLayout {
+                                    spacing: 8px;
+                                    if row.unit != "": Text {
+                                        text: row.unit;
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        color: Theme.muted;
+                                    }
+                                    Rectangle {
+                                        height: 64px;
+                                        border-radius: 14px;
+                                        background: row.state == "locked" ? transparent
+                                            : lesson-touch.has-hover ? Theme.nav-hover : Theme.surface;
+                                        border-width: 1px;
+                                        border-color: Theme.border;
+                                        lesson-touch := TouchArea {
+                                            enabled: row.state != "locked";
+                                            mouse-cursor: row.state == "locked" ? default : pointer;
+                                            clicked => { Logic.course-open-lesson(row.id); }
+                                        }
+                                        HorizontalLayout {
+                                            padding-left: 16px;
+                                            padding-right: 18px;
+                                            spacing: 14px;
+                                            VerticalLayout {
+                                                alignment: center;
+                                                Rectangle {
+                                                    width: 32px;
+                                                    height: 32px;
+                                                    border-radius: 16px;
+                                                    background: row.state == "done" ? Theme.accent
+                                                        : row.state == "open" ? Theme.accent-soft : Theme.tag-bg;
+                                                    Icon {
+                                                        x: 7px;
+                                                        y: 7px;
+                                                        commands: row.state == "done" ? "M5 12l5 5 9-10"
+                                                            : row.state == "open" ? "M9 6l8 6-8 6z"
+                                                            : "M7 11V8a5 5 0 0 1 10 0v3 M6 11h12v9H6z";
+                                                        stroke: row.state == "done" ? Theme.on-accent
+                                                            : row.state == "open" ? Theme.accent-ink : Theme.muted;
+                                                    }
+                                                }
+                                            }
+                                            VerticalLayout {
+                                                alignment: center;
+                                                horizontal-stretch: 1;
+                                                spacing: 2px;
+                                                Text {
+                                                    text: row.title;
+                                                    overflow: elide;
+                                                    font-size: 15px;
+                                                    font-weight: 500;
+                                                    color: row.state == "locked" ? Theme.muted : Theme.ink;
+                                                }
+                                                Text {
+                                                    text: row.words > 0 ? @tr("{} words", row.words) : @tr("Grammar");
+                                                    font-size: 12px;
+                                                    color: Theme.muted;
+                                                }
+                                            }
+                                            if row.score >= 0: Text {
+                                                text: @tr("{}%", row.score);
+                                                vertical-alignment: center;
+                                                font-size: 14px;
+                                                font-weight: 600;
+                                                color: Theme.accent-ink;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Someone who knows the level need not walk it.
+                                if root.course-rows.length > 0 && root.course-levels[root.course-level].done < root.course-levels[root.course-level].lessons: HorizontalLayout {
+                                    alignment: start;
+                                    spacing: 10px;
+                                    padding-top: 8px;
+                                    if !root.course-confirm-skip: Button {
+                                        text: @tr("I know this level");
+                                        clicked => { root.course-confirm-skip = true; }
+                                    }
+                                    if root.course-confirm-skip: Text {
+                                        text: @tr("Mark every lesson of {} as done? You can still open them.", root.course-levels[root.course-level].code);
+                                        wrap: word-wrap;
+                                        vertical-alignment: center;
+                                        font-size: 14px;
+                                        color: Theme.ink;
+                                    }
+                                    if root.course-confirm-skip: Button {
+                                        text: @tr("Mark as done");
+                                        primary: true;
+                                        clicked => {
+                                            root.course-confirm-skip = false;
+                                            Logic.course-skip-level();
+                                        }
+                                    }
+                                    if root.course-confirm-skip: Button {
+                                        text: @tr("Cancel");
+                                        clicked => { root.course-confirm-skip = false; }
+                                    }
+                                }
+                            }
+
+                            // ── Topics: every lesson, whatever the path says
+                            if root.course-tab == 1: VerticalLayout {
+                                spacing: 18px;
+                                for topic in root.course-topics: VerticalLayout {
+                                    spacing: 8px;
+                                    Text {
+                                        text: topic.name;
+                                        font-size: 15px;
+                                        font-weight: 600;
+                                        color: Theme.ink;
+                                    }
+                                    for lesson in topic.lessons: Rectangle {
+                                        height: 44px;
+                                        border-radius: 10px;
+                                        background: topic-touch.has-hover ? Theme.nav-hover : Theme.surface;
+                                        border-width: 1px;
+                                        border-color: Theme.border;
+                                        topic-touch := TouchArea {
+                                            mouse-cursor: pointer;
+                                            clicked => { Logic.course-open-lesson(lesson.id); }
+                                        }
+                                        HorizontalLayout {
+                                            padding-left: 14px;
+                                            padding-right: 14px;
+                                            spacing: 10px;
+                                            Text {
+                                                text: lesson.level;
+                                                vertical-alignment: center;
+                                                font-size: 12px;
+                                                font-weight: 600;
+                                                color: Theme.accent-ink;
+                                            }
+                                            Text {
+                                                text: lesson.title;
+                                                horizontal-stretch: 1;
+                                                overflow: elide;
+                                                vertical-alignment: center;
+                                                font-size: 14px;
+                                                color: Theme.ink;
+                                            }
+                                            if lesson.done: Icon {
+                                                y: (parent.height - self.height) / 2;
+                                                commands: "M5 12l5 5 9-10";
+                                                stroke: Theme.accent;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    }
+                }
+            }
+
             // ── Practice page ──────────────────────────────────────────
             // Exercises from the cards (D19); never changes review dates.
             practice-keys := FocusScope {
@@ -3229,16 +3669,16 @@ export component AppWindow inherits Window {
 
                 // 1-4 pick an option, Enter goes on.
                 key-pressed(event) => {
-                    if (root.practice-state != "running") { return reject; }
+                    if (root.practice-state != "running" || root.course-stage != "") { return reject; }
                     if (event.text == Key.Return) {
-                        if (root.practice-item.kind == "typing" && root.practice-verdict == "") {
+                        if (root.practice-typed-kind && root.practice-verdict == "") {
                             root.practice-check();
                         } else {
                             root.practice-next();
                         }
                         return accept;
                     }
-                    if (root.practice-item.kind == "typing" || root.practice-item.kind == "matching") {
+                    if (root.practice-typed-kind || root.practice-item.kind == "matching" || root.practice-item.kind == "order") {
                         return reject;
                     }
                     if (event.text == "1") { root.practice-pick(0); return accept; }
@@ -3268,24 +3708,42 @@ export component AppWindow inherits Window {
                                 spacing: 24px;
 
                                 HorizontalLayout {
-                                    Text {
+                                    spacing: 12px;
+                                    VerticalLayout {
                                         horizontal-stretch: 1;
-                                        text: @tr("Practice");
-                                        font-family: "Literata";
-                                        font-size: 30px;
-                                        font-weight: 500;
-                                        color: Theme.ink;
+                                        spacing: 2px;
+                                        if root.practice-course: Text {
+                                            text: root.course-lesson-where;
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        Text {
+                                            text: root.practice-course ? root.course-lesson-title : @tr("Practice");
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 30px;
+                                            font-weight: 500;
+                                            color: Theme.ink;
+                                        }
                                     }
-                                    if root.practice-state == "running": Text {
+                                    if root.practice-state == "running" && root.course-stage == "": Text {
                                         text: "\{root.practice-index + 1} / \{root.practice-items.length}";
                                         vertical-alignment: center;
                                         font-size: 14px;
                                         color: Theme.muted;
                                     }
+                                    // Leaving a lesson: back to the path (nothing is saved).
+                                    if root.practice-course: VerticalLayout {
+                                        alignment: center;
+                                        Button {
+                                            text: @tr("Back to the course");
+                                            clicked => { Logic.open-course(); }
+                                        }
+                                    }
                                 }
 
                                 // Choosing a kind.
-                                if root.practice-state == "" || root.practice-state == "too_few": VerticalLayout {
+                                if !root.practice-course && (root.practice-state == "" || root.practice-state == "too_few"): VerticalLayout {
                                     spacing: 20px;
                                     Text {
                                         text: @tr("Exercises made from your cards in this text's languages. Separate from review: they never change when a card comes up again.");
@@ -3360,15 +3818,189 @@ export component AppWindow inherits Window {
                                     }
                                 }
 
+                                // A lesson's words, before its exercises.
+                                if root.practice-course && root.course-stage == "words": VerticalLayout {
+                                    spacing: 14px;
+                                    HorizontalLayout {
+                                        spacing: 16px;
+                                        padding-top: 30px;
+                                        Fox {
+                                            width: 110px;
+                                            height: 110px;
+                                            mood: "talking";
+                                        }
+                                        Rectangle {
+                                            horizontal-stretch: 1;
+                                            border-radius: 14px;
+                                            background: Theme.accent-soft;
+                                            HorizontalLayout {
+                                                padding: 16px;
+                                                Text {
+                                                    text: root.course-lesson-fox != "" ? root.course-lesson-fox : @tr("Here are this lesson's words. Read them through, then we practise.");
+                                                    wrap: word-wrap;
+                                                    vertical-alignment: center;
+                                                    font-size: 15px;
+                                                    color: Theme.accent-ink;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    for word in root.course-words: Rectangle {
+                                        border-radius: 12px;
+                                        background: Theme.surface;
+                                        border-width: 1px;
+                                        border-color: Theme.border;
+                                        VerticalLayout {
+                                            padding: 14px;
+                                            padding-left: 18px;
+                                            spacing: 4px;
+                                            HorizontalLayout {
+                                                spacing: 12px;
+                                                Text {
+                                                    text: word.en;
+                                                    font-family: "Literata";
+                                                    font-size: 20px;
+                                                    color: Theme.ink;
+                                                }
+                                                Text {
+                                                    text: word.tr;
+                                                    horizontal-stretch: 1;
+                                                    vertical-alignment: center;
+                                                    font-size: 15px;
+                                                    color: Theme.accent-ink;
+                                                }
+                                            }
+                                            if word.example != "": Text {
+                                                text: word.example;
+                                                wrap: word-wrap;
+                                                font-size: 14px;
+                                                color: Theme.ink-soft;
+                                            }
+                                            if word.example-tr != "": Text {
+                                                text: word.example-tr;
+                                                wrap: word-wrap;
+                                                font-size: 13px;
+                                                color: Theme.muted;
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        padding-top: 6px;
+                                        Button {
+                                            text: root.course-grammar-title != "" ? @tr("On to the grammar") : @tr("Start the exercises");
+                                            primary: true;
+                                            clicked => {
+                                                root.course-stage = root.course-grammar-title != "" ? "grammar" : "";
+                                                practice-keys.focus();
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // A lesson's grammar note.
+                                if root.practice-course && root.course-stage == "grammar": VerticalLayout {
+                                    spacing: 14px;
+                                    HorizontalLayout {
+                                        spacing: 16px;
+                                        padding-top: 30px;
+                                        Fox {
+                                            width: 110px;
+                                            height: 110px;
+                                            mood: "thinking";
+                                        }
+                                        Text {
+                                            text: root.course-grammar-title;
+                                            horizontal-stretch: 1;
+                                            wrap: word-wrap;
+                                            vertical-alignment: center;
+                                            font-family: "Literata";
+                                            font-size: 24px;
+                                            color: Theme.ink;
+                                        }
+                                    }
+                                    for paragraph in root.course-grammar-text: Text {
+                                        text: paragraph;
+                                        wrap: word-wrap;
+                                        font-size: 16px;
+                                        color: Theme.reading-ink;
+                                    }
+                                    if root.course-grammar-examples.length > 0: Rectangle {
+                                        border-radius: 12px;
+                                        background: Theme.surface;
+                                        border-width: 1px;
+                                        border-color: Theme.border;
+                                        VerticalLayout {
+                                            padding: 16px;
+                                            spacing: 10px;
+                                            for example in root.course-grammar-examples: VerticalLayout {
+                                                spacing: 2px;
+                                                Text {
+                                                    text: example.en;
+                                                    wrap: word-wrap;
+                                                    font-family: "Literata";
+                                                    font-size: 17px;
+                                                    color: Theme.ink;
+                                                }
+                                                Text {
+                                                    text: example.tr;
+                                                    wrap: word-wrap;
+                                                    font-size: 13px;
+                                                    color: Theme.muted;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        padding-top: 6px;
+                                        Button {
+                                            text: @tr("Start the exercises");
+                                            primary: true;
+                                            clicked => {
+                                                root.course-stage = "";
+                                                practice-keys.focus();
+                                            }
+                                        }
+                                    }
+                                }
+
                                 // A question.
-                                if root.practice-state == "running": VerticalLayout {
+                                if root.practice-state == "running" && root.course-stage == "": VerticalLayout {
                                     spacing: 20px;
 
+                                    // In a lesson: how far along, and the fox's reaction.
+                                    if root.practice-course: HorizontalLayout {
+                                        spacing: 16px;
+                                        VerticalLayout {
+                                            horizontal-stretch: 1;
+                                            alignment: center;
+                                            Rectangle {
+                                                height: 8px;
+                                                border-radius: 4px;
+                                                background: Theme.tag-bg;
+                                                Rectangle {
+                                                    x: 0;
+                                                    width: parent.width * (root.practice-index + (root.practice-answered ? 1 : 0)) / max(1, root.practice-items.length);
+                                                    border-radius: 4px;
+                                                    background: Theme.accent;
+                                                    animate width { duration: 250ms; easing: ease-out; }
+                                                }
+                                            }
+                                        }
+                                        Fox {
+                                            width: 84px;
+                                            height: 84px;
+                                            mood: !root.practice-answered ? "idle" : root.practice-right ? "happy" : "sad";
+                                        }
+                                    }
+
                                     // Choice (both ways)
-                                    if root.practice-item.kind == "choice" || root.practice-item.kind == "choice_reverse": VerticalLayout {
+                                    if root.practice-item.kind == "choice" || root.practice-item.kind == "choice_reverse" || root.practice-item.kind == "question": VerticalLayout {
                                         spacing: 16px;
                                         Text {
-                                            text: root.practice-item.kind == "choice" ? @tr("What does it mean?") : @tr("Which word means this?");
+                                            text: root.practice-item.kind == "question" ? @tr("Choose the right answer.")
+                                                : root.practice-item.kind == "choice" ? @tr("What does it mean?") : @tr("Which word means this?");
                                             font-size: 13px;
                                             color: Theme.muted;
                                         }
@@ -3388,10 +4020,12 @@ export component AppWindow inherits Window {
                                     }
 
                                     // Fill the gap
-                                    if root.practice-item.kind == "cloze": VerticalLayout {
+                                    if root.practice-item.kind == "cloze" || root.practice-item.kind == "gap": VerticalLayout {
                                         spacing: 16px;
                                         Text {
-                                            text: @tr("Which word fits? It means \"{}\".", root.practice-item.hint);
+                                            text: root.practice-item.kind == "cloze" ? @tr("Which word fits? It means \"{}\".", root.practice-item.hint)
+                                                : root.practice-item.hint == "" ? @tr("Which word fits?")
+                                                : @tr("Which word fits? In Turkish: {}", root.practice-item.hint);
                                             wrap: word-wrap;
                                             font-size: 13px;
                                             color: Theme.muted;
@@ -3414,10 +4048,10 @@ export component AppWindow inherits Window {
                                     }
 
                                     // Spelling
-                                    if root.practice-item.kind == "typing": VerticalLayout {
+                                    if root.practice-typed-kind: VerticalLayout {
                                         spacing: 16px;
                                         Text {
-                                            text: @tr("Type the word that means:");
+                                            text: root.practice-item.kind == "translate" ? @tr("Say it in English:") : @tr("Type the word that means:");
                                             font-size: 13px;
                                             color: Theme.muted;
                                         }
@@ -3443,8 +4077,89 @@ export component AppWindow inherits Window {
                                         }
                                         if root.practice-verdict != "": Text {
                                             text: root.practice-verdict == "correct" ? @tr("Right!")
+                                                : root.practice-item.kind == "translate" ? (root.practice-verdict == "almost"
+                                                    ? @tr("Nearly: \"{}\".", root.practice-item.solution)
+                                                    : @tr("Not quite. One way to say it: \"{}\".", root.practice-item.solution))
                                                 : root.practice-verdict == "almost" ? @tr("Nearly: it is spelt \"{}\".", root.practice-item.solution)
                                                 : @tr("Not quite. The word is \"{}\".", root.practice-item.solution);
+                                            wrap: word-wrap;
+                                            font-size: 16px;
+                                            color: root.practice-verdict == "wrong" ? Theme.danger : Theme.accent-ink;
+                                        }
+                                    }
+
+                                    // Putting words in order
+                                    if root.practice-item.kind == "order": VerticalLayout {
+                                        spacing: 16px;
+                                        Text {
+                                            text: @tr("Put the words in order:");
+                                            font-size: 13px;
+                                            color: Theme.muted;
+                                        }
+                                        Text {
+                                            text: root.practice-item.prompt;
+                                            wrap: word-wrap;
+                                            font-family: "Literata";
+                                            font-size: 24px;
+                                            color: Theme.ink;
+                                        }
+                                        Rectangle {
+                                            min-height: 56px;
+                                            border-radius: 12px;
+                                            background: Theme.surface;
+                                            border-width: 1px;
+                                            border-color: root.practice-verdict == "wrong" ? Theme.danger
+                                                : root.practice-verdict == "correct" ? Theme.accent : Theme.border;
+                                            HorizontalLayout {
+                                                padding: 14px;
+                                                Text {
+                                                    text: root.practice-built == "" ? @tr("Tap the words below, one after another.") : root.practice-built;
+                                                    wrap: word-wrap;
+                                                    vertical-alignment: center;
+                                                    font-family: root.practice-built == "" ? "Inter" : "Literata";
+                                                    font-size: root.practice-built == "" ? 14px : 20px;
+                                                    color: root.practice-built == "" ? Theme.muted : Theme.reading-ink;
+                                                }
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: start;
+                                            for piece[i] in root.practice-item.options: Rectangle {
+                                                height: 40px;
+                                                width: piece-label.preferred-width + 28px;
+                                                border-radius: 10px;
+                                                background: root.practice-is-matched(i) ? Theme.tag-bg
+                                                    : piece-touch.has-hover ? Theme.nav-hover : Theme.surface;
+                                                border-width: 1px;
+                                                border-color: Theme.border;
+                                                piece-touch := TouchArea {
+                                                    enabled: !root.practice-is-matched(i) && root.practice-verdict == "";
+                                                    mouse-cursor: self.enabled ? pointer : default;
+                                                    clicked => { root.practice-place(i); }
+                                                }
+                                                piece-label := Text {
+                                                    text: piece;
+                                                    horizontal-alignment: center;
+                                                    vertical-alignment: center;
+                                                    font-size: 15px;
+                                                    color: root.practice-is-matched(i) ? Theme.muted : Theme.ink;
+                                                }
+                                            }
+                                        }
+                                        if root.practice-verdict == "" && root.practice-built != "": HorizontalLayout {
+                                            alignment: start;
+                                            Button {
+                                                text: @tr("Start over");
+                                                clicked => {
+                                                    root.practice-built = "";
+                                                    root.practice-matched = 0;
+                                                }
+                                            }
+                                        }
+                                        if root.practice-verdict != "": Text {
+                                            text: root.practice-verdict == "correct" ? @tr("Right!")
+                                                : @tr("Not quite. The sentence is \"{}\".", root.practice-item.solution);
                                             wrap: word-wrap;
                                             font-size: 16px;
                                             color: root.practice-verdict == "wrong" ? Theme.danger : Theme.accent-ink;
@@ -3501,8 +4216,59 @@ export component AppWindow inherits Window {
                                     }
                                 }
 
+                                // The end of a lesson.
+                                if root.practice-course && root.practice-state == "done": VerticalLayout {
+                                    spacing: 18px;
+                                    HorizontalLayout {
+                                        spacing: 20px;
+                                        padding-top: 30px;
+                                        Fox {
+                                            width: 130px;
+                                            height: 130px;
+                                            mood: root.practice-score * 2 >= root.practice-items.length ? "happy" : "sad";
+                                        }
+                                        VerticalLayout {
+                                            alignment: center;
+                                            spacing: 6px;
+                                            Text {
+                                                text: @tr("Lesson done!");
+                                                font-family: "Literata";
+                                                font-size: 28px;
+                                                color: Theme.ink;
+                                            }
+                                            Text {
+                                                text: @tr("{} of {} right ({}%).", root.practice-score, root.practice-items.length,
+                                                    Math.round(root.practice-score * 100 / max(1, root.practice-items.length)));
+                                                font-size: 16px;
+                                                color: Theme.ink-soft;
+                                            }
+                                            Text {
+                                                text: root.practice-score * 2 >= root.practice-items.length
+                                                    ? @tr("Well done. The next lesson is open.")
+                                                    : @tr("A good start. Try it again whenever you like; your best score is kept.");
+                                                wrap: word-wrap;
+                                                font-size: 14px;
+                                                color: Theme.muted;
+                                            }
+                                        }
+                                    }
+                                    HorizontalLayout {
+                                        alignment: start;
+                                        spacing: 12px;
+                                        Button {
+                                            text: @tr("Back to the course");
+                                            primary: true;
+                                            clicked => { Logic.open-course(); }
+                                        }
+                                        Button {
+                                            text: @tr("Do it again");
+                                            clicked => { Logic.course-open-lesson(root.course-lesson-id); }
+                                        }
+                                    }
+                                }
+
                                 // The end of a session.
-                                if root.practice-state == "done": VerticalLayout {
+                                if !root.practice-course && root.practice-state == "done": VerticalLayout {
                                     spacing: 20px;
                                     Text {
                                         text: @tr("{} of {} right.", root.practice-score, root.practice-items.length);
