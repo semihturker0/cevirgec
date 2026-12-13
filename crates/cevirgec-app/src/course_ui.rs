@@ -423,6 +423,11 @@ fn show(ui: &AppWindow, progress: &HashMap<String, LessonProgress>) {
                 "".into()
             },
             words: lesson.words.len() as i32,
+            questions: if lesson.words.is_empty() && lesson.grammar.is_none() {
+                lesson.exercises.len() as i32
+            } else {
+                0
+            },
             state: state.into(),
             score: progress
                 .get(&lesson.id)

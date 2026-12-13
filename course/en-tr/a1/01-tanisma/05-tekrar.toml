@@ -1,0 +1,74 @@
+id = "a1.tanisma.tekrar"
+title = "Tekrar: Tanışma"
+topics = ["Tekrar"]
+fox = "Ünitenin sonuna geldik! Yeni kelime yok, bakalım neler hatırlıyorsun."
+
+[[exercises]]
+kind = "choice"
+prompt = "Sabah okula girdin. Öğretmenine ne dersin?"
+options = ["Good morning", "Good night", "Goodbye"]
+answer = "Good morning"
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ my friend."
+options = ["are", "is", "am"]
+answer = "are"
+tr = "Sen benim arkadaşımsın."
+
+[[exercises]]
+kind = "gap"
+sentence = "Anna ___ from Germany."
+options = ["is", "are", "am"]
+answer = "is"
+tr = "Anna Almanya'dan."
+
+[[exercises]]
+kind = "choice"
+prompt = "Ece'den söz ediyorsun. Hangisi doğru?"
+options = ["She is happy.", "He is happy.", "It is happy."]
+answer = "She is happy."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ not a doctor."
+options = ["am", "is", "are"]
+answer = "am"
+tr = "Ben doktor değilim."
+
+[[exercises]]
+kind = "order"
+answer = "Nice to meet you, Tom"
+tr = "Tanıştığımıza memnun oldum, Tom"
+
+[[exercises]]
+kind = "order"
+answer = "Are you from England?"
+tr = "İngiltere'den misin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Benim adım Ece. Ben öğrenciyim."
+answers = [
+  "My name is Ece. I am a student",
+  "My name is Ece. I'm a student",
+  "My name's Ece. I'm a student",
+  "My name's Ece. I am a student",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "O yorgun değil."
+answers = [
+  "He is not tired",
+  "She is not tired",
+  "He isn't tired",
+  "She isn't tired",
+  "He's not tired",
+  "She's not tired",
+]
+
+[[exercises]]
+kind = "translate"
+tr = "Teşekkür ederim, hoşça kal!"
+answers = ["Thank you, goodbye", "Thanks, goodbye", "Thank you, bye"]

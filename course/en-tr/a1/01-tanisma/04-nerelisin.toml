@@ -1,0 +1,128 @@
+id = "a1.tanisma.nerelisin"
+title = "Nerelisin? Where are you from?"
+topics = ["Ülkeler ve milletler", "Kendini tanıtma"]
+fox = "Ben bir İngiliz tilkisiyim... şaka şaka, Türk'üm! Sen nerelisin?"
+
+[[words]]
+en = "where"
+tr = "nerede, nere"
+example = "Where are you from?"
+example_tr = "Nerelisin?"
+
+[[words]]
+en = "from"
+tr = "-den, -dan"
+example = "I am from Turkey."
+example_tr = "Ben Türkiye'denim."
+
+[[words]]
+en = "country"
+tr = "ülke"
+example = "Turkey is my country."
+example_tr = "Türkiye benim ülkem."
+
+[[words]]
+en = "city"
+tr = "şehir"
+example = "My city is Izmir."
+example_tr = "Benim şehrim İzmir."
+
+[[words]]
+en = "Turkey"
+tr = "Türkiye"
+example = "Ece is from Turkey."
+example_tr = "Ece Türkiye'den."
+
+[[words]]
+en = "Turkish"
+tr = "Türk; Türkçe"
+example = "Ali is Turkish."
+example_tr = "Ali Türk."
+
+[[words]]
+en = "England"
+tr = "İngiltere"
+example = "Tom is from England."
+example_tr = "Tom İngiltere'den."
+
+[[words]]
+en = "English"
+tr = "İngiliz; İngilizce"
+example = "Tom is English."
+example_tr = "Tom İngiliz."
+
+[[words]]
+en = "Germany"
+tr = "Almanya"
+example = "Anna is from Germany."
+example_tr = "Anna Almanya'dan."
+
+[[words]]
+en = "German"
+tr = "Alman; Almanca"
+example = "Anna is German."
+example_tr = "Anna Alman."
+
+[grammar]
+title = "from ve millet adları"
+text = """
+"Nerelisin?" İngilizcede Where are you from? diye sorulur. Cevapta from, Türkçedeki -den, -dan ekinin yerini tutar: I'm from Turkey (Türkiye'denim).
+
+Başkası için is kullanılır: Where is Anna from? She's from Germany.
+
+Ülke ile millet ayrı kelimelerdir: Turkey (Türkiye), Turkish (Türk). "I am Turkey" denmez; ya I am Turkish ya da I am from Turkey denir.
+
+Millet adı aynı zamanda dilin adıdır: English hem "İngiliz" hem "İngilizce" demektir. Ülke, millet ve dil adları her zaman büyük harfle başlar.
+"""
+examples = [
+  { en = "Where are you from?", tr = "Nerelisin?" },
+  { en = "I'm from Ankara.", tr = "Ankaralıyım." },
+  { en = "Where is Tom from? He's from England.", tr = "Tom nereli? İngiltere'den." },
+  { en = "Anna is German.", tr = "Anna Alman." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I am ___ Turkey."
+options = ["from", "in", "at"]
+answer = "from"
+tr = "Ben Türkiye'denim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Ali Türkiye'den. Hangisi doğru?"
+options = ["Ali is Turkish.", "Ali is Turkey.", "Ali is a Turkey."]
+answer = "Ali is Turkish."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Nerelisin?\" İngilizcede nasıl sorulur?"
+options = ["Where are you from?", "Where you are from?", "What are you from?"]
+answer = "Where are you from?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Tom is ___."
+options = ["English", "England", "Germany"]
+answer = "English"
+tr = "Tom İngiliz."
+
+[[exercises]]
+kind = "order"
+answer = "Where is Anna from?"
+tr = "Anna nereli?"
+
+[[exercises]]
+kind = "order"
+answer = "Tom is from England"
+tr = "Tom İngiltere'den"
+
+[[exercises]]
+kind = "translate"
+tr = "Ben Türk'üm."
+answers = ["I am Turkish", "I'm Turkish"]
+
+[[exercises]]
+kind = "translate"
+tr = "Sen nerelisin?"
+answers = ["Where are you from?"]

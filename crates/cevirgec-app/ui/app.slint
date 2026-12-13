@@ -94,6 +94,9 @@ export struct CourseRow {
     // The unit's title on its first lesson, to head a group; "" otherwise.
     unit: string,
     words: int,
+    // For a lesson without words: its exercises, if it has no grammar
+    // either (a unit's review); 0 otherwise.
+    questions: int,
     // "done", "open" or "locked".
     state: string,
     // Best score 0-100; -1 for none (not done, or skipped as known).
@@ -3586,7 +3589,7 @@ export component AppWindow inherits Window {
                                                     color: row.state == "locked" ? Theme.muted : Theme.ink;
                                                 }
                                                 Text {
-                                                    text: row.words > 0 ? @tr("{} words", row.words) : @tr("Grammar");
+                                                    text: row.words > 0 ? @tr("{} words", row.words) : row.questions > 0 ? @tr("{} questions", row.questions) : @tr("Grammar");
                                                     font-size: 12px;
                                                     color: Theme.muted;
                                                 }

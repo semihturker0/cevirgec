@@ -1,0 +1,128 @@
+id = "a1.tanisma.he-she-it"
+title = "O: he, she, it is"
+topics = ["To be", "Kişiler"]
+fox = "Türkçede herkes için tek bir \"o\" var. İngilizcede üç tane! Hadi tanışalım."
+
+[[words]]
+en = "he"
+tr = "o (erkek)"
+example = "He is my friend."
+example_tr = "O benim arkadaşım."
+
+[[words]]
+en = "she"
+tr = "o (kadın)"
+example = "She is a teacher."
+example_tr = "O bir öğretmen."
+
+[[words]]
+en = "it"
+tr = "o (eşya, hayvan)"
+example = "It is my book."
+example_tr = "O benim kitabım."
+
+[[words]]
+en = "man"
+tr = "adam, erkek"
+example = "He is a nice man."
+example_tr = "O iyi bir adam."
+
+[[words]]
+en = "woman"
+tr = "kadın"
+example = "The woman is a doctor."
+example_tr = "Kadın bir doktor."
+
+[[words]]
+en = "boy"
+tr = "erkek çocuk, oğlan"
+example = "Tom is a boy."
+example_tr = "Tom bir erkek çocuk."
+
+[[words]]
+en = "girl"
+tr = "kız çocuk, kız"
+example = "Ece is a girl."
+example_tr = "Ece bir kız."
+
+[[words]]
+en = "doctor"
+tr = "doktor"
+example = "Is he a doctor?"
+example_tr = "O doktor mu?"
+
+[[words]]
+en = "happy"
+tr = "mutlu"
+example = "She is happy."
+example_tr = "O mutlu."
+
+[[words]]
+en = "tired"
+tr = "yorgun"
+example = "I am tired."
+example_tr = "Ben yorgunum."
+
+[grammar]
+title = "is: he, she, it"
+text = """
+Türkçede "o" herkes ve her şey için aynıdır. İngilizcede üç ayrı kelime vardır: he erkek için, she kadın için, it eşya ve hayvan için.
+
+Üçü de is ile kullanılır: he is, she is, it is. Kısaltmalar: he's, she's, it's. Bir isimle de is gelir: Ali is a doctor.
+
+Olumsuz için is not (kısası isn't): She isn't tired. Soru için is başa geçer: Is he a doctor?
+
+Özet: I am · you are · he, she, it is.
+"""
+examples = [
+  { en = "He's a doctor.", tr = "O bir doktor." },
+  { en = "She's my friend.", tr = "O benim arkadaşım." },
+  { en = "It isn't my book.", tr = "O benim kitabım değil." },
+  { en = "Is Ece happy?", tr = "Ece mutlu mu?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ a doctor."
+options = ["is", "am", "are"]
+answer = "is"
+tr = "O bir doktor."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ is a boy."
+options = ["He", "She", "It"]
+answer = "He"
+tr = "O bir erkek çocuk."
+
+[[exercises]]
+kind = "choice"
+prompt = "Bir kitaptan söz ediyorsun. \"O\" için hangisini kullanırsın?"
+options = ["it", "he", "she"]
+answer = "it"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She is not\" nasıl kısaltılır?"
+options = ["She isn't", "She amn't", "She not"]
+answer = "She isn't"
+
+[[exercises]]
+kind = "order"
+answer = "Is he a doctor?"
+tr = "O doktor mu?"
+
+[[exercises]]
+kind = "order"
+answer = "She is not tired"
+tr = "O yorgun değil"
+
+[[exercises]]
+kind = "translate"
+tr = "Ece mutlu."
+answers = ["Ece is happy", "Ece's happy"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ali bir doktor."
+answers = ["Ali is a doctor", "Ali's a doctor"]
