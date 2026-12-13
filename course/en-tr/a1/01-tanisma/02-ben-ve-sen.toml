@@ -1,0 +1,103 @@
+id = "a1.tanisma.ben-ve-sen"
+title = "Ben ve sen: I am, you are"
+topics = ["to be", "kendini tanıtma"]
+fox = "Şimdi kendini tanıtmayı öğrenelim: ben kimim, sen kimsin?"
+
+[[words]]
+en = "I"
+tr = "ben"
+example = "I am Ali."
+example_tr = "Ben Ali'yim."
+
+[[words]]
+en = "you"
+tr = "sen, siz"
+example = "You are my friend."
+example_tr = "Sen benim arkadaşımsın."
+
+[[words]]
+en = "student"
+tr = "öğrenci"
+example = "I am a student."
+example_tr = "Ben bir öğrenciyim."
+
+[[words]]
+en = "teacher"
+tr = "öğretmen"
+example = "You are a teacher."
+example_tr = "Sen bir öğretmensin."
+
+[[words]]
+en = "friend"
+tr = "arkadaş"
+example = "Ece is my friend."
+example_tr = "Ece benim arkadaşım."
+
+[[words]]
+en = "name"
+tr = "isim, ad"
+example = "My name is Ali."
+example_tr = "Benim adım Ali."
+
+[[words]]
+en = "my"
+tr = "benim"
+example = "This is my book."
+example_tr = "Bu benim kitabım."
+
+[[words]]
+en = "your"
+tr = "senin, sizin"
+example = "What is your name?"
+example_tr = "Senin adın ne?"
+
+[grammar]
+title = "to be: I am, you are"
+text = """
+Türkçede "öğrenciyim", "öğretmensin" derken -im, -sin eklerini kullanırız. İngilizcede bu ekin yerinde ayrı bir kelime vardır: am, are, is. Hepsi to be fiilinin biçimleridir.
+
+I (ben) ile am, you (sen, siz) ile are kullanılır. Konuşurken genellikle kısaltılır: I am → I'm, you are → you're.
+
+Olumsuz için not eklenir: I am not a teacher. Soru için fiil başa geçer: Are you a student?
+"""
+examples = [
+  { en = "I'm a student.", tr = "Ben öğrenciyim." },
+  { en = "You're my friend.", tr = "Sen benim arkadaşımsın." },
+  { en = "I am not a teacher.", tr = "Ben öğretmen değilim." },
+  { en = "Are you a student?", tr = "Sen öğrenci misin?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ a student."
+options = ["am", "are", "is"]
+answer = "am"
+tr = "Ben bir öğrenciyim."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ my friend."
+options = ["are", "am", "is"]
+answer = "are"
+tr = "Sen benim arkadaşımsın."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I am\" nasıl kısaltılır?"
+options = ["I'm", "Im", "I'am"]
+answer = "I'm"
+
+[[exercises]]
+kind = "order"
+answer = "My name is Ali"
+tr = "Benim adım Ali"
+
+[[exercises]]
+kind = "order"
+answer = "Are you a student?"
+tr = "Sen öğrenci misin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Ben bir öğretmenim."
+answers = ["I am a teacher", "I'm a teacher"]

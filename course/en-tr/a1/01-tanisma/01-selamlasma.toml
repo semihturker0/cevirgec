@@ -1,0 +1,125 @@
+id = "a1.tanisma.selamlasma"
+title = "Selamlaşma"
+topics = ["selamlaşma", "günlük konuşma"]
+fox = "Merhaba! Bugün İngilizcede nasıl selam verildiğini öğreniyoruz."
+
+[[words]]
+en = "hello"
+tr = "merhaba"
+example = "Hello, I am Ali."
+example_tr = "Merhaba, ben Ali."
+
+[[words]]
+en = "hi"
+tr = "selam"
+example = "Hi, Ece!"
+example_tr = "Selam, Ece!"
+
+[[words]]
+en = "good morning"
+tr = "günaydın"
+example = "Good morning, Mr Smith."
+example_tr = "Günaydın, Bay Smith."
+
+[[words]]
+en = "good evening"
+tr = "iyi akşamlar"
+example = "Good evening, everyone."
+example_tr = "Herkese iyi akşamlar."
+
+[[words]]
+en = "good night"
+tr = "iyi geceler"
+example = "Good night, Mum."
+example_tr = "İyi geceler, anne."
+
+[[words]]
+en = "goodbye"
+tr = "hoşça kal"
+example = "Goodbye, see you tomorrow."
+example_tr = "Hoşça kal, yarın görüşürüz."
+
+[[words]]
+en = "please"
+tr = "lütfen"
+example = "A tea, please."
+example_tr = "Bir çay, lütfen."
+
+[[words]]
+en = "thank you"
+tr = "teşekkür ederim"
+example = "Thank you very much."
+example_tr = "Çok teşekkür ederim."
+
+[[words]]
+en = "yes"
+tr = "evet"
+example = "Yes, I am a student."
+example_tr = "Evet, öğrenciyim."
+
+[[words]]
+en = "no"
+tr = "hayır"
+example = "No, thank you."
+example_tr = "Hayır, teşekkür ederim."
+
+[[words]]
+en = "sorry"
+tr = "özür dilerim"
+example = "Sorry, I am late."
+example_tr = "Özür dilerim, geç kaldım."
+
+[[words]]
+en = "nice to meet you"
+tr = "tanıştığımıza memnun oldum"
+example = "Nice to meet you, Ali."
+example_tr = "Tanıştığımıza memnun oldum, Ali."
+
+[grammar]
+title = "Hangi selam, ne zaman?"
+text = """
+Hello herkese söylenir; hi daha samimidir, arkadaşlar arasında kullanılır.
+
+Good morning sabah, öğlene kadar söylenir. Good evening akşam biriyle karşılaşınca söylenir.
+
+Dikkat: good night "iyi akşamlar" değildir. Yalnız ayrılırken ya da yatmaya giderken söylenir. Akşam bir yere girerken good evening denir.
+"""
+examples = [
+  { en = "Hi, Ece! How are you?", tr = "Selam Ece! Nasılsın?" },
+  { en = "Good evening, sir.", tr = "İyi akşamlar, efendim." },
+  { en = "Good night, see you tomorrow.", tr = "İyi geceler, yarın görüşürüz." },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "Akşam bir kafeye giriyorsun. Garsona ne dersin?"
+options = ["Good evening", "Good night", "Good morning"]
+answer = "Good evening"
+
+[[exercises]]
+kind = "choice"
+prompt = "Gece arkadaşından ayrılıp eve gidiyorsun. Ne dersin?"
+options = ["Good night", "Good evening", "Hello"]
+answer = "Good night"
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you very much!"
+options = ["Thank", "Please", "Sorry"]
+answer = "Thank"
+tr = "Çok teşekkür ederim!"
+
+[[exercises]]
+kind = "order"
+answer = "Nice to meet you"
+tr = "Tanıştığımıza memnun oldum"
+
+[[exercises]]
+kind = "translate"
+tr = "Bir çay, lütfen."
+answers = ["A tea, please", "One tea, please", "Tea, please"]
+
+[[exercises]]
+kind = "translate"
+tr = "Günaydın, Ece."
+answers = ["Good morning, Ece"]

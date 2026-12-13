@@ -25,6 +25,8 @@ dirs = "7"
 fsrs = "7"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# The course's lessons (D22) are TOML files, easy to read and review.
+toml = { version = "1", default-features = false, features = ["std", "serde", "parse"] }
 # gzip for term packs (already used by ureq).
 flate2 = "1"
 # HTTP client. Uses rustls with the `ring` crypto provider instead of the
