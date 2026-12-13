@@ -30,11 +30,21 @@ the applications menu; `./install.sh --uninstall` removes it again and keeps
 your data. You can also start `./cevirgec` straight from the folder. The API
 key is kept in the Secret Service (GNOME Keyring, KWallet) when one runs.
 
+Android (8.0 or newer, 64-bit ARM, which is nearly every phone from the
+last years): download `cevirgec-<version>-android-arm64.apk` on the phone and
+open it; Android asks once to allow installing apps from your browser or
+file manager. Every release is signed with the same key, so a new version
+installs over the old one and keeps your cards. API keys and the sync
+passphrase are not saved on Android yet: the app keeps them until it is
+closed, then asks again. This is the first Android version: it has not been
+tried on many phones yet, please report what does not work.
+
 Other systems: build from source (below).
 
 If something goes wrong, the log is next to your data: `%APPDATA%\cevirgec\cevirgec.log`
 on Windows, `~/.local/share/cevirgec/cevirgec.log` on Linux. It holds no API
-keys; attach it to a bug report.
+keys; attach it to a bug report. On Android it is in the app's private
+storage, which no other app can read; there is no way to share it yet.
 
 ## Build
 
@@ -43,6 +53,23 @@ cargo run -p cevirgec-app                 # desktop window
 cargo run -p cevirgec-app --bin snapshot -- --dark --out night.png   # render without a screen
 cargo test --workspace
 ```
+
+Android (an APK for 64-bit ARM phones) needs the Android SDK (build-tools
+and platform 36), the NDK (r30), a JDK, the Rust target and
+[cargo-apk2](https://crates.io/crates/cargo-apk2):
+
+```bash
+rustup target add aarch64-linux-android
+cargo install --locked cargo-apk2
+export ANDROID_HOME=/path/to/sdk ANDROID_NDK_ROOT=/path/to/sdk/ndk/30.0.16248370 JAVA_HOME=/path/to/jdk
+cargo apk2 build -p cevirgec-android            # debug APK, signed with ~/.android/debug.keystore
+cargo apk2 run -p cevirgec-android              # the same, installed and started on a phone over adb
+```
+
+A release build (`--release`) needs a keystore of your own:
+`CARGO_APK_RELEASE_KEYSTORE` and `CARGO_APK_RELEASE_KEYSTORE_PASSWORD`. The
+Android part lives in `crates/cevirgec-android`: the entry point, and a small
+Java activity for the file picker and sharing.
 
 ## Texts
 
@@ -53,6 +80,10 @@ paragraphs; lines broken mid-sentence (as when copying from a PDF) are
 joined. Files must be UTF-8. The last text you read opens on start.
 Picked the wrong language or field? The pencil next to them above the text
 changes them; cards already saved from the text keep theirs.
+
+On Android, **Open a file…** shows the phone's file picker, and text can also
+come from another app: select it there, choose **Share → çevirgeç**, and it
+lands in this form, ready for its languages.
 
 ## Cards
 
@@ -173,8 +204,8 @@ and shows a notice. Change it, or check at once, in **Settings → Updates**.
 On Windows, a copy installed with the setup program updates itself:
 **Update** downloads the new installer, checks its signature, and **Restart
 and update** installs it and opens the new version. A file whose signature
-does not check out is never installed. The portable zip and Linux show a
-**Download** button that opens the release page instead.
+does not check out is never installed. The portable zip, Linux and
+Android show a **Download** button that opens the release page instead.
 
 Every release file has a [minisign](https://jedisct1.github.io/minisign/)
 signature next to it (`.minisig`). To check one by hand:
@@ -214,8 +245,9 @@ connects to other systems only in these cases, each of which you choose:
   folder you chose, encrypted end to end unless you turned that off (see
   *Sync*).
 
-Cards, texts and settings stay on your computer, in the data folder named in
-*Install*. The API key stays in your operating system's keychain.
+Cards, texts and settings stay on your computer or phone, in the data folder
+named in *Install*. The API key stays in your operating system's keychain
+(on Android, for now, only in memory while the app runs).
 
 This program will not transfer any information to other networked systems
 unless specifically requested by the user or the person installing or
@@ -227,9 +259,11 @@ operating it.
 crates/cevirgec-core   UI-independent logic (text, cards, scheduling, cache)
 crates/cevirgec-ai     AI providers (prompt, HTTP request, answer checks), offline translation
 crates/cevirgec-app    Slint front end; translations in lang/
+crates/cevirgec-android Android entry point (cargo-apk2) and its Java activity
 crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.md)
 packs/                 Term packs built into the app (CC BY-SA, see packs/README.md)
 packaging/linux/       Desktop entry and user install script for the Linux release
+packaging/android/     Setup for building the APK on GitHub's runners
 ```
 
 ## Code signing policy

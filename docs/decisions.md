@@ -403,10 +403,44 @@ cannot.
   threads) and takes jobs from a channel; deleting a model waits until it
   has let go of the files (Windows cannot delete a file in use).
 - **Phones:** only the built-in models and "a model on your computer" (an
-  Ollama on the same Wi-Fi). Not built for Android yet.
+  Ollama on the same Wi-Fi). Builds for Android since D21; not tried on a
+  phone yet.
 - Rejected: CTranslate2 (C++ and CMake), Helsinki OPUS-MT through candle
   (470 MB per direction, few converted pairs), NLLB-200 (CC-BY-NC), MADLAD
   (3B parameters, too heavy for this use).
+
+### D21. Android
+
+Built 13 Dec 2026. The same app as on the desktop, as an APK.
+
+- **One code base:** `crates/cevirgec-android` is only the entry point, a
+  `cdylib` that Android loads and starts at `android_main`; it opens the
+  same window as the desktop (`cevirgec_app::open_app`) on the app's private
+  folder. Slint draws with its Android backend (android-activity), with the
+  same software renderer as on the desktop. Everything Android-only is
+  behind `cfg(target_os = "android")`, so desktop builds are unchanged.
+- **Packaged with cargo-apk2**, without Gradle: Cargo.toml carries the
+  manifest (package `io.github.semihturker0.cevirgec`, Android 8.0 / API 26
+  and newer, 64-bit ARM only, INTERNET the only permission).
+- **A small Java activity** (`MainActivity`, extends NativeActivity) for
+  what Android hands to an activity and not to native code: the system file
+  picker's answer and text shared from other apps. It copies the picked
+  file into the app's cache and passes the path to Rust, so a text goes
+  through the same import checks as on the desktop. The other way, Rust
+  calls Java through JNI (`jni` 0.22, the version Slint uses), for example
+  to open links in the browser.
+- **One window:** the activity is `singleTask`, and redraws instead of
+  restarting on rotation, keyboard or theme changes: the Rust app is not
+  made to start twice.
+- **Signing:** every release APK with one key, kept in the repository's
+  secrets and in the maintainer's backup; Android installs an update only
+  with the key it was first installed with. The release fails without it.
+  The APK also gets a minisign signature, like the other files. Builds on
+  every push are signed with a key made for that run, for trying only.
+- **Not yet:** saving API keys and the sync key (keyring's Android store is
+  not turned on, so they are kept for the session only, as on a desktop
+  without a keychain); term packs from files and exporting cards (no save
+  dialog); showing the log; Google Play and F-Droid (D8).
 
 ## First release (MVP)
 
@@ -418,12 +452,11 @@ cannot.
 
 ## Open questions
 
-- Android build of the Slint prototype (not tried yet).
+- The Android app (D21) builds and is packaged by CI, but has not been
+  opened on a phone yet.
 - TLS crypto provider: `ring` today (builds everywhere with only a C
   compiler). rustls now marks it deprecated because it has no post-quantum
   key exchange. Move to aws-lc once Windows and Android builds are set up and
   it is known to build there.
-- The `models-v1` release is made by the first `v*` tag after D20; the
-  download from it has not been tried yet.
 - Words Wiktionary has no Turkish for (for example "commit") are not in
   the pack; hand-made field packs could fill such gaps.
