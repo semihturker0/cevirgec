@@ -1923,3 +1923,22 @@ msgstr "Hangi kelime uyar? Türkçesi: {}"
 msgctxt "AppWindow"
 msgid "{} of {} right ({}%)."
 msgstr "{1} sorudan {0} doğru (%{2})."
+
+msgctxt "AppWindow"
+msgid "Keep this lesson's words as cards? Untick the ones you know well."
+msgstr "Bu dersin kelimeleri kartlarına eklensin mi? İyi bildiklerinin işaretini kaldır."
+
+msgctxt "AppWindow"
+msgid "In your cards"
+msgstr "Kartlarında"
+
+msgctxt "AppWindow"
+msgid "Add to my cards ({})"
+msgstr "Kartlarıma ekle ({})"
+
+msgctxt "AppWindow"
+msgid "{n} card added. It comes up in Review."
+msgid_plural "{n} cards added. They come up in Review."
+msgstr[0] "{n} kart eklendi. Tekrar sayfasında karşına çıkacak."
+msgstr[1] "{n} kart eklendi. Tekrar sayfasında karşına çıkacaklar."
+

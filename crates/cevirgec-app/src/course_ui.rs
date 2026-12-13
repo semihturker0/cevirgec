@@ -6,11 +6,12 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::OnceLock;
 
+use cevirgec_core::card::NewCard;
 use cevirgec_core::course::{
     Course, GAP, LEVELS, Lesson, Task, check_translation, order_pieces, word_cards,
 };
 use cevirgec_core::practice::{Kind, MIN_CARDS, PAIRS, Rng, Verdict, build};
-use cevirgec_core::store::LessonProgress;
+use cevirgec_core::store::{AddOutcome, LessonProgress};
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
 
 use crate::practice_ui::{item, strings};
@@ -102,7 +103,7 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
     // A lesson plays on the practice page, in course mode: its words, its
     // grammar note, then its exercises.
     logic.on_course_open_lesson({
-        let ui_handle = ui.as_weak();
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
         move |id| {
             let Some(ui) = ui_handle.upgrade() else {
                 return;
@@ -111,7 +112,7 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
                 report!("course: no lesson {id}");
                 return;
             };
-            play(&ui, lesson);
+            play(&ui, &app, lesson);
         }
     });
 
@@ -138,12 +139,29 @@ pub(crate) fn wire(ui: &AppWindow, app: &Rc<App>) {
             }
         }
     });
+
+    logic.on_course_add_words({
+        let (app, ui_handle) = (app.clone(), ui.as_weak());
+        move |unpicked| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return 0;
+            };
+            let Some(lesson) = course().lesson(&ui.get_course_lesson_id()) else {
+                return 0;
+            };
+            let added = add_words(&app, lesson, unpicked);
+            crate::refresh_card_count(&ui, &app);
+            crate::refresh_due(&ui, &app);
+            ui.set_course_words(words(&app, lesson));
+            added
+        }
+    });
 }
 
 /// Word exercises of each kind in a lesson (when it has enough words).
 const PER_KIND: usize = 2;
 
-fn play(ui: &AppWindow, lesson: &Lesson) {
+fn play(ui: &AppWindow, app: &App, lesson: &Lesson) {
     // CEVIRGEC_PRACTICE_SEED: the same questions every time (previews).
     let mut rng = std::env::var("CEVIRGEC_PRACTICE_SEED")
         .ok()
@@ -155,17 +173,13 @@ fn play(ui: &AppWindow, lesson: &Lesson) {
     ui.set_course_lesson_title(lesson.title.as_str().into());
     ui.set_course_lesson_where(format!("{} · {}", lesson.level.to_uppercase(), lesson.unit).into());
     ui.set_course_lesson_fox(lesson.fox.as_str().into());
-    let words: Vec<CourseWord> = lesson
-        .words
-        .iter()
-        .map(|w| CourseWord {
-            en: w.en.as_str().into(),
-            tr: w.tr.as_str().into(),
-            example: w.example.as_str().into(),
-            example_tr: w.example_tr.as_str().into(),
-        })
-        .collect();
-    ui.set_course_words(ModelRc::new(VecModel::from(words)));
+    let words = words(app, lesson);
+    // Every word not yet a card starts ticked.
+    let unsaved = words.iter().filter(|w| !w.saved).count();
+    ui.set_course_words(words);
+    ui.set_course_unpicked(0);
+    ui.set_course_pick_count(unsaved as i32);
+    ui.set_course_added(-1);
     let (title, paragraphs, examples) = match &lesson.grammar {
         Some(g) => (
             g.title.clone(),
@@ -201,6 +215,57 @@ fn play(ui: &AppWindow, lesson: &Lesson) {
     ui.set_course_stage(stage.into());
     ui.set_practice_state(if empty { "done" } else { "running" }.into());
     ui.set_page(6);
+}
+
+/// The lesson's words as the page shows them, marked if already a card.
+fn words(app: &App, lesson: &Lesson) -> ModelRc<CourseWord> {
+    let store = app.store.borrow();
+    let words: Vec<CourseWord> = lesson
+        .words
+        .iter()
+        .map(|w| CourseWord {
+            en: w.en.as_str().into(),
+            tr: w.tr.as_str().into(),
+            example: w.example.as_str().into(),
+            example_tr: w.example_tr.as_str().into(),
+            saved: matches!(store.find_card(&w.en, "en", "tr"), Ok(Some(_))),
+        })
+        .collect();
+    ModelRc::new(VecModel::from(words))
+}
+
+/// Adds the lesson's words as cards, except the ones whose bit is set in
+/// `unpicked`, tagged "kurs" and the level, so they can be found together.
+/// Returns how many were added (words already cards are left alone).
+fn add_words(app: &App, lesson: &Lesson, unpicked: i32) -> i32 {
+    let at = now();
+    let tags = vec!["kurs".to_owned(), lesson.level.clone()];
+    let mut store = app.store.borrow_mut();
+    let mut added = 0;
+    for (i, word) in lesson.words.iter().enumerate() {
+        if i < 31 && unpicked & (1 << i) != 0 {
+            continue;
+        }
+        let card = NewCard {
+            term: word.en.clone(),
+            lemma: word.en.clone(),
+            meaning: word.tr.clone(),
+            context: word.example.clone(),
+            source_lang: "en".into(),
+            target_lang: "tr".into(),
+        };
+        match store.add_card(&card, at) {
+            Ok(AddOutcome::Created(c)) => {
+                added += 1;
+                if let Err(e) = store.update_card(&c.id, &c.meaning, &tags, at) {
+                    report!("could not tag the card {}: {e}", c.lemma);
+                }
+            }
+            Ok(AddOutcome::AlreadyExists(_)) => {}
+            Err(e) => report!("could not add {} as a card: {e}", word.en),
+        }
+    }
+    added
 }
 
 /// The grammar text's paragraphs: separated by blank lines, each one line.

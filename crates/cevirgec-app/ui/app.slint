@@ -106,6 +106,8 @@ export struct CourseWord {
     tr: string,
     example: string,
     example-tr: string,
+    // Already one of the user's cards (EN → TR).
+    saved: bool,
 }
 
 export struct CourseExample {
@@ -244,6 +246,9 @@ export global Logic {
     pure callback check-translation(answers: [string], typed: string) -> string;
     // The lesson being played ended with this score (0-100).
     callback course-finished(score: int);
+    // Adds the lesson's words to the cards, except those whose bit is set
+    // in `unpicked`; returns how many were added.
+    callback course-add-words(unpicked: int) -> int;
     // Internal, the same way: part of an answer still being written.
     callback ai-progress(request-id: int, partial: Analysis);
     callback translation-progress(id: int, partial: string);
@@ -1302,6 +1307,11 @@ export component AppWindow inherits Window {
     in property <[string]> course-grammar-text;
     in property <[CourseExample]> course-grammar-examples;
     in-out property <string> practice-built;
+    // The end of a lesson: words the user unticked (a bit each), how many
+    // stay ticked, and how many were just added (-1: not yet).
+    in-out property <int> course-unpicked;
+    in-out property <int> course-pick-count;
+    in-out property <int> course-added: -1;
     property <PracticeItem> practice-item: root.practice-items[root.practice-index];
     property <bool> practice-typed-kind: root.practice-item.kind == "typing" || root.practice-item.kind == "translate";
     // Whether the answer just given was right (the fox reacts to it).
@@ -1374,6 +1384,24 @@ export component AppWindow inherits Window {
             if (root.practice-verdict == "correct") {
                 root.practice-score += 1;
             }
+        }
+    }
+
+    pure function course-is-picked(word: int) -> bool {
+        return !root.course-words[word].saved
+            && Math.mod(Math.floor(root.course-unpicked / Math.pow(2, word)), 2) == 0;
+    }
+
+    function course-toggle(word: int) {
+        if (root.course-words[word].saved || root.course-added >= 0) {
+            return;
+        }
+        if (root.course-is-picked(word)) {
+            root.course-unpicked += Math.pow(2, word);
+            root.course-pick-count -= 1;
+        } else {
+            root.course-unpicked -= Math.pow(2, word);
+            root.course-pick-count += 1;
         }
     }
 
@@ -4252,12 +4280,89 @@ export component AppWindow inherits Window {
                                             }
                                         }
                                     }
+                                    // The lesson's words, ticked, to keep as cards.
+                                    if root.course-words.length > 0: VerticalLayout {
+                                        spacing: 8px;
+                                        Text {
+                                            text: @tr("Keep this lesson's words as cards? Untick the ones you know well.");
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.ink;
+                                        }
+                                        for word[i] in root.course-words: Rectangle {
+                                            height: 44px;
+                                            border-radius: 10px;
+                                            background: word-touch.has-hover && !word.saved && root.course-added < 0 ? Theme.nav-hover : Theme.surface;
+                                            border-width: 1px;
+                                            border-color: Theme.border;
+                                            word-touch := TouchArea {
+                                                enabled: !word.saved && root.course-added < 0;
+                                                mouse-cursor: self.enabled ? pointer : default;
+                                                clicked => { root.course-toggle(i); }
+                                            }
+                                            HorizontalLayout {
+                                                padding-left: 14px;
+                                                padding-right: 14px;
+                                                spacing: 12px;
+                                                VerticalLayout {
+                                                    alignment: center;
+                                                    Rectangle {
+                                                        width: 20px;
+                                                        height: 20px;
+                                                        border-radius: 5px;
+                                                        background: root.course-is-picked(i) ? Theme.accent : transparent;
+                                                        border-width: root.course-is-picked(i) ? 0 : 1.5px;
+                                                        border-color: Theme.muted;
+                                                        if root.course-is-picked(i): Icon {
+                                                            x: 1px;
+                                                            y: 1px;
+                                                            commands: "M5 12l5 5 9-10";
+                                                            stroke: Theme.on-accent;
+                                                            stroke-width: 2.4px;
+                                                        }
+                                                    }
+                                                }
+                                                Text {
+                                                    text: word.en;
+                                                    vertical-alignment: center;
+                                                    font-size: 15px;
+                                                    font-weight: 500;
+                                                    color: word.saved ? Theme.muted : Theme.ink;
+                                                }
+                                                Text {
+                                                    text: word.tr;
+                                                    horizontal-stretch: 1;
+                                                    overflow: elide;
+                                                    vertical-alignment: center;
+                                                    font-size: 14px;
+                                                    color: Theme.muted;
+                                                }
+                                                if word.saved: Text {
+                                                    text: @tr("In your cards");
+                                                    vertical-alignment: center;
+                                                    font-size: 12px;
+                                                    color: Theme.accent-ink;
+                                                }
+                                            }
+                                        }
+                                        if root.course-added >= 0: Text {
+                                            text: @tr("{n} card added. It comes up in Review." | "{n} cards added. They come up in Review." % root.course-added);
+                                            wrap: word-wrap;
+                                            font-size: 14px;
+                                            color: Theme.accent-ink;
+                                        }
+                                    }
                                     HorizontalLayout {
                                         alignment: start;
                                         spacing: 12px;
+                                        if root.course-added < 0 && root.course-pick-count > 0: Button {
+                                            text: @tr("Add to my cards ({})", root.course-pick-count);
+                                            primary: true;
+                                            clicked => { root.course-added = Logic.course-add-words(root.course-unpicked); }
+                                        }
                                         Button {
                                             text: @tr("Back to the course");
-                                            primary: true;
+                                            primary: root.course-added >= 0 || root.course-pick-count == 0;
                                             clicked => { Logic.open-course(); }
                                         }
                                         Button {
