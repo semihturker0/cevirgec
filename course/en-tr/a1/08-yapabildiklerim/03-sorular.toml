@@ -1,0 +1,138 @@
+id = "a1.yapabilir.sorular"
+title = "Kim, ne zaman, neden? Soru kelimeleri"
+topics = ["Soru kelimeleri", "Wh- soruları"]
+fox = "Meraklı bir tilki çok soru sorar: Kim? Ne zaman? Neden? Bu derste hepsini tek kalıpla soracaksın."
+
+[[words]]
+en = "who"
+tr = "kim"
+example = "Who is that man?"
+example_tr = "O adam kim?"
+
+[[words]]
+en = "when"
+tr = "ne zaman"
+example = "When is your birthday?"
+example_tr = "Doğum günün ne zaman?"
+
+[[words]]
+en = "why"
+tr = "neden, niçin"
+example = "Why are you tired?"
+example_tr = "Neden yorgunsun?"
+
+[[words]]
+en = "because"
+tr = "çünkü"
+example = "I'm tired because I work a lot."
+example_tr = "Yorgunum çünkü çok çalışıyorum."
+
+[[words]]
+en = "which"
+tr = "hangi, hangisi"
+example = "Which colour do you want?"
+example_tr = "Hangi rengi istersin?"
+
+[[words]]
+en = "learn"
+tr = "öğrenmek"
+example = "Why do you learn English?"
+example_tr = "Neden İngilizce öğreniyorsun?"
+
+[[words]]
+en = "teach"
+tr = "öğretmek"
+example = "She doesn't teach on Friday."
+example_tr = "Cuma günü ders vermez."
+
+[[words]]
+en = "language"
+tr = "dil"
+example = "Turkish is my first language."
+example_tr = "Türkçe benim ana dilim."
+
+[[words]]
+en = "free"
+tr = "boş; ücretsiz"
+example = "What do you do in your free time?"
+example_tr = "Boş zamanında ne yaparsın?"
+
+[grammar]
+title = "Soru kelimeleri"
+text = """
+Soru kelimeleri: what (ne), where (nerede), who (kim), when (ne zaman), why (neden), which (hangi), how (nasıl). Hepsi cümlenin başına gelir.
+
+be ile soru: soru kelimesi + am/is/are + özne: Who is she? Where are you from? Why are you tired?
+
+Diğer fiillerle soru: soru kelimesi + do/does + özne + yalın fiil: Where do you live? When does the film start? What do you do in your free time? Yani Do you live in Ankara? sorusunun başına where gelir.
+
+can ile soru: soru kelimesi + can + özne + fiil: What can you do? Which languages can you speak?
+
+why sorusuna because ile cevap verilir: Why do you learn English? Because I love travelling.
+
+how başka kelimelerle de soru yapar; bunları gördün: How old (kaç yaşında), How many (kaç tane), How much (ne kadar), How often (ne sıklıkla).
+
+Dikkat: "What does he does?" yanlış; -s does'ta olduğu için fiil yalın kalır: What does he do?
+"""
+examples = [
+  { en = "Where do you work? I work in a bank.", tr = "Nerede çalışıyorsun? Bir bankada çalışıyorum." },
+  { en = "When does the lesson start? At nine.", tr = "Ders ne zaman başlıyor? Dokuzda." },
+  { en = "Who is your English teacher?", tr = "İngilizce öğretmenin kim?" },
+  { en = "Why do you like Ankara? Because my family is there.", tr = "Ankara'yı neden seviyorsun? Çünkü ailem orada." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ do you live? In Izmir."
+options = ["Where", "When", "Who"]
+answer = "Where"
+tr = "Nerede yaşıyorsun? İzmir'de."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ is the English lesson? On Tuesday."
+options = ["When", "Where", "Which"]
+answer = "When"
+tr = "İngilizce dersi ne zaman? Salı günü."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ is that woman? She's my teacher."
+options = ["Who", "What", "Why"]
+answer = "Who"
+tr = "O kadın kim? Benim öğretmenim."
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ your father do?"
+options = ["does", "do", "is"]
+answer = "does"
+tr = "Baban ne iş yapar?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Why are you happy? ___ it's Friday!"
+options = ["Because", "Why", "So"]
+answer = "Because"
+tr = "Neden mutlusun? Çünkü bugün cuma!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Where does she work?", "Where she works?", "Where does she works?"]
+answer = "Where does she work?"
+
+[[exercises]]
+kind = "order"
+answer = "What do you do in your free time?"
+tr = "Boş zamanında ne yaparsın?"
+
+[[exercises]]
+kind = "order"
+answer = "Which languages can you speak?"
+tr = "Hangi dilleri konuşabilirsin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Neden İngilizce öğreniyorsun?"
+answers = ["Why do you learn English", "Why are you learning English"]

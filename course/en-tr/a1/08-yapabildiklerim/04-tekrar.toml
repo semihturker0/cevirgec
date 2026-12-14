@@ -1,0 +1,67 @@
+id = "a1.yapabilir.tekrar"
+title = "Tekrar: Yapabildiklerim"
+topics = ["Tekrar"]
+fox = "Artık neler yapabildiğini, neleri sevdiğini anlatabiliyorsun. Bakalım soruları da sorabiliyor musun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "My grandfather can't ___ a bike."
+options = ["ride", "rides", "riding"]
+answer = "ride"
+tr = "Dedem bisiklet süremez."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ece loves ___."
+options = ["dancing", "danceing", "dance"]
+answer = "dancing"
+tr = "Ece dans etmeyi çok sever."
+
+[[exercises]]
+kind = "gap"
+sentence = "My son ___ like vegetables."
+options = ["doesn't", "don't", "can"]
+answer = "doesn't"
+tr = "Oğlum sebze sevmez."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you play ___ guitar?"
+options = ["the", "a", "an"]
+answer = "the"
+tr = "Gitar çalabilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "___ languages do you speak?"
+options = ["Which", "Who", "Where"]
+answer = "Which"
+tr = "Hangi dilleri konuşursun?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Can you swim?\" sorusuna olumsuz kısa cevap hangisi?"
+options = ["No, I can't.", "No, I don't.", "No, I'm not."]
+answer = "No, I can't."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["What do you do in your free time?", "What you do in your free time?", "What do you in your free time?"]
+answer = "What do you do in your free time?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She sings very well.", "She sings very good.", "She very well sings."]
+answer = "She sings very well."
+
+[[exercises]]
+kind = "order"
+answer = "Why do you like travelling?"
+tr = "Seyahat etmeyi neden seversin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Kız kardeşim gitar çalabilir."
+answers = ["My sister can play the guitar", "My sister can play guitar"]

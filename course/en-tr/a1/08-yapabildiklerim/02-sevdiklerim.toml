@@ -1,0 +1,158 @@
+id = "a1.yapabilir.sevdiklerim"
+title = "Severim: I like swimming"
+topics = ["like + -ing", "Hobiler", "Spor"]
+fox = "Ben uyumayı ve sincap kovalamayı severim, yağmuru hiç sevmem! Sen neleri seversin?"
+
+[[words]]
+en = "like"
+tr = "sevmek, hoşlanmak"
+example = "Do you like coffee?"
+example_tr = "Kahve sever misin?"
+
+[[words]]
+en = "love"
+tr = "çok sevmek; aşk"
+example = "I love my family."
+example_tr = "Ailemi çok severim."
+
+[[words]]
+en = "hate"
+tr = "nefret etmek, hiç sevmemek"
+example = "I hate getting up early."
+example_tr = "Erken kalkmaktan nefret ederim."
+
+[[words]]
+en = "play"
+tr = "oynamak; (çalgı) çalmak"
+example = "The children play in the park."
+example_tr = "Çocuklar parkta oynar."
+
+[[words]]
+en = "football"
+tr = "futbol"
+example = "We play football on Sunday."
+example_tr = "Pazar günü futbol oynarız."
+
+[[words]]
+en = "tennis"
+tr = "tenis"
+example = "Can you play tennis?"
+example_tr = "Tenis oynayabilir misin?"
+
+[[words]]
+en = "guitar"
+tr = "gitar"
+example = "My brother plays the guitar."
+example_tr = "Ağabeyim gitar çalar."
+
+[[words]]
+en = "game"
+tr = "oyun; maç"
+example = "This is a very good game."
+example_tr = "Bu çok iyi bir oyun."
+
+[[words]]
+en = "sport"
+tr = "spor"
+example = "What is your favourite sport?"
+example_tr = "En sevdiğin spor ne?"
+
+[[words]]
+en = "film"
+tr = "film"
+example = "We watch a film every Saturday."
+example_tr = "Her cumartesi bir film izleriz."
+
+[[words]]
+en = "song"
+tr = "şarkı"
+example = "I know this song!"
+example_tr = "Bu şarkıyı biliyorum!"
+
+[[words]]
+en = "travel"
+tr = "seyahat etmek, gezmek"
+example = "They travel a lot."
+example_tr = "Çok seyahat ederler."
+
+[grammar]
+title = "like, love, hate + -ing"
+text = """
+Neyi sevdiğini söylemek için like + isim: I like tea. I like music. Daha güçlüsü love (çok severim), tersi hate (nefret ederim). Geniş zaman kuralları aynen geçerli: She likes tea. He doesn't like fish. Do you like football?
+
+Bir işi yapmayı sevdiğini söylerken fiile -ing eklenir: I like swimming (Yüzmeyi severim). I love reading. She hates cooking.
+
+-ing'in yazımı: çoğu fiile doğrudan eklenir (play → playing, read → reading). Sessiz e düşer (dance → dancing, write → writing). Kısa fiilde tek ünlü + tek ünsüz varsa son harf ikilenir (swim → swimming, run → running, get → getting).
+
+Sporlarda play kullanılır ve the gelmez: play football, play tennis. Çalgılarda play the: play the guitar, play the piano.
+
+Önceki ünitedeki I'd like (kibarca istemek) ile karıştırma: I like tea "çay severim", I'd like a tea "bir çay alayım" demektir.
+"""
+examples = [
+  { en = "I like swimming, but I don't like running.", tr = "Yüzmeyi severim ama koşmayı sevmem." },
+  { en = "My mother loves cooking.", tr = "Annem yemek yapmayı çok sever." },
+  { en = "Does your brother like football? Yes, he does.", tr = "Ağabeyin futbolu sever mi? Evet, sever." },
+  { en = "She plays the guitar and sings.", tr = "Gitar çalar ve şarkı söyler." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I like ___ books."
+options = ["reading", "read", "reads"]
+answer = "reading"
+tr = "Kitap okumayı severim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ dancing."
+options = ["loves", "love", "is love"]
+answer = "loves"
+tr = "Dans etmeyi çok sever."
+
+[[exercises]]
+kind = "gap"
+sentence = "We play ___ on Saturday."
+options = ["football", "the football", "a football"]
+answer = "football"
+tr = "Cumartesi futbol oynarız."
+
+[[exercises]]
+kind = "gap"
+sentence = "He plays ___ piano."
+options = ["the", "an", "any"]
+answer = "the"
+tr = "Piyano çalar."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you like fish?"
+options = ["Do", "Are", "Can"]
+answer = "Do"
+tr = "Balık sever misin?"
+
+[[exercises]]
+kind = "choice"
+prompt = "swim fiiline -ing nasıl eklenir?"
+options = ["swimming", "swiming", "swimeing"]
+answer = "swimming"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I'd like a coffee\" ne demek?"
+options = ["Bir kahve alayım.", "Kahve severim.", "Kahve içebilirim."]
+answer = "Bir kahve alayım."
+
+[[exercises]]
+kind = "order"
+answer = "What is your favourite sport?"
+tr = "En sevdiğin spor ne?"
+
+[[exercises]]
+kind = "translate"
+tr = "Seyahat etmeyi severim."
+answers = ["I like travelling", "I love travelling", "I like traveling", "I like to travel"]
+
+[[exercises]]
+kind = "translate"
+tr = "Babam futbolu sevmez."
+answers = ["My father doesn't like football", "My father does not like football", "My dad doesn't like football", "My dad does not like football"]

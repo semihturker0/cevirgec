@@ -1,0 +1,145 @@
+id = "a1.yapabilir.can"
+title = "Yapabilirim: I can swim"
+topics = ["can / can't", "Yetenekler"]
+fox = "Ben koşabilirim, zıplayabilirim ama araba süremem! Sen neler yapabilirsin? Bu derste can ile anlatacaksın."
+
+[[words]]
+en = "can"
+tr = "-ebilmek"
+example = "I can speak English."
+example_tr = "İngilizce konuşabilirim."
+
+[[words]]
+en = "swim"
+tr = "yüzmek"
+example = "Can you swim?"
+example_tr = "Yüzebilir misin?"
+
+[[words]]
+en = "drive"
+tr = "(araba) sürmek"
+example = "My mother can drive a car."
+example_tr = "Annem araba sürebilir."
+
+[[words]]
+en = "sing"
+tr = "şarkı söylemek"
+example = "She can sing very well."
+example_tr = "Çok iyi şarkı söyleyebilir."
+
+[[words]]
+en = "dance"
+tr = "dans etmek"
+example = "I can't dance."
+example_tr = "Dans edemem."
+
+[[words]]
+en = "ride"
+tr = "(bisiklet, at) sürmek, binmek"
+example = "Can your son ride a bike?"
+example_tr = "Oğlun bisiklet sürebilir mi?"
+
+[[words]]
+en = "bike"
+tr = "bisiklet"
+example = "I go to school by bike."
+example_tr = "Okula bisikletle giderim."
+
+[[words]]
+en = "help"
+tr = "yardım etmek; yardım"
+example = "Can you help me, please?"
+example_tr = "Bana yardım edebilir misin, lütfen?"
+
+[[words]]
+en = "understand"
+tr = "anlamak"
+example = "Sorry, I don't understand."
+example_tr = "Pardon, anlamıyorum."
+
+[[words]]
+en = "well"
+tr = "iyi (bir biçimde)"
+example = "He can cook well."
+example_tr = "İyi yemek yapabilir."
+
+[[words]]
+en = "fast"
+tr = "hızlı"
+example = "My dog can run fast."
+example_tr = "Köpeğim hızlı koşabilir."
+
+[grammar]
+title = "can ve can't"
+text = """
+can "-ebilmek" demektir: I can swim (Yüzebilirim). can'den sonra fiil yalın gelir, to almaz: "I can to swim" yanlıştır.
+
+can her kişide aynıdır, he/she/it ile bile -s almaz: She can drive. "She cans" ya da "She can drives" denmez. Geniş zamandaki -s kuralı can'de yoktur.
+
+Olumsuzu can't (cannot): I can't dance (Dans edemem). Soruda can başa geçer: Can you swim? Kısa cevap: Yes, I can. / No, I can't. Burada do kullanılmaz: "Do you can swim?" yanlıştır.
+
+can ile rica da edilir: Can you help me? (Bana yardım edebilir misin?) Can I have the bill, please? (Hesabı alabilir miyim?)
+
+Nasıl yaptığını söylemek için fiilden sonra well (iyi) ya da fast (hızlı): She sings well. He runs fast. good değil well denir: "She sings good" yanlıştır.
+"""
+examples = [
+  { en = "I can ride a bike, but I can't drive.", tr = "Bisiklet sürebilirim ama araba süremem." },
+  { en = "My sister can sing very well.", tr = "Kız kardeşim çok iyi şarkı söyleyebilir." },
+  { en = "Can you swim? No, I can't.", tr = "Yüzebilir misin? Hayır, yüzemem." },
+  { en = "Can you help me, please?", tr = "Bana yardım edebilir misin, lütfen?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She can ___ a car."
+options = ["drive", "drives", "to drive"]
+answer = "drive"
+tr = "Araba sürebilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you swim?"
+options = ["Can", "Do", "Are"]
+answer = "Can"
+tr = "Yüzebilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Can he cook? No, he ___."
+options = ["can't", "doesn't", "isn't"]
+answer = "can't"
+tr = "Yemek yapabilir mi? Hayır, yapamaz."
+
+[[exercises]]
+kind = "gap"
+sentence = "My brother sings very ___."
+options = ["well", "good", "fast"]
+answer = "well"
+tr = "Ağabeyim çok iyi şarkı söyler."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["He can speak Turkish.", "He cans speak Turkish.", "He can speaks Turkish."]
+answer = "He can speak Turkish."
+
+[[exercises]]
+kind = "choice"
+prompt = "Bir şeyi anlamadın. Ne dersin?"
+options = ["Sorry, I don't understand.", "Sorry, I no understand.", "Sorry, I not understand."]
+answer = "Sorry, I don't understand."
+
+[[exercises]]
+kind = "order"
+answer = "Can you help me, please?"
+tr = "Bana yardım edebilir misin, lütfen?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yüzebilirim ama dans edemem."
+answers = ["I can swim, but I can't dance", "I can swim but I cannot dance", "I can swim, but I cannot dance"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bisiklet sürebilir misin?"
+answers = ["Can you ride a bike", "Can you ride a bicycle"]
