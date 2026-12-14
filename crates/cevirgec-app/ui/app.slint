@@ -46,6 +46,9 @@ export global Theme {
     // word panel as a sheet. AppWindow keeps window-width up to date.
     in-out property <length> window-width: 1280px;
     out property <bool> compact: window-width < 720px;
+    // A touch screen (Android): a finger scrolls the text instead of
+    // selecting. Set from Rust.
+    in-out property <bool> touch;
 }
 
 // The menu's icons, shared by the side menu (wide) and the tab bar (narrow).
@@ -1984,6 +1987,7 @@ export component AppWindow inherits Window {
     // selected was looked up in the old ones.
     public function languages-changed() {
         root.editing-languages = false;
+        root.word-sheet-open = false;
         root.sel-start = -1;
         root.sel-end = -1;
     }
@@ -1991,6 +1995,7 @@ export component AppWindow inherits Window {
     // Rust calls this after putting a new text on the reading page.
     public function document-changed() {
         root.editing-languages = false;
+        root.word-sheet-open = false;
         root.sel-start = -1;
         root.sel-end = -1;
         reader-scroll.content-y = 0;
@@ -2357,6 +2362,34 @@ export component AppWindow inherits Window {
 
     // What a drag selection does: analyse the phrase, or translate it when
     // it is a sentence or more. Public for previews and tests.
+    // Phone layout: the analysis panel as a sheet over the text. It opens
+    // when something is selected and covers about half the page.
+    in-out property <bool> word-sheet-open;
+    out property <length> word-sheet-height: max(320px, root.height * 0.55);
+
+    public function close-word-sheet() {
+        root.word-sheet-open = false;
+        root.sel-start = -1;
+        root.sel-end = -1;
+    }
+
+    // Phone layout: scroll the selection out from under the sheet.
+    function reveal-selection() {
+        if (!Theme.compact || root.sel-start < 0) {
+            return;
+        }
+        root.word-sheet-open = true;
+        let boxes = Logic.reader-rects(root.document-text, reader.width, root.sel-start, root.sel-end);
+        if (boxes.length == 0) {
+            return;
+        }
+        let visible-bottom = -reader-scroll.content-y + reader-scroll.height - root.word-sheet-height + 24px;
+        if (boxes[0].y + boxes[0].height > visible-bottom || boxes[0].y < -reader-scroll.content-y) {
+            reader-scroll.content-y = min(0px, max(reader-scroll.height - reader-scroll.content-height,
+                32px - boxes[0].y));
+        }
+    }
+
     public function select-range(start: int, end: int) {
         root.sel-start = start;
         root.sel-end = end;
@@ -2366,6 +2399,7 @@ export component AppWindow inherits Window {
         if (root.analysis.error == "long_selection") {
             root.translate-selection();
         }
+        root.reveal-selection();
     }
 
     public function select-word-at(offset: int) {
@@ -2376,6 +2410,7 @@ export component AppWindow inherits Window {
             root.others-open = false;
             root.translation-state = "";
             root.analysis = Logic.analyze(root.document-text, span.start, span.end);
+            root.reveal-selection();
         }
     }
 
@@ -2797,8 +2832,11 @@ export component AppWindow inherits Window {
                         reader-scroll := Flickable {
                             vertical-stretch: 1;
                             // Dragging selects text; the wheel and the bar scroll.
-                            interactive: false;
-                            content-height: reader.height + 24px;
+                            // On a touch screen a finger scrolls (Theme.touch).
+                            interactive: Theme.touch;
+                            // Room to scroll the last lines above the word sheet.
+                            content-height: reader.height + 24px
+                                + (Theme.compact && root.word-sheet-open ? root.word-sheet-height : 0);
                             reader := Rectangle {
                                 x: 0;
                                 y: 0;
@@ -2899,18 +2937,35 @@ export component AppWindow inherits Window {
                         }
 
                         Text {
-                            text: @tr("Click a word to look it up; drag to select a phrase.");
+                            text: Theme.touch ? @tr("Tap a word to look it up.")
+                                : @tr("Click a word to look it up; drag to select a phrase.");
+                            wrap: word-wrap;
                             font-size: 13px;
                             color: Theme.muted;
                         }
                     }
 
-                    // ── Analysis panel ─────────────────────────────────────────
-                    Rectangle {
-                        visible: !Theme.compact;
-                        width: Theme.compact ? 0 : 352px;
+                    // The analysis panel's place (the panel itself is below).
+                    if !Theme.compact: Rectangle { width: 352px; }
+                } // reading page: HorizontalLayout
+                // ── Analysis panel ─────────────────────────────────────────
+                // Not in the layout above: beside the text in a wide window,
+                // a sheet over the bottom of it in the phone layout (one level
+                // deeper than its indentation shows).
+                Rectangle {
+                        visible: !Theme.compact || root.word-sheet-open;
+                        x: Theme.compact ? 0 : parent.width - 352px;
+                        y: Theme.compact ? parent.height - self.height : 0;
+                        width: Theme.compact ? parent.width : 352px;
+                        height: Theme.compact ? root.word-sheet-height : parent.height;
                         background: Theme.surface;
-                        Rectangle {
+                        border-top-left-radius: Theme.compact ? 16px : 0;
+                        border-top-right-radius: Theme.compact ? 16px : 0;
+                        drop-shadow-blur: Theme.compact ? 18px : 0;
+                        drop-shadow-color: #00000030;
+                        // Taps on the sheet do not reach the text under it.
+                        if Theme.compact: TouchArea { }
+                        if !Theme.compact: Rectangle {
                             x: 0;
                             width: 1px;
                             height: parent.height;
@@ -3308,8 +3363,36 @@ export component AppWindow inherits Window {
                                 }
                             }
                         }
-                    }
-                } // reading page: HorizontalLayout
+
+                        // Phone layout: the handle and the button that closes the sheet.
+                        if Theme.compact: Rectangle {
+                            x: (parent.width - self.width) / 2;
+                            y: 8px;
+                            width: 36px;
+                            height: 4px;
+                            border-radius: 2px;
+                            background: Theme.border;
+                        }
+                        if Theme.compact: Rectangle {
+                            x: parent.width - self.width - 10px;
+                            y: 10px;
+                            width: 36px;
+                            height: 36px;
+                            border-radius: 18px;
+                            background: close-touch.has-hover ? Theme.nav-hover : transparent;
+                            Icon {
+                                x: (parent.width - self.width) / 2;
+                                y: (parent.height - self.height) / 2;
+                                commands: "M6 6l12 12 M18 6L6 18";
+                                stroke: Theme.muted;
+                            }
+                            close-touch := TouchArea {
+                                clicked => { root.close-word-sheet(); }
+                            }
+                            accessible-role: button;
+                            accessible-label: @tr("Close");
+                        }
+                }
             } // reading page: Rectangle
 
             // ── Review page ────────────────────────────────────────────

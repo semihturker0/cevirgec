@@ -45,6 +45,10 @@ msgid "Click a word to look it up; drag to select a phrase."
 msgstr "Bir kelimeye tıkla; öbek seçmek için sürükle."
 
 msgctxt "AppWindow"
+msgid "Tap a word to look it up."
+msgstr "Anlamına bakmak için bir kelimeye dokun."
+
+msgctxt "AppWindow"
 msgid "Click a word to see what it means here."
 msgstr "Bu metinde ne anlama geldiğini görmek için bir kelimeye tıkla."
 

@@ -218,6 +218,8 @@ pub fn build_ui(
     ai_override: Option<ProviderConfig>,
 ) -> Result<AppWindow, slint::PlatformError> {
     let ui = AppWindow::new()?;
+    // On a phone a finger scrolls the reading text instead of selecting.
+    ui.global::<Theme>().set_touch(cfg!(target_os = "android"));
 
     // Must run AFTER the window exists: before that there is no Slint
     // backend yet and the selection is silently lost (found the hard way).

@@ -509,6 +509,10 @@ fn main() -> Result<(), Box<dyn Error>> {
             ui.set_practice_typed(typed.into());
         }
     }
+    // --touch: as on a phone (the reading text scrolls under a finger).
+    if args.iter().any(|a| a == "--touch") {
+        ui.global::<cevirgec_app::Theme>().set_touch(true);
+    }
     // --more: the phone layout's "More" sheet, open (with --width under 720).
     if args.iter().any(|a| a == "--more") {
         ui.set_more_open(true);
