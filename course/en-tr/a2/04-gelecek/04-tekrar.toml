@@ -1,0 +1,67 @@
+id = "a2.gelecek.tekrar"
+title = "Tekrar: Gelecek"
+topics = ["Tekrar"]
+fox = "Tahmin ediyorum: bu tekrarı çok iyi yapacaksın! Görelim bakalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm sure you ___ pass the exam."
+options = ["will", "are", "do"]
+answer = "will"
+tr = "Eminim sınavı geçeceksin."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's cold. ___ I close the door?"
+options = ["Shall", "Do", "Am"]
+answer = "Shall"
+tr = "Hava soğuk. Kapıyı kapatayım mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ going to stay with our cousins in July."
+options = ["are", "will", "do"]
+answer = "are"
+tr = "Temmuzda kuzenlerimizde kalacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "She probably ___ come. She's ill."
+options = ["won't", "will", "doesn't"]
+answer = "won't"
+tr = "Muhtemelen gelmeyecek. Hasta."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you ___ me your bike?"
+options = ["lend", "borrow"]
+answer = "lend"
+tr = "Bisikletini bana ödünç verebilir misin?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I don't think it will rain.", "I think it willn't rain.", "I don't think it rains will."]
+answer = "I don't think it will rain."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Ben açarım!\" (kapı çaldı) nasıl söylenir?"
+options = ["I'll get it!", "I get it!", "I'm get it!"]
+answer = "I'll get it!"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Can I borrow your pen?\" ne demek?"
+options = ["Kalemini ödünç alabilir miyim?", "Kalemimi sana verebilir miyim?", "Kalemin nerede?"]
+answer = "Kalemini ödünç alabilir miyim?"
+
+[[exercises]]
+kind = "order"
+answer = "What will the weather be like tomorrow?"
+tr = "Yarın hava nasıl olacak?"
+
+[[exercises]]
+kind = "translate"
+tr = "Sana bir mesaj göndereceğim."
+answers = ["I'll send you a message", "I will send you a message", "I'm going to send you a message", "I am going to send you a message"]

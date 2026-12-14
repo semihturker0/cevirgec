@@ -1,0 +1,67 @@
+id = "a2.eger.tekrar"
+title = "Tekrar: Eğer"
+topics = ["Tekrar"]
+fox = "Bu tekrarı bitirirsen A2 tamam! Seninle çok gurur duyuyorum. Hadi son kez!"
+
+[[exercises]]
+kind = "gap"
+sentence = "If you ___ the bus, you'll be late."
+options = ["miss", "will miss", "missed"]
+answer = "miss"
+tr = "Otobüsü kaçırırsan geç kalırsın."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll send you a message when I ___."
+options = ["arrive", "will arrive", "arrived"]
+answer = "arrive"
+tr = "Varınca sana mesaj gönderirim."
+
+[[exercises]]
+kind = "gap"
+sentence = "If we don't protect nature, there ___ any forests."
+options = ["won't be", "aren't be", "don't be"]
+answer = "won't be"
+tr = "Doğayı korumazsak hiç orman kalmayacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "I really enjoy ___ new people."
+options = ["meeting", "to meet", "meet"]
+answer = "meeting"
+tr = "Yeni insanlarla tanışmaktan çok keyif alırım."
+
+[[exercises]]
+kind = "gap"
+sentence = "They agreed ___ us on Sunday."
+options = ["to visit", "visiting", "visit"]
+answer = "to visit"
+tr = "Pazar günü bizi ziyaret etmeyi kabul ettiler."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I'll call you as soon as I get there.", "I'll call you as soon as I'll get there.", "I call you as soon as I will get there."]
+answer = "I'll call you as soon as I get there."
+
+[[exercises]]
+kind = "choice"
+prompt = "Olacağından emin olduğun bir şey için hangisi?"
+options = ["When I see her tonight, I'll ask her.", "If I see her tonight, I'll ask her.", "Unless I see her, I ask her."]
+answer = "When I see her tonight, I'll ask her."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Do you mind closing the door?\" ne demek?"
+options = ["Kapıyı kapatır mısın?", "Kapıyı kapatmayı sever misin?", "Kapıyı kim kapattı?"]
+answer = "Kapıyı kapatır mısın?"
+
+[[exercises]]
+kind = "order"
+answer = "If it's sunny tomorrow, we'll go to the beach."
+tr = "Yarın hava güneşli olursa plaja gideceğiz."
+
+[[exercises]]
+kind = "translate"
+tr = "Yağmur yağarsa evde kalacağım."
+answers = ["If it rains, I'll stay at home", "If it rains, I will stay at home", "If it rains, I'll stay home", "If it rains, I will stay home", "I'll stay at home if it rains", "I will stay at home if it rains", "I'll stay home if it rains"]

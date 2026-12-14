@@ -1,0 +1,120 @@
+id = "a2.deneyimler.ne-zaman"
+title = "Gittim ama ne zaman? Perfect mi, past mı?"
+topics = ["Present perfect / past simple", "been / gone", "Seyahat"]
+fox = "\"Roma'ya gittim\" dersen present perfect, \"Geçen yaz Roma'ya gittim\" dersen past simple! Zaman söyleyince her şey değişir."
+
+[[words]]
+en = "view"
+tr = "manzara; görüş"
+example = "The view from the hill is beautiful."
+example_tr = "Tepeden manzara çok güzel."
+
+[[words]]
+en = "culture"
+tr = "kültür"
+example = "I'm interested in Japanese culture."
+example_tr = "Japon kültürüne ilgi duyuyorum."
+
+[[words]]
+en = "tourist"
+tr = "turist"
+example = "I don't want to look like a tourist."
+example_tr = "Turist gibi görünmek istemiyorum."
+
+[[words]]
+en = "local"
+tr = "yerel"
+example = "We ate at a local restaurant."
+example_tr = "Yerel bir lokantada yedik."
+
+[[words]]
+en = "history"
+tr = "tarih"
+example = "This city has a long history."
+example_tr = "Bu şehrin uzun bir tarihi var."
+
+[[words]]
+en = "guide"
+tr = "rehber"
+example = "Our guide spoke very good English."
+example_tr = "Rehberimiz çok iyi İngilizce konuşuyordu."
+
+[[words]]
+en = "map"
+tr = "harita"
+example = "Can you show me on the map?"
+example_tr = "Bana haritada gösterebilir misin?"
+
+[grammar]
+title = "Present perfect mi, past simple mı?"
+text = """
+Present perfect, deneyimden söz eder ama ne zaman olduğunu söylemez: I've been to Rome (Roma'ya gittim, hayatımda bir kez).
+
+Zamanı söylediğin an past simple'a geçersin: I went to Rome last summer. I visited the museum in 2019. yesterday, last week, in 2010, two days ago gibi ifadeler present perfect ile kullanılmaz: "I have been to Rome last year" yanlıştır.
+
+Konuşmalarda sık görülen sıra: önce present perfect ile soru, sonra ayrıntı için past simple. Have you ever been to Spain? Yes, I have. When did you go? I went there in 2022. Did you like it?
+
+been ile gone farkı: He has been to Paris (Paris'e gitti ve döndü). He has gone to Paris (Paris'e gitti, şu an orada). Ali isn't here. He's gone to the bank.
+"""
+examples = [
+  { en = "Have you ever been to Spain? Yes, I went there last year.", tr = "Hiç İspanya'ya gittin mi? Evet, geçen yıl gittim." },
+  { en = "I've seen this film. I saw it two weeks ago.", tr = "Bu filmi gördüm. İki hafta önce izledim." },
+  { en = "Where's Ece? She's gone to the shop.", tr = "Ece nerede? Dükkâna gitti." },
+  { en = "We visited the castle in 2020.", tr = "Kaleyi 2020'de ziyaret ettik." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ to Antalya last summer."
+options = ["went", "have been", "have gone"]
+answer = "went"
+tr = "Geçen yaz Antalya'ya gittim."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you ever tried Thai food?"
+options = ["Have", "Did", "Do"]
+answer = "Have"
+tr = "Hiç Tay yemeği denedin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "When ___ you visit the museum?"
+options = ["did", "have", "has"]
+answer = "did"
+tr = "Müzeyi ne zaman ziyaret ettin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "My father isn't here. He's ___ to work."
+options = ["gone", "been", "went"]
+answer = "gone"
+tr = "Babam burada değil. İşe gitti."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've ___ to Japan twice. It's a beautiful country."
+options = ["been", "gone", "went"]
+answer = "been"
+tr = "Japonya'ya iki kez gittim. Çok güzel bir ülke."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I saw that film yesterday.", "I have seen that film yesterday.", "I have saw that film yesterday."]
+answer = "I saw that film yesterday."
+
+[[exercises]]
+kind = "order"
+answer = "When did you go there?"
+tr = "Oraya ne zaman gittin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Ali bankaya gitti."
+answers = ["Ali has gone to the bank", "Ali's gone to the bank", "Ali went to the bank"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bana haritada gösterebilir misin?"
+answers = ["Can you show me on the map", "Could you show me on the map"]

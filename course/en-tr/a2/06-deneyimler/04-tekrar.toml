@@ -1,0 +1,67 @@
+id = "a2.deneyimler.tekrar"
+title = "Tekrar: Deneyimler"
+topics = ["Tekrar"]
+fox = "Hiç bu kadar çok üçüncü hal öğrendin mi? Şimdi öğrendin! Hadi tekrar edelim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you ever ___ a famous person?"
+options = ["met", "meet", "meeted"]
+answer = "met"
+tr = "Hiç ünlü biriyle tanıştın mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She has never ___ on a plane."
+options = ["flown", "flew", "fly"]
+answer = "flown"
+tr = "Hiç uçağa binmedi."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ the castle two years ago."
+options = ["visited", "have visited", "has visited"]
+answer = "visited"
+tr = "Kaleyi iki yıl önce ziyaret ettik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Where's Tom? He's ___ home."
+options = ["gone", "been", "go"]
+answer = "gone"
+tr = "Tom nerede? Eve gitti."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have they ever been to Spain? Yes, they ___."
+options = ["have", "did", "are"]
+answer = "have"
+tr = "Hiç İspanya'ya gittiler mi? Evet, gittiler."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I've never been to a festival.", "I haven't never been to a festival.", "I've ever been to a festival."]
+answer = "I've never been to a festival."
+
+[[exercises]]
+kind = "choice"
+prompt = "break fiilinin üçüncü hali hangisi?"
+options = ["broken", "broke", "breaked"]
+answer = "broken"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Have you ever been to Rome?\" Evet dedin. Sıradaki soru hangisi olur?"
+options = ["When did you go?", "When have you gone?", "When do you go there last year?"]
+answer = "When did you go?"
+
+[[exercises]]
+kind = "order"
+answer = "I have visited London three times."
+tr = "Londra'yı üç kez ziyaret ettim."
+
+[[exercises]]
+kind = "translate"
+tr = "Hiç ödül kazandın mı?"
+answers = ["Have you ever won a prize", "Have you ever won an award"]

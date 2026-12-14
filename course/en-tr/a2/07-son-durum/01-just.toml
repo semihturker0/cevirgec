@@ -1,0 +1,124 @@
+id = "a2.son-durum.just"
+title = "Daha yeni, çoktan, henüz: just, already, yet"
+topics = ["Present perfect", "just / already / yet", "Ev işleri"]
+fox = "Daha yeni yuvamı temizledim, bulaşıkları çoktan yıkadım ama yatağımı henüz toplamadım! Bu derste son durumu anlatmayı öğreneceksin."
+
+[[words]]
+en = "just"
+tr = "daha yeni, az önce"
+example = "I've just arrived."
+example_tr = "Daha yeni geldim."
+
+[[words]]
+en = "already"
+tr = "çoktan, zaten"
+example = "I've already eaten."
+example_tr = "Ben çoktan yedim."
+
+[[words]]
+en = "yet"
+tr = "henüz, daha (olumsuz); -dı mı (soru)"
+example = "Has the film started yet?"
+example_tr = "Film başladı mı?"
+
+[[words]]
+en = "wash"
+tr = "yıkamak"
+example = "Can you wash the car?"
+example_tr = "Arabayı yıkayabilir misin?"
+
+[[words]]
+en = "dish"
+tr = "tabak; yemek (çeşit)"
+example = "Put the dish on the table."
+example_tr = "Tabağı masaya koy."
+
+[[words]]
+en = "ready"
+tr = "hazır"
+example = "Dinner is ready!"
+example_tr = "Akşam yemeği hazır!"
+
+[[words]]
+en = "mess"
+tr = "dağınıklık"
+example = "Your room is a mess!"
+example_tr = "Odan çok dağınık!"
+
+[grammar]
+title = "just, already, yet"
+text = """
+Present perfect, şu anla bağlantısı olan yakın geçmişi de anlatır. Bunun için üç küçük kelime kullanılır:
+
+just (daha yeni, az önce): have ile üçüncü hal arasına gelir. I've just finished my homework (Ödevimi daha yeni bitirdim).
+
+already (çoktan, zaten; beklenenden önce): yine have ile üçüncü hal arasına. She has already left (Çoktan çıktı).
+
+yet (henüz): olumsuz cümlede ve soruda, cümlenin sonunda. I haven't washed the dishes yet (Bulaşıkları henüz yıkamadım). Have you finished yet? (Bitirdin mi?)
+
+Türkçede bunların çoğunu "-dı" ile söyleriz; İngilizcede ise zaman belirtilmediği ve sonucu şu an önemli olduğu için present perfect kullanılır. Ama zaman söylersen yine past simple: I finished it ten minutes ago.
+
+Ev işleri: wash the dishes / do the washing-up (bulaşık yıkamak), make the bed (yatağı toplamak), do the shopping, clean the room. Not: wash up İngiliz İngilizcesinde "bulaşık yıkamak"tır.
+"""
+examples = [
+  { en = "I've just cleaned the kitchen.", tr = "Mutfağı daha yeni temizledim." },
+  { en = "Have you done your homework yet? Yes, I've already done it.", tr = "Ödevini yaptın mı? Evet, çoktan yaptım." },
+  { en = "The bus hasn't come yet.", tr = "Otobüs henüz gelmedi." },
+  { en = "She has already washed the dishes.", tr = "Bulaşıkları çoktan yıkadı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I've ___ finished. Look, it's ready!"
+options = ["just", "yet", "ever"]
+answer = "just"
+tr = "Daha yeni bitirdim. Bak, hazır!"
+
+[[exercises]]
+kind = "gap"
+sentence = "I haven't washed the car ___."
+options = ["yet", "already", "just"]
+answer = "yet"
+tr = "Arabayı henüz yıkamadım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you made your bed ___?"
+options = ["yet", "already", "ever"]
+answer = "yet"
+tr = "Yatağını topladın mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't buy bread. I've ___ bought some."
+options = ["already", "yet", "ever"]
+answer = "already"
+tr = "Ekmek alma. Ben zaten aldım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ just left."
+options = ["has", "have", "is"]
+answer = "has"
+tr = "Daha yeni çıktı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I haven't finished yet.", "I haven't yet finished it already.", "I didn't finished yet."]
+answer = "I haven't finished yet."
+
+[[exercises]]
+kind = "order"
+answer = "Have you washed the dishes yet?"
+tr = "Bulaşıkları yıkadın mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Daha yeni geldim."
+answers = ["I've just arrived", "I have just arrived", "I've just come", "I have just come", "I just arrived", "I just came"]
+
+[[exercises]]
+kind = "translate"
+tr = "Akşam yemeği hazır!"
+answers = ["Dinner is ready", "Dinner's ready"]

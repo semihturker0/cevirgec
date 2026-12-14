@@ -1,0 +1,130 @@
+id = "a2.planlar.going-to"
+title = "Ne yapacaksın? going to"
+topics = ["going to", "Gelecek planları"]
+fox = "Bu akşam ne yapacağım biliyor musun? Ay ışığında koşacağım! Bu derste planlarını anlatmayı öğreneceksin."
+
+[[words]]
+en = "plan"
+tr = "plan; planlamak"
+example = "What is your plan for the weekend?"
+example_tr = "Hafta sonu için planın ne?"
+
+[[words]]
+en = "next"
+tr = "gelecek, sonraki"
+example = "We are going to move next year."
+example_tr = "Gelecek yıl taşınacağız."
+
+[[words]]
+en = "tonight"
+tr = "bu gece, bu akşam"
+example = "What are you going to do tonight?"
+example_tr = "Bu akşam ne yapacaksın?"
+
+[[words]]
+en = "evening"
+tr = "akşam"
+example = "I usually read in the evening."
+example_tr = "Akşamları genelde kitap okurum."
+
+[[words]]
+en = "later"
+tr = "sonra, daha sonra"
+example = "See you later!"
+example_tr = "Sonra görüşürüz!"
+
+[[words]]
+en = "soon"
+tr = "yakında, birazdan"
+example = "The film starts soon."
+example_tr = "Film birazdan başlıyor."
+
+[[words]]
+en = "decide"
+tr = "karar vermek"
+example = "Did you decide?"
+example_tr = "Karar verdin mi?"
+
+[[words]]
+en = "hope"
+tr = "ummak; umut"
+example = "I hope you can come."
+example_tr = "Umarım gelebilirsin."
+
+[grammar]
+title = "going to: planlar ve niyetler"
+text = """
+Önceden karar verdiğin bir planı anlatmak için am/is/are + going to + yalın fiil: I'm going to visit my aunt (Teyzemi ziyaret edeceğim). She's going to buy a car.
+
+Olumsuz: I'm not going to work tomorrow. They aren't going to come.
+
+Soru: Are you going to study tonight? Kısa cevap: Yes, I am. / No, I'm not. Soru kelimesiyle: What are you going to do? Where is he going to stay?
+
+going to, şu an gördüğün bir işarete dayanan tahmin için de kullanılır: Look at those clouds! It's going to rain (Şu bulutlara bak! Yağmur yağacak).
+
+Gelecek için zaman ifadeleri: tonight, tomorrow, next week, next month, next year, soon, later, this weekend. next'ten önce the ya da on gelmez: "on next Monday" değil next Monday.
+
+Fiil go ise "going to go" yerine çoğunlukla kısaca going to denir: I'm going to the cinema tonight.
+"""
+examples = [
+  { en = "I'm going to learn Spanish next year.", tr = "Gelecek yıl İspanyolca öğreneceğim." },
+  { en = "We aren't going to stay at a hotel.", tr = "Otelde kalmayacağız." },
+  { en = "What are you going to do this weekend?", tr = "Bu hafta sonu ne yapacaksın?" },
+  { en = "Look at the sky! It's going to snow.", tr = "Gökyüzüne bak! Kar yağacak." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm going ___ visit my grandmother."
+options = ["to", "for", "at"]
+answer = "to"
+tr = "Büyükannemi ziyaret edeceğim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ going to buy a new phone."
+options = ["is", "are", "does"]
+answer = "is"
+tr = "Yeni bir telefon alacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you going to study tonight?"
+options = ["Are", "Do", "Will"]
+answer = "Are"
+tr = "Bu akşam ders çalışacak mısın?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We're going to move ___ year."
+options = ["next", "the next", "on next"]
+answer = "next"
+tr = "Gelecek yıl taşınacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "Look at those clouds! It's going to ___."
+options = ["rain", "raining", "rains"]
+answer = "rain"
+tr = "Şu bulutlara bak! Yağmur yağacak."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["They aren't going to come.", "They don't going to come.", "They not going to come."]
+answer = "They aren't going to come."
+
+[[exercises]]
+kind = "order"
+answer = "What are you going to do tonight?"
+tr = "Bu akşam ne yapacaksın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Gelecek hafta İzmir'e gideceğim."
+answers = ["I'm going to go to Izmir next week", "I am going to go to Izmir next week", "I'm going to Izmir next week", "I am going to Izmir next week", "Next week I'm going to go to Izmir", "Next week I'm going to Izmir"]
+
+[[exercises]]
+kind = "translate"
+tr = "Umarım gelebilirsin."
+answers = ["I hope you can come", "I hope that you can come"]

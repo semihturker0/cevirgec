@@ -1,0 +1,133 @@
+id = "a2.planlar.davet"
+title = "Cumartesi ne yapıyorsun? Davetler"
+topics = ["Present continuous (gelecek)", "Davet", "Kutlama"]
+fox = "Cumartesi ormanda büyük bir parti var, sen de davetlisin! Bu derste randevuları anlatmayı ve davetlere cevap vermeyi öğreneceksin."
+
+[[words]]
+en = "invite"
+tr = "davet etmek"
+example = "Can I invite my friend?"
+example_tr = "Arkadaşımı davet edebilir miyim?"
+
+[[words]]
+en = "party"
+tr = "parti"
+example = "There is a party at Ece's house on Saturday."
+example_tr = "Cumartesi Ece'nin evinde bir parti var."
+
+[[words]]
+en = "wedding"
+tr = "düğün"
+example = "The wedding is in June."
+example_tr = "Düğün haziranda."
+
+[[words]]
+en = "concert"
+tr = "konser"
+example = "Do you want to come to the concert?"
+example_tr = "Konsere gelmek ister misin?"
+
+[[words]]
+en = "ticket"
+tr = "bilet"
+example = "How much is a ticket?"
+example_tr = "Bir bilet ne kadar?"
+
+[[words]]
+en = "guest"
+tr = "misafir, konuk"
+example = "We have a guest tonight."
+example_tr = "Bu akşam bir misafirimiz var."
+
+[[words]]
+en = "celebrate"
+tr = "kutlamak"
+example = "How do you celebrate your birthday?"
+example_tr = "Doğum gününü nasıl kutlarsın?"
+
+[[words]]
+en = "special"
+tr = "özel"
+example = "Today is a special day."
+example_tr = "Bugün özel bir gün."
+
+[[words]]
+en = "present"
+tr = "hediye"
+example = "This present is for you."
+example_tr = "Bu hediye senin için."
+
+[grammar]
+title = "Randevular ve davetler"
+text = """
+Kesinleşmiş bir randevu ya da ayarlanmış bir plan için (saati, yeri, kimle olduğu belli) şimdiki zaman kullanılır: I'm meeting Ali at six (Saat altıda Ali'yle buluşuyorum). We're flying to London on Friday.
+
+Fark ince: going to bir niyettir (I'm going to call her = onu aramayı düşünüyorum), şimdiki zaman bir ayarlamadır (I'm having dinner with her tonight = rezervasyon yapıldı, karar kesin). Çoğu zaman ikisi de doğru olur.
+
+Birinin planını sormak için: What are you doing on Saturday? (Cumartesi ne yapıyorsun?) Are you doing anything tonight?
+
+Davet etmek: Would you like to come to my party? (Partime gelmek ister misin?) Daha rahatı: Do you want to come? Kabul: I'd love to! / Yes, sure. Ret, kibarca bir sebeple: Sorry, I can't. I'm visiting my parents.
+
+would like to + fiil: I'd like to come. would like + isim (A1'de gördün): I'd like a tea.
+"""
+examples = [
+  { en = "I'm meeting my friends at the café at seven.", tr = "Saat yedide kafede arkadaşlarımla buluşuyorum." },
+  { en = "What are you doing on Sunday?", tr = "Pazar günü ne yapıyorsun?" },
+  { en = "Would you like to come to the concert? I'd love to!", tr = "Konsere gelmek ister misin? Çok isterim!" },
+  { en = "Sorry, I can't. I'm working on Saturday.", tr = "Kusura bakma, gelemem. Cumartesi çalışıyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ you doing on Friday evening?"
+options = ["are", "do", "will"]
+answer = "are"
+tr = "Cuma akşamı ne yapıyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm ___ my parents this weekend."
+options = ["visiting", "visit", "going visit"]
+answer = "visiting"
+tr = "Bu hafta sonu ailemi ziyaret ediyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Would you like ___ to my party?"
+options = ["to come", "come", "coming"]
+answer = "to come"
+tr = "Partime gelmek ister misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We're ___ a party for her birthday."
+options = ["having", "have", "has"]
+answer = "having"
+tr = "Doğum günü için bir parti veriyoruz."
+
+[[exercises]]
+kind = "choice"
+prompt = "Bir arkadaşın seni sinemaya davet etti, gitmek istiyorsun. Ne dersin?"
+options = ["I'd love to!", "I'd love!", "I love to go."]
+answer = "I'd love to!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Daveti kibarca reddetmek için hangisi?"
+options = ["Sorry, I can't. I'm working that day.", "No, I don't want.", "No. Bye."]
+answer = "Sorry, I can't. I'm working that day."
+
+[[exercises]]
+kind = "order"
+answer = "Are you doing anything on Saturday?"
+tr = "Cumartesi bir şey yapıyor musun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yarın akşam Ali'yle buluşuyorum."
+answers = ["I'm meeting Ali tomorrow evening", "I am meeting Ali tomorrow evening", "Tomorrow evening I'm meeting Ali", "I'm meeting Ali tomorrow night", "I'm meeting with Ali tomorrow evening"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu hediye senin için."
+answers = ["This present is for you", "This gift is for you", "This is a present for you", "This is for you"]

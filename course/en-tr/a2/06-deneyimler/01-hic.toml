@@ -1,0 +1,138 @@
+id = "a2.deneyimler.hic"
+title = "Hiç ... gittin mi? Have you ever"
+topics = ["Present perfect", "ever / never", "Deneyimler"]
+fox = "Ben hiç deniz görmedim ama üç kez karlı bir dağa tırmandım! Sen hayatında neler yaptın? Bu derste deneyimlerini anlatacaksın."
+
+[[words]]
+en = "ever"
+tr = "hiç (soruda)"
+example = "Have you ever seen snow?"
+example_tr = "Hiç kar gördün mü?"
+
+[[words]]
+en = "once"
+tr = "bir kez"
+example = "I've been to Paris once."
+example_tr = "Paris'e bir kez gittim."
+
+[[words]]
+en = "twice"
+tr = "iki kez"
+example = "She has visited London twice."
+example_tr = "Londra'yı iki kez ziyaret etti."
+
+[[words]]
+en = "experience"
+tr = "deneyim, tecrübe"
+example = "It was a great experience."
+example_tr = "Harika bir deneyimdi."
+
+[[words]]
+en = "museum"
+tr = "müze"
+example = "Is the museum open on Monday?"
+example_tr = "Müze pazartesi açık mı?"
+
+[[words]]
+en = "castle"
+tr = "kale, şato"
+example = "There is an old castle on the hill."
+example_tr = "Tepede eski bir kale var."
+
+[[words]]
+en = "island"
+tr = "ada"
+example = "We stayed on a small island."
+example_tr = "Küçük bir adada kaldık."
+
+[[words]]
+en = "beach"
+tr = "plaj, kumsal"
+example = "Let's go to the beach!"
+example_tr = "Hadi plaja gidelim!"
+
+[[words]]
+en = "festival"
+tr = "festival"
+example = "There is a music festival in July."
+example_tr = "Temmuzda bir müzik festivali var."
+
+[grammar]
+title = "Present perfect: Have you ever...?"
+text = """
+Hayatında bir deneyimi yaşayıp yaşamadığını anlatmak için have/has + fiilin üçüncü hali (past participle): I have visited Rome (Roma'yı ziyaret ettim; ne zaman olduğu önemli değil).
+
+Düzenli fiillerde üçüncü hal, geçmiş halle aynıdır: visit → visited → visited, try → tried → tried. Düzensizleri bir sonraki derste göreceğiz; şimdilik sık iki tanesi: be → been, see → seen.
+
+Kısaltmalar: I've, you've, we've, they've, he's, she's. (he's burada he has demektir: He's visited Rome.)
+
+Soru: Have you ever + üçüncü hal? (Hiç ...dın mı?) Have you ever visited Italy? Kısa cevap: Yes, I have. / No, I haven't. ever yalnız soruda "hiç" demektir.
+
+Olumsuz: I've never + üçüncü hal (hiç ...madım): I've never seen the sea. never zaten olumsuzdur: "I haven't never" yanlıştır. Ya da: I haven't visited Italy.
+
+Kaç kez olduğunu söylemek için: once (bir kez), twice (iki kez), three times (üç kez): I've been to Antalya three times.
+
+been to: bir yere gidip gelmek. Have you ever been to Japan? (Hiç Japonya'ya gittin mi?)
+"""
+examples = [
+  { en = "Have you ever been to London? Yes, I have.", tr = "Hiç Londra'ya gittin mi? Evet, gittim." },
+  { en = "I've never visited a castle.", tr = "Hiç bir kaleyi ziyaret etmedim." },
+  { en = "She has travelled to Japan twice.", tr = "Japonya'ya iki kez seyahat etti." },
+  { en = "We've stayed on that island three times.", tr = "O adada üç kez kaldık." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you ___ been to Italy?"
+options = ["ever", "never", "once"]
+answer = "ever"
+tr = "Hiç İtalya'ya gittin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I've ___ seen the sea."
+options = ["never", "ever", "not"]
+answer = "never"
+tr = "Hiç deniz görmedim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ visited this museum twice."
+options = ["has", "have", "is"]
+answer = "has"
+tr = "Bu müzeyi iki kez ziyaret etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you ever ___ to a music festival?"
+options = ["been", "gone", "be"]
+answer = "been"
+tr = "Hiç bir müzik festivaline gittin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Have they ever stayed here? No, they ___."
+options = ["haven't", "didn't", "don't"]
+answer = "haven't"
+tr = "Hiç burada kaldılar mı? Hayır, kalmadılar."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Üç kez\" nasıl söylenir?"
+options = ["three times", "thrice times", "three once"]
+answer = "three times"
+
+[[exercises]]
+kind = "order"
+answer = "Have you ever been to an island?"
+tr = "Hiç bir adaya gittin mi?"
+
+[[exercises]]
+kind = "translate"
+tr = "Hiç Londra'ya gittin mi?"
+answers = ["Have you ever been to London"]
+
+[[exercises]]
+kind = "translate"
+tr = "Paris'e bir kez gittim."
+answers = ["I've been to Paris once", "I have been to Paris once", "I went to Paris once"]

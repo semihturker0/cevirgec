@@ -1,0 +1,67 @@
+id = "a2.son-durum.tekrar"
+title = "Tekrar: Son durum"
+topics = ["Tekrar"]
+fox = "Bu üniteyi daha yeni bitirdin! Tekrarı henüz yapmadın ama birazdan yapacaksın."
+
+[[exercises]]
+kind = "gap"
+sentence = "We've ___ moved into a new flat."
+options = ["just", "yet", "since"]
+answer = "just"
+tr = "Yeni bir daireye daha yeni taşındık."
+
+[[exercises]]
+kind = "gap"
+sentence = "Has the post arrived ___?"
+options = ["yet", "already", "just"]
+answer = "yet"
+tr = "Posta geldi mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I've known my best friend ___ ten years."
+options = ["for", "since", "ago"]
+answer = "for"
+tr = "En yakın arkadaşımı on yıldır tanıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "He has worked for this company ___ 2019."
+options = ["since", "for", "until"]
+answer = "since"
+tr = "2019'dan beri bu şirkette çalışıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ to the doctor yesterday."
+options = ["went", "have been", "have gone"]
+answer = "went"
+tr = "Dün doktora gittim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I've lived here since I was born.", "I live here since I was born.", "I'm living here since I born."]
+answer = "I've lived here since I was born."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She has already left.", "She has left already yet.", "She already has leave."]
+answer = "She has already left."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"How long have you been married?\" sorusuna uygun cevap hangisi?"
+options = ["For twelve years.", "Twelve years ago.", "In twelve years."]
+answer = "For twelve years."
+
+[[exercises]]
+kind = "order"
+answer = "Have you heard the news?"
+tr = "Haberi duydun mu?"
+
+[[exercises]]
+kind = "translate"
+tr = "Henüz bitirmedim."
+answers = ["I haven't finished yet", "I have not finished yet", "I haven't finished it yet", "I have not finished it yet"]

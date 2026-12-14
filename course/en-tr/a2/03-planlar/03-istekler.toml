@@ -1,0 +1,130 @@
+id = "a2.planlar.istekler"
+title = "Hayaller: want to, would like to"
+topics = ["want to / would like to", "Gelecek hayalleri"]
+fox = "Benim hayalim bir gün denizi görmek! Senin hayallerin neler? Bu derste istek ve hayalleri anlatacaksın."
+
+[[words]]
+en = "try"
+tr = "denemek, çalışmak (bir şeyi yapmaya)"
+example = "Can I try this jacket?"
+example_tr = "Bu ceketi deneyebilir miyim?"
+
+[[words]]
+en = "save"
+tr = "biriktirmek; kurtarmak"
+example = "I want to save money for a car."
+example_tr = "Araba için para biriktirmek istiyorum."
+
+[[words]]
+en = "dream"
+tr = "hayal, rüya; hayal etmek"
+example = "It's my dream."
+example_tr = "Bu benim hayalim."
+
+[[words]]
+en = "become"
+tr = "olmak (bir şey haline gelmek)"
+example = "She wants to become a doctor."
+example_tr = "Doktor olmak istiyor."
+
+[[words]]
+en = "abroad"
+tr = "yurt dışı, yurt dışında"
+example = "Would you like to live abroad?"
+example_tr = "Yurt dışında yaşamak ister misin?"
+
+[[words]]
+en = "foreign"
+tr = "yabancı"
+example = "Can you speak a foreign language?"
+example_tr = "Bir yabancı dil konuşabilir misin?"
+
+[[words]]
+en = "course"
+tr = "kurs, ders"
+example = "I'm going to take a cooking course."
+example_tr = "Bir yemek kursuna gideceğim."
+
+[[words]]
+en = "career"
+tr = "kariyer, meslek hayatı"
+example = "What do you want from your career?"
+example_tr = "Kariyerinden ne istiyorsun?"
+
+[grammar]
+title = "Fiil + to + fiil"
+text = """
+Bazı fiillerden sonra ikinci fiil to + yalın biçimde gelir: I want to travel (Seyahat etmek istiyorum). Bu fiillerin en sıkları:
+
+want to (istemek), would like to (istemek, kibar), need to (gerekmek), hope to (ummak), try to (çalışmak, uğraşmak), plan to (planlamak), decide to (karar vermek), learn to (öğrenmek).
+
+Örnekler: I need to study. She hopes to become a teacher. We're trying to save money. He decided to learn Japanese.
+
+want ile would like farkı: anlamları aynı, would like daha kibar ve hayallerde daha yumuşak: I'd like to live by the sea one day (Bir gün deniz kenarında yaşamak isterim).
+
+Olumsuz ve soru, ilk fiile göre kurulur: I don't want to go. Does she need to work? Would you like to come?
+
+Dikkat: "I want go" ya da "I want going" yanlıştır; to'yu unutma. like ve love ise -ing de alabilir: I like swimming (8. ünite).
+"""
+examples = [
+  { en = "I want to learn to drive.", tr = "Araba sürmeyi öğrenmek istiyorum." },
+  { en = "She would like to work abroad.", tr = "Yurt dışında çalışmak istiyor." },
+  { en = "We need to save money.", tr = "Para biriktirmemiz gerek." },
+  { en = "He's trying to stop smoking. He decided to stop last month.", tr = "Sigarayı bırakmaya çalışıyor. Geçen ay bırakmaya karar verdi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I want ___ a doctor."
+options = ["to become", "become", "becoming"]
+answer = "to become"
+tr = "Doktor olmak istiyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need ___ the tickets today."
+options = ["to buy", "buy", "buying"]
+answer = "to buy"
+tr = "Biletleri bugün almamız gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ like to live in Paris."
+options = ["would", "will", "does"]
+answer = "would"
+tr = "Paris'te yaşamak istiyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm trying ___ more water."
+options = ["to drink", "drink", "drinks"]
+answer = "to drink"
+tr = "Daha çok su içmeye çalışıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "He doesn't ___ to go to the party."
+options = ["want", "wants", "wanting"]
+answer = "want"
+tr = "Partiye gitmek istemiyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I hope to see you soon.", "I hope see you soon.", "I hope seeing you soon."]
+answer = "I hope to see you soon."
+
+[[exercises]]
+kind = "order"
+answer = "Would you like to live abroad?"
+tr = "Yurt dışında yaşamak ister misin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Para biriktirmem gerek."
+answers = ["I need to save money", "I have to save money"]
+
+[[exercises]]
+kind = "translate"
+tr = "Öğretmen olmak istiyor."
+answers = ["She wants to become a teacher", "He wants to become a teacher", "She wants to be a teacher", "He wants to be a teacher", "She would like to become a teacher", "He would like to become a teacher"]

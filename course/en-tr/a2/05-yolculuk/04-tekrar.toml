@@ -1,0 +1,67 @@
+id = "a2.yolculuk.tekrar"
+title = "Tekrar: Yolculuk"
+topics = ["Tekrar"]
+fox = "Yolculuk bitti, bavulları açma zamanı! Son bir tur."
+
+[[exercises]]
+kind = "gap"
+sentence = "We went to Izmir ___ plane."
+options = ["by", "with", "in"]
+answer = "by"
+tr = "İzmir'e uçakla gittik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Hurry up or we'll ___ the train!"
+options = ["miss", "lose", "leave"]
+answer = "miss"
+tr = "Acele et, yoksa treni kaçıracağız!"
+
+[[exercises]]
+kind = "gap"
+sentence = "The dog ran ___ the house."
+options = ["into", "in", "at"]
+answer = "into"
+tr = "Köpek evin içine koştu."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ sleeping when you called."
+options = ["was", "were", "did"]
+answer = "was"
+tr = "Aradığında uyuyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ there any seats on the bus?"
+options = ["Were", "Was", "Did"]
+answer = "Were"
+tr = "Otobüste hiç boş yer var mıydı?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["While I was reading, the lights went out.", "While I read, the lights were going out suddenly.", "While I was read, the lights went out."]
+answer = "While I was reading, the lights went out."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Gölün etrafında yürüdük\" nasıl söylenir?"
+options = ["We walked round the lake.", "We walked through the lake.", "We walked into the lake."]
+answer = "We walked round the lake."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"How long does the journey take?\" sorusuna uygun cevap hangisi?"
+options = ["About two hours.", "By train.", "At six o'clock."]
+answer = "About two hours."
+
+[[exercises]]
+kind = "order"
+answer = "What were you doing when the accident happened?"
+tr = "Kaza olduğunda ne yapıyordun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Köprünün karşısına yürüdük."
+answers = ["We walked across the bridge", "We crossed the bridge"]

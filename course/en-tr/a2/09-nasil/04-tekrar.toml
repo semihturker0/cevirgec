@@ -1,0 +1,67 @@
+id = "a2.nasil.tekrar"
+title = "Tekrar: Nasıl yapılır?"
+topics = ["Tekrar"]
+fox = "Önce soruyu dikkatlice oku, sonra cevabı seç, en son sevin! Hadi başlayalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Please speak ___. I can't hear you."
+options = ["loudly", "loud", "louder than"]
+answer = "loudly"
+tr = "Lütfen yüksek sesle konuş. Seni duyamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "She sings very ___."
+options = ["well", "good", "goodly"]
+answer = "well"
+tr = "Çok güzel şarkı söyler."
+
+[[exercises]]
+kind = "gap"
+sentence = "This room isn't big ___ for six people."
+options = ["enough", "too", "very"]
+answer = "enough"
+tr = "Bu oda altı kişi için yeterince büyük değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "I can't drink this. It's ___ sweet."
+options = ["too", "enough", "very much"]
+answer = "too"
+tr = "Bunu içemem. Fazla tatlı."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ forget to add the salt."
+options = ["Don't", "Not", "Doesn't"]
+answer = "Don't"
+tr = "Tuzu eklemeyi unutma."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["He closed the door quietly.", "He closed quietly the door.", "He quiet closed the door."]
+answer = "He closed the door quietly."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["There are too many cars.", "There are too much cars.", "There is too many car."]
+answer = "There are too many cars."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"This jacket doesn't fit me\" ne demek?"
+options = ["Bu ceket bana olmuyor.", "Bu ceketi beğenmedim.", "Bu ceket benim değil."]
+answer = "Bu ceket bana olmuyor."
+
+[[exercises]]
+kind = "order"
+answer = "First, heat a little oil in the pan."
+tr = "Önce tavada biraz yağ ısıt."
+
+[[exercises]]
+kind = "translate"
+tr = "Daha yavaş konuşabilir misiniz?"
+answers = ["Can you speak more slowly", "Could you speak more slowly", "Can you speak slower", "Could you speak slower"]

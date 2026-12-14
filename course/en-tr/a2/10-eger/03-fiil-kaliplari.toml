@@ -1,0 +1,132 @@
+id = "a2.eger.fiil-kaliplari"
+title = "-ing mi, to mu? Fiil kalıpları"
+topics = ["Fiil kalıpları", "-ing / to"]
+fox = "Koşmayı seviyorum, ama ormandan ayrılmamaya karar verdim! Bu derste hangi fiilden sonra -ing, hangisinden sonra to geldiğini öğreneceksin."
+
+[[words]]
+en = "enjoy"
+tr = "keyif almak, sevmek"
+example = "Did you enjoy the film?"
+example_tr = "Filmi beğendin mi?"
+
+[[words]]
+en = "agree"
+tr = "katılmak (fikre), kabul etmek"
+example = "I agree with you."
+example_tr = "Sana katılıyorum."
+
+[[words]]
+en = "stop"
+tr = "durmak, durdurmak; bırakmak"
+example = "Stop the car!"
+example_tr = "Arabayı durdur!"
+
+[[words]]
+en = "mind"
+tr = "sakıncası olmak; akıl"
+example = "I don't mind."
+example_tr = "Benim için fark etmez."
+
+[[words]]
+en = "practise"
+tr = "pratik yapmak, alıştırma yapmak"
+example = "You need to practise every day."
+example_tr = "Her gün pratik yapman gerek."
+
+[[words]]
+en = "avoid"
+tr = "kaçınmak"
+example = "Try to avoid the city centre at five."
+example_tr = "Saat beşte şehir merkezinden kaçınmaya çalış."
+
+[[words]]
+en = "offer"
+tr = "teklif etmek; teklif"
+example = "Can I offer you a drink?"
+example_tr = "Size bir içecek ikram edebilir miyim?"
+
+[[words]]
+en = "refuse"
+tr = "reddetmek"
+example = "Why did you refuse?"
+example_tr = "Neden reddettin?"
+
+[grammar]
+title = "Fiil + -ing ya da fiil + to"
+text = """
+İki fiil arka arkaya gelince ikinci fiilin biçimini birinci fiil belirler. Bunlar ezberlenir; en sık olanlar:
+
+Fiil + -ing: enjoy, finish, stop, mind, practise, avoid, like, love, hate. I enjoy reading. She finished cooking. Do you mind waiting? (Beklemekte sakınca var mı?) You should avoid eating late.
+
+Fiil + to: want, need, would like, decide, hope, plan, agree, offer, promise, refuse, learn, try. I decided to stay. He offered to help me. She refused to answer. They agreed to come.
+
+Bu ünitede ikisini karıştırmak çok kolay: "I enjoy to swim" ve "I decided going" yanlıştır.
+
+stop + -ing: bir şeyi bırakmak (He stopped smoking = Sigarayı bıraktı). Sadece stop: durmak (The bus stopped).
+
+Edatlardan sonra da -ing gelir: I'm good at drawing. Thank you for helping me. Before leaving, turn off the lights.
+"""
+examples = [
+  { en = "I really enjoy cooking for my friends.", tr = "Arkadaşlarıma yemek yapmaktan çok keyif alırım." },
+  { en = "She decided to learn Japanese.", tr = "Japonca öğrenmeye karar verdi." },
+  { en = "Do you mind opening the window?", tr = "Pencereyi açar mısın? (Sakıncası yoksa)" },
+  { en = "He promised to call, but he forgot.", tr = "Aramaya söz verdi ama unuttu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I enjoy ___ in the sea."
+options = ["swimming", "to swim", "swim"]
+answer = "swimming"
+tr = "Denizde yüzmekten keyif alırım."
+
+[[exercises]]
+kind = "gap"
+sentence = "We decided ___ a new car."
+options = ["to buy", "buying", "buy"]
+answer = "to buy"
+tr = "Yeni bir araba almaya karar verdik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you finished ___ your homework?"
+options = ["doing", "to do", "do"]
+answer = "doing"
+tr = "Ödevini yapmayı bitirdin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He offered ___ me with my bags."
+options = ["to help", "helping", "help"]
+answer = "to help"
+tr = "Çantalarıma yardım etmeyi teklif etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "My father stopped ___ last year."
+options = ["smoking", "to smoke", "smoke"]
+answer = "smoking"
+tr = "Babam geçen yıl sigarayı bıraktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Thank you for ___ me."
+options = ["helping", "help", "to help"]
+answer = "helping"
+tr = "Bana yardım ettiğin için teşekkürler."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Do you mind waiting a minute?", "Do you mind to wait a minute?", "Do you mind wait a minute?"]
+answer = "Do you mind waiting a minute?"
+
+[[exercises]]
+kind = "order"
+answer = "She refused to answer the question."
+tr = "Soruya cevap vermeyi reddetti."
+
+[[exercises]]
+kind = "translate"
+tr = "Sana katılıyorum."
+answers = ["I agree with you"]

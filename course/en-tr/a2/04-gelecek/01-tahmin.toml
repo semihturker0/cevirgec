@@ -1,0 +1,134 @@
+id = "a2.gelecek.tahmin"
+title = "Yarın ne olacak? will"
+topics = ["will", "Tahmin", "Hava tahmini"]
+fox = "Kulaklarım titriyor... Sanırım yarın fırtına olacak! Bu derste geleceği tahmin etmeyi öğreneceksin."
+
+[[words]]
+en = "will"
+tr = "-ecek, -acak (gelecek)"
+example = "It will be sunny tomorrow."
+example_tr = "Yarın hava güneşli olacak."
+
+[[words]]
+en = "probably"
+tr = "muhtemelen, büyük ihtimalle"
+example = "She is probably at home."
+example_tr = "Muhtemelen evde."
+
+[[words]]
+en = "maybe"
+tr = "belki"
+example = "Maybe it's a good idea."
+example_tr = "Belki iyi bir fikirdir."
+
+[[words]]
+en = "sure"
+tr = "emin"
+example = "Are you sure?"
+example_tr = "Emin misin?"
+
+[[words]]
+en = "forecast"
+tr = "(hava) tahmini"
+example = "What's the weather forecast for tomorrow?"
+example_tr = "Yarın için hava tahmini ne?"
+
+[[words]]
+en = "storm"
+tr = "fırtına"
+example = "The storm will be very strong."
+example_tr = "Fırtına çok şiddetli olacak."
+
+[[words]]
+en = "cloud"
+tr = "bulut"
+example = "There isn't a cloud in the sky."
+example_tr = "Gökyüzünde tek bir bulut yok."
+
+[[words]]
+en = "temperature"
+tr = "sıcaklık; ateş"
+example = "The temperature is very low today."
+example_tr = "Bugün sıcaklık çok düşük."
+
+[[words]]
+en = "degree"
+tr = "derece"
+example = "It's one degree outside."
+example_tr = "Dışarısı bir derece."
+
+[grammar]
+title = "will: tahminler"
+text = """
+Gelecek hakkında düşündüğümüz, tahmin ettiğimiz şeyler için will + yalın fiil: It will rain tomorrow (Yarın yağmur yağacak). will her kişide aynıdır, -s almaz: She will be happy.
+
+Kısaltma: I'll, you'll, he'll, she'll, it'll, we'll, they'll. Olumsuz: won't (will not): I won't be late. Soru: Will you be at home? Kısa cevap: Yes, I will. / No, I won't.
+
+Tahminlerde will genelde bir düşünce sözüyle gelir: I think it will rain. I don't think she'll come (Geleceğini sanmıyorum; "I think she won't come" pek denmez). I'm sure you'll pass the exam.
+
+Ne kadar emin olduğunu göstermek için: probably (muhtemelen), maybe / perhaps (belki), definitely (kesinlikle). probably will'den sonra, won't'tan önce gelir: He'll probably come. He probably won't come.
+
+Hava tahmini: It will be cloudy. The temperature will be 20 degrees. There will be a storm.
+"""
+examples = [
+  { en = "I think it will be cold tomorrow.", tr = "Sanırım yarın hava soğuk olacak." },
+  { en = "She'll probably be late.", tr = "Muhtemelen geç kalacak." },
+  { en = "I don't think they'll win.", tr = "Kazanacaklarını sanmıyorum." },
+  { en = "Will you be at home tonight? Yes, I will.", tr = "Bu akşam evde olacak mısın? Evet." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I think it ___ rain tomorrow."
+options = ["will", "is", "does"]
+answer = "will"
+tr = "Sanırım yarın yağmur yağacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "She will ___ happy."
+options = ["be", "is", "being"]
+answer = "be"
+tr = "Mutlu olacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't worry. I ___ be late."
+options = ["won't", "don't", "willn't"]
+answer = "won't"
+tr = "Merak etme. Geç kalmayacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "He'll ___ come. He loves parties."
+options = ["probably", "maybe", "sure"]
+answer = "probably"
+tr = "Muhtemelen gelir. Partileri çok sever."
+
+[[exercises]]
+kind = "gap"
+sentence = "The temperature will be 25 ___."
+options = ["degrees", "degree", "degreed"]
+answer = "degrees"
+tr = "Sıcaklık 25 derece olacak."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Geleceğini sanmıyorum\" için en doğal cümle hangisi?"
+options = ["I don't think he'll come.", "I think he won't come.", "I don't think he comes will."]
+answer = "I don't think he'll come."
+
+[[exercises]]
+kind = "order"
+answer = "Will you be at home tonight?"
+tr = "Bu akşam evde olacak mısın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yarın hava güneşli olacak."
+answers = ["It will be sunny tomorrow", "It'll be sunny tomorrow", "Tomorrow it will be sunny", "Tomorrow will be sunny", "The weather will be sunny tomorrow"]
+
+[[exercises]]
+kind = "translate"
+tr = "Emin misin?"
+answers = ["Are you sure"]

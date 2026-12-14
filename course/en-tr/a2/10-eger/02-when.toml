@@ -1,0 +1,116 @@
+id = "a2.eger.when"
+title = "Eve varınca: when, before, as soon as"
+topics = ["Zaman bağlaçları", "when / as soon as"]
+fox = "Eve varır varmaz sana haber vereceğim, söz! Bu derste gelecekteki zamanları birbirine bağlamayı öğreneceksin."
+
+[[words]]
+en = "before"
+tr = "-den önce"
+example = "Wash your hands before dinner."
+example_tr = "Akşam yemeğinden önce ellerini yıka."
+
+[[words]]
+en = "after"
+tr = "-den sonra"
+example = "Let's meet after work."
+example_tr = "İşten sonra buluşalım."
+
+[[words]]
+en = "as soon as"
+tr = "-ır -ımaz, hemen"
+example = "Call me as soon as you can."
+example_tr = "Elinden geldiğince çabuk beni ara."
+
+[[words]]
+en = "worry"
+tr = "endişelenmek, merak etmek"
+example = "Don't worry!"
+example_tr = "Merak etme!"
+
+[[words]]
+en = "wake up"
+tr = "uyanmak; uyandırmak"
+example = "What time do you wake up?"
+example_tr = "Saat kaçta uyanırsın?"
+
+[grammar]
+title = "when, before, after, as soon as + geniş zaman"
+text = """
+Gelecekten söz ederken when, before, after, as soon as, until gibi zaman kelimelerinden sonra will kullanılmaz, geniş zaman gelir. Kural if ile aynı:
+
+When I get home, I'll call you (Eve varınca seni ararım). "When I will get home" yanlıştır.
+
+before (-den önce): I'll have breakfast before I leave.
+
+after (-den sonra): After I finish work, I'll go to the gym.
+
+as soon as (-ır -ımaz): I'll tell you as soon as I know.
+
+until (-e kadar): I'll wait until you come.
+
+when ile if farkı: when olacağından emin olduğun şey için (When I see Ali tonight, I'll tell him; onu göreceğim), if olabilecek şey için (If I see Ali, I'll tell him; belki görürüm).
+
+before ve after'dan sonra isim ya da -ing de gelebilir: before dinner, after work, before leaving.
+"""
+examples = [
+  { en = "When I get home, I'll call you.", tr = "Eve varınca seni arayacağım." },
+  { en = "I'll tell you as soon as I hear the news.", tr = "Haberi duyar duymaz sana söyleyeceğim." },
+  { en = "Don't worry. I'll wait until you come.", tr = "Merak etme. Sen gelene kadar bekleyeceğim." },
+  { en = "Brush your teeth before you go to bed.", tr = "Yatmadan önce dişlerini fırçala." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "When I ___ home, I'll call you."
+options = ["get", "will get", "got"]
+answer = "get"
+tr = "Eve varınca seni arayacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll tell you as soon as I ___."
+options = ["know", "will know", "knew"]
+answer = "know"
+tr = "Öğrenir öğrenmez sana söylerim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Let's have lunch ___ the meeting."
+options = ["after", "as soon as", "until"]
+answer = "after"
+tr = "Toplantıdan sonra öğle yemeği yiyelim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll wait here ___ you come back."
+options = ["until", "since", "for"]
+answer = "until"
+tr = "Sen dönene kadar burada bekleyeceğim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't ___. Everything will be fine."
+options = ["worry", "worried", "worries"]
+answer = "worry"
+tr = "Merak etme. Her şey yoluna girecek."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I'll call you before I leave.", "I'll call you before I'll leave.", "I call you before I will leave."]
+answer = "I'll call you before I leave."
+
+[[exercises]]
+kind = "order"
+answer = "Call me as soon as you arrive."
+tr = "Varır varmaz beni ara."
+
+[[exercises]]
+kind = "translate"
+tr = "Merak etme!"
+answers = ["Don't worry", "Do not worry"]
+
+[[exercises]]
+kind = "translate"
+tr = "Saat kaçta uyanırsın?"
+answers = ["What time do you wake up", "When do you wake up", "What time do you get up"]

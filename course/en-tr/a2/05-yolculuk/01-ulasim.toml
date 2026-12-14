@@ -1,0 +1,134 @@
+id = "a2.yolculuk.ulasim"
+title = "Otobüsle mi, trenle mi? Ulaşım"
+topics = ["Ulaşım", "Seyahat"]
+fox = "Ben her yere yürüyerek giderim ama sen trenle, otobüsle, uçakla gidebilirsin! Bu derste yolculuk kelimelerini öğreneceksin."
+
+[[words]]
+en = "plane"
+tr = "uçak"
+example = "The plane is very big."
+example_tr = "Uçak çok büyük."
+
+[[words]]
+en = "train"
+tr = "tren"
+example = "I go to work by train."
+example_tr = "İşe trenle giderim."
+
+[[words]]
+en = "bus"
+tr = "otobüs"
+example = "The bus stop is near my house."
+example_tr = "Otobüs durağı evimin yakınında."
+
+[[words]]
+en = "taxi"
+tr = "taksi"
+example = "Let's take a taxi."
+example_tr = "Taksiye binelim."
+
+[[words]]
+en = "flight"
+tr = "uçuş"
+example = "How long is the flight?"
+example_tr = "Uçuş ne kadar sürüyor?"
+
+[[words]]
+en = "journey"
+tr = "yolculuk"
+example = "The journey to Ankara takes five hours."
+example_tr = "Ankara yolculuğu beş saat sürer."
+
+[[words]]
+en = "leave"
+tr = "ayrılmak, kalkmak; bırakmak"
+example = "What time does the train leave?"
+example_tr = "Tren saat kaçta kalkıyor?"
+
+[[words]]
+en = "miss"
+tr = "kaçırmak; özlemek"
+example = "Hurry up! We don't want to miss the bus."
+example_tr = "Acele et! Otobüsü kaçırmak istemiyoruz."
+
+[[words]]
+en = "road"
+tr = "yol"
+example = "This road goes to the sea."
+example_tr = "Bu yol denize gidiyor."
+
+[grammar]
+title = "Ulaşım: by bus, take a taxi"
+text = """
+Nasıl gittiğini söylemek için by + taşıt (the ya da a olmadan): by bus, by train, by plane, by car, by taxi. Yürüyerek: on foot. I go to school by bus. She walks to work / She goes to work on foot.
+
+Bir taşıta binmek: take (take the bus, take a taxi) ya da get on / get off (otobüs, tren, uçak için: get on the bus, get off the train). Arabaya ve taksiye ise get in / get out of.
+
+Yolculuğun süresi için take: How long does it take? It takes two hours (İki saat sürer). The flight takes three hours.
+
+leave ve arrive: The train leaves at 9 and arrives at 11. arrive'dan sonra şehir/ülke için in, bina/durak için at: arrive in London, arrive at the station. leave'den sonra edat gelmez: leave Ankara ("leave from" da duyulur).
+
+miss iki anlam taşır: miss the bus (otobüsü kaçırmak), I miss you (Seni özledim).
+"""
+examples = [
+  { en = "How do you get to work? By train.", tr = "İşe nasıl gidiyorsun? Trenle." },
+  { en = "It takes forty minutes by bus.", tr = "Otobüsle kırk dakika sürüyor." },
+  { en = "We arrived in Rome at midnight.", tr = "Roma'ya gece yarısı vardık." },
+  { en = "Get off the bus at the next stop.", tr = "Bir sonraki durakta otobüsten in." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I go to school ___ bus."
+options = ["by", "with", "on"]
+answer = "by"
+tr = "Okula otobüsle giderim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She goes to work on ___."
+options = ["foot", "feet", "walk"]
+answer = "foot"
+tr = "İşe yürüyerek gider."
+
+[[exercises]]
+kind = "gap"
+sentence = "How long does it ___ to get there?"
+options = ["take", "make", "last"]
+answer = "take"
+tr = "Oraya gitmek ne kadar sürer?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We arrived ___ the airport at six."
+options = ["at", "in", "to"]
+answer = "at"
+tr = "Havalimanına saat altıda vardık."
+
+[[exercises]]
+kind = "gap"
+sentence = "Get ___ the train at the next station."
+options = ["off", "out", "down"]
+answer = "off"
+tr = "Bir sonraki istasyonda trenden in."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I miss you\" ne demek?"
+options = ["Seni özledim.", "Seni kaçırdım.", "Seni gördüm."]
+answer = "Seni özledim."
+
+[[exercises]]
+kind = "order"
+answer = "What time does the next train leave?"
+tr = "Bir sonraki tren saat kaçta kalkıyor?"
+
+[[exercises]]
+kind = "translate"
+tr = "Taksiye binelim."
+answers = ["Let's take a taxi", "Let us take a taxi", "Let's get a taxi"]
+
+[[exercises]]
+kind = "translate"
+tr = "Uçuş üç saat sürer."
+answers = ["The flight takes three hours", "The flight is three hours", "The flight takes 3 hours"]

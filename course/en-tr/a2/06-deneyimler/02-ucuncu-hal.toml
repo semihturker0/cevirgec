@@ -1,0 +1,123 @@
+id = "a2.deneyimler.ucuncu-hal"
+title = "Hiç kazandın mı? Düzensiz üçüncü haller"
+topics = ["Present perfect", "Düzensiz fiiller"]
+fox = "Bir kez bir yarış kazandım, iki kez de kuyruğumun ucunu kaybettim (şaka!). Bu derste düzensiz fiillerin üçüncü hallerini öğreneceksin."
+
+[[words]]
+en = "fly"
+tr = "uçmak"
+example = "Birds can fly."
+example_tr = "Kuşlar uçabilir."
+
+[[words]]
+en = "lose"
+tr = "kaybetmek"
+example = "Don't lose your ticket."
+example_tr = "Biletini kaybetme."
+
+[[words]]
+en = "win"
+tr = "kazanmak"
+example = "Who will win the game?"
+example_tr = "Maçı kim kazanacak?"
+
+[[words]]
+en = "steal"
+tr = "çalmak (hırsızlık)"
+example = "Did someone steal your bike?"
+example_tr = "Biri bisikletini mi çaldı?"
+
+[[words]]
+en = "taste"
+tr = "tadına bakmak; tat"
+example = "Can I taste the soup?"
+example_tr = "Çorbanın tadına bakabilir miyim?"
+
+[[words]]
+en = "prize"
+tr = "ödül"
+example = "She won first prize."
+example_tr = "Birincilik ödülünü kazandı."
+
+[[words]]
+en = "competition"
+tr = "yarışma"
+example = "Are you going to enter the competition?"
+example_tr = "Yarışmaya katılacak mısın?"
+
+[grammar]
+title = "Düzensiz üçüncü haller"
+text = """
+Düzensiz fiillerin üçüncü hali (past participle) bazen geçmiş haliyle aynı, bazen farklıdır. En sıkları:
+
+Geçmişle aynı: have → had → had, make → made → made, buy → bought → bought, find → found → found, lose → lost → lost, win → won → won, meet → met → met, tell → told → told, sleep → slept → slept, leave → left → left.
+
+Farklı: be → was/were → been, go → went → gone, see → saw → seen, do → did → done, eat → ate → eaten, drink → drank → drunk, write → wrote → written, take → took → taken, give → gave → given, fly → flew → flown, steal → stole → stolen, break → broke → broken, ride → rode → ridden, swim → swam → swum.
+
+Kural aynı: have/has + üçüncü hal. I've eaten sushi. He has never ridden a horse. Have you ever won a prize?
+
+"I have ate" ya da "I have went" yanlıştır: have'den sonra hep üçüncü hal gelir.
+"""
+examples = [
+  { en = "Have you ever eaten Japanese food?", tr = "Hiç Japon yemeği yedin mi?" },
+  { en = "I've lost my key!", tr = "Anahtarımı kaybettim!" },
+  { en = "He has never flown in a plane.", tr = "Hiç uçağa binmedi." },
+  { en = "Someone has stolen my bike!", tr = "Biri bisikletimi çaldı!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you ever ___ a horse?"
+options = ["ridden", "rode", "rided"]
+answer = "ridden"
+tr = "Hiç ata bindin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I've never ___ in a competition."
+options = ["won", "winned", "win"]
+answer = "won"
+tr = "Hiç bir yarışmada kazanmadım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She has ___ three books."
+options = ["written", "wrote", "writed"]
+answer = "written"
+tr = "Üç kitap yazdı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you ___ my phone? I can't find it."
+options = ["seen", "saw", "see"]
+answer = "seen"
+tr = "Telefonumu gördün mü? Bulamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've never ___ sushi."
+options = ["eaten", "ate", "eat"]
+answer = "eaten"
+tr = "Hiç suşi yemedim."
+
+[[exercises]]
+kind = "choice"
+prompt = "go fiilinin üçüncü hali hangisi?"
+options = ["gone", "went", "goed"]
+answer = "gone"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I have never flown.", "I have never flew.", "I have never flied."]
+answer = "I have never flown."
+
+[[exercises]]
+kind = "order"
+answer = "Have you ever won a prize?"
+tr = "Hiç ödül kazandın mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Anahtarımı kaybettim!"
+answers = ["I've lost my key", "I have lost my key", "I lost my key"]

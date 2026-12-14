@@ -1,0 +1,132 @@
+id = "a2.gelecek.teklif"
+title = "Ben taşırım! Teklif ve söz"
+topics = ["will", "Teklif", "Söz", "Anlık karar"]
+fox = "Çantan çok ağır görünüyor, ben taşırım! Söz veriyorum, düşürmeyeceğim. Bu derste will ile yardım teklif etmeyi öğreneceksin."
+
+[[words]]
+en = "promise"
+tr = "söz vermek; söz"
+example = "I promise."
+example_tr = "Söz veriyorum."
+
+[[words]]
+en = "forget"
+tr = "unutmak"
+example = "Don't forget your key!"
+example_tr = "Anahtarını unutma!"
+
+[[words]]
+en = "carry"
+tr = "taşımak"
+example = "Can you carry this box?"
+example_tr = "Bu kutuyu taşıyabilir misin?"
+
+[[words]]
+en = "borrow"
+tr = "ödünç almak"
+example = "Can I borrow your pen?"
+example_tr = "Kalemini ödünç alabilir miyim?"
+
+[[words]]
+en = "lend"
+tr = "ödünç vermek"
+example = "Can you lend me some money?"
+example_tr = "Bana biraz borç verebilir misin?"
+
+[[words]]
+en = "check"
+tr = "kontrol etmek, bakmak"
+example = "Can you check my homework?"
+example_tr = "Ödevimi kontrol edebilir misin?"
+
+[[words]]
+en = "send"
+tr = "göndermek"
+example = "I'll send you a message."
+example_tr = "Sana bir mesaj göndereceğim."
+
+[[words]]
+en = "message"
+tr = "mesaj"
+example = "Did you get my message?"
+example_tr = "Mesajımı aldın mı?"
+
+[grammar]
+title = "will: teklif, söz, anlık karar"
+text = """
+will yalnız tahmin için değildir. Konuşurken o an verdiğin kararlarda da will kullanılır:
+
+Anlık karar: The phone is ringing. I'll answer it (Telefon çalıyor. Ben açarım). Hmm, I'll have the fish (Ben balık alayım).
+
+Teklif: That bag looks heavy. I'll carry it for you (Ben taşırım). Teklifi soruyla yapmak için Shall I...?: Shall I open the window? (Pencereyi açayım mı?)
+
+Söz: I'll call you tomorrow, I promise. I won't forget (Unutmayacağım).
+
+Rica: Will you help me? (Bana yardım eder misin?) Bu, Can you help me?'den biraz daha doğrudandır.
+
+Dikkat: önceden verilmiş kararlar için going to (I'm going to visit my aunt, plan belli), o an verilen kararlar için will (Oh, it's her birthday? I'll buy her a present!).
+
+borrow ve lend: borrow = birinden almak (Can I borrow your pen?), lend = birine vermek (Can you lend me your pen?). Türkçede ikisi de "ödünç"tür, İngilizcede yön önemli.
+"""
+examples = [
+  { en = "It's cold in here. I'll close the window.", tr = "Burası soğuk. Pencereyi kapatayım." },
+  { en = "Shall I help you with your bags?", tr = "Çantalarınıza yardım edeyim mi?" },
+  { en = "I'll send you the photos tonight, I promise.", tr = "Fotoğrafları bu akşam sana gönderirim, söz." },
+  { en = "Can I borrow your car? Sure, I'll lend it to you.", tr = "Arabanı ödünç alabilir miyim? Tabii, sana veririm." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The phone is ringing. ___ answer it."
+options = ["I'll", "I'm", "I did"]
+answer = "I'll"
+tr = "Telefon çalıyor. Ben açarım."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I open the window?"
+options = ["Shall", "Will", "Do"]
+answer = "Shall"
+tr = "Pencereyi açayım mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ forget your birthday. I promise!"
+options = ["won't", "don't", "am not"]
+answer = "won't"
+tr = "Doğum gününü unutmayacağım. Söz!"
+
+[[exercises]]
+kind = "gap"
+sentence = "Can I ___ your phone? Mine isn't working."
+options = ["borrow", "lend", "give"]
+answer = "borrow"
+tr = "Telefonunu ödünç alabilir miyim? Benimki çalışmıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you ___ me ten pounds?"
+options = ["lend", "borrow", "take"]
+answer = "lend"
+tr = "Bana on sterlin borç verebilir misin?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Arkadaşın \"I'm hungry\" dedi. Sen hemen teklif ediyorsun:"
+options = ["I'll make you a sandwich.", "I make you a sandwich.", "I'm make you a sandwich."]
+answer = "I'll make you a sandwich."
+
+[[exercises]]
+kind = "order"
+answer = "I'll call you tomorrow."
+tr = "Yarın seni ararım."
+
+[[exercises]]
+kind = "translate"
+tr = "Ben taşırım."
+answers = ["I'll carry it", "I will carry it", "I'll carry them", "I will carry them"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kalemini ödünç alabilir miyim?"
+answers = ["Can I borrow your pen", "Could I borrow your pen", "May I borrow your pen"]

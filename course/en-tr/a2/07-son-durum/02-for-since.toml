@@ -1,0 +1,126 @@
+id = "a2.son-durum.for-since"
+title = "Ne zamandır? for, since"
+topics = ["Present perfect", "for / since", "How long"]
+fox = "Bu ormanda beş yıldır yaşıyorum, 2021'den beri! Bu derste \"-dır, -den beri\" demeyi öğreneceksin."
+
+[[words]]
+en = "since"
+tr = "-den beri"
+example = "I've lived here since 2020."
+example_tr = "2020'den beri burada yaşıyorum."
+
+[[words]]
+en = "for"
+tr = "-dır, boyunca (süre)"
+example = "She has worked here for ten years."
+example_tr = "On yıldır burada çalışıyor."
+
+[[words]]
+en = "still"
+tr = "hâlâ"
+example = "Do you still live in Ankara?"
+example_tr = "Hâlâ Ankara'da mı yaşıyorsun?"
+
+[[words]]
+en = "recently"
+tr = "son zamanlarda, yakın zamanda"
+example = "Have you seen Ece recently?"
+example_tr = "Son zamanlarda Ece'yi gördün mü?"
+
+[[words]]
+en = "until"
+tr = "-e kadar"
+example = "The shop is open until nine."
+example_tr = "Dükkân dokuza kadar açık."
+
+[[words]]
+en = "move"
+tr = "taşınmak; hareket etmek"
+example = "When did you move to Izmir?"
+example_tr = "İzmir'e ne zaman taşındın?"
+
+[[words]]
+en = "company"
+tr = "şirket"
+example = "My sister works for a big company."
+example_tr = "Ablam büyük bir şirkette çalışıyor."
+
+[grammar]
+title = "How long? for ve since"
+text = """
+Geçmişte başlayıp hâlâ devam eden bir durum için present perfect kullanılır: I have lived here for five years (Beş yıldır burada yaşıyorum; hâlâ yaşıyorum).
+
+Türkçede "yaşıyorum" deriz (şimdiki zaman), İngilizcede ise "I am living here for five years" ya da "I live here since 2020" yanlıştır. Doğrusu: I've lived here since 2020.
+
+for + süre (ne kadar zamandır): for two hours, for three days, for ten years, for a long time.
+
+since + başlangıç noktası (ne zamandan beri): since 9 o'clock, since Monday, since 2015, since I was a child.
+
+Soru: How long have you lived here? (Ne zamandır burada yaşıyorsun?) How long has she known him?
+
+be, have, know gibi fiiller sık kullanılır: I've known her since school. We've been married for twenty years. He's had this car since 2018.
+
+Bitmiş bir süre için past simple: I lived in Paris for two years (artık orada yaşamıyorum).
+"""
+examples = [
+  { en = "How long have you worked here? For six months.", tr = "Ne zamandır burada çalışıyorsun? Altı aydır." },
+  { en = "I've known Ali since we were children.", tr = "Ali'yi çocukluğumuzdan beri tanıyorum." },
+  { en = "They have been married for forty years.", tr = "Kırk yıldır evliler." },
+  { en = "She lived in London for two years. Then she moved to Paris.", tr = "İki yıl Londra'da yaşadı. Sonra Paris'e taşındı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I've lived here ___ 2015."
+options = ["since", "for", "from"]
+answer = "since"
+tr = "2015'ten beri burada yaşıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "She has worked at the hospital ___ ten years."
+options = ["for", "since", "during"]
+answer = "for"
+tr = "On yıldır hastanede çalışıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "How long ___ you known her?"
+options = ["have", "do", "are"]
+answer = "have"
+tr = "Onu ne zamandır tanıyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ married since 2010."
+options = ["have been", "are", "were"]
+answer = "have been"
+tr = "2010'dan beri evliyiz."
+
+[[exercises]]
+kind = "gap"
+sentence = "I waited ___ six o'clock, but he didn't come."
+options = ["until", "since", "for"]
+answer = "until"
+tr = "Saat altıya kadar bekledim ama gelmedi."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Üç yıldır İngilizce öğreniyorum\" nasıl söylenir?"
+options = ["I've studied English for three years.", "I study English since three years.", "I am studying English for three years ago."]
+answer = "I've studied English for three years."
+
+[[exercises]]
+kind = "order"
+answer = "How long have you lived in this city?"
+tr = "Ne zamandır bu şehirde yaşıyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Onu okuldan beri tanıyorum."
+answers = ["I've known him since school", "I have known him since school", "I've known her since school", "I have known her since school"]
+
+[[exercises]]
+kind = "translate"
+tr = "Hâlâ burada mısın?"
+answers = ["Are you still here"]

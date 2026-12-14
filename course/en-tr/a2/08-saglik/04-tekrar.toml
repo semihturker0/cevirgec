@@ -1,0 +1,67 @@
+id = "a2.saglik.tekrar"
+title = "Tekrar: Sağlık ve kurallar"
+topics = ["Tekrar"]
+fox = "Bence bu tekrarı yapmalısın. Zorunda değilsin ama çok işine yarar!"
+
+[[exercises]]
+kind = "gap"
+sentence = "My ___ hurt. I walked for five hours."
+options = ["feet", "foot", "foots"]
+answer = "feet"
+tr = "Ayaklarım ağrıyor. Beş saat yürüdüm."
+
+[[exercises]]
+kind = "gap"
+sentence = "You look ill. You ___ go home."
+options = ["should", "mustn't", "don't have to"]
+answer = "should"
+tr = "Hasta görünüyorsun. Eve gitmelisin."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ touch that. It's dangerous!"
+options = ["mustn't", "don't have to", "should"]
+answer = "mustn't"
+tr = "Ona dokunmamalısın. Tehlikeli!"
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ take this medicine three times a day."
+options = ["has to", "have to", "must to"]
+answer = "has to"
+tr = "Bu ilacı günde üç kez almak zorunda."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's a holiday. We ___ get up early."
+options = ["don't have to", "mustn't", "shouldn't to"]
+answer = "don't have to"
+tr = "Bugün tatil. Erken kalkmak zorunda değiliz."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Midem ağrıyor\" nasıl söylenir?"
+options = ["My stomach hurts.", "My stomach is hurt me.", "The stomach hurts me."]
+answer = "My stomach hurts."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She shouldn't work so much.", "She doesn't should work so much.", "She shouldn't to work so much."]
+answer = "She shouldn't work so much."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["He gave me some good advice.", "He gave me a good advice.", "He gave me some good advices."]
+answer = "He gave me some good advice."
+
+[[exercises]]
+kind = "order"
+answer = "Do I have to wear a uniform?"
+tr = "Üniforma giymek zorunda mıyım?"
+
+[[exercises]]
+kind = "translate"
+tr = "Doktora gitmelisin."
+answers = ["You should see a doctor", "You should go to the doctor", "You should go to a doctor", "You must see a doctor"]

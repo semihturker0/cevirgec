@@ -1,0 +1,141 @@
+id = "a2.gelecek.will-mi"
+title = "will mi, going to mu? Gelecekte hayat"
+topics = ["will / going to", "Teknoloji", "Gelecek"]
+fox = "Gelecekte tilkiler de telefon kullanacak mı? Belki! Bu derste will ile going to'yu yan yana koyacağız."
+
+[[words]]
+en = "future"
+tr = "gelecek"
+example = "What do you want to do in the future?"
+example_tr = "Gelecekte ne yapmak istiyorsun?"
+
+[[words]]
+en = "technology"
+tr = "teknoloji"
+example = "Technology changes very fast."
+example_tr = "Teknoloji çok hızlı değişiyor."
+
+[[words]]
+en = "online"
+tr = "çevrim içi, internetten"
+example = "I buy my clothes online."
+example_tr = "Kıyafetlerimi internetten alırım."
+
+[[words]]
+en = "machine"
+tr = "makine"
+example = "The coffee machine isn't working."
+example_tr = "Kahve makinesi çalışmıyor."
+
+[[words]]
+en = "screen"
+tr = "ekran"
+example = "My phone has a big screen."
+example_tr = "Telefonumun büyük bir ekranı var."
+
+[[words]]
+en = "use"
+tr = "kullanmak"
+example = "Can I use your computer?"
+example_tr = "Bilgisayarını kullanabilir miyim?"
+
+[[words]]
+en = "problem"
+tr = "sorun"
+example = "There's a problem with my phone."
+example_tr = "Telefonumda bir sorun var."
+
+[[words]]
+en = "perhaps"
+tr = "belki"
+example = "Perhaps you're right."
+example_tr = "Belki haklısın."
+
+[[words]]
+en = "space"
+tr = "uzay; yer, boşluk"
+example = "Would you like to travel to space?"
+example_tr = "Uzaya yolculuk yapmak ister misin?"
+
+[[words]]
+en = "electric"
+tr = "elektrikli"
+example = "My uncle has an electric car."
+example_tr = "Amcamın elektrikli bir arabası var."
+
+[grammar]
+title = "will mi, going to mu?"
+text = """
+İkisi de geleceği anlatır ama bakış açısı farklıdır.
+
+going to: önceden verilmiş karar, plan (I'm going to buy an electric car next year; uzun süredir düşünüyorum). Şu an gördüğün kanıta dayanan tahmin (Look at that car! It's going to crash).
+
+will: konuşurken o an verilen karar (OK, I'll take the blue one), teklif ve söz (I'll help you), kanıtı olmayan, düşünceye dayanan tahmin (I think people will live on Mars one day).
+
+Şimdiki zaman (I'm meeting Ali at six): saati, yeri belli, ayarlanmış randevu.
+
+Kısa bir kural: "karar ne zaman verildi?" diye sor. Önceden → going to; şimdi → will.
+
+Tahminlerde ikisi de çoğu zaman doğrudur: It will rain / It's going to rain. Kara bulutları görüyorsan going to daha doğaldır.
+"""
+examples = [
+  { en = "I'm going to study medicine. I decided last year.", tr = "Tıp okuyacağım. Geçen yıl karar verdim." },
+  { en = "Which one do you want? I'll take the black one.", tr = "Hangisini istiyorsun? Siyahı alayım." },
+  { en = "In the future, perhaps cars will fly.", tr = "Gelecekte belki arabalar uçacak." },
+  { en = "Be careful! You're going to fall!", tr = "Dikkat et! Düşeceksin!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I've got the tickets. We ___ see the concert on Friday."
+options = ["are going to", "will", "go to"]
+answer = "are going to"
+tr = "Biletleri aldım. Cuma günü konseri izleyeceğiz."
+
+[[exercises]]
+kind = "gap"
+sentence = "There's no milk. OK, ___ buy some."
+options = ["I'll", "I'm", "I did"]
+answer = "I'll"
+tr = "Süt yok. Tamam, biraz alayım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I think people ___ live on other planets one day."
+options = ["will", "are going", "are"]
+answer = "will"
+tr = "Sanırım insanlar bir gün başka gezegenlerde yaşayacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "Look out! That glass is ___ fall!"
+options = ["going to", "will", "go to"]
+answer = "going to"
+tr = "Dikkat! O bardak düşecek!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Garson \"What would you like?\" diye soruyor, sen menüye bakıp o an karar veriyorsun:"
+options = ["I'll have the chicken, please.", "I have the chicken, please.", "I'm have the chicken, please."]
+answer = "I'll have the chicken, please."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi önceden verilmiş bir planı anlatır?"
+options = ["I'm going to learn Japanese next year.", "I'll answer the phone.", "I think it'll be fine."]
+answer = "I'm going to learn Japanese next year."
+
+[[exercises]]
+kind = "order"
+answer = "Do you think robots will do our jobs?"
+tr = "Sence robotlar işlerimizi yapacak mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bilgisayarını kullanabilir miyim?"
+answers = ["Can I use your computer", "Could I use your computer", "May I use your computer"]
+
+[[exercises]]
+kind = "translate"
+tr = "Telefonumda bir sorun var."
+answers = ["There's a problem with my phone", "There is a problem with my phone", "I have a problem with my phone", "My phone has a problem"]

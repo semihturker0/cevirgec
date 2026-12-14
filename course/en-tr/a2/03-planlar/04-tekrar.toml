@@ -1,0 +1,67 @@
+id = "a2.planlar.tekrar"
+title = "Tekrar: Planlar"
+topics = ["Tekrar"]
+fox = "Planlar yapıldı, davetler gönderildi! Şimdi bakalım her şey yerinde mi."
+
+[[exercises]]
+kind = "gap"
+sentence = "They're going ___ get married next year."
+options = ["to", "for", "at"]
+answer = "to"
+tr = "Gelecek yıl evlenecekler."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ going to watch TV tonight. I'm tired."
+options = ["am not", "don't", "not"]
+answer = "am not"
+tr = "Bu akşam televizyon izlemeyeceğim. Yorgunum."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm ___ Ece at the station at five."
+options = ["meeting", "meet", "met"]
+answer = "meeting"
+tr = "Saat beşte Ece'yle istasyonda buluşuyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "She decided ___ a new job."
+options = ["to find", "find", "finding"]
+answer = "to find"
+tr = "Yeni bir iş bulmaya karar verdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Would you like ___ dinner with us?"
+options = ["to have", "have", "having"]
+answer = "to have"
+tr = "Bizimle akşam yemeği yemek ister misin?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Look at the sky!\" Ardından hangisi gelir?"
+options = ["It's going to rain.", "It rains every day.", "It rained."]
+answer = "It's going to rain."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Gelecek pazartesi\" nasıl söylenir?"
+options = ["next Monday", "on next Monday", "the next Monday"]
+answer = "next Monday"
+
+[[exercises]]
+kind = "choice"
+prompt = "Davete \"Çok isterim!\" diye cevap ver."
+options = ["I'd love to!", "I love it!", "I'd like!"]
+answer = "I'd love to!"
+
+[[exercises]]
+kind = "order"
+answer = "What are you going to do next summer?"
+tr = "Gelecek yaz ne yapacaksın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yurt dışında çalışmak istiyorum."
+answers = ["I want to work abroad", "I would like to work abroad", "I'd like to work abroad"]

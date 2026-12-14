@@ -1,0 +1,130 @@
+id = "a2.son-durum.haberler"
+title = "Haberin var mı? Yeni haberler"
+topics = ["Present perfect", "Haberler", "E-posta ve mesaj"]
+fox = "Haberin var mı? Ormana yeni bir sincap taşındı! Bu derste yeni haberleri anlatmayı ve mesajlara cevap yazmayı öğreneceksin."
+
+[[words]]
+en = "news"
+tr = "haber, haberler"
+example = "I have some good news!"
+example_tr = "İyi bir haberim var!"
+
+[[words]]
+en = "letter"
+tr = "mektup; harf"
+example = "I got a letter from my grandmother."
+example_tr = "Büyükannemden bir mektup aldım."
+
+[[words]]
+en = "reply"
+tr = "cevap vermek, yanıtlamak; cevap"
+example = "Please reply to my email."
+example_tr = "Lütfen e-postama cevap ver."
+
+[[words]]
+en = "receive"
+tr = "almak (gelen bir şeyi)"
+example = "Did you receive my message?"
+example_tr = "Mesajımı aldın mı?"
+
+[[words]]
+en = "information"
+tr = "bilgi"
+example = "I need more information."
+example_tr = "Daha fazla bilgiye ihtiyacım var."
+
+[[words]]
+en = "pass"
+tr = "geçmek (sınav); uzatmak"
+example = "I hope you pass the test."
+example_tr = "Umarım sınavı geçersin."
+
+[[words]]
+en = "fail"
+tr = "kalmak (sınavdan), başaramamak"
+example = "Don't worry. You won't fail."
+example_tr = "Merak etme. Kalmayacaksın."
+
+[[words]]
+en = "exam"
+tr = "sınav"
+example = "When is your English exam?"
+example_tr = "İngilizce sınavın ne zaman?"
+
+[grammar]
+title = "Yeni haberleri anlatmak"
+text = """
+Yeni bir haber verirken genelde present perfect ile başlarız, çünkü haber şu an için önemlidir: Guess what! I've passed my exam! (Bil bakalım ne oldu! Sınavı geçtim!) Ece has found a new job.
+
+Ayrıntıya geçince, yani ne zaman, nerede, nasıl olduğunu anlatınca past simple'a döneriz: I've found a new job! I had the interview on Monday and they called me yesterday.
+
+Haber sormak: Have you heard? (Duydun mu?) Have you heard the news? What's happened? (Ne olmuş?)
+
+news sayılamaz ve tekil fiil alır: The news is good. "a news" denmez; tek bir haber için a piece of news, ama günlük dilde some news yeter: I have some news.
+
+E-posta ve mesajda sık kalıplar: Thanks for your message. I've just received your email. Sorry, I haven't replied yet. I'll write again soon.
+
+today, this week, this month gibi henüz bitmemiş zamanlarla present perfect kullanılabilir: I've had three coffees today.
+"""
+examples = [
+  { en = "Guess what! I've passed my driving test!", tr = "Bil bakalım ne oldu! Ehliyet sınavını geçtim!" },
+  { en = "Have you heard? Tom and Ece have got married!", tr = "Duydun mu? Tom'la Ece evlenmiş!" },
+  { en = "Thanks for your letter. Sorry I haven't replied yet.", tr = "Mektubun için teşekkürler. Kusura bakma, henüz cevap yazmadım." },
+  { en = "The news isn't good.", tr = "Haberler iyi değil." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Guess what! I've ___ a new job!"
+options = ["found", "find", "finded"]
+answer = "found"
+tr = "Bil bakalım ne oldu! Yeni bir iş buldum!"
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you heard the news?"
+options = ["Have", "Did", "Are"]
+answer = "Have"
+tr = "Haberi duydun mu?"
+
+[[exercises]]
+kind = "gap"
+sentence = "The news ___ very good."
+options = ["is", "are", "have"]
+answer = "is"
+tr = "Haberler çok iyi."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've passed my exam! I ___ the results this morning."
+options = ["got", "have got", "get"]
+answer = "got"
+tr = "Sınavı geçtim! Sonuçları bu sabah aldım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've had four cups of tea ___."
+options = ["today", "yesterday", "last night"]
+answer = "today"
+tr = "Bugün dört fincan çay içtim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I have some good news.", "I have a good news.", "I have some good newses."]
+answer = "I have some good news."
+
+[[exercises]]
+kind = "order"
+answer = "Sorry, I haven't replied to your email yet."
+tr = "Kusura bakma, e-postana henüz cevap vermedim."
+
+[[exercises]]
+kind = "translate"
+tr = "Mesajımı aldın mı?"
+answers = ["Did you get my message", "Did you receive my message", "Have you received my message", "Have you got my message"]
+
+[[exercises]]
+kind = "translate"
+tr = "Sınavı geçtim!"
+answers = ["I've passed the exam", "I have passed the exam", "I passed the exam", "I've passed my exam", "I passed my exam"]

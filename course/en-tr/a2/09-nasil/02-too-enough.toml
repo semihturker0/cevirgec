@@ -1,0 +1,131 @@
+id = "a2.nasil.too-enough"
+title = "Çok büyük, yeterince büyük: too, enough"
+topics = ["too / enough", "too much / too many"]
+fox = "Bu delik bana çok küçük, kuyruğum sığmıyor! Bu derste \"fazla\" ve \"yeterince\" demeyi öğreneceksin."
+
+[[words]]
+en = "too"
+tr = "fazla, çok (olumsuz anlamda); de, da"
+example = "This coffee is too hot."
+example_tr = "Bu kahve fazla sıcak."
+
+[[words]]
+en = "enough"
+tr = "yeterli, yeterince"
+example = "Do we have enough time?"
+example_tr = "Yeterince zamanımız var mı?"
+
+[[words]]
+en = "wide"
+tr = "geniş"
+example = "The river is very wide here."
+example_tr = "Nehir burada çok geniş."
+
+[[words]]
+en = "narrow"
+tr = "dar"
+example = "The streets in the old town are narrow."
+example_tr = "Eski şehrin sokakları dar."
+
+[[words]]
+en = "strong"
+tr = "güçlü; sert (kahve, çay)"
+example = "I like strong coffee."
+example_tr = "Sert kahve severim."
+
+[[words]]
+en = "weak"
+tr = "zayıf, güçsüz; açık (çay)"
+example = "I feel weak today."
+example_tr = "Bugün kendimi güçsüz hissediyorum."
+
+[[words]]
+en = "size"
+tr = "beden, boyut"
+example = "What size are you?"
+example_tr = "Kaç beden giyiyorsun?"
+
+[[words]]
+en = "fit"
+tr = "olmak (giysi), uymak, sığmak"
+example = "These shoes don't fit me."
+example_tr = "Bu ayakkabılar bana olmuyor."
+
+[grammar]
+title = "too ve enough"
+text = """
+too + sıfat: gerekenden fazla, bu yüzden bir sorun var: This jacket is too big (Bu ceket fazla büyük; bana olmuyor). It's too cold to swim (Yüzmek için fazla soğuk).
+
+too ile very farkı: very sadece "çok" demektir (The coffee is very hot, ama içilebilir). too ise "fazla", yani bir sorun var (The coffee is too hot, içemem).
+
+sıfat + enough: yeterince: Is the room big enough? (Oda yeterince büyük mü?) enough sıfattan SONRA gelir: "enough big" yanlıştır.
+
+enough + isim: yeterli miktarda: We don't have enough chairs. Is there enough milk? Burada enough isimden ÖNCE gelir.
+
+too much + sayılamayan, too many + sayılabilen (çoğul): There's too much sugar in this tea. There are too many people here.
+
+Kısa tekrar: too big = çok büyük (sorun), big enough = yeterince büyük, enough money = yeterli para.
+"""
+examples = [
+  { en = "These trousers are too long for me.", tr = "Bu pantolon bana fazla uzun." },
+  { en = "She isn't old enough to drive.", tr = "Araba sürecek yaşta değil." },
+  { en = "We don't have enough time.", tr = "Yeterince zamanımız yok." },
+  { en = "There are too many cars in the city.", tr = "Şehirde çok fazla araba var." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This bag is ___ heavy. I can't carry it."
+options = ["too", "very", "enough"]
+answer = "too"
+tr = "Bu çanta fazla ağır. Taşıyamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Is the water warm ___ for swimming?"
+options = ["enough", "too", "very"]
+answer = "enough"
+tr = "Su yüzmek için yeterince ılık mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We don't have ___ eggs for the cake."
+options = ["enough", "too", "too much"]
+answer = "enough"
+tr = "Pasta için yeterince yumurtamız yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "There's too ___ salt in the soup."
+options = ["much", "many", "enough"]
+answer = "much"
+tr = "Çorbada çok fazla tuz var."
+
+[[exercises]]
+kind = "gap"
+sentence = "There are too ___ people on the bus."
+options = ["many", "much", "enough"]
+answer = "many"
+tr = "Otobüste çok fazla insan var."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["He isn't tall enough.", "He isn't enough tall.", "He isn't too enough tall."]
+answer = "He isn't tall enough."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The tea is too hot\" ne demek?"
+options = ["Çay içilemeyecek kadar sıcak.", "Çay tam kıvamında sıcak.", "Çay da sıcak."]
+answer = "Çay içilemeyecek kadar sıcak."
+
+[[exercises]]
+kind = "order"
+answer = "These shoes are too small for me."
+tr = "Bu ayakkabılar bana fazla küçük."
+
+[[exercises]]
+kind = "translate"
+tr = "Yeterince paramız yok."
+answers = ["We don't have enough money", "We do not have enough money", "We haven't got enough money"]

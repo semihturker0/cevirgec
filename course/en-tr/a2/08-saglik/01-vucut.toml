@@ -1,0 +1,155 @@
+id = "a2.saglik.vucut"
+title = "Başım ağrıyor: Vücut"
+topics = ["Vücut", "Sağlık"]
+fox = "Sivri kulaklarım, uzun burnum, dört patim ve kocaman bir kuyruğum var! Senin vücudunda neler var? Bu derste vücudun bölümlerini öğreneceksin."
+
+[[words]]
+en = "body"
+tr = "vücut, beden"
+example = "Sport is good for your body."
+example_tr = "Spor vücuduna iyi gelir."
+
+[[words]]
+en = "head"
+tr = "baş, kafa"
+example = "My head hurts."
+example_tr = "Başım ağrıyor."
+
+[[words]]
+en = "arm"
+tr = "kol"
+example = "He broke his arm."
+example_tr = "Kolunu kırdı."
+
+[[words]]
+en = "leg"
+tr = "bacak"
+example = "My left leg hurts."
+example_tr = "Sol bacağım ağrıyor."
+
+[[words]]
+en = "hand"
+tr = "el"
+example = "Give me your hand."
+example_tr = "Elini ver bana."
+
+[[words]]
+en = "back"
+tr = "sırt, bel; geri"
+example = "I have a pain in my back."
+example_tr = "Sırtımda bir ağrı var."
+
+[[words]]
+en = "stomach"
+tr = "mide, karın"
+example = "My stomach hurts."
+example_tr = "Midem ağrıyor."
+
+[[words]]
+en = "ear"
+tr = "kulak"
+example = "My right ear hurts."
+example_tr = "Sağ kulağım ağrıyor."
+
+[[words]]
+en = "nose"
+tr = "burun"
+example = "The baby has a small nose."
+example_tr = "Bebeğin küçük bir burnu var."
+
+[[words]]
+en = "mouth"
+tr = "ağız"
+example = "Open your mouth, please."
+example_tr = "Ağzınızı açın, lütfen."
+
+[[words]]
+en = "neck"
+tr = "boyun"
+example = "A giraffe has a very long neck."
+example_tr = "Zürafanın çok uzun bir boynu var."
+
+[[words]]
+en = "finger"
+tr = "parmak (el)"
+example = "I cut my finger."
+example_tr = "Parmağımı kestim."
+
+[grammar]
+title = "Ağrılar: My head hurts"
+text = """
+Bir yerin ağrıdığını söylemenin üç yolu var:
+
+hurt: My head hurts (Başım ağrıyor). My legs hurt. Kendi vücudun için my, his, her kullanılır, the değil: "The head hurts" denmez.
+
+-ache: bazı yerlerle tek kelime olur: headache (baş ağrısı), stomachache (karın ağrısı), toothache (diş ağrısı), backache (sırt ağrısı), earache. Bunlarla have kullanılır: I have a headache. She has toothache.
+
+pain: I have a pain in my back (Sırtımda bir ağrı var).
+
+Düzensiz çoğullar: foot → feet, tooth → teeth. Diğerleri -s alır: two arms, ten fingers, two ears.
+
+Sağlıkla ilgili sık kalıplar: I have a cold (Nezleyim). I have a temperature (Ateşim var). I feel sick (Midem bulanıyor / Kendimi hasta hissediyorum). I've broken my arm (Kolumu kırdım).
+"""
+examples = [
+  { en = "I have a terrible headache.", tr = "Başım çok kötü ağrıyor." },
+  { en = "My feet hurt after the long walk.", tr = "Uzun yürüyüşten sonra ayaklarım ağrıyor." },
+  { en = "She has a pain in her stomach.", tr = "Karnında bir ağrı var." },
+  { en = "He broke his leg playing football.", tr = "Futbol oynarken bacağını kırdı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My head ___."
+options = ["hurts", "hurt", "is hurt"]
+answer = "hurts"
+tr = "Başım ağrıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I have a ___. I need a doctor."
+options = ["headache", "head ache", "head hurt"]
+answer = "headache"
+tr = "Başım ağrıyor. Doktora ihtiyacım var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Brush your ___ twice a day."
+options = ["teeth", "tooths", "tooth"]
+answer = "teeth"
+tr = "Dişlerini günde iki kez fırçala."
+
+[[exercises]]
+kind = "gap"
+sentence = "She broke ___ arm."
+options = ["her", "the", "a"]
+answer = "her"
+tr = "Kolunu kırdı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I have a pain ___ my back."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "Sırtımda bir ağrı var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Ateşim var\" nasıl söylenir?"
+options = ["I have a temperature.", "I am a temperature.", "I have a hot."]
+answer = "I have a temperature."
+
+[[exercises]]
+kind = "choice"
+prompt = "foot kelimesinin çoğulu hangisi?"
+options = ["feet", "foots", "feets"]
+answer = "feet"
+
+[[exercises]]
+kind = "order"
+answer = "I have a pain in my stomach."
+tr = "Karnımda bir ağrı var."
+
+[[exercises]]
+kind = "translate"
+tr = "Sol bacağım ağrıyor."
+answers = ["My left leg hurts", "My left leg is hurting", "I have a pain in my left leg"]

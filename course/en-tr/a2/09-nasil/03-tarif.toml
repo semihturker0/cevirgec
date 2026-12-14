@@ -1,0 +1,140 @@
+id = "a2.nasil.tarif"
+title = "Önce, sonra, en son: Tarif ve talimat"
+topics = ["Emir kipi", "Sıralama", "Mutfak"]
+fox = "Benim ünlü omlet tarifim: Önce yumurtaları kır, sonra karıştır, en son tavaya dök! Bu derste talimat vermeyi öğreneceksin."
+
+[[words]]
+en = "first"
+tr = "önce, ilk olarak; birinci"
+example = "First, wash your hands."
+example_tr = "Önce ellerini yıka."
+
+[[words]]
+en = "then"
+tr = "sonra, ardından"
+example = "Then add some salt."
+example_tr = "Sonra biraz tuz ekle."
+
+[[words]]
+en = "finally"
+tr = "en sonunda, son olarak"
+example = "Finally, put it in the oven."
+example_tr = "Son olarak fırına koy."
+
+[[words]]
+en = "cut"
+tr = "kesmek"
+example = "Cut the bread, please."
+example_tr = "Ekmeği kes, lütfen."
+
+[[words]]
+en = "add"
+tr = "eklemek"
+example = "Add some sugar."
+example_tr = "Biraz şeker ekle."
+
+[[words]]
+en = "mix"
+tr = "karıştırmak"
+example = "Mix the eggs and the milk."
+example_tr = "Yumurtalarla sütü karıştır."
+
+[[words]]
+en = "oil"
+tr = "yağ"
+example = "Put a little oil in the pan."
+example_tr = "Tavaya biraz yağ koy."
+
+[[words]]
+en = "bowl"
+tr = "kâse, kap"
+example = "Put the fruit in a bowl."
+example_tr = "Meyveyi bir kâseye koy."
+
+[[words]]
+en = "heat"
+tr = "ısıtmak; ısı"
+example = "Heat the milk for two minutes."
+example_tr = "Sütü iki dakika ısıt."
+
+[[words]]
+en = "press"
+tr = "basmak (düğmeye)"
+example = "Press the green button."
+example_tr = "Yeşil düğmeye bas."
+
+[grammar]
+title = "Talimat vermek"
+text = """
+Talimat, tarif ya da yol tarifi verirken emir kipi kullanılır: fiil yalın haliyle cümlenin başına gelir, özne yoktur. Cut the onions. Add the salt. Press the button.
+
+Olumsuz emir: Don't + yalın fiil: Don't touch it! Don't add too much salt.
+
+Kibar olmak için please: Please close the door. / Close the door, please.
+
+Adımları sıralamak için: First (önce), Then / Next (sonra), After that (ondan sonra), Finally (en son). Bu kelimelerden sonra genelde virgül konur: First, heat the oil. Then, add the eggs.
+
+Miktar ve süre: for five minutes (beş dakika boyunca), until it's brown (kızarana kadar), a little oil (biraz yağ), a few eggs (birkaç yumurta). a little sayılamayanla, a few sayılabilen çoğulla kullanılır.
+"""
+examples = [
+  { en = "First, cut the bread. Then, put some cheese on it.", tr = "Önce ekmeği kes. Sonra üstüne biraz peynir koy." },
+  { en = "Mix the eggs with a little milk.", tr = "Yumurtaları biraz sütle karıştır." },
+  { en = "Heat the oil for two minutes. Don't let it burn!", tr = "Yağı iki dakika ısıt. Yakma!" },
+  { en = "Finally, add a few tomatoes.", tr = "Son olarak birkaç domates ekle." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the eggs into a bowl."
+options = ["Put", "Puts", "Putting"]
+answer = "Put"
+tr = "Yumurtaları bir kâseye koy."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ touch the oven. It's hot!"
+options = ["Don't", "Not", "No"]
+answer = "Don't"
+tr = "Fırına dokunma. Sıcak!"
+
+[[exercises]]
+kind = "gap"
+sentence = "Add a ___ oil."
+options = ["little", "few", "many"]
+answer = "little"
+tr = "Biraz yağ ekle."
+
+[[exercises]]
+kind = "gap"
+sentence = "Add a ___ potatoes."
+options = ["few", "little", "much"]
+answer = "few"
+tr = "Birkaç patates ekle."
+
+[[exercises]]
+kind = "gap"
+sentence = "First, wash the fruit. ___, cut it into pieces."
+options = ["Then", "First", "Before"]
+answer = "Then"
+tr = "Önce meyveyi yıka. Sonra parçalara kes."
+
+[[exercises]]
+kind = "choice"
+prompt = "Sıralama doğru olan hangisi?"
+options = ["First... Then... Finally...", "Finally... First... Then...", "Then... Finally... First..."]
+answer = "First... Then... Finally..."
+
+[[exercises]]
+kind = "order"
+answer = "Mix the eggs and the milk in a bowl."
+tr = "Yumurtaları ve sütü bir kâsede karıştır."
+
+[[exercises]]
+kind = "translate"
+tr = "Yeşil düğmeye bas."
+answers = ["Press the green button", "Push the green button"]
+
+[[exercises]]
+kind = "translate"
+tr = "Biraz şeker ekle."
+answers = ["Add some sugar", "Add a little sugar", "Add some sugar, please"]

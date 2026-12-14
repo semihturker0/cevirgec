@@ -1,0 +1,137 @@
+id = "a2.saglik.should"
+title = "Doktora gitmelisin: should"
+topics = ["should", "Tavsiye", "Hastalık"]
+fox = "Hastaysan sıcak bir çorba içmeli ve dinlenmelisin! Bu derste tavsiye vermeyi öğreneceksin."
+
+[[words]]
+en = "should"
+tr = "-meli, -malı (tavsiye)"
+example = "You should see a doctor."
+example_tr = "Doktora gitmelisin."
+
+[[words]]
+en = "matter"
+tr = "sorun; önemli olmak"
+example = "What's the matter?"
+example_tr = "Neyin var? / Sorun ne?"
+
+[[words]]
+en = "feel"
+tr = "hissetmek"
+example = "How do you feel today?"
+example_tr = "Bugün nasıl hissediyorsun?"
+
+[[words]]
+en = "sick"
+tr = "hasta; midesi bulanan"
+example = "I feel sick."
+example_tr = "Midem bulanıyor."
+
+[[words]]
+en = "hurt"
+tr = "acımak, ağrımak; incitmek"
+example = "Does it hurt?"
+example_tr = "Acıyor mu?"
+
+[[words]]
+en = "pain"
+tr = "ağrı, acı"
+example = "Is the pain bad?"
+example_tr = "Ağrı kötü mü?"
+
+[[words]]
+en = "medicine"
+tr = "ilaç"
+example = "Take this medicine after dinner."
+example_tr = "Bu ilacı akşam yemeğinden sonra al."
+
+[[words]]
+en = "rest"
+tr = "dinlenmek; dinlenme"
+example = "You need to rest."
+example_tr = "Dinlenmen gerek."
+
+[[words]]
+en = "advice"
+tr = "tavsiye, öğüt"
+example = "Can you give me some advice?"
+example_tr = "Bana biraz tavsiye verebilir misin?"
+
+[grammar]
+title = "should: tavsiye vermek"
+text = """
+Birine tavsiye vermek için should + yalın fiil: You should rest (Dinlenmelisin). should her kişide aynıdır, -s ve to almaz: "She shoulds" ya da "You should to go" yanlıştır.
+
+Olumsuz: shouldn't (yapmamalısın): You shouldn't eat so much chocolate.
+
+Soru: Should I call a doctor? (Doktor çağırayım mı?) Tavsiye istemek: What should I do? (Ne yapmalıyım?)
+
+Görüşünü yumuşatmak için: I think you should... / I don't think you should... (I think you shouldn't yerine).
+
+Hastalık konuşmaları: What's the matter? / What's wrong? (Neyin var?) I don't feel well (İyi hissetmiyorum). I feel better (Daha iyiyim). Get well soon! (Geçmiş olsun!)
+
+advice sayılamaz: some advice, a piece of advice. "an advice" ya da "advices" denmez.
+"""
+examples = [
+  { en = "You look tired. You should go to bed early.", tr = "Yorgun görünüyorsun. Erken yatmalısın." },
+  { en = "You shouldn't drink coffee at night.", tr = "Gece kahve içmemelisin." },
+  { en = "I have a bad cold. What should I do?", tr = "Kötü bir nezlem var. Ne yapmalıyım?" },
+  { en = "I don't think you should go to work today.", tr = "Bence bugün işe gitmemelisin." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "You have a temperature. You ___ stay in bed."
+options = ["should", "shouldn't", "should to"]
+answer = "should"
+tr = "Ateşin var. Yatakta kalmalısın."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ eat so much sugar."
+options = ["shouldn't", "should", "don't should"]
+answer = "shouldn't"
+tr = "Bu kadar çok şeker yememelisin."
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ I do?"
+options = ["should", "do", "am"]
+answer = "should"
+tr = "Ne yapmalıyım?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She should ___ more water."
+options = ["drink", "drinks", "to drink"]
+answer = "drink"
+tr = "Daha çok su içmeli."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you give me some ___?"
+options = ["advice", "advices", "an advice"]
+answer = "advice"
+tr = "Bana biraz tavsiye verebilir misin?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Arkadaşın hasta. Ona \"Geçmiş olsun!\" de."
+options = ["Get well soon!", "Good luck!", "Have a nice day!"]
+answer = "Get well soon!"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"What's the matter?\" ne demek?"
+options = ["Neyin var?", "Saat kaç?", "Ne istiyorsun?"]
+answer = "Neyin var?"
+
+[[exercises]]
+kind = "order"
+answer = "I think you should see a doctor."
+tr = "Bence doktora gitmelisin."
+
+[[exercises]]
+kind = "translate"
+tr = "İyi hissetmiyorum."
+answers = ["I don't feel well", "I do not feel well", "I don't feel good", "I'm not feeling well", "I am not feeling well"]

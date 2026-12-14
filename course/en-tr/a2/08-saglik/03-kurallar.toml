@@ -1,0 +1,134 @@
+id = "a2.saglik.kurallar"
+title = "Kurallar: must, have to"
+topics = ["must / have to", "Kurallar"]
+fox = "Ormanın kuralları basit: Ağaçlara zarar vermemelisin, çöpünü toplamak zorundasın! Bu derste kuralları ve zorunlulukları anlatacaksın."
+
+[[words]]
+en = "must"
+tr = "-meli, zorunda olmak"
+example = "You must wear a seat belt."
+example_tr = "Emniyet kemeri takmalısın."
+
+[[words]]
+en = "rule"
+tr = "kural"
+example = "That's the rule."
+example_tr = "Kural bu."
+
+[[words]]
+en = "allow"
+tr = "izin vermek"
+example = "My parents don't allow me to go out at night."
+example_tr = "Annemle babam gece dışarı çıkmama izin vermiyor."
+
+[[words]]
+en = "careful"
+tr = "dikkatli"
+example = "Be careful! The floor is wet."
+example_tr = "Dikkat et! Yer ıslak."
+
+[[words]]
+en = "follow"
+tr = "takip etmek, uymak"
+example = "Please follow the rules."
+example_tr = "Lütfen kurallara uyun."
+
+[[words]]
+en = "smoke"
+tr = "sigara içmek; duman"
+example = "Do you smoke?"
+example_tr = "Sigara içer misin?"
+
+[[words]]
+en = "sign"
+tr = "tabela, işaret; imzalamak"
+example = "What does that sign say?"
+example_tr = "O tabelada ne yazıyor?"
+
+[[words]]
+en = "law"
+tr = "yasa, kanun"
+example = "It's against the law."
+example_tr = "Bu yasalara aykırı."
+
+[grammar]
+title = "must, have to, mustn't, don't have to"
+text = """
+Zorunluluk için iki yol var: must ve have to. İkisinden sonra yalın fiil gelir.
+
+must: genelde konuşanın kendi düşündüğü zorunluluk ya da yazılı kurallar. I must call my mother (Annemi aramalıyım). You must wear a helmet (Kask takmalısın). must -s almaz: She must go.
+
+have to: dışarıdan gelen zorunluluk, durumun gereği. I have to work on Saturday (Cumartesi çalışmak zorundayım; patron istiyor). he/she ile has to: She has to wear a uniform. Geçmişte had to: I had to wait for an hour.
+
+Olumsuzlarında anlam çok farklıdır, dikkat:
+
+mustn't = yasak, yapmamalısın: You mustn't smoke here (Burada sigara içmek yasak).
+
+don't have to = gerek yok, zorunda değilsin: You don't have to come (Gelmek zorunda değilsin; istersen gel).
+
+Soru için genelde have to: Do I have to pay? (Ödemem gerekiyor mu?) Does she have to work today?
+
+Yasaklar için başka kalıplar: You can't park here. Smoking is not allowed.
+"""
+examples = [
+  { en = "You must stop at a red light.", tr = "Kırmızı ışıkta durmalısın." },
+  { en = "I have to get up at six for work.", tr = "İş için saat altıda kalkmak zorundayım." },
+  { en = "You mustn't use your phone in the exam.", tr = "Sınavda telefonunu kullanmamalısın." },
+  { en = "It's Sunday. I don't have to go to school.", tr = "Bugün pazar. Okula gitmek zorunda değilim." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ smoke in the hospital. It's not allowed."
+options = ["mustn't", "don't have to", "must"]
+answer = "mustn't"
+tr = "Hastanede sigara içmemelisin. Yasak."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ bring food. There's a lot here."
+options = ["don't have to", "mustn't", "must"]
+answer = "don't have to"
+tr = "Yiyecek getirmek zorunda değilsin. Burada çok var."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ wear a uniform at work."
+options = ["has to", "have to", "must to"]
+answer = "has to"
+tr = "İşte üniforma giymek zorunda."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I have to pay now?"
+options = ["Do", "Must", "Am"]
+answer = "Do"
+tr = "Şimdi ödemem gerekiyor mu?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Yesterday I ___ work until ten."
+options = ["had to", "must", "have to"]
+answer = "had to"
+tr = "Dün saat ona kadar çalışmak zorundaydım."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"You don't have to come\" ne demek?"
+options = ["Gelmek zorunda değilsin.", "Gelmemelisin, yasak.", "Gelemezsin."]
+answer = "Gelmek zorunda değilsin."
+
+[[exercises]]
+kind = "order"
+answer = "You must be careful on this road."
+tr = "Bu yolda dikkatli olmalısın."
+
+[[exercises]]
+kind = "translate"
+tr = "Cumartesi çalışmak zorundayım."
+answers = ["I have to work on Saturday", "I must work on Saturday", "I have to work on Saturdays", "I've got to work on Saturday"]
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen kurallara uyun."
+answers = ["Please follow the rules", "Follow the rules, please", "Follow the rules please"]

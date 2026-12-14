@@ -1,0 +1,134 @@
+id = "a2.yolculuk.gecmis-surekli"
+title = "Yürüyordum ki... Past continuous"
+topics = ["Past continuous", "Hikâye anlatma", "there was / were"]
+fox = "Dün ormanda yürüyordum ki birden bir ses duydum! Ne olduğunu merak ediyor musun? Bu derste hikâye anlatmayı öğreneceksin."
+
+[[words]]
+en = "while"
+tr = "-ken, -dığı sırada"
+example = "I read a book while I wait for the bus."
+example_tr = "Otobüsü beklerken kitap okurum."
+
+[[words]]
+en = "suddenly"
+tr = "birden, aniden"
+example = "Suddenly, the lights went out."
+example_tr = "Birden ışıklar söndü."
+
+[[words]]
+en = "fall"
+tr = "düşmek"
+example = "Be careful! Don't fall!"
+example_tr = "Dikkat et! Düşme!"
+
+[[words]]
+en = "accident"
+tr = "kaza"
+example = "There was an accident on the road."
+example_tr = "Yolda bir kaza oldu."
+
+[[words]]
+en = "police"
+tr = "polis"
+example = "Call the police!"
+example_tr = "Polisi ara!"
+
+[[words]]
+en = "break"
+tr = "kırmak, kırılmak; mola"
+example = "Don't break the glass!"
+example_tr = "Bardağı kırma!"
+
+[[words]]
+en = "passenger"
+tr = "yolcu"
+example = "There was only one passenger on the bus."
+example_tr = "Otobüste yalnız bir yolcu vardı."
+
+[[words]]
+en = "seat"
+tr = "koltuk, oturacak yer"
+example = "Is this seat free?"
+example_tr = "Bu koltuk boş mu?"
+
+[[words]]
+en = "ring"
+tr = "çalmak (zil, telefon); yüzük"
+example = "Did the phone ring?"
+example_tr = "Telefon çaldı mı?"
+
+[grammar]
+title = "Past continuous ve there was"
+text = """
+Geçmişte bir anda devam etmekte olan bir eylem için was/were + -ing: At eight o'clock I was having dinner (Saat sekizde akşam yemeği yiyordum). They were sleeping.
+
+Olumsuz: I wasn't working. Soru: Were you sleeping? What were you doing at ten?
+
+Hikâyede iki zaman birlikte kullanılır: uzun süren arka plan past continuous, araya giren kısa olay past simple. I was walking home when it started to rain (Eve yürüyordum, yağmur başladı). when'den sonra genelde kısa olay, while'dan sonra uzun eylem gelir: While I was cooking, the phone rang.
+
+Geçmişte "vardı" demek için there was (tekil) ve there were (çoğul): There was an accident. There were a lot of people. Olumsuz: There wasn't a seat. There weren't any taxis. Soru: Was there a problem?
+
+Hikâye başlatırken: Yesterday, I was walking in the park... Suddenly, I saw...
+"""
+examples = [
+  { en = "I was waiting for the bus when I saw Ali.", tr = "Ali'yi gördüğümde otobüs bekliyordum." },
+  { en = "While we were driving, it started to snow.", tr = "Biz araba sürerken kar yağmaya başladı." },
+  { en = "What were you doing at nine last night?", tr = "Dün akşam saat dokuzda ne yapıyordun?" },
+  { en = "There were a lot of passengers on the train.", tr = "Trende çok yolcu vardı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "At eight o'clock I ___ watching TV."
+options = ["was", "were", "am"]
+answer = "was"
+tr = "Saat sekizde televizyon izliyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "They ___ playing football when it started to rain."
+options = ["were", "was", "did"]
+answer = "were"
+tr = "Yağmur başladığında futbol oynuyorlardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I was cooking when the phone ___."
+options = ["rang", "was ringing", "rings"]
+answer = "rang"
+tr = "Telefon çaldığında yemek yapıyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I was walking home, I met an old friend."
+options = ["While", "Suddenly", "During"]
+answer = "While"
+tr = "Eve yürürken eski bir arkadaşla karşılaştım."
+
+[[exercises]]
+kind = "gap"
+sentence = "There ___ a lot of people at the station."
+options = ["were", "was", "are"]
+answer = "were"
+tr = "İstasyonda çok insan vardı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["What were you doing at ten?", "What did you doing at ten?", "What you were doing at ten?"]
+answer = "What were you doing at ten?"
+
+[[exercises]]
+kind = "order"
+answer = "She fell while she was running."
+tr = "Koşarken düştü."
+
+[[exercises]]
+kind = "translate"
+tr = "Yolda bir kaza vardı."
+answers = ["There was an accident on the road", "There was an accident on the way"]
+
+[[exercises]]
+kind = "translate"
+tr = "Dün akşam ne yapıyordun?"
+answers = ["What were you doing last night", "What were you doing yesterday evening", "What were you doing last evening"]

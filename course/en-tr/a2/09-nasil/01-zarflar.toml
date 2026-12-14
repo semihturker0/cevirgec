@@ -1,0 +1,128 @@
+id = "a2.nasil.zarflar"
+title = "Yavaşça, dikkatlice: -ly"
+topics = ["Zarflar", "-ly"]
+fox = "Tavuk kümesinin yanından sessizce, dikkatlice geçerim... Bu derste bir işi nasıl yaptığını anlatmayı öğreneceksin."
+
+[[words]]
+en = "quickly"
+tr = "hızlıca, çabucak"
+example = "Come here quickly!"
+example_tr = "Çabuk buraya gel!"
+
+[[words]]
+en = "carefully"
+tr = "dikkatlice"
+example = "Please drive carefully."
+example_tr = "Lütfen dikkatli sür."
+
+[[words]]
+en = "quietly"
+tr = "sessizce"
+example = "The children played quietly."
+example_tr = "Çocuklar sessizce oynadı."
+
+[[words]]
+en = "badly"
+tr = "kötü bir şekilde"
+example = "I slept badly last night."
+example_tr = "Dün gece kötü uyudum."
+
+[[words]]
+en = "easily"
+tr = "kolayca"
+example = "You can find it easily."
+example_tr = "Onu kolayca bulabilirsin."
+
+[[words]]
+en = "clearly"
+tr = "açıkça, net bir şekilde"
+example = "Can you speak more clearly, please?"
+example_tr = "Daha net konuşabilir misiniz, lütfen?"
+
+[[words]]
+en = "loud"
+tr = "yüksek sesli, gürültülü"
+example = "The music is too loud."
+example_tr = "Müzik çok yüksek."
+
+[[words]]
+en = "together"
+tr = "birlikte"
+example = "Let's do it together."
+example_tr = "Hadi birlikte yapalım."
+
+[grammar]
+title = "Sıfat mı, zarf mı?"
+text = """
+Sıfat bir ismi anlatır: a quick answer (hızlı bir cevap), a careful driver (dikkatli bir sürücü). Zarf ise bir eylemin nasıl yapıldığını anlatır: He answered quickly. She drives carefully.
+
+Çoğu zarf sıfata -ly eklenerek yapılır: quick → quickly, slow → slowly, quiet → quietly, bad → badly, clear → clearly. y ile bitende y → ily: easy → easily, happy → happily.
+
+Düzensizler: good → well (She speaks English well), fast → fast (He runs fast), hard → hard (They work hard), early → early, late → late. "hardly" ve "lately" bambaşka anlamlara gelir, karıştırma.
+
+Zarf genelde fiilden sonra, fiilin nesnesi varsa nesneden sonra gelir: She speaks English well ("She speaks well English" yanlış). He closed the door quietly.
+
+be, look, feel gibi fiillerden sonra sıfat gelir, zarf değil: You look happy. The soup tastes good. I feel bad.
+"""
+examples = [
+  { en = "She is a careful driver. She drives carefully.", tr = "O dikkatli bir sürücü. Dikkatli sürer." },
+  { en = "He speaks English very well.", tr = "Çok iyi İngilizce konuşur." },
+  { en = "Please talk quietly. The baby is sleeping.", tr = "Lütfen sessiz konuşun. Bebek uyuyor." },
+  { en = "You look tired.", tr = "Yorgun görünüyorsun." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She drives very ___."
+options = ["carefully", "careful", "carefuly"]
+answer = "carefully"
+tr = "Çok dikkatli araba sürer."
+
+[[exercises]]
+kind = "gap"
+sentence = "He speaks Turkish ___."
+options = ["well", "good", "goodly"]
+answer = "well"
+tr = "İyi Türkçe konuşur."
+
+[[exercises]]
+kind = "gap"
+sentence = "They work very ___."
+options = ["hard", "hardly", "hardy"]
+answer = "hard"
+tr = "Çok çalışırlar."
+
+[[exercises]]
+kind = "gap"
+sentence = "I passed the test ___."
+options = ["easily", "easy", "easyly"]
+answer = "easily"
+tr = "Sınavı kolayca geçtim."
+
+[[exercises]]
+kind = "gap"
+sentence = "You look ___ today."
+options = ["happy", "happily", "happyly"]
+answer = "happy"
+tr = "Bugün mutlu görünüyorsun."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She plays the piano beautifully.", "She plays beautifully the piano.", "She beautiful plays the piano."]
+answer = "She plays the piano beautifully."
+
+[[exercises]]
+kind = "order"
+answer = "Can you speak more slowly, please?"
+tr = "Daha yavaş konuşabilir misiniz, lütfen?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dün gece kötü uyudum."
+answers = ["I slept badly last night", "Last night I slept badly", "I didn't sleep well last night"]
+
+[[exercises]]
+kind = "translate"
+tr = "Hadi birlikte yapalım."
+answers = ["Let's do it together", "Let us do it together"]

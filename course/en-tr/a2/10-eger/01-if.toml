@@ -1,0 +1,138 @@
+id = "a2.eger.if"
+title = "Yağmur yağarsa: If ..., I'll ..."
+topics = ["First conditional", "Çevre"]
+fox = "Eğer herkes çöpünü toplarsa ormanımız tertemiz olur! Bu derste \"-sa, -se\" ile olası durumları anlatmayı öğreneceksin."
+
+[[words]]
+en = "if"
+tr = "eğer, -sa, -se"
+example = "If you're hungry, there's some bread."
+example_tr = "Açsan biraz ekmek var."
+
+[[words]]
+en = "environment"
+tr = "çevre"
+example = "We must protect the environment."
+example_tr = "Çevreyi korumalıyız."
+
+[[words]]
+en = "protect"
+tr = "korumak"
+example = "How can we protect the forests?"
+example_tr = "Ormanları nasıl koruyabiliriz?"
+
+[[words]]
+en = "planet"
+tr = "gezegen"
+example = "Earth is our only planet."
+example_tr = "Dünya bizim tek gezegenimiz."
+
+[[words]]
+en = "pollution"
+tr = "kirlilik"
+example = "There is a lot of pollution in big cities."
+example_tr = "Büyük şehirlerde çok kirlilik var."
+
+[[words]]
+en = "plastic"
+tr = "plastik"
+example = "Don't use plastic bags."
+example_tr = "Plastik poşet kullanma."
+
+[[words]]
+en = "waste"
+tr = "israf etmek; atık, çöp"
+example = "Don't waste water."
+example_tr = "Suyu israf etme."
+
+[[words]]
+en = "energy"
+tr = "enerji"
+example = "The sun gives us energy."
+example_tr = "Güneş bize enerji verir."
+
+[[words]]
+en = "electricity"
+tr = "elektrik"
+example = "Turn off the lights to save electricity."
+example_tr = "Elektrik tasarrufu için ışıkları kapat."
+
+[grammar]
+title = "First conditional: If + geniş zaman, will"
+text = """
+Gelecekte olması mümkün bir durumu ve sonucunu anlatmak için:
+
+If + geniş zaman (present simple), will + yalın fiil: If it rains, I'll stay at home (Yağmur yağarsa evde kalacağım).
+
+Dikkat: if'li kısımda will kullanılmaz. Türkçede "yağarsa" deriz, gelecek eki yoktur; İngilizcede de öyle: "If it will rain" yanlıştır.
+
+Sıra değişebilir: I'll stay at home if it rains. if başta olunca araya virgül konur, sonda olunca konmaz.
+
+Sonuç kısmında will yerine can, might, should, emir kipi de gelebilir: If you're tired, you should rest. If you see Ali, tell him to call me.
+
+Olumsuz: If you don't hurry, you'll miss the bus. If we don't protect the forests, there won't be any animals.
+
+turn off (kapatmak) ve turn on (açmak) ışık, televizyon, musluk gibi şeyler için: Turn off the TV.
+"""
+examples = [
+  { en = "If we don't stop pollution, the planet will get warmer.", tr = "Kirliliği durdurmazsak gezegen ısınacak." },
+  { en = "If you turn off the lights, you'll save electricity.", tr = "Işıkları kapatırsan elektrik tasarrufu yaparsın." },
+  { en = "I'll call you if I have time.", tr = "Vaktim olursa seni ararım." },
+  { en = "If you're cold, close the window.", tr = "Üşüyorsan pencereyi kapat." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "If it ___ tomorrow, we'll stay at home."
+options = ["rains", "will rain", "rained"]
+answer = "rains"
+tr = "Yarın yağmur yağarsa evde kalacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "If you study hard, you ___ pass the exam."
+options = ["will", "would", "are"]
+answer = "will"
+tr = "Çok çalışırsan sınavı geçersin."
+
+[[exercises]]
+kind = "gap"
+sentence = "If we ___ use so much plastic, the sea will be cleaner."
+options = ["don't", "won't", "aren't"]
+answer = "don't"
+tr = "Bu kadar çok plastik kullanmazsak deniz daha temiz olur."
+
+[[exercises]]
+kind = "gap"
+sentence = "She'll be angry ___ you're late."
+options = ["if", "when if", "so"]
+answer = "if"
+tr = "Geç kalırsan kızacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "Please turn ___ the TV. I want to sleep."
+options = ["off", "on", "out"]
+answer = "off"
+tr = "Lütfen televizyonu kapat. Uyumak istiyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["If I see him, I'll tell him.", "If I will see him, I'll tell him.", "If I see him, I tell him will."]
+answer = "If I see him, I'll tell him."
+
+[[exercises]]
+kind = "order"
+answer = "What will you do if it rains?"
+tr = "Yağmur yağarsa ne yapacaksın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Suyu israf etme."
+answers = ["Don't waste water", "Do not waste water", "Don't waste the water"]
+
+[[exercises]]
+kind = "translate"
+tr = "Vaktim olursa seni ararım."
+answers = ["If I have time, I'll call you", "If I have time, I will call you", "I'll call you if I have time", "I will call you if I have time"]

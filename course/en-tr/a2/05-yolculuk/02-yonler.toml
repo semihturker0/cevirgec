@@ -1,0 +1,154 @@
+id = "a2.yolculuk.yonler"
+title = "Köprüden geç: across, along, through"
+topics = ["Hareket edatları", "Doğa"]
+fox = "Ormanın içinden geçtim, köprünün üstünden atladım, gölün kenarı boyunca koştum! Bu derste hareketi anlatan edatları öğreneceksin."
+
+[[words]]
+en = "across"
+tr = "karşıya, bir yandan öbür yana"
+example = "Walk across the bridge."
+example_tr = "Köprünün karşısına yürü."
+
+[[words]]
+en = "along"
+tr = "boyunca"
+example = "We walked along the river."
+example_tr = "Nehir boyunca yürüdük."
+
+[[words]]
+en = "through"
+tr = "içinden, arasından"
+example = "The train goes through the mountains."
+example_tr = "Tren dağların arasından geçer."
+
+[[words]]
+en = "into"
+tr = "içine, içeri"
+example = "She went into the shop."
+example_tr = "Dükkâna girdi."
+
+[[words]]
+en = "bridge"
+tr = "köprü"
+example = "There is an old bridge in our town."
+example_tr = "Kasabamızda eski bir köprü var."
+
+[[words]]
+en = "hill"
+tr = "tepe"
+example = "Our house is on a hill."
+example_tr = "Evimiz bir tepenin üstünde."
+
+[[words]]
+en = "forest"
+tr = "orman"
+example = "Foxes live in the forest."
+example_tr = "Tilkiler ormanda yaşar."
+
+[[words]]
+en = "lake"
+tr = "göl"
+example = "Can we swim in the lake?"
+example_tr = "Gölde yüzebilir miyiz?"
+
+[[words]]
+en = "cross"
+tr = "karşıdan karşıya geçmek"
+example = "Be careful when you cross the road."
+example_tr = "Yolun karşısına geçerken dikkatli ol."
+
+[[words]]
+en = "turn"
+tr = "dönmek; sıra"
+example = "Turn left at the bank."
+example_tr = "Bankadan sola dön."
+
+[grammar]
+title = "Hareket edatları"
+text = """
+A1'de yer bildiren edatları gördün (in, on, under). Hareket bildirenler ise nereye, nereden, nasıl gittiğini anlatır:
+
+into (içine) ↔ out of (dışına): She went into the room. He came out of the shop.
+
+up (yukarı) ↔ down (aşağı): We walked up the hill. They ran down the stairs.
+
+across (bir yandan öbürüne, karşıya): Swim across the lake. Walk across the bridge.
+
+along (boyunca): Walk along the river.
+
+through (içinden geçerek): The road goes through the forest.
+
+over (üstünden): The plane flew over the city. The dog jumped over the wall.
+
+past (önünden geçerek): Go past the bank and turn right.
+
+towards (-e doğru): He walked towards me.
+
+round / around (etrafında): We walked round the lake.
+
+in ile into farkı: in bir yerde olmak (She is in the room), into bir yere girmek (She went into the room).
+
+Yol tarifinde bunlar emir kipiyle gelir: Go along this road, cross the bridge, turn left and go past the school.
+"""
+examples = [
+  { en = "Go along this street and turn right.", tr = "Bu cadde boyunca git ve sağa dön." },
+  { en = "The cat jumped out of the box.", tr = "Kedi kutudan dışarı atladı." },
+  { en = "We drove through the forest.", tr = "Ormanın içinden geçtik (arabayla)." },
+  { en = "Walk past the station and cross the bridge.", tr = "İstasyonun önünden geç ve köprüyü geç." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She walked ___ the room and sat down."
+options = ["into", "in", "along"]
+answer = "into"
+tr = "Odaya girdi ve oturdu."
+
+[[exercises]]
+kind = "gap"
+sentence = "We swam ___ the lake. It was very wide!"
+options = ["across", "along", "into"]
+answer = "across"
+tr = "Gölün karşısına yüzdük. Çok genişti!"
+
+[[exercises]]
+kind = "gap"
+sentence = "The train goes ___ a long tunnel."
+options = ["through", "over", "along"]
+answer = "through"
+tr = "Tren uzun bir tünelin içinden geçer."
+
+[[exercises]]
+kind = "gap"
+sentence = "They walked ___ the hill to see the view."
+options = ["up", "into", "across"]
+answer = "up"
+tr = "Manzarayı görmek için tepeye çıktılar."
+
+[[exercises]]
+kind = "gap"
+sentence = "Go ___ the bank and turn left."
+options = ["past", "through", "into"]
+answer = "past"
+tr = "Bankanın önünden geç ve sola dön."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Nehir boyunca\" nasıl söylenir?"
+options = ["along the river", "across the river", "through the river"]
+answer = "along the river"
+
+[[exercises]]
+kind = "order"
+answer = "Go along this road and cross the bridge."
+tr = "Bu yol boyunca git ve köprüyü geç."
+
+[[exercises]]
+kind = "translate"
+tr = "Dükkândan çıktı."
+answers = ["He came out of the shop", "She came out of the shop", "He went out of the shop", "She went out of the shop", "He left the shop", "She left the shop"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bankadan sola dön."
+answers = ["Turn left at the bank"]
