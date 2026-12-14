@@ -21,6 +21,10 @@ msgid "Term packs"
 msgstr "Terim paketleri"
 
 msgctxt "AppWindow"
+msgid "More"
+msgstr "Diğer"
+
+msgctxt "AppWindow"
 msgid "Paper theme"
 msgstr "Kağıt teması"
 

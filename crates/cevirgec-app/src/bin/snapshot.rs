@@ -19,6 +19,7 @@ use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferTyp
 use slint::platform::{EventLoopProxy, Platform, WindowAdapter};
 use slint::{ComponentHandle, EventLoopError, Rgb8Pixel};
 
+/// Default width; `--width N` draws a narrower window (to see the phone layout).
 const WIDTH: u32 = 1280;
 /// Default height; `--height N` draws a taller window (to see long pages).
 const HEIGHT: u32 = 820;
@@ -69,6 +70,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     let waiting_shot = args.iter().any(|a| a == "--waiting");
     let translating_shot = args.iter().any(|a| a == "--translating");
     let out = arg_value(&args, "--out").unwrap_or_else(|| "snapshot.png".into());
+    let width: u32 = arg_value(&args, "--width")
+        .and_then(|w| w.parse().ok())
+        .unwrap_or(WIDTH);
     let height: u32 = arg_value(&args, "--height")
         .and_then(|h| h.parse().ok())
         .unwrap_or(HEIGHT);
@@ -134,7 +138,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let ui = cevirgec_app::build_ui(&lang, store, db_path, ai)?;
     ui.global::<cevirgec_app::Theme>().set_dark(dark);
-    window.set_size(slint::PhysicalSize::new(WIDTH, height));
+    window.set_size(slint::PhysicalSize::new(width, height));
     ui.show()?;
 
     // Simulate a click inside a word, then optionally "Add to cards".
@@ -505,6 +509,10 @@ fn main() -> Result<(), Box<dyn Error>> {
             ui.set_practice_typed(typed.into());
         }
     }
+    // --more: the phone layout's "More" sheet, open (with --width under 720).
+    if args.iter().any(|a| a == "--more") {
+        ui.set_more_open(true);
+    }
     if args.iter().any(|a| a == "--fox-gallery") {
         ui.set_fox_gallery(true);
     }
@@ -608,12 +616,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
 
     slint::platform::update_timers_and_animations();
-    let mut pixels = vec![Rgb8Pixel { r: 0, g: 0, b: 0 }; (WIDTH * height) as usize];
+    let mut pixels = vec![Rgb8Pixel { r: 0, g: 0, b: 0 }; (width * height) as usize];
     window.draw_if_needed(|renderer| {
-        renderer.render(&mut pixels, WIDTH as usize);
+        renderer.render(&mut pixels, width as usize);
     });
 
-    let mut encoder = png::Encoder::new(BufWriter::new(File::create(&out)?), WIDTH, height);
+    let mut encoder = png::Encoder::new(BufWriter::new(File::create(&out)?), width, height);
     encoder.set_color(png::ColorType::Rgb);
     encoder.set_depth(png::BitDepth::Eight);
     let bytes: Vec<u8> = pixels.iter().flat_map(|p| [p.r, p.g, p.b]).collect();
