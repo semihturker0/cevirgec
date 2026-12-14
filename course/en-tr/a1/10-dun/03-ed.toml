@@ -1,0 +1,137 @@
+id = "a1.dun.ed"
+title = "Dün ne yaptın? -ed"
+topics = ["Past simple", "Düzenli fiiller", "did / didn't"]
+fox = "Dün bütün gün oynadım, sonra bir tavşanı ziyaret ettim! Geçmişte yaptıklarını anlatmanın en kolay yolu: fiile -ed."
+
+[[words]]
+en = "visit"
+tr = "ziyaret etmek"
+example = "Did you visit your grandmother?"
+example_tr = "Büyükanneni ziyaret ettin mi?"
+
+[[words]]
+en = "stay"
+tr = "kalmak"
+example = "We didn't stay at a hotel."
+example_tr = "Otelde kalmadık."
+
+[[words]]
+en = "ask"
+tr = "sormak"
+example = "Can I ask a question?"
+example_tr = "Bir soru sorabilir miyim?"
+
+[[words]]
+en = "answer"
+tr = "cevap vermek; cevap"
+example = "She didn't answer the phone."
+example_tr = "Telefona cevap vermedi."
+
+[[words]]
+en = "open"
+tr = "açmak; açık"
+example = "Can you open the window, please?"
+example_tr = "Pencereyi açabilir misin, lütfen?"
+
+[[words]]
+en = "close"
+tr = "kapatmak"
+example = "Did you close the door?"
+example_tr = "Kapıyı kapattın mı?"
+
+[[words]]
+en = "arrive"
+tr = "varmak, gelmek"
+example = "What time did the train arrive?"
+example_tr = "Tren saat kaçta geldi?"
+
+[[words]]
+en = "happen"
+tr = "olmak, meydana gelmek"
+example = "What can happen?"
+example_tr = "Ne olabilir ki?"
+
+[grammar]
+title = "Geçmiş zaman: -ed, did, didn't"
+text = """
+Geçmişte olup bitmiş bir şeyi anlatmak için çoğu fiile -ed eklenir: work → worked, play → played, visit → visited. I worked yesterday (Dün çalıştım).
+
+Geçmiş zamanda her kişi aynıdır; he/she ile de -s yoktur: I played, she played, they played.
+
+Yazım: e ile biten fiile yalnız -d (live → lived, arrive → arrived). Ünsüz + y → -ied (study → studied); ama play → played. Kısa fiilde son harf ikilenir (stop → stopped).
+
+Olumsuz: didn't (did not) + yalın fiil: I didn't work yesterday. Geçmiş artık didn't'ta olduğu için fiile -ed gelmez: "I didn't worked" yanlıştır.
+
+Soru: Did + özne + yalın fiil: Did you watch the film? Kısa cevap: Yes, I did. / No, I didn't. Soru kelimesiyle: What did you do yesterday? Where did you stay?
+
+Ne olduğunu sormak için: What happened? (Ne oldu?) Burada özne "what" olduğu için did gelmez.
+"""
+examples = [
+  { en = "I visited my aunt last weekend.", tr = "Geçen hafta sonu teyzemi ziyaret ettim." },
+  { en = "She studied English yesterday.", tr = "Dün İngilizce çalıştı." },
+  { en = "We didn't watch TV last night.", tr = "Dün gece televizyon izlemedik." },
+  { en = "Did you call your mother? Yes, I did.", tr = "Anneni aradın mı? Evet, aradım." },
+  { en = "What happened? I don't know.", tr = "Ne oldu? Bilmiyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ football yesterday."
+options = ["played", "play", "plaied"]
+answer = "played"
+tr = "Dün futbol oynadım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ in Paris for two years."
+options = ["lived", "liveed", "lives"]
+answer = "lived"
+tr = "İki yıl Paris'te yaşadı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We didn't ___ at home last night."
+options = ["stay", "stayed", "stays"]
+answer = "stay"
+tr = "Dün gece evde kalmadık."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you close the window?"
+options = ["Did", "Do", "Were"]
+answer = "Did"
+tr = "Pencereyi kapattın mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ for the exam last week."
+options = ["studied", "studyed", "studies"]
+answer = "studied"
+tr = "Geçen hafta sınava çalıştı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Did they arrive?\" sorusuna olumsuz kısa cevap hangisi?"
+options = ["No, they didn't.", "No, they weren't.", "No, they didn't arrived."]
+answer = "No, they didn't."
+
+[[exercises]]
+kind = "choice"
+prompt = "Bir gürültü duydun. \"Ne oldu?\" nasıl sorulur?"
+options = ["What happened?", "What did happened?", "What was happen?"]
+answer = "What happened?"
+
+[[exercises]]
+kind = "order"
+answer = "What did you do last weekend?"
+tr = "Geçen hafta sonu ne yaptın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dün akşam çalıştım."
+answers = ["I worked yesterday evening", "I worked last night", "Yesterday evening I worked", "I studied yesterday evening", "I studied last night"]
+
+[[exercises]]
+kind = "translate"
+tr = "Büyükanneni ziyaret ettin mi?"
+answers = ["Did you visit your grandmother", "Did you visit your grandma"]

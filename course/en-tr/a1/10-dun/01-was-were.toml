@@ -1,0 +1,128 @@
+id = "a1.dun.was-were"
+title = "Dün neredeydin? was, were"
+topics = ["Past simple", "was / were", "Geçmiş zaman"]
+fox = "Dün ormandaydım, hava çok güzeldi! Artık geçmişe gidiyoruz. İlk durak: was ve were."
+
+[[words]]
+en = "yesterday"
+tr = "dün"
+example = "I was at home yesterday."
+example_tr = "Dün evdeydim."
+
+[[words]]
+en = "last"
+tr = "geçen; son"
+example = "Where were you last night?"
+example_tr = "Dün gece neredeydin?"
+
+[[words]]
+en = "ago"
+tr = "önce (zaman)"
+example = "She was here ten minutes ago."
+example_tr = "On dakika önce buradaydı."
+
+[[words]]
+en = "born"
+tr = "doğmuş (be born: doğmak)"
+example = "I was born in Ankara."
+example_tr = "Ankara'da doğdum."
+
+[[words]]
+en = "ill"
+tr = "hasta"
+example = "He was ill on Monday."
+example_tr = "Pazartesi hastaydı."
+
+[[words]]
+en = "holiday"
+tr = "tatil"
+example = "We were on holiday last week."
+example_tr = "Geçen hafta tatildeydik."
+
+[[words]]
+en = "trip"
+tr = "gezi, yolculuk"
+example = "The trip was very nice."
+example_tr = "Gezi çok güzeldi."
+
+[grammar]
+title = "was ve were"
+text = """
+am, is, are'nin geçmişi was ve were'dür. I, he, she, it ile was; you, we, they ile were: I was tired (Yorgundum). They were at school (Okuldaydılar).
+
+Olumsuz: wasn't, weren't. I wasn't at home. We weren't hungry.
+
+Soruda was/were başa geçer: Were you at work yesterday? Kısa cevap: Yes, I was. / No, I wasn't. Soru kelimesiyle: Where were you? How was the film?
+
+Geçmiş zamanın ipuçları: yesterday (dün), last night (dün gece), last week (geçen hafta), last year (geçen yıl), two days ago (iki gün önce). ago sayıdan sonra gelir: three years ago. last'tan önce the ya da in gelmez: "in last week" denmez.
+
+Doğmak İngilizcede geçmişte bir durumdur: I was born in 2005 (2005'te doğdum). "I born" denmez.
+"""
+examples = [
+  { en = "I was at the library yesterday.", tr = "Dün kütüphanedeydim." },
+  { en = "Were they at home last night? No, they weren't.", tr = "Dün gece evde miydiler? Hayır, değillerdi." },
+  { en = "How was your holiday? It was great!", tr = "Tatilin nasıldı? Harikaydı!" },
+  { en = "My grandmother was born sixty years ago.", tr = "Büyükannem altmış yıl önce doğdu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ tired yesterday."
+options = ["was", "were", "am"]
+answer = "was"
+tr = "Dün yorgundum."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ in London last week."
+options = ["were", "was", "are"]
+answer = "were"
+tr = "Geçen hafta Londra'daydık."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you at work yesterday?"
+options = ["Were", "Was", "Did"]
+answer = "Were"
+tr = "Dün işte miydin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ at school on Friday. She was ill."
+options = ["wasn't", "weren't", "isn't"]
+answer = "wasn't"
+tr = "Cuma günü okulda değildi. Hastaydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "He was here two hours ___."
+options = ["ago", "last", "before"]
+answer = "ago"
+tr = "İki saat önce buradaydı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Geçen hafta\" nasıl söylenir?"
+options = ["last week", "in last week", "the last week ago"]
+answer = "last week"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I was born in Izmir.", "I born in Izmir.", "I am born in Izmir."]
+answer = "I was born in Izmir."
+
+[[exercises]]
+kind = "order"
+answer = "Where were you last night?"
+tr = "Dün gece neredeydin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dün hastaydım."
+answers = ["I was ill yesterday", "Yesterday I was ill", "I was sick yesterday", "Yesterday I was sick"]
+
+[[exercises]]
+kind = "translate"
+tr = "Tatilin nasıldı?"
+answers = ["How was your holiday", "How was the holiday"]

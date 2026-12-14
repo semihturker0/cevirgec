@@ -1,0 +1,143 @@
+id = "a1.dun.duzensiz"
+title = "Düzensiz fiiller: went, saw, had"
+topics = ["Past simple", "Düzensiz fiiller"]
+fox = "Her fiil -ed almıyor, bazıları kendi kafasına göre takılıyor! Onları tek tek tanıyalım; en sık kullanılanlar zaten bunlar."
+
+[[words]]
+en = "see"
+tr = "görmek"
+example = "Did you see the film?"
+example_tr = "Filmi gördün mü?"
+
+[[words]]
+en = "make"
+tr = "yapmak (bir şey üretmek)"
+example = "Did your mother make this cake?"
+example_tr = "Bu pastayı annen mi yaptı?"
+
+[[words]]
+en = "take"
+tr = "almak, götürmek"
+example = "I didn't take my coat."
+example_tr = "Montumu almadım."
+
+[[words]]
+en = "say"
+tr = "söylemek, demek"
+example = "What did he say?"
+example_tr = "Ne dedi?"
+
+[[words]]
+en = "give"
+tr = "vermek"
+example = "Can you give me the salt, please?"
+example_tr = "Tuzu verebilir misin, lütfen?"
+
+[[words]]
+en = "meet"
+tr = "tanışmak, buluşmak"
+example = "Where did you meet your wife?"
+example_tr = "Eşinle nerede tanıştın?"
+
+[[words]]
+en = "find"
+tr = "bulmak"
+example = "I can't find my key."
+example_tr = "Anahtarımı bulamıyorum."
+
+[[words]]
+en = "think"
+tr = "düşünmek, sanmak"
+example = "I think it's eight o'clock."
+example_tr = "Sanırım saat sekiz."
+
+[[words]]
+en = "tell"
+tr = "anlatmak, söylemek"
+example = "Did she tell you?"
+example_tr = "Sana söyledi mi?"
+
+[grammar]
+title = "Düzensiz fiiller"
+text = """
+En sık kullanılan fiillerin çoğu geçmişte -ed almaz, kendine özgü bir biçimi olur. Bunları ezberlemek gerekir:
+
+go → went, have → had, do → did, eat → ate, drink → drank, come → came, get → got, buy → bought, see → saw, make → made, take → took, say → said, give → gave, meet → met, find → found, think → thought, tell → told, write → wrote, sleep → slept, can → could.
+
+Kural yine aynı: geçmiş biçim yalnız olumlu cümlede. Olumsuz ve soruda did/didn't + yalın fiil: I went home. I didn't go home. Did you go home? "Did you went?" yanlıştır.
+
+Sık kalıplar: go → went to school, have → had breakfast, get up → got up, see → saw a film, make → made a cake.
+
+say ile tell farkı: tell'den sonra kime söylendiği gelir (She told me), say'den sonra gelmez (She said hello).
+"""
+examples = [
+  { en = "I went to the cinema last night.", tr = "Dün gece sinemaya gittim." },
+  { en = "We had breakfast at nine.", tr = "Saat dokuzda kahvaltı yaptık." },
+  { en = "She saw Ali in the park.", tr = "Ali'yi parkta gördü." },
+  { en = "Did you buy bread? No, I didn't.", tr = "Ekmek aldın mı? Hayır, almadım." },
+  { en = "He said, \"Good morning.\"", tr = "\"Günaydın\" dedi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ to school by bus yesterday."
+options = ["went", "goed", "go"]
+answer = "went"
+tr = "Dün okula otobüsle gittim."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ fish for dinner."
+options = ["ate", "eated", "eat"]
+answer = "ate"
+tr = "Akşam yemeğinde balık yedik."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ a new bag last week."
+options = ["bought", "buyed", "buys"]
+answer = "bought"
+tr = "Geçen hafta yeni bir çanta aldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Did you ___ Ece at the party?"
+options = ["see", "saw", "seeing"]
+answer = "see"
+tr = "Partide Ece'yi gördün mü?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ me his name."
+options = ["told", "said", "telled"]
+answer = "told"
+tr = "Bana adını söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ up at seven this morning."
+options = ["got", "getted", "get"]
+answer = "got"
+tr = "Bu sabah yedide kalktım."
+
+[[exercises]]
+kind = "choice"
+prompt = "have fiilinin geçmişi hangisi?"
+options = ["had", "haved", "has"]
+answer = "had"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Where did you go?", "Where did you went?", "Where you went?"]
+answer = "Where did you go?"
+
+[[exercises]]
+kind = "order"
+answer = "What did you have for breakfast?"
+tr = "Kahvaltıda ne yedin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dün sinemaya gittik."
+answers = ["We went to the cinema yesterday", "Yesterday we went to the cinema"]

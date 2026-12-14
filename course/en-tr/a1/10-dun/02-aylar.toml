@@ -1,0 +1,162 @@
+id = "a1.dun.aylar"
+title = "Aylar ve tarihler"
+topics = ["Aylar", "Tarihler", "Sıra sayıları"]
+fox = "Benim doğum günüm ekimde, yapraklar turuncuyken! Seninki hangi ayda? Bu derste ayları ve tarih söylemeyi öğreneceksin."
+
+[[words]]
+en = "January"
+tr = "ocak"
+example = "January is very cold here."
+example_tr = "Burada ocak çok soğuk."
+
+[[words]]
+en = "February"
+tr = "şubat"
+example = "February is a short month."
+example_tr = "Şubat kısa bir ay."
+
+[[words]]
+en = "March"
+tr = "mart"
+example = "Spring starts in March."
+example_tr = "İlkbahar martta başlar."
+
+[[words]]
+en = "April"
+tr = "nisan"
+example = "It rains a lot in April."
+example_tr = "Nisanda çok yağmur yağar."
+
+[[words]]
+en = "May"
+tr = "mayıs"
+example = "My birthday is in May."
+example_tr = "Doğum günüm mayısta."
+
+[[words]]
+en = "June"
+tr = "haziran"
+example = "School finishes in June."
+example_tr = "Okul haziranda biter."
+
+[[words]]
+en = "July"
+tr = "temmuz"
+example = "We go on holiday in July."
+example_tr = "Temmuzda tatile gideriz."
+
+[[words]]
+en = "August"
+tr = "ağustos"
+example = "It's very hot in August."
+example_tr = "Ağustosta hava çok sıcak."
+
+[[words]]
+en = "September"
+tr = "eylül"
+example = "The new school year starts in September."
+example_tr = "Yeni okul yılı eylülde başlar."
+
+[[words]]
+en = "October"
+tr = "ekim"
+example = "I was born on the fifth of October."
+example_tr = "Beş ekimde doğdum."
+
+[[words]]
+en = "November"
+tr = "kasım"
+example = "Is your birthday in November?"
+example_tr = "Doğum günün kasımda mı?"
+
+[[words]]
+en = "December"
+tr = "aralık"
+example = "It often snows in December."
+example_tr = "Aralıkta sık sık kar yağar."
+
+[[words]]
+en = "month"
+tr = "ay"
+example = "I'm very busy this month."
+example_tr = "Bu ay çok yoğunum."
+
+[[words]]
+en = "date"
+tr = "tarih"
+example = "What's the date today?"
+example_tr = "Bugün ayın kaçı?"
+
+[grammar]
+title = "Aylar, sıra sayıları, tarihler"
+text = """
+Ay adları (günler gibi) her zaman büyük harfle başlar: January, May. Ayla birlikte in kullanılır: in May (mayısta), in December.
+
+Tarih söylemek için sıra sayıları gerekir: first (1st), second (2nd), third (3rd), sonra sayıya -th eklenir: fourth (4th), fifth (5th), sixth, seventh... Birkaç yazım kaçağı: fifth, ninth, twelfth, twentieth (y → ie). 21'den sonra son kısım değişir: twenty-first, twenty-second, thirty-first.
+
+Tam bir gün için on: on 5 May. İngiltere'de "5 May" yazılır, "the fifth of May" okunur. Tarih sorusu: What's the date today? It's the third of June.
+
+Yıllar ikişer ikişer okunur: 1990 nineteen ninety, 1985 nineteen eighty-five. 2000'den sonra: 2005 two thousand and five, 2026 twenty twenty-six. Yılla da in kullanılır: in 2010.
+
+Kısa özet: in May, in 2010, in summer; on Monday, on 5 May; at seven o'clock.
+"""
+examples = [
+  { en = "My birthday is on the twelfth of March.", tr = "Doğum günüm on iki martta." },
+  { en = "I was born in 2008.", tr = "2008'de doğdum." },
+  { en = "What's the date today? It's the first of July.", tr = "Bugün ayın kaçı? Bir temmuz." },
+  { en = "School starts on 15 September.", tr = "Okul 15 eylülde başlıyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My birthday is ___ August."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "Doğum günüm ağustosta."
+
+[[exercises]]
+kind = "gap"
+sentence = "The exam is ___ 3 June."
+options = ["on", "in", "at"]
+answer = "on"
+tr = "Sınav 3 haziranda."
+
+[[exercises]]
+kind = "gap"
+sentence = "Today is the ___ of May."
+options = ["second", "two", "twoth"]
+answer = "second"
+tr = "Bugün iki mayıs."
+
+[[exercises]]
+kind = "choice"
+prompt = "5th nasıl yazılır?"
+options = ["fifth", "fiveth", "fifeth"]
+answer = "fifth"
+
+[[exercises]]
+kind = "choice"
+prompt = "1995 nasıl okunur?"
+options = ["nineteen ninety-five", "one thousand nine ninety-five", "nineteen nine five"]
+answer = "nineteen ninety-five"
+
+[[exercises]]
+kind = "choice"
+prompt = "Yılın üçüncü ayı hangisi?"
+options = ["March", "May", "April"]
+answer = "March"
+
+[[exercises]]
+kind = "order"
+answer = "What's the date today?"
+tr = "Bugün ayın kaçı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Doğum günüm aralıkta."
+answers = ["My birthday is in December"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bir ekimde doğdum."
+answers = ["I was born on the first of October", "I was born on 1 October", "I was born on October 1", "I was born on October the first", "I was born on 1st October", "I was born on the 1st of October"]

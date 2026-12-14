@@ -1,0 +1,67 @@
+id = "a1.dun.tekrar"
+title = "Tekrar: Dün"
+topics = ["Tekrar"]
+fox = "Son tekrar! Bunu da bitirince A1 tamam. Seninle gurur duyuyorum!"
+
+[[exercises]]
+kind = "gap"
+sentence = "They ___ at the park yesterday."
+options = ["were", "was", "did"]
+answer = "were"
+tr = "Dün parktaydılar."
+
+[[exercises]]
+kind = "gap"
+sentence = "I was born ___ 1999."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "1999'da doğdum."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ our cousins last summer."
+options = ["visited", "visit", "visitted"]
+answer = "visited"
+tr = "Geçen yaz kuzenlerimizi ziyaret ettik."
+
+[[exercises]]
+kind = "gap"
+sentence = "She didn't ___ breakfast this morning."
+options = ["have", "had", "has"]
+answer = "have"
+tr = "Bu sabah kahvaltı yapmadı."
+
+[[exercises]]
+kind = "gap"
+sentence = "My father ___ me a book for my birthday."
+options = ["gave", "gived", "give"]
+answer = "gave"
+tr = "Babam doğum günümde bana bir kitap verdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Yılın son ayı hangisi?"
+options = ["December", "November", "January"]
+answer = "December"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I saw him two days ago.", "I saw him ago two days.", "I seed him two days ago."]
+answer = "I saw him two days ago."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Did you like the trip?\" sorusuna olumlu kısa cevap hangisi?"
+options = ["Yes, I did.", "Yes, I was.", "Yes, I liked."]
+answer = "Yes, I did."
+
+[[exercises]]
+kind = "order"
+answer = "Where did you go on holiday?"
+tr = "Tatilde nereye gittin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dün gece evde kaldım."
+answers = ["I stayed at home last night", "I stayed home last night", "Last night I stayed at home", "Last night I stayed home"]
