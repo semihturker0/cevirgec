@@ -1,0 +1,151 @@
+id = "a1.su-an.hava"
+title = "Hava nasıl?"
+topics = ["Hava durumu", "Mevsimler"]
+fox = "Yağmur yağınca kuyruğum ıslanıyor, hiç sevmem! Bugün dışarıda hava nasıl?"
+
+[[words]]
+en = "weather"
+tr = "hava (durumu)"
+example = "The weather is very nice today."
+example_tr = "Bugün hava çok güzel."
+
+[[words]]
+en = "sun"
+tr = "güneş"
+example = "The sun is very hot today."
+example_tr = "Bugün güneş çok sıcak."
+
+[[words]]
+en = "rain"
+tr = "yağmur; yağmur yağmak"
+example = "There is a lot of rain in autumn."
+example_tr = "Sonbaharda çok yağmur yağar."
+
+[[words]]
+en = "snow"
+tr = "kar; kar yağmak"
+example = "Do you like snow?"
+example_tr = "Karı sever misin?"
+
+[[words]]
+en = "wind"
+tr = "rüzgâr"
+example = "The wind is very cold."
+example_tr = "Rüzgâr çok soğuk."
+
+[[words]]
+en = "warm"
+tr = "ılık, sıcak"
+example = "It's warm in spring."
+example_tr = "İlkbaharda hava ılıktır."
+
+[[words]]
+en = "outside"
+tr = "dışarıda, dışarı"
+example = "Is it cold outside?"
+example_tr = "Dışarısı soğuk mu?"
+
+[[words]]
+en = "spring"
+tr = "ilkbahar"
+example = "Spring is my favourite season."
+example_tr = "İlkbahar en sevdiğim mevsim."
+
+[[words]]
+en = "summer"
+tr = "yaz"
+example = "We go to the sea in summer."
+example_tr = "Yazın denize gideriz."
+
+[[words]]
+en = "autumn"
+tr = "sonbahar"
+example = "School starts in autumn."
+example_tr = "Okul sonbaharda başlar."
+
+[[words]]
+en = "winter"
+tr = "kış"
+example = "It snows a lot here in winter."
+example_tr = "Burada kışın çok kar yağar."
+
+[[words]]
+en = "season"
+tr = "mevsim"
+example = "Which season do you like?"
+example_tr = "Hangi mevsimi seversin?"
+
+[grammar]
+title = "Hava durumu: It's sunny, it's raining"
+text = """
+Havadan söz ederken özne hep it'tir: It's cold (Hava soğuk). It's hot. It's warm. Türkçede "hava" deriz, İngilizcede it.
+
+Havayı sormak için: What's the weather like? (Hava nasıl?) Buradaki like "sevmek" değil, "nasıl, ne gibi" anlamındadır; kalıp olarak ezberle.
+
+Hava kelimelerinden -y ile sıfat yapılır: sun → sunny (güneşli), wind → windy (rüzgârlı), cloud → cloudy (bulutlu), rain → rainy (yağmurlu). It's sunny today.
+
+Şu an yağan yağmur için şimdiki zaman: It's raining (Yağmur yağıyor). It's snowing. Genel olarak ise geniş zaman: It rains a lot in autumn. It doesn't snow in Antalya.
+
+Mevsimlerle in kullanılır ve the gelmez: in summer, in winter. İngiliz yazımında sonbahar autumn'dur; Amerikalılar fall der.
+"""
+examples = [
+  { en = "What's the weather like? It's sunny and warm.", tr = "Hava nasıl? Güneşli ve ılık." },
+  { en = "Look! It's snowing!", tr = "Bak! Kar yağıyor!" },
+  { en = "It rains a lot in London.", tr = "Londra'da çok yağmur yağar." },
+  { en = "It's cold and windy outside. Wear your coat!", tr = "Dışarıda hava soğuk ve rüzgârlı. Montunu giy!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ cold today."
+options = ["It's", "Weather is", "Is"]
+answer = "It's"
+tr = "Bugün hava soğuk."
+
+[[exercises]]
+kind = "gap"
+sentence = "Look! It's ___."
+options = ["raining", "rain", "rains"]
+answer = "raining"
+tr = "Bak! Yağmur yağıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "It ___ a lot in winter here."
+options = ["snows", "is snowing", "snow"]
+answer = "snows"
+tr = "Burada kışın çok kar yağar."
+
+[[exercises]]
+kind = "gap"
+sentence = "We go to the sea ___ summer."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "Yazın denize gideriz."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Güneşli\" nasıl söylenir?"
+options = ["sunny", "suny", "sunning"]
+answer = "sunny"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"What's the weather like?\" ne demek?"
+options = ["Hava nasıl?", "Havayı sever misin?", "Hava ne zaman güzel?"]
+answer = "Hava nasıl?"
+
+[[exercises]]
+kind = "order"
+answer = "What's the weather like today?"
+tr = "Bugün hava nasıl?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dışarıda hava soğuk."
+answers = ["It's cold outside", "It is cold outside", "The weather is cold outside"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kış en sevdiğim mevsim."
+answers = ["Winter is my favourite season", "Winter is my favorite season"]

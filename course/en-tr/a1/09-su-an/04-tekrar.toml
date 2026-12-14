@@ -1,0 +1,67 @@
+id = "a1.su-an.tekrar"
+title = "Tekrar: Şu an"
+topics = ["Tekrar"]
+fox = "Şu an ne yapıyorsun? Tekrar yapıyorsun! Hadi bakalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Look! The baby ___ sleeping."
+options = ["is", "are", "does"]
+answer = "is"
+tr = "Bak! Bebek uyuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ watching TV. We're reading."
+options = ["aren't", "don't", "isn't"]
+answer = "aren't"
+tr = "Televizyon izlemiyoruz. Okuyoruz."
+
+[[exercises]]
+kind = "gap"
+sentence = "My father ___ to work by bus every day."
+options = ["goes", "is going", "go"]
+answer = "goes"
+tr = "Babam her gün işe otobüsle gider."
+
+[[exercises]]
+kind = "gap"
+sentence = "Where are you going? I'm ___ to the market."
+options = ["going", "go", "goes"]
+answer = "going"
+tr = "Nereye gidiyorsun? Pazara gidiyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ a new skirt today."
+options = ["is wearing", "wears", "wear"]
+answer = "is wearing"
+tr = "Bugün yeni bir etek giyiyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I need a new coat.", "I'm needing a new coat.", "I needing a new coat."]
+answer = "I need a new coat."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Rüzgârlı\" nasıl söylenir?"
+options = ["windy", "windly", "winding"]
+answer = "windy"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["My trousers are new.", "My trousers is new.", "My trouser are new."]
+answer = "My trousers are new."
+
+[[exercises]]
+kind = "order"
+answer = "Is it raining outside?"
+tr = "Dışarıda yağmur yağıyor mu?"
+
+[[exercises]]
+kind = "translate"
+tr = "Ne yapıyorsun?"
+answers = ["What are you doing"]

@@ -1,0 +1,142 @@
+id = "a1.su-an.simdi"
+title = "Şu an: I am working"
+topics = ["Present continuous", "Şimdiki zaman"]
+fox = "Şu an ne yapıyorum? Kuyruğumu sallıyorum ve seni izliyorum! Bu derste şu an olan şeyleri anlatacaksın."
+
+[[words]]
+en = "now"
+tr = "şimdi"
+example = "I'm busy now."
+example_tr = "Şimdi meşgulüm."
+
+[[words]]
+en = "at the moment"
+tr = "şu anda"
+example = "She isn't at home at the moment."
+example_tr = "Şu anda evde değil."
+
+[[words]]
+en = "busy"
+tr = "meşgul, yoğun"
+example = "Are you busy?"
+example_tr = "Meşgul müsün?"
+
+[[words]]
+en = "wait"
+tr = "beklemek"
+example = "Can you wait, please?"
+example_tr = "Bekleyebilir misiniz, lütfen?"
+
+[[words]]
+en = "look"
+tr = "bakmak"
+example = "Look at this photo!"
+example_tr = "Şu fotoğrafa bak!"
+
+[[words]]
+en = "talk"
+tr = "konuşmak, sohbet etmek"
+example = "Can we talk?"
+example_tr = "Konuşabilir miyiz?"
+
+[[words]]
+en = "sit"
+tr = "oturmak"
+example = "Can I sit here?"
+example_tr = "Buraya oturabilir miyim?"
+
+[[words]]
+en = "call"
+tr = "aramak (telefonla)"
+example = "I can call you at six."
+example_tr = "Seni saat altıda arayabilirim."
+
+[[words]]
+en = "write"
+tr = "yazmak"
+example = "Can you write your name here, please?"
+example_tr = "Adınızı buraya yazar mısınız, lütfen?"
+
+[grammar]
+title = "Present continuous: şu an olanlar"
+text = """
+Şu anda olan bir şeyi anlatmak için am/is/are + fiil-ing kullanılır: I am working (Çalışıyorum). She is reading (Okuyor). They are playing (Oynuyorlar).
+
+Kısaltmalar to be ile aynı: I'm, you're, he's, she's, we're, they're. -ing'in yazımı 8. ünitedeki gibi: sit → sitting, write → writing.
+
+Olumsuz için am/is/are'den sonra not: I'm not working. He isn't sleeping. They aren't talking.
+
+Soruda am/is/are başa geçer: Are you working? Is she sleeping? Kısa cevap: Yes, I am. / No, she isn't. Soru kelimesiyle: What are you doing? (Ne yapıyorsun?) Where is he going?
+
+Genelde now, at the moment ya da Look! ile birlikte gelir: Look! The baby is sleeping.
+
+Dikkat: "I working" yanlıştır; am/is/are'yi unutma. "I am work" de yanlıştır; -ing'i unutma.
+"""
+examples = [
+  { en = "I'm writing an email now.", tr = "Şimdi bir e-posta yazıyorum." },
+  { en = "The children are playing in the garden.", tr = "Çocuklar bahçede oynuyor." },
+  { en = "She isn't working at the moment.", tr = "Şu anda çalışmıyor." },
+  { en = "What are you doing? I'm waiting for Ali.", tr = "Ne yapıyorsun? Ali'yi bekliyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ reading a book."
+options = ["is", "are", "does"]
+answer = "is"
+tr = "Bir kitap okuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "They are ___ football."
+options = ["playing", "play", "plays"]
+answer = "playing"
+tr = "Futbol oynuyorlar."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm ___ an email."
+options = ["writing", "writeing", "write"]
+answer = "writing"
+tr = "Bir e-posta yazıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you waiting for the bus?"
+options = ["Are", "Do", "Is"]
+answer = "Are"
+tr = "Otobüsü mü bekliyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ sleeping. He's watching TV."
+options = ["isn't", "doesn't", "not"]
+answer = "isn't"
+tr = "Uyumuyor. Televizyon izliyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I am sitting in the kitchen.", "I sitting in the kitchen.", "I am sit in the kitchen."]
+answer = "I am sitting in the kitchen."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Is your mother working?\" sorusuna olumsuz kısa cevap hangisi?"
+options = ["No, she isn't.", "No, she doesn't.", "No, she not."]
+answer = "No, she isn't."
+
+[[exercises]]
+kind = "order"
+answer = "What are you doing at the moment?"
+tr = "Şu anda ne yapıyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Annem telefonda konuşuyor."
+answers = ["My mother is talking on the phone", "My mother's talking on the phone", "My mum is talking on the phone", "My mother is speaking on the phone"]
+
+[[exercises]]
+kind = "translate"
+tr = "Şu anda meşgulüm."
+answers = ["I'm busy at the moment", "I am busy at the moment", "I'm busy now", "I am busy now", "At the moment I'm busy"]

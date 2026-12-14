@@ -1,0 +1,138 @@
+id = "a1.su-an.giysiler"
+title = "Giysiler: Her gün mü, şu an mı?"
+topics = ["Giysiler", "Present simple ve continuous"]
+fox = "Ben hep aynı turuncu kürkü giyerim ama sen bugün ne giyiyorsun? Hem giysileri hem de iki zamanın farkını öğreneceğiz."
+
+[[words]]
+en = "clothes"
+tr = "giysiler, kıyafet"
+example = "Where are my clothes?"
+example_tr = "Kıyafetlerim nerede?"
+
+[[words]]
+en = "wear"
+tr = "giymek, takmak"
+example = "What do you wear to work?"
+example_tr = "İşe ne giyersin?"
+
+[[words]]
+en = "shirt"
+tr = "gömlek"
+example = "He has a white shirt."
+example_tr = "Beyaz bir gömleği var."
+
+[[words]]
+en = "dress"
+tr = "elbise"
+example = "This red dress is very nice."
+example_tr = "Bu kırmızı elbise çok güzel."
+
+[[words]]
+en = "skirt"
+tr = "etek"
+example = "Is that skirt new?"
+example_tr = "O etek yeni mi?"
+
+[[words]]
+en = "trousers"
+tr = "pantolon"
+example = "My trousers are grey."
+example_tr = "Pantolonum gri."
+
+[[words]]
+en = "shoe"
+tr = "ayakkabı"
+example = "Where is my other shoe?"
+example_tr = "Öbür ayakkabım nerede?"
+
+[[words]]
+en = "coat"
+tr = "palto, mont"
+example = "Your coat is on the chair."
+example_tr = "Paltun sandalyenin üstünde."
+
+[[words]]
+en = "jacket"
+tr = "ceket"
+example = "How much is this jacket?"
+example_tr = "Bu ceket ne kadar?"
+
+[[words]]
+en = "hat"
+tr = "şapka"
+example = "This is Tom's hat."
+example_tr = "Bu Tom'un şapkası."
+
+[grammar]
+title = "Her gün mü, şu an mı?"
+text = """
+İki zamanı artık biliyorsun. Geniş zaman (present simple) her zaman, genelde, alışkanlık olarak yapılanı anlatır: I wear a shirt to work (İşe gömlek giyerim). Şimdiki zaman (present continuous) şu an olanı anlatır: Today I'm wearing a jacket (Bugün ceket giyiyorum).
+
+İpuçlarına bak: every day, usually, always, never, on Monday geniş zamanı çağırır. now, at the moment, today, Look! şimdiki zamanı çağırır.
+
+Bazı fiiller "şu an" bile olsa -ing almaz: like, love, hate, want, need, know, understand. I want a coffee now (doğru), "I'm wanting" (yanlış).
+
+Giysilerde: trousers her zaman çoğuldur: My trousers are black (Pantolonum siyah). "a trousers" denmez. Ayakkabı çift olduğu için genelde çoğul: shoes. clothes da çoğuldur ve tekili yoktur.
+"""
+examples = [
+  { en = "I usually wear trousers, but today I'm wearing a dress.", tr = "Genelde pantolon giyerim ama bugün elbise giyiyorum." },
+  { en = "He works in a bank. At the moment he's having lunch.", tr = "Bir bankada çalışır. Şu anda öğle yemeği yiyor." },
+  { en = "Do you wear a coat in winter?", tr = "Kışın mont giyer misin?" },
+  { en = "I don't understand. What is she saying?", tr = "Anlamıyorum. Ne diyor?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Look! Ece ___ a new dress."
+options = ["is wearing", "wears", "wear"]
+answer = "is wearing"
+tr = "Bak! Ece yeni bir elbise giyiyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ a shirt to work every day."
+options = ["wear", "am wearing", "wearing"]
+answer = "wear"
+tr = "Her gün işe gömlek giyerim."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ dinner at the moment."
+options = ["are having", "have", "has"]
+answer = "are having"
+tr = "Şu anda akşam yemeği yiyoruz."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ a glass of water, please."
+options = ["want", "am wanting", "wanting"]
+answer = "want"
+tr = "Bir bardak su istiyorum, lütfen."
+
+[[exercises]]
+kind = "gap"
+sentence = "My trousers ___ blue."
+options = ["are", "is"]
+answer = "are"
+tr = "Pantolonum mavi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi \"şu an\" olanı anlatır?"
+options = ["She is reading a book.", "She reads a book every night.", "She often reads books."]
+answer = "She is reading a book."
+
+[[exercises]]
+kind = "order"
+answer = "What are you wearing today?"
+tr = "Bugün ne giyiyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Genelde ceket giyerim."
+answers = ["I usually wear a jacket"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bugün şapka takıyor."
+answers = ["She is wearing a hat today", "She's wearing a hat today", "He is wearing a hat today", "He's wearing a hat today", "Today she is wearing a hat", "Today he is wearing a hat", "Today she's wearing a hat", "Today he's wearing a hat"]
