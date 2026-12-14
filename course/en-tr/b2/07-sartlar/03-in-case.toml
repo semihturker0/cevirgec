@@ -1,0 +1,170 @@
+id = "b2.sartlar.in-case"
+title = "Ne olur ne olmaz: in case"
+topics = ["in case", "Önlem ve sigorta"]
+fox = "Ne olur ne olmaz diye yuvama hep fazladan fındık saklarım! Bu derste önlem almayı anlatmayı öğreneceksin."
+
+[[words]]
+en = "insurance"
+tr = "sigorta"
+example = "Do you have travel insurance?"
+example_tr = "Seyahat sigortan var mı?"
+
+[[words]]
+en = "insure"
+tr = "sigortalamak"
+example = "You should insure your house."
+example_tr = "Evini sigortalatmalısın."
+
+[[words]]
+en = "policy"
+tr = "poliçe; politika"
+example = "Read the policy carefully."
+example_tr = "Poliçeyi dikkatlice oku."
+
+[[words]]
+en = "cover"
+tr = "kapsamak, örtmek; kapak"
+example = "Does the insurance cover theft?"
+example_tr = "Sigorta hırsızlığı kapsıyor mu?"
+
+[[words]]
+en = "safety"
+tr = "güvenlik, emniyet"
+example = "Safety comes first."
+example_tr = "Önce güvenlik."
+
+[[words]]
+en = "secure"
+tr = "güvenli; güvenceye almak"
+example = "Is this website secure?"
+example_tr = "Bu web sitesi güvenli mi?"
+
+[[words]]
+en = "protection"
+tr = "koruma"
+example = "Sun cream gives protection from the sun."
+example_tr = "Güneş kremi güneşe karşı koruma sağlar."
+
+[[words]]
+en = "valuable"
+tr = "değerli"
+example = "Don't leave anything valuable in the car."
+example_tr = "Arabada değerli hiçbir şey bırakma."
+
+[[words]]
+en = "guarantee"
+tr = "garanti; garanti etmek"
+example = "The phone has a two-year guarantee."
+example_tr = "Telefonun iki yıl garantisi var."
+
+[[words]]
+en = "essential"
+tr = "zorunlu, çok önemli"
+example = "Water is essential for life."
+example_tr = "Su yaşam için vazgeçilmezdir."
+
+[[words]]
+en = "reserve"
+tr = "yedek; ayırtmak"
+example = "We keep some money in reserve."
+example_tr = "Biraz parayı yedekte tutuyoruz."
+
+[[words]]
+en = "copy"
+tr = "kopya; kopyalamak"
+example = "Keep a copy of your passport."
+example_tr = "Pasaportunun bir kopyasını sakla."
+
+[[words]]
+en = "shelter"
+tr = "sığınak, barınak"
+example = "We found shelter from the rain."
+example_tr = "Yağmurdan sığınacak bir yer bulduk."
+
+[grammar]
+title = "in case: ne olur ne olmaz diye"
+text = """
+in case + cümle: bir şey olabilir diye önceden önlem almak. Take an umbrella in case it rains (Yağmur yağabilir diye şemsiye al).
+
+in case ile if çok farklıdır:
+
+I'll take an umbrella in case it rains (şimdiden alıyorum, yağsa da yağmasa da).
+
+I'll take an umbrella if it rains (yalnız yağarsa alacağım).
+
+in case'den sonra gelecek için geniş zaman gelir, will gelmez: in case it rains ("in case it will rain" yanlış).
+
+Geçmişte: I took a torch in case it got dark.
+
+in case of + isim: resmî uyarılarda. In case of fire, use the stairs (Yangın durumunda merdivenleri kullanın).
+
+just in case: sadece ne olur ne olmaz diye. I'll bring some extra money, just in case.
+"""
+examples = [
+  { en = "Take some water in case you get thirsty.", tr = "Susarsın diye biraz su al." },
+  { en = "I wrote down her number in case I forgot it.", tr = "Unuturum diye numarasını not ettim." },
+  { en = "In case of emergency, call 112.", tr = "Acil durumda 112'yi arayın." },
+  { en = "I'll take my coat, just in case.", tr = "Ne olur ne olmaz, montumu alayım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Take a map in ___ you get lost."
+options = ["case", "case of", "if"]
+answer = "case"
+tr = "Kaybolursun diye bir harita al."
+
+[[exercises]]
+kind = "gap"
+sentence = "In case ___ fire, do not use the lift."
+options = ["of", "that", "for"]
+answer = "of"
+tr = "Yangın durumunda asansörü kullanmayın."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll bring some food in case we ___ hungry."
+options = ["get", "will get", "got"]
+answer = "get"
+tr = "Acıkırız diye biraz yiyecek getireceğim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Does your insurance ___ the damage?"
+options = ["cover", "insure", "secure"]
+answer = "cover"
+tr = "Sigortan hasarı kapsıyor mu?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't leave anything ___ in the car."
+options = ["valuable", "essential", "secure"]
+answer = "valuable"
+tr = "Arabada değerli hiçbir şey bırakma."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I'll take an umbrella in case it rains\" ne demek?"
+options = ["Yağmur yağabilir diye şemsiye alacağım.", "Yalnız yağmur yağarsa şemsiye alacağım.", "Yağmur yağmazsa şemsiye alacağım."]
+answer = "Yağmur yağabilir diye şemsiye alacağım."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Write it down in case you forget.", "Write it down in case you will forget.", "Write it down in case of you forget."]
+answer = "Write it down in case you forget."
+
+[[exercises]]
+kind = "order"
+answer = "Do you have travel insurance?"
+tr = "Seyahat sigortan var mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Önce güvenlik."
+answers = ["Safety first", "Safety comes first"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ne olur ne olmaz, montumu alayım."
+answers = ["I'll take my coat, just in case", "I'll take my coat just in case", "I will take my coat, just in case", "Just in case, I'll take my coat"]

@@ -1,0 +1,67 @@
+id = "b2.yaptirmak.tekrar"
+title = "Tekrar: Yaptırmak"
+topics = ["Tekrar"]
+fox = "Söylendiğine göre bu tekrar çok kolaymış! Kendin görmelisin."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm going to have my teeth ___."
+options = ["checked", "check", "checking"]
+answer = "checked"
+tr = "Dişlerimi kontrol ettireceğim."
+
+[[exercises]]
+kind = "gap"
+sentence = "We got our windows ___ last week."
+options = ["cleaned", "clean", "to clean"]
+answer = "cleaned"
+tr = "Geçen hafta pencerelerimizi temizlettik."
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ that the economy will grow."
+options = ["expected", "expect", "expecting"]
+answer = "expected"
+tr = "Ekonominin büyümesi bekleniyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The painting is thought ___ stolen in 1990."
+options = ["to have been", "to be being", "having"]
+answer = "to have been"
+tr = "Tablonun 1990'da çalındığı düşünülüyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "A new hospital is ___ built in our town."
+options = ["being", "been", "be"]
+answer = "being"
+tr = "Kasabamızda yeni bir hastane inşa ediliyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She had her phone stolen\" ne demek?"
+options = ["Telefonu çalındı.", "Telefonu çaldırdı (bilerek).", "Telefonu çalmıştı."]
+answer = "Telefonu çalındı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The castle is said to be haunted.", "The castle is said being haunted.", "The castle says to be haunted."]
+answer = "The castle is said to be haunted."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"According to\" ne demek?"
+options = ["-e göre", "rağmen", "yerine"]
+answer = "-e göre"
+
+[[exercises]]
+kind = "order"
+answer = "I need to get my hair cut."
+tr = "Saçımı kestirmem gerek."
+
+[[exercises]]
+kind = "translate"
+tr = "Arabamı tamir ettirdim."
+answers = ["I had my car repaired", "I got my car repaired", "I had my car fixed", "I got my car fixed"]

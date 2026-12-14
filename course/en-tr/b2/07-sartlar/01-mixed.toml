@@ -1,0 +1,154 @@
+id = "b2.sartlar.mixed"
+title = "Okusaydım şimdi doktor olurdum: Mixed conditionals"
+topics = ["Mixed conditionals", "Hayat yolları"]
+fox = "Gençken yüzmeyi öğrenseydim şimdi nehri geçebilirdim! Bu derste geçmiş ile şimdiyi aynı cümlede hayal edeceksin."
+
+[[words]]
+en = "pursue"
+tr = "peşinden koşmak, sürdürmek"
+example = "She decided to pursue a career in music."
+example_tr = "Müzik kariyerinin peşinden gitmeye karar verdi."
+
+[[words]]
+en = "wealthy"
+tr = "varlıklı, zengin"
+example = "He comes from a wealthy family."
+example_tr = "Varlıklı bir aileden geliyor."
+
+[[words]]
+en = "wealth"
+tr = "servet, zenginlik"
+example = "Health is more important than wealth."
+example_tr = "Sağlık servetten daha önemlidir."
+
+[[words]]
+en = "fortunate"
+tr = "şanslı"
+example = "We're fortunate to live here."
+example_tr = "Burada yaşadığımız için şanslıyız."
+
+[[words]]
+en = "struggle"
+tr = "mücadele etmek; mücadele"
+example = "Many families struggle to pay the rent."
+example_tr = "Birçok aile kirayı ödemekte zorlanıyor."
+
+[[words]]
+en = "background"
+tr = "geçmiş, arka plan"
+example = "What's your educational background?"
+example_tr = "Eğitim geçmişin ne?"
+
+[[words]]
+en = "status"
+tr = "durum, statü"
+example = "What's your marital status?"
+example_tr = "Medeni durumunuz nedir?"
+
+[[words]]
+en = "alternative"
+tr = "alternatif, seçenek"
+example = "Is there an alternative?"
+example_tr = "Bir alternatif var mı?"
+
+[[words]]
+en = "circumstance"
+tr = "durum, koşul"
+example = "In this circumstance, we had no choice."
+example_tr = "Bu durumda başka seçeneğimiz yoktu."
+
+[[words]]
+en = "practical"
+tr = "pratik, uygulanabilir"
+example = "Is that a practical plan?"
+example_tr = "Bu uygulanabilir bir plan mı?"
+
+[[words]]
+en = "satisfaction"
+tr = "memnuniyet, tatmin"
+example = "My job gives me a lot of satisfaction."
+example_tr = "İşim bana büyük bir tatmin veriyor."
+
+[grammar]
+title = "Mixed conditionals"
+text = """
+Bazen geçmişteki bir koşul şimdiki bir sonucu etkiler. O zaman iki koşul tipini karıştırırız:
+
+Geçmiş koşul → şimdiki sonuç: If + past perfect, would + yalın fiil. If I had studied medicine, I would be a doctor now (Tıp okusaydım şimdi doktor olurdum).
+
+Şimdiki (kalıcı) koşul → geçmiş sonuç: If + past simple, would have + üçüncü hal. If I were braver, I would have asked her out (Daha cesur biri olsaydım ona çıkma teklif ederdim). Ben genelde cesur biri değilim, bu yüzden o zaman soramadım.
+
+İpucu: zaman ifadelerine bak. now, today, these days şimdiyi; yesterday, last year, when I was young geçmişi gösterir.
+
+If I hadn't missed the flight, I would be in Paris now.
+
+If she didn't love him, she wouldn't have married him.
+"""
+examples = [
+  { en = "If I had learned English as a child, I would be fluent now.", tr = "Çocukken İngilizce öğrenseydim şimdi akıcı konuşurdum." },
+  { en = "If we hadn't moved to Izmir, I wouldn't know my best friend.", tr = "İzmir'e taşınmasaydık en yakın arkadaşımı tanımıyor olurdum." },
+  { en = "If he were more careful, he wouldn't have had the accident.", tr = "Daha dikkatli biri olsaydı o kazayı yapmazdı." },
+  { en = "If I didn't have a car, I would have missed the meeting.", tr = "Arabam olmasaydı toplantıyı kaçırırdım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "If I had taken that job, I ___ be rich now."
+options = ["would", "would have", "will"]
+answer = "would"
+tr = "O işi kabul etseydim şimdi zengin olurdum."
+
+[[exercises]]
+kind = "gap"
+sentence = "If she ___ missed the train, she would be here now."
+options = ["hadn't", "didn't", "wouldn't"]
+answer = "hadn't"
+tr = "Treni kaçırmasaydı şimdi burada olurdu."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I were taller, I ___ joined the basketball team."
+options = ["would have", "would", "had"]
+answer = "would have"
+tr = "Daha uzun boylu olsaydım basketbol takımına katılırdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Health is more important than ___."
+options = ["wealth", "wealthy", "fortunate"]
+answer = "wealth"
+tr = "Sağlık servetten daha önemlidir."
+
+[[exercises]]
+kind = "gap"
+sentence = "Is there an ___ to this plan?"
+options = ["alternative", "background", "status"]
+answer = "alternative"
+tr = "Bu plana bir alternatif var mı?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"If I had saved money, I would have a car now.\" Hangisi doğru?"
+options = ["Para biriktirmedim, şimdi arabam yok.", "Para biriktirdim, arabam var.", "Para biriktireceğim, araba alacağım."]
+answer = "Para biriktirmedim, şimdi arabam yok."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi mixed conditional?"
+options = ["If I had slept, I wouldn't be tired now.", "If I sleep, I won't be tired.", "If I slept, I wouldn't be tired."]
+answer = "If I had slept, I wouldn't be tired now."
+
+[[exercises]]
+kind = "order"
+answer = "If I had studied harder, I would have a better job now."
+tr = "Daha çok çalışsaydım şimdi daha iyi bir işim olurdu."
+
+[[exercises]]
+kind = "translate"
+tr = "Bir alternatif var mı?"
+answers = ["Is there an alternative", "Is there any alternative", "Are there any alternatives"]
+
+[[exercises]]
+kind = "translate"
+tr = "Burada yaşadığımız için şanslıyız."
+answers = ["We're fortunate to live here", "We are fortunate to live here", "We're lucky to live here", "We are lucky to live here"]

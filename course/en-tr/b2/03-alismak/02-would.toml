@@ -1,0 +1,164 @@
+id = "b2.alismak.would"
+title = "Dedem anlatırdı: would ve used to"
+topics = ["would (geçmiş alışkanlık)", "Gelenekler", "Anılar"]
+fox = "Büyükannem her bayramda bize fındıklı kurabiye yapardı! Bu derste geçmişteki alışkanlıkları would ile anlatmayı öğreneceksin."
+
+[[words]]
+en = "tradition"
+tr = "gelenek"
+example = "It's an old family tradition."
+example_tr = "Eski bir aile geleneği."
+
+[[words]]
+en = "traditional"
+tr = "geleneksel"
+example = "We had a traditional wedding."
+example_tr = "Geleneksel bir düğün yaptık."
+
+[[words]]
+en = "ceremony"
+tr = "tören"
+example = "The ceremony was very long."
+example_tr = "Tören çok uzundu."
+
+[[words]]
+en = "celebration"
+tr = "kutlama"
+example = "There was a big celebration in the village."
+example_tr = "Köyde büyük bir kutlama vardı."
+
+[[words]]
+en = "folk"
+tr = "halk (müziği, dansı)"
+example = "I love folk music."
+example_tr = "Halk müziğine bayılırım."
+
+[[words]]
+en = "religion"
+tr = "din"
+example = "Religion was important in their lives."
+example_tr = "Din hayatlarında önemliydi."
+
+[[words]]
+en = "religious"
+tr = "dini, dindar"
+example = "It's a religious holiday."
+example_tr = "Dini bir bayram."
+
+[[words]]
+en = "yard"
+tr = "avlu, bahçe"
+example = "The children would play in the yard."
+example_tr = "Çocuklar avluda oynardı."
+
+[[words]]
+en = "rural"
+tr = "kırsal"
+example = "She grew up in a rural area."
+example_tr = "Kırsal bir bölgede büyüdü."
+
+[[words]]
+en = "urban"
+tr = "kentsel"
+example = "Most people now live in urban areas."
+example_tr = "Artık çoğu insan kentsel bölgelerde yaşıyor."
+
+[[words]]
+en = "gather"
+tr = "toplanmak, toplamak"
+example = "The whole family would gather for dinner."
+example_tr = "Bütün aile akşam yemeğinde toplanırdı."
+
+[[words]]
+en = "decade"
+tr = "on yıl"
+example = "Life has changed a lot in the last decade."
+example_tr = "Son on yılda hayat çok değişti."
+
+[[words]]
+en = "era"
+tr = "çağ, dönem"
+example = "It was the end of an era."
+example_tr = "Bir dönemin sonuydu."
+
+[grammar]
+title = "would: geçmişte tekrarlanan eylemler"
+text = """
+Geçmişte tekrar tekrar yapılan eylemleri anlatırken used to yerine would de kullanılabilir. Anılarda ve hikâyelerde çok sevilir: Every summer we would go to my grandmother's village (Her yaz büyükannemin köyüne giderdik).
+
+would yalnız eylemler için kullanılır, durumlar için kullanılmaz. Durumlar (be, have, live, like, know) için used to gerekir: I used to have long hair ("I would have long hair" bu anlamda yanlış). We used to live near the sea.
+
+Yani: We used to go / We would go (ikisi de doğru, eylem). We used to live (doğru, durum), "We would live" (yanlış).
+
+would genelde hikâye başladıktan sonra kullanılır; ilk cümlede used to ile zaman belli edilir: When I was a child, we used to spend summers in the village. My grandfather would tell us stories every night.
+
+Konuşmada would kısalır: we'd, she'd. Bağlamdan anlam anlaşılır.
+"""
+examples = [
+  { en = "Every Sunday, my father would cook breakfast for us.", tr = "Her pazar babam bize kahvaltı hazırlardı." },
+  { en = "We used to live in a small house with a big yard.", tr = "Eskiden büyük avlulu küçük bir evde yaşardık." },
+  { en = "My grandmother would tell us stories about the old days.", tr = "Büyükannem bize eski günlerden hikâyeler anlatırdı." },
+  { en = "The whole village would gather for the festival.", tr = "Bütün köy festival için toplanırdı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Every summer we ___ go to the seaside."
+options = ["would", "were", "are used to"]
+answer = "would"
+tr = "Her yaz deniz kenarına giderdik."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ have a dog when I was young."
+options = ["used to", "would", "was used to"]
+answer = "used to"
+tr = "Gençken bir köpeğim vardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ live in a small village."
+options = ["used to", "would", "got used to"]
+answer = "used to"
+tr = "Eskiden küçük bir köyde yaşardık."
+
+[[exercises]]
+kind = "gap"
+sentence = "My grandfather would ___ us stories every night."
+options = ["tell", "told", "telling"]
+answer = "tell"
+tr = "Dedem her gece bize hikâyeler anlatırdı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Life has changed a lot in the last ___."
+options = ["decade", "era of", "yard"]
+answer = "decade"
+tr = "Son on yılda hayat çok değişti."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisinde would kullanılamaz?"
+options = ["I ___ have long hair.", "We ___ play in the garden.", "She ___ sing to us."]
+answer = "I ___ have long hair."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"rural\" kelimesinin zıttı hangisi?"
+options = ["urban", "traditional", "religious"]
+answer = "urban"
+
+[[exercises]]
+kind = "order"
+answer = "The whole family would gather for dinner."
+tr = "Bütün aile akşam yemeğinde toplanırdı."
+
+[[exercises]]
+kind = "translate"
+tr = "Halk müziğine bayılırım."
+answers = ["I love folk music", "I really like folk music"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bir dönemin sonuydu."
+answers = ["It was the end of an era"]

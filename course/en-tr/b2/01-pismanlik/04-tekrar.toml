@@ -1,0 +1,67 @@
+id = "b2.pismanlik.tekrar"
+title = "Tekrar: Pişmanlıklar"
+topics = ["Tekrar"]
+fox = "Keşke bu üniteyi daha önce yapsaydın, değil mi? Neyse, şimdi tekrar zamanı!"
+
+[[exercises]]
+kind = "gap"
+sentence = "If he had asked me, I ___ have said yes."
+options = ["would", "will", "had"]
+answer = "would"
+tr = "Bana sorsaydı evet derdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "If they ___ the map, they wouldn't have got lost."
+options = ["had checked", "checked", "would check"]
+answer = "had checked"
+tr = "Haritaya baksalardı kaybolmazlardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ that job. It was a great opportunity."
+options = ["had taken", "took", "would take"]
+answer = "had taken"
+tr = "Keşke o işi kabul etseydim. Harika bir fırsattı."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ have driven so fast. It was dangerous."
+options = ["shouldn't", "needn't", "couldn't"]
+answer = "shouldn't"
+tr = "Bu kadar hızlı sürmemeliydin. Tehlikeliydi."
+
+[[exercises]]
+kind = "gap"
+sentence = "It wasn't your ___. Don't blame yourself."
+options = ["fault", "lesson", "relief"]
+answer = "fault"
+tr = "Senin suçun değildi. Kendini suçlama."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"You needn't have come\" ne demek?"
+options = ["Gelmene gerek yoktu (ama geldin).", "Gelmemeliydin, yasaktı.", "Gelemezdin."]
+answer = "Gelmene gerek yoktu (ama geldin)."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["If I had known, I wouldn't have gone.", "If I would have known, I wouldn't have gone.", "If I knew, I wouldn't have went."]
+answer = "If I had known, I wouldn't have gone."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She must have left\" ile \"She should have left\" farkı nedir?"
+options = ["Birincisi tahmin, ikincisi eleştiri.", "İkisi de aynı anlamda.", "Birincisi eleştiri, ikincisi tahmin."]
+answer = "Birincisi tahmin, ikincisi eleştiri."
+
+[[exercises]]
+kind = "order"
+answer = "If only I had listened to you!"
+tr = "Keşke seni dinleseydim!"
+
+[[exercises]]
+kind = "translate"
+tr = "Daha erken çıksaydık treni kaçırmazdık."
+answers = ["If we had left earlier, we wouldn't have missed the train", "If we'd left earlier, we wouldn't have missed the train", "If we had left earlier, we would not have missed the train"]

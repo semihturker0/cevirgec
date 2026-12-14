@@ -1,0 +1,170 @@
+id = "b2.anlam.remember"
+title = "Hatırlıyorum ki... remember doing / to do"
+topics = ["remember / forget / regret + -ing / to", "Okul anıları"]
+fox = "Okula ilk gittiğim günü hatırlıyorum! Ama bugün fındık almayı hatırlamadım... Aynı fiil, iki anlam!"
+
+[[words]]
+en = "recall"
+tr = "hatırlamak"
+example = "I can't recall his name."
+example_tr = "Adını hatırlayamıyorum."
+
+[[words]]
+en = "pupil"
+tr = "öğrenci (okul); göz bebeği"
+example = "Every pupil must wear a uniform."
+example_tr = "Her öğrenci üniforma giymek zorunda."
+
+[[words]]
+en = "lecture"
+tr = "ders (üniversite), konferans"
+example = "The lecture starts at nine."
+example_tr = "Ders saat dokuzda başlıyor."
+
+[[words]]
+en = "professor"
+tr = "profesör"
+example = "Our professor is very strict."
+example_tr = "Profesörümüz çok katı."
+
+[[words]]
+en = "academic"
+tr = "akademik"
+example = "She has a strong academic background."
+example_tr = "Güçlü bir akademik geçmişi var."
+
+[[words]]
+en = "grade"
+tr = "not; sınıf"
+example = "What grade did you get?"
+example_tr = "Kaç not aldın?"
+
+[[words]]
+en = "subject"
+tr = "ders, konu"
+example = "What's your favourite subject?"
+example_tr = "En sevdiğin ders hangisi?"
+
+[[words]]
+en = "term"
+tr = "dönem; terim"
+example = "The new term starts in September."
+example_tr = "Yeni dönem eylülde başlıyor."
+
+[[words]]
+en = "essay"
+tr = "kompozisyon, deneme"
+example = "I have to write an essay for Monday."
+example_tr = "Pazartesi için bir kompozisyon yazmam gerek."
+
+[[words]]
+en = "discipline"
+tr = "disiplin"
+example = "The school has strict discipline."
+example_tr = "Okulun katı bir disiplini var."
+
+[[words]]
+en = "principal"
+tr = "okul müdürü; ana, başlıca"
+example = "The principal wants to see you."
+example_tr = "Müdür seni görmek istiyor."
+
+[[words]]
+en = "desk"
+tr = "sıra, masa (çalışma)"
+example = "Please sit at your desk."
+example_tr = "Lütfen sıranıza oturun."
+
+[[words]]
+en = "examination"
+tr = "sınav; muayene"
+example = "The examination lasts three hours."
+example_tr = "Sınav üç saat sürüyor."
+
+[grammar]
+title = "remember, forget, regret: -ing mi, to mu?"
+text = """
+Bazı fiillerden sonra -ing ya da to gelebilir ve anlam değişir.
+
+remember + -ing: geçmişte yaptığın bir şeyi hatırlamak. I remember meeting her at school (Onunla okulda tanıştığımı hatırlıyorum).
+
+remember + to: yapman gereken bir şeyi unutmamak. Remember to lock the door! (Kapıyı kilitlemeyi unutma!)
+
+forget + -ing: geçmişteki bir anıyı unutmak (genelde never ile). I'll never forget visiting Rome.
+
+forget + to: yapman gerekeni unutmak. I forgot to call my mother (Annemi aramayı unuttum).
+
+regret + -ing: yaptığın şeye pişman olmak. I regret leaving school early.
+
+regret + to: resmî ve üzücü bir haber vermek. We regret to inform you that the flight is cancelled.
+
+Kısa ipucu: -ing geçmişe bakar (anı), to ileriye bakar (yapılacak iş).
+"""
+examples = [
+  { en = "I remember going to school on my first day.", tr = "Okula ilk günümü hatırlıyorum." },
+  { en = "Please remember to bring your books.", tr = "Lütfen kitaplarını getirmeyi unutma." },
+  { en = "I'll never forget meeting my favourite writer.", tr = "En sevdiğim yazarla tanıştığımı asla unutmayacağım." },
+  { en = "He forgot to do his homework again.", tr = "Ödevini yapmayı yine unuttu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Remember ___ the lights before you leave."
+options = ["to turn off", "turning off", "turn off"]
+answer = "to turn off"
+tr = "Çıkmadan önce ışıkları kapatmayı unutma."
+
+[[exercises]]
+kind = "gap"
+sentence = "I remember ___ this film when I was a child."
+options = ["watching", "to watch", "watch"]
+answer = "watching"
+tr = "Bu filmi çocukken izlediğimi hatırlıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "I forgot ___ milk. Can you get some?"
+options = ["to buy", "buying", "buy"]
+answer = "to buy"
+tr = "Süt almayı unuttum. Biraz alabilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll never forget ___ the sea for the first time."
+options = ["seeing", "to see", "see"]
+answer = "seeing"
+tr = "Denizi ilk kez gördüğümü asla unutmayacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "We regret ___ you that the course is full."
+options = ["to inform", "informing", "inform"]
+answer = "to inform"
+tr = "Kursun dolu olduğunu bildirmekten üzüntü duyarız."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I remember locking the door\" ne demek?"
+options = ["Kapıyı kilitlediğimi hatırlıyorum.", "Kapıyı kilitlemeyi unutmayacağım.", "Kapıyı kilitlemem gerek."]
+answer = "Kapıyı kilitlediğimi hatırlıyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"What's your favourite subject?\" sorusuna uygun cevap hangisi?"
+options = ["History.", "The principal.", "In September."]
+answer = "History."
+
+[[exercises]]
+kind = "order"
+answer = "Remember to bring your books tomorrow."
+tr = "Yarın kitaplarını getirmeyi unutma."
+
+[[exercises]]
+kind = "translate"
+tr = "Adını hatırlayamıyorum."
+answers = ["I can't recall his name", "I can't remember his name", "I can't recall her name", "I can't remember her name"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kaç not aldın?"
+answers = ["What grade did you get", "What mark did you get"]

@@ -1,0 +1,160 @@
+id = "b2.yaptirmak.have-done"
+title = "Saçımı kestirdim: have something done"
+topics = ["Ettirgen yapı", "have / get something done", "Hizmetler"]
+fox = "Dün yuvamın çatısını tamir ettirdim; kendim yapamazdım, kunduz yaptı! Bu derste başkasına yaptırdığın işleri anlatacaksın."
+
+[[words]]
+en = "service"
+tr = "hizmet; bakım (araba)"
+example = "The service in this hotel is excellent."
+example_tr = "Bu oteldeki hizmet mükemmel."
+
+[[words]]
+en = "install"
+tr = "kurmak, yüklemek"
+example = "Can you install this program?"
+example_tr = "Bu programı kurabilir misin?"
+
+[[words]]
+en = "replace"
+tr = "değiştirmek, yerine koymak"
+example = "We need to replace the old windows."
+example_tr = "Eski pencereleri değiştirmemiz gerek."
+
+[[words]]
+en = "maintenance"
+tr = "bakım"
+example = "The building needs regular maintenance."
+example_tr = "Binanın düzenli bakıma ihtiyacı var."
+
+[[words]]
+en = "roof"
+tr = "çatı"
+example = "The roof is leaking."
+example_tr = "Çatı akıtıyor."
+
+[[words]]
+en = "pipe"
+tr = "boru"
+example = "A pipe broke in the kitchen."
+example_tr = "Mutfakta bir boru patladı."
+
+[[words]]
+en = "wire"
+tr = "tel, kablo"
+example = "Don't touch that wire!"
+example_tr = "O kabloya dokunma!"
+
+[[words]]
+en = "furniture"
+tr = "mobilya"
+example = "We bought some new furniture."
+example_tr = "Biraz yeni mobilya aldık."
+
+[[words]]
+en = "equipment"
+tr = "ekipman, donanım"
+example = "The gym has modern equipment."
+example_tr = "Spor salonunun modern ekipmanı var."
+
+[[words]]
+en = "measure"
+tr = "ölçmek; önlem"
+example = "Can you measure the window?"
+example_tr = "Pencereyi ölçebilir misin?"
+
+[[words]]
+en = "eye test"
+tr = "göz muayenesi"
+example = "I had an eye test last week."
+example_tr = "Geçen hafta göz muayenesi oldum."
+
+[[words]]
+en = "storage"
+tr = "depolama, saklama yeri"
+example = "We need more storage space."
+example_tr = "Daha fazla depolama alanına ihtiyacımız var."
+
+[grammar]
+title = "have / get something done"
+text = """
+Bir işi kendin yapmayıp başkasına yaptırdığında: have + nesne + üçüncü hal. I had my car repaired (Arabamı tamir ettirdim). She's having her hair cut (Saçını kestiriyor).
+
+Karşılaştır: I repaired my car (kendim tamir ettim). I had my car repaired (birine tamir ettirdim).
+
+Günlük dilde have yerine get de kullanılır: I need to get my hair cut. We got the windows cleaned.
+
+Her zamanda kullanılır; zamanı have taşır: I'm going to have my eyes tested. Have you had the roof repaired yet? We had our house painted last year.
+
+İstemediğin, başına gelen bir şey için de aynı yapı: He had his phone stolen (Telefonu çalındı). We had our flight cancelled.
+
+Sıraya dikkat: nesne ortada gelir. "I had repaired my car" bambaşka bir anlamdır (past perfect, kendim tamir etmiştim).
+"""
+examples = [
+  { en = "I had my hair cut yesterday.", tr = "Dün saçımı kestirdim." },
+  { en = "We're having a new kitchen installed.", tr = "Yeni bir mutfak taktırıyoruz." },
+  { en = "You should get your eyes tested.", tr = "Gözlerini muayene ettirmelisin." },
+  { en = "She had her bag stolen on the train.", tr = "Trende çantası çalındı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I had my car ___ last week."
+options = ["repaired", "repair", "repairing"]
+answer = "repaired"
+tr = "Geçen hafta arabamı tamir ettirdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She's going to ___ her hair cut."
+options = ["have", "has", "having"]
+answer = "have"
+tr = "Saçını kestirecek."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need to get the roof ___."
+options = ["fixed", "fix", "to fix"]
+answer = "fixed"
+tr = "Çatıyı tamir ettirmemiz gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "He had his wallet ___ on the bus."
+options = ["stolen", "stole", "steal"]
+answer = "stolen"
+tr = "Otobüste cüzdanı çalındı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We bought some new ___ for the living room."
+options = ["furniture", "furnitures", "a furniture"]
+answer = "furniture"
+tr = "Oturma odası için biraz yeni mobilya aldık."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I had my house painted\" ne demek?"
+options = ["Evimi boyattım.", "Evimi boyadım.", "Evimi boyamıştım."]
+answer = "Evimi boyattım."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I'm having my eyes tested tomorrow.", "I'm having tested my eyes tomorrow.", "I'm having my eyes test tomorrow."]
+answer = "I'm having my eyes tested tomorrow."
+
+[[exercises]]
+kind = "order"
+answer = "Where do you have your hair cut?"
+tr = "Saçını nerede kestiriyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Dün saçımı kestirdim."
+answers = ["I had my hair cut yesterday", "I got my hair cut yesterday", "Yesterday I had my hair cut"]
+
+[[exercises]]
+kind = "translate"
+tr = "Eski pencereleri değiştirmemiz gerek."
+answers = ["We need to replace the old windows", "We have to replace the old windows"]

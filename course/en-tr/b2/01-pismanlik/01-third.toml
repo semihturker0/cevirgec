@@ -1,0 +1,176 @@
+id = "b2.pismanlik.third"
+title = "Bilseydim gelirdim: Third conditional"
+topics = ["Third conditional", "Geçmişteki kararlar"]
+fox = "B2'ye hoş geldin! Dün yağmuru bilseydim şemsiyemi alırdım... Bu derste geçmişte olmayan şeyleri ve sonuçlarını hayal edeceksin."
+
+[[words]]
+en = "consequence"
+tr = "sonuç (çoğunlukla kötü)"
+example = "Every decision has a consequence."
+example_tr = "Her kararın bir sonucu vardır."
+
+[[words]]
+en = "outcome"
+tr = "sonuç, netice"
+example = "Nobody could predict the outcome."
+example_tr = "Kimse sonucu tahmin edemedi."
+
+[[words]]
+en = "fault"
+tr = "kusur, hata, suç"
+example = "It wasn't your fault."
+example_tr = "Senin suçun değildi."
+
+[[words]]
+en = "blame"
+tr = "suçlamak; suç"
+example = "Don't blame yourself."
+example_tr = "Kendini suçlama."
+
+[[words]]
+en = "ruin"
+tr = "mahvetmek; harabe"
+example = "The rain didn't ruin our holiday."
+example_tr = "Yağmur tatilimizi mahvetmedi."
+
+[[words]]
+en = "succeed"
+tr = "başarmak, başarılı olmak"
+example = "If you work hard, you'll succeed."
+example_tr = "Çok çalışırsan başarılı olursun."
+
+[[words]]
+en = "reject"
+tr = "reddetmek"
+example = "Why did they reject your application?"
+example_tr = "Başvurunu neden reddettiler?"
+
+[[words]]
+en = "abandon"
+tr = "terk etmek, vazgeçmek"
+example = "They had to abandon the car in the snow."
+example_tr = "Arabayı karda bırakmak zorunda kaldılar."
+
+[[words]]
+en = "hesitate"
+tr = "tereddüt etmek"
+example = "Don't hesitate to call me."
+example_tr = "Beni aramaktan çekinme."
+
+[[words]]
+en = "rush"
+tr = "acele etmek; telaş"
+example = "There's no need to rush."
+example_tr = "Acele etmeye gerek yok."
+
+[[words]]
+en = "warning"
+tr = "uyarı"
+example = "Nobody listened to the warning."
+example_tr = "Kimse uyarıyı dinlemedi."
+
+[[words]]
+en = "ignore"
+tr = "görmezden gelmek"
+example = "You shouldn't ignore the problem."
+example_tr = "Sorunu görmezden gelmemelisin."
+
+[[words]]
+en = "sudden"
+tr = "ani"
+example = "It was a sudden decision."
+example_tr = "Ani bir karardı."
+
+[[words]]
+en = "crucial"
+tr = "çok önemli, kritik"
+example = "This is a crucial moment."
+example_tr = "Bu çok kritik bir an."
+
+[grammar]
+title = "If I had known...: Third conditional"
+text = """
+Geçmişte olmamış bir durumu ve onun olmamış sonucunu hayal etmek için: If + past perfect, would have + üçüncü hal.
+
+If I had known about the party, I would have come (Partiyi bilseydim gelirdim; ama bilmiyordum, gelmedim).
+
+Her iki taraf da gerçeğin tersidir: If she had studied, she would have passed. Gerçek: çalışmadı, geçemedi.
+
+Kısaltmalar konuşmada çok sık: If I'd known, I'd have come. İlk 'd = had, ikinci 'd = would.
+
+would have yerine could have (yapabilirdim) ya da might have (belki yapardım): If we had left earlier, we could have caught the train.
+
+Olumsuz: If you hadn't helped me, I wouldn't have finished on time.
+
+if'li kısımda would kullanılmaz: "If I would have known" yanlıştır.
+
+Üç koşulu karşılaştır: If it rains, I'll stay (gerçek olasılık). If it rained, I'd stay (hayal, şimdi). If it had rained, I'd have stayed (hayal, geçmiş).
+"""
+examples = [
+  { en = "If I had known, I would have told you.", tr = "Bilseydim sana söylerdim." },
+  { en = "If we had left earlier, we wouldn't have missed the train.", tr = "Daha erken çıksaydık treni kaçırmazdık." },
+  { en = "She might have succeeded if she hadn't given up.", tr = "Vazgeçmeseydi belki başarırdı." },
+  { en = "What would you have done if you had been there?", tr = "Orada olsaydın ne yapardın?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "If I ___ known, I would have helped you."
+options = ["had", "have", "would have"]
+answer = "had"
+tr = "Bilseydim sana yardım ederdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "If she had studied, she ___ passed the exam."
+options = ["would have", "would", "had"]
+answer = "would have"
+tr = "Çalışsaydı sınavı geçerdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "If we ___ left earlier, we wouldn't have been late."
+options = ["had", "would have", "did"]
+answer = "had"
+tr = "Daha erken çıksaydık geç kalmazdık."
+
+[[exercises]]
+kind = "gap"
+sentence = "If you hadn't called me, I ___ have woken up."
+options = ["wouldn't", "won't", "didn't"]
+answer = "wouldn't"
+tr = "Beni aramasaydın uyanmazdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "It wasn't my ___. I didn't know."
+options = ["fault", "blame", "warning"]
+answer = "fault"
+tr = "Benim suçum değildi. Bilmiyordum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"If I'd known, I'd have come.\" Kısaltmalar neyin yerine?"
+options = ["had ... would", "would ... had", "had ... had"]
+answer = "had ... would"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["If I had seen him, I would have said hello.", "If I would have seen him, I would have said hello.", "If I saw him, I would have say hello."]
+answer = "If I had seen him, I would have said hello."
+
+[[exercises]]
+kind = "order"
+answer = "What would you have done if you had been there?"
+tr = "Orada olsaydın ne yapardın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bilseydim sana söylerdim."
+answers = ["If I had known, I would have told you", "If I'd known, I'd have told you", "If I had known, I'd have told you", "I would have told you if I had known"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kendini suçlama."
+answers = ["Don't blame yourself", "Do not blame yourself"]

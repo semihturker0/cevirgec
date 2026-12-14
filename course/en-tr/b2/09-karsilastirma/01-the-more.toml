@@ -1,0 +1,156 @@
+id = "b2.karsilastirma.the-more"
+title = "Ne kadar çok, o kadar iyi: the more..., the better"
+topics = ["the more ... the more", "Ekonomi"]
+fox = "Ne kadar çok fındık toplarsam kış o kadar rahat geçer! Bu derste birlikte değişen şeyleri anlatmayı öğreneceksin."
+
+[[words]]
+en = "economy"
+tr = "ekonomi"
+example = "The economy is growing slowly."
+example_tr = "Ekonomi yavaş büyüyor."
+
+[[words]]
+en = "economic"
+tr = "ekonomik"
+example = "The country has serious economic problems."
+example_tr = "Ülkenin ciddi ekonomik sorunları var."
+
+[[words]]
+en = "inflation"
+tr = "enflasyon"
+example = "Inflation makes everything more expensive."
+example_tr = "Enflasyon her şeyi daha pahalı yapıyor."
+
+[[words]]
+en = "growth"
+tr = "büyüme"
+example = "Economic growth was slow last year."
+example_tr = "Geçen yıl ekonomik büyüme yavaştı."
+
+[[words]]
+en = "decline"
+tr = "düşüş; azalmak"
+example = "There has been a decline in sales."
+example_tr = "Satışlarda düşüş oldu."
+
+[[words]]
+en = "rise"
+tr = "yükselmek, artmak; artış"
+example = "Prices continue to rise."
+example_tr = "Fiyatlar artmaya devam ediyor."
+
+[[words]]
+en = "rate"
+tr = "oran, hız"
+example = "The unemployment rate is high."
+example_tr = "İşsizlik oranı yüksek."
+
+[[words]]
+en = "supply"
+tr = "arz, tedarik; sağlamak"
+example = "Supply and demand affect prices."
+example_tr = "Arz ve talep fiyatları etkiler."
+
+[[words]]
+en = "consumer"
+tr = "tüketici"
+example = "Every consumer has rights."
+example_tr = "Her tüketicinin hakları vardır."
+
+[[words]]
+en = "average"
+tr = "ortalama"
+example = "The average salary is going up."
+example_tr = "Ortalama maaş yükseliyor."
+
+[[words]]
+en = "trade"
+tr = "ticaret; ticaret yapmak"
+example = "Trade between the two countries is growing."
+example_tr = "İki ülke arasındaki ticaret büyüyor."
+
+[grammar]
+title = "the ... the ..."
+text = """
+İki şeyin birlikte değiştiğini anlatmak için: the + comparative ..., the + comparative ...
+
+The more you practise, the better you get (Ne kadar çok pratik yaparsan o kadar iyi olursun).
+
+The sooner we leave, the earlier we'll arrive.
+
+The higher the inflation, the poorer people become.
+
+Kısa kalıplar: The sooner, the better (Ne kadar erken, o kadar iyi). The more, the merrier (Ne kadar kalabalık, o kadar eğlenceli).
+
+Sürekli artış ya da azalış için comparative + and + comparative: Prices are getting higher and higher. It's becoming more and more expensive (Giderek pahalılaşıyor).
+
+Ekonomi dilinde sık fiiller: rise / increase (artmak), fall / decline / decrease (azalmak), remain stable (sabit kalmak), grow (büyümek).
+"""
+examples = [
+  { en = "The more you read, the more you learn.", tr = "Ne kadar çok okursan o kadar çok öğrenirsin." },
+  { en = "The sooner, the better.", tr = "Ne kadar erken, o kadar iyi." },
+  { en = "Life is getting more and more expensive.", tr = "Hayat giderek pahalılaşıyor." },
+  { en = "The higher the price, the fewer people buy it.", tr = "Fiyat ne kadar yüksekse o kadar az kişi alır." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The more you practise, the ___ you get."
+options = ["better", "best", "good"]
+answer = "better"
+tr = "Ne kadar çok pratik yaparsan o kadar iyi olursun."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___, the better."
+options = ["sooner", "soon", "soonest"]
+answer = "sooner"
+tr = "Ne kadar erken, o kadar iyi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Prices are getting higher and ___."
+options = ["higher", "high", "more high"]
+answer = "higher"
+tr = "Fiyatlar giderek yükseliyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's becoming ___ and more difficult to find a flat."
+options = ["more", "most", "much"]
+answer = "more"
+tr = "Daire bulmak giderek zorlaşıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The unemployment ___ is 10%."
+options = ["rate", "trade", "supply"]
+answer = "rate"
+tr = "İşsizlik oranı %10."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The more, the merrier\" ne demek?"
+options = ["Ne kadar kalabalık, o kadar eğlenceli.", "Ne kadar çok para, o kadar mutluluk.", "Daha çok çalış."]
+answer = "Ne kadar kalabalık, o kadar eğlenceli."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The older he gets, the wiser he becomes.", "The older he gets, the more wise he becomes more.", "Older he gets, wiser he becomes."]
+answer = "The older he gets, the wiser he becomes."
+
+[[exercises]]
+kind = "order"
+answer = "The more you read, the more you learn."
+tr = "Ne kadar çok okursan o kadar çok öğrenirsin."
+
+[[exercises]]
+kind = "translate"
+tr = "Fiyatlar artmaya devam ediyor."
+answers = ["Prices continue to rise", "Prices are still rising", "Prices keep rising", "Prices continue to increase"]
+
+[[exercises]]
+kind = "translate"
+tr = "Hayat giderek pahalılaşıyor."
+answers = ["Life is getting more and more expensive", "Life is becoming more and more expensive"]

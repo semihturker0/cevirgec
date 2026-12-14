@@ -1,0 +1,160 @@
+id = "b2.aktarma.urge"
+title = "Uyardı, ısrar etti: Haber ve tartışmada aktarma"
+topics = ["Aktarma fiilleri", "Haber ve tartışma dili"]
+fox = "Haberlerde bakan herkesi su tasarrufuna çağırdı, uzmanlar da bunun önemini vurguladı! Bu derste resmî aktarma fiillerini öğreneceksin."
+
+[[words]]
+en = "urge"
+tr = "ısrarla istemek, çağırmak"
+example = "Doctors urge people to stop smoking."
+example_tr = "Doktorlar insanları sigarayı bırakmaya çağırıyor."
+
+[[words]]
+en = "allege"
+tr = "iddia etmek (kanıtsız)"
+example = "They allege that he took the money."
+example_tr = "Parayı onun aldığını iddia ediyorlar."
+
+[[words]]
+en = "declare"
+tr = "ilan etmek, beyan etmek"
+example = "Do you have anything to declare?"
+example_tr = "Beyan edecek bir şeyiniz var mı?"
+
+[[words]]
+en = "propose"
+tr = "önermek; evlenme teklif etmek"
+example = "I propose that we start now."
+example_tr = "Şimdi başlamamızı öneriyorum."
+
+[[words]]
+en = "recommend"
+tr = "tavsiye etmek"
+example = "Can you recommend a good restaurant?"
+example_tr = "İyi bir restoran tavsiye edebilir misin?"
+
+[[words]]
+en = "emphasize"
+tr = "vurgulamak"
+example = "I want to emphasize this point."
+example_tr = "Bu noktayı vurgulamak istiyorum."
+
+[[words]]
+en = "acknowledge"
+tr = "kabul etmek, tanımak"
+example = "The minister had to acknowledge the problem."
+example_tr = "Bakan sorunu kabul etmek zorunda kaldı."
+
+[[words]]
+en = "point out"
+tr = "belirtmek, dikkat çekmek"
+example = "I'd like to point out one mistake."
+example_tr = "Bir hataya dikkat çekmek istiyorum."
+
+[[words]]
+en = "minister"
+tr = "bakan"
+example = "The minister will give a speech today."
+example_tr = "Bakan bugün bir konuşma yapacak."
+
+[[words]]
+en = "expert"
+tr = "uzman"
+example = "You should ask an expert."
+example_tr = "Bir uzmana sormalısın."
+
+[[words]]
+en = "speech"
+tr = "konuşma, nutuk"
+example = "She gave a wonderful speech."
+example_tr = "Harika bir konuşma yaptı."
+
+[[words]]
+en = "reporter"
+tr = "muhabir"
+example = "He refused to talk to the reporter."
+example_tr = "Muhabirle konuşmayı reddetti."
+
+[grammar]
+title = "Haber ve tartışmada aktarma fiilleri"
+text = """
+Resmî metinlerde said yerine anlamı daha kesin fiiller kullanılır. Kalıplarına dikkat:
+
+urge / advise / warn / encourage + kişi + to: The government urged people to save water. Experts warned us not to travel.
+
+claim / allege / declare / announce + that: He claimed that he was innocent. Police allege that the man stole the car.
+
+point out / emphasize / acknowledge + that: She pointed out that the price was too high.
+
+propose / recommend / suggest + that + kişi + (should) + yalın fiil: The report recommends that the city (should) build more parks.
+
+Fiil seçimi bir yorum taşır: claim ve allege "kanıtlanmadı" der; admit "olumsuz bir şeyi kabul etti" der; point out "doğru bir şeye dikkat çekti" der. Haber okurken bu fiiller yazarın tavrını gösterir.
+"""
+examples = [
+  { en = "The government urged people to stay at home.", tr = "Hükümet insanları evde kalmaya çağırdı." },
+  { en = "He claimed that he had never met her.", tr = "Onunla hiç tanışmadığını iddia etti." },
+  { en = "She pointed out that the bus was always late.", tr = "Otobüsün hep geç geldiğine dikkat çekti." },
+  { en = "The report recommends that schools start later.", tr = "Rapor okulların daha geç başlamasını öneriyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Doctors urge people ___ more exercise."
+options = ["to do", "doing", "do"]
+answer = "to do"
+tr = "Doktorlar insanları daha çok spor yapmaya çağırıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ that he was innocent."
+options = ["claimed", "urged", "recommended to"]
+answer = "claimed"
+tr = "Masum olduğunu iddia etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "She pointed ___ that the shop was closed."
+options = ["out", "at", "up"]
+answer = "out"
+tr = "Dükkânın kapalı olduğuna dikkat çekti."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you ___ a good hotel?"
+options = ["recommend", "allege", "declare"]
+answer = "recommend"
+tr = "İyi bir otel tavsiye edebilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ will give a speech tomorrow."
+options = ["minister", "press", "jury"]
+answer = "minister"
+tr = "Bakan yarın bir konuşma yapacak."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Police allege that he stole the car\" cümlesinde allege ne anlatır?"
+options = ["İddia, henüz kanıtlanmadı.", "Kesin bir gerçek.", "Kendisi itiraf etti."]
+answer = "İddia, henüz kanıtlanmadı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Experts warned us not to travel.", "Experts warned us to not travelling.", "Experts warned that us not travel."]
+answer = "Experts warned us not to travel."
+
+[[exercises]]
+kind = "order"
+answer = "Do you have anything to declare?"
+tr = "Beyan edecek bir şeyiniz var mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Harika bir konuşma yaptı."
+answers = ["She gave a wonderful speech", "He gave a wonderful speech", "She made a wonderful speech", "He made a wonderful speech", "She gave a great speech", "He gave a great speech"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu noktayı vurgulamak istiyorum."
+answers = ["I want to emphasize this point", "I'd like to emphasize this point", "I want to emphasise this point", "I would like to emphasize this point"]

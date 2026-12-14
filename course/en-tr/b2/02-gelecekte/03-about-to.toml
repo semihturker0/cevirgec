@@ -1,0 +1,166 @@
+id = "b2.gelecekte.about-to"
+title = "Tam çıkmak üzereydim: be about to, be due to"
+topics = ["be about to / be due to", "Yakın gelecek", "Duyurular"]
+fox = "Tam fındığı ağzıma atmak üzereydim ki sincap geldi! Bu derste olmak üzere olan şeyleri anlatacaksın."
+
+[[words]]
+en = "launch"
+tr = "piyasaya sürmek, başlatmak; fırlatma"
+example = "The company is about to launch a new phone."
+example_tr = "Şirket yeni bir telefonu piyasaya sürmek üzere."
+
+[[words]]
+en = "release"
+tr = "yayımlamak, serbest bırakmak; yayın"
+example = "When will they release the new album?"
+example_tr = "Yeni albümü ne zaman çıkaracaklar?"
+
+[[words]]
+en = "due"
+tr = "beklenen, vadesi gelen"
+example = "The train is due at six."
+example_tr = "Trenin saat altıda gelmesi bekleniyor."
+
+[[words]]
+en = "approach"
+tr = "yaklaşmak; yaklaşım"
+example = "Please don't approach the animals."
+example_tr = "Lütfen hayvanlara yaklaşmayın."
+
+[[words]]
+en = "arrival"
+tr = "varış, geliş"
+example = "What's the arrival time?"
+example_tr = "Varış saati ne?"
+
+[[words]]
+en = "estimate"
+tr = "tahmin etmek; tahmin"
+example = "Can you estimate the cost?"
+example_tr = "Maliyeti tahmin edebilir misin?"
+
+[[words]]
+en = "approximately"
+tr = "yaklaşık olarak"
+example = "It takes approximately two hours."
+example_tr = "Yaklaşık iki saat sürüyor."
+
+[[words]]
+en = "trend"
+tr = "eğilim, moda"
+example = "What's the latest trend?"
+example_tr = "En son moda ne?"
+
+[[words]]
+en = "edge"
+tr = "kenar; eşik"
+example = "Don't stand near the edge."
+example_tr = "Kenarın yakınında durma."
+
+[[words]]
+en = "immediate"
+tr = "acil, hemen olan"
+example = "We need an immediate answer."
+example_tr = "Hemen bir cevaba ihtiyacımız var."
+
+[[words]]
+en = "final"
+tr = "son; final"
+example = "This is your final chance."
+example_tr = "Bu senin son şansın."
+
+[[words]]
+en = "brief"
+tr = "kısa"
+example = "I'll be brief."
+example_tr = "Kısa keseceğim."
+
+[[words]]
+en = "announcement"
+tr = "duyuru, anons"
+example = "Please listen to the announcement."
+example_tr = "Lütfen anonsu dinleyin."
+
+[grammar]
+title = "be about to, be due to, be on the point of"
+text = """
+be about to + yalın fiil: bir şey olmak üzere, çok yakında: Hurry up! The film is about to start (Film başlamak üzere). I was about to call you (Tam seni arayacaktım).
+
+be on the point of + -ing: aynı anlam, biraz daha resmî: She was on the point of leaving when he arrived.
+
+be due to + fiil: plana ya da tarifeye göre beklenen: The plane is due to land at 6.30. The report is due on Friday (Rapor cumaya teslim edilmeli). be due ile isim de gelir: The baby is due in March.
+
+be to + fiil: resmî planlar ve haberler için: The president is to visit Ankara next week.
+
+Yakın gelecekte olasılık için be likely to / be sure to / be bound to: Prices are likely to rise. It's bound to rain (Kesin yağacak).
+
+Duyuru dilinde sık kalıplar: The train now approaching platform 2... Please note that... We are about to begin our descent.
+"""
+examples = [
+  { en = "Hurry up! The concert is about to start.", tr = "Acele et! Konser başlamak üzere." },
+  { en = "I was about to leave when the phone rang.", tr = "Tam çıkmak üzereydim ki telefon çaldı." },
+  { en = "The train is due to arrive at 10.15.", tr = "Trenin 10.15'te varması bekleniyor." },
+  { en = "Prices are likely to rise next year.", tr = "Fiyatların gelecek yıl artması muhtemel." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Quick! The train is about ___ leave."
+options = ["to", "for", "of"]
+answer = "to"
+tr = "Çabuk! Tren kalkmak üzere."
+
+[[exercises]]
+kind = "gap"
+sentence = "The plane is ___ to land at six."
+options = ["due", "about", "bound for"]
+answer = "due"
+tr = "Uçağın altıda inmesi bekleniyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I was on the point of ___ when you called."
+options = ["leaving", "leave", "to leave"]
+answer = "leaving"
+tr = "Sen aradığında tam çıkmak üzereydim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Prices are ___ to go up."
+options = ["likely", "due about", "approximately"]
+answer = "likely"
+tr = "Fiyatların artması muhtemel."
+
+[[exercises]]
+kind = "gap"
+sentence = "It takes ___ three hours by car."
+options = ["approximately", "immediate", "brief"]
+answer = "approximately"
+tr = "Arabayla yaklaşık üç saat sürüyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The report is due on Friday\" ne demek?"
+options = ["Rapor cumaya teslim edilmeli.", "Rapor cuma yazıldı.", "Rapor cuma okunacak."]
+answer = "Rapor cumaya teslim edilmeli."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I was about to call you.", "I was about calling you.", "I was about call you."]
+answer = "I was about to call you."
+
+[[exercises]]
+kind = "order"
+answer = "The film is about to start."
+tr = "Film başlamak üzere."
+
+[[exercises]]
+kind = "translate"
+tr = "Kısa keseceğim."
+answers = ["I'll be brief", "I will be brief", "I'll keep it short"]
+
+[[exercises]]
+kind = "translate"
+tr = "Varış saati ne?"
+answers = ["What's the arrival time", "What is the arrival time", "What time is the arrival"]

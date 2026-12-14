@@ -1,0 +1,160 @@
+id = "b2.ek-bilgi.virgullu"
+title = "..., ki o...: Virgüllü ilgi cümleleri"
+topics = ["Tanımlamayan ilgi cümleleri", "Biyografi"]
+fox = "Annem, ki ormanın en hızlı tilkisidir, bana koşmayı öğretti! Bu derste cümleye ek bilgi eklemeyi öğreneceksin."
+
+[[words]]
+en = "award"
+tr = "ödül; ödül vermek"
+example = "She won an award for her first novel."
+example_tr = "İlk romanıyla bir ödül kazandı."
+
+[[words]]
+en = "novel"
+tr = "roman"
+example = "Have you read his latest novel?"
+example_tr = "Son romanını okudun mu?"
+
+[[words]]
+en = "poet"
+tr = "şair"
+example = "Nazım Hikmet was a famous poet."
+example_tr = "Nazım Hikmet ünlü bir şairdi."
+
+[[words]]
+en = "poem"
+tr = "şiir"
+example = "Can you read us a poem?"
+example_tr = "Bize bir şiir okuyabilir misin?"
+
+[[words]]
+en = "achievement"
+tr = "başarı"
+example = "Winning the prize was a great achievement."
+example_tr = "Ödülü kazanmak büyük bir başarıydı."
+
+[[words]]
+en = "inspire"
+tr = "ilham vermek"
+example = "Her story can inspire young people."
+example_tr = "Onun hikâyesi gençlere ilham verebilir."
+
+[[words]]
+en = "admire"
+tr = "hayran olmak, takdir etmek"
+example = "I really admire your courage."
+example_tr = "Cesaretine gerçekten hayranım."
+
+[[words]]
+en = "honour"
+tr = "onur, şeref"
+example = "It's an honour to meet you."
+example_tr = "Sizinle tanışmak bir onur."
+
+[[words]]
+en = "talented"
+tr = "yetenekli"
+example = "He's a very talented musician."
+example_tr = "Çok yetenekli bir müzisyen."
+
+[[words]]
+en = "musician"
+tr = "müzisyen"
+example = "My uncle is a musician."
+example_tr = "Amcam bir müzisyen."
+
+[[words]]
+en = "writer"
+tr = "yazar"
+example = "Which writer do you like best?"
+example_tr = "En çok hangi yazarı seversin?"
+
+[[words]]
+en = "die"
+tr = "ölmek"
+example = "Plants die without water."
+example_tr = "Bitkiler susuz ölür."
+
+[grammar]
+title = "Tanımlamayan ilgi cümleleri"
+text = """
+B1'de ismi tanımlayan ilgi cümlelerini gördün: The man who lives next door is a doctor (hangi adam? yan evdeki).
+
+Tanımlamayan (non-defining) ilgi cümlesi ise zaten bilinen bir isme ek bilgi ekler ve virgüllerle ayrılır: My father, who is 70, still works (Babam, ki 70 yaşında, hâlâ çalışıyor). Virgüller arasındaki kısım çıkarılsa da cümle anlamını korur.
+
+Bu tür cümlelerde that kullanılmaz: "My father, that is 70,..." yanlıştır. who, which, whose, where kullanılır.
+
+who/which bu cümlelerde atılamaz: Istanbul, which is the biggest city in Turkey, has two continents.
+
+Özel isimlerden sonra hep virgüllü yapı gelir, çünkü kim olduğu zaten bellidir: Orhan Pamuk, who won the Nobel Prize, was born in Istanbul.
+
+Konuşmada daha az, yazıda ve biyografilerde çok kullanılır.
+"""
+examples = [
+  { en = "My grandmother, who is 90, lives alone.", tr = "Büyükannem, ki 90 yaşında, yalnız yaşıyor." },
+  { en = "Orhan Pamuk, who won the Nobel Prize in 2006, was born in Istanbul.", tr = "2006'da Nobel Ödülü kazanan Orhan Pamuk İstanbul'da doğdu." },
+  { en = "We visited Ephesus, which is one of the oldest cities in the world.", tr = "Dünyanın en eski şehirlerinden biri olan Efes'i ziyaret ettik." },
+  { en = "The writer, whose books are very popular, lives in London.", tr = "Kitapları çok popüler olan yazar Londra'da yaşıyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My brother, ___ lives in Paris, is a doctor."
+options = ["who", "that", "which"]
+answer = "who"
+tr = "Paris'te yaşayan ağabeyim doktor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ankara, ___ is the capital, is in the middle of Turkey."
+options = ["which", "that", "who"]
+answer = "which"
+tr = "Başkent olan Ankara, Türkiye'nin ortasındadır."
+
+[[exercises]]
+kind = "gap"
+sentence = "The poet, ___ poems are famous, died young."
+options = ["whose", "who", "which"]
+answer = "whose"
+tr = "Şiirleri ünlü olan şair genç yaşta öldü."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm reading a ___ about a family in Istanbul."
+options = ["novel", "poet", "award"]
+answer = "novel"
+tr = "İstanbul'daki bir aile hakkında bir roman okuyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's an ___ to meet you."
+options = ["honour", "award", "achievement"]
+answer = "honour"
+tr = "Sizinle tanışmak bir onur."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["My mother, who is a nurse, works at night.", "My mother, that is a nurse, works at night.", "My mother who is a nurse, works at night."]
+answer = "My mother, who is a nurse, works at night."
+
+[[exercises]]
+kind = "choice"
+prompt = "Virgüllü ilgi cümlesinde hangisi kullanılamaz?"
+options = ["that", "who", "which"]
+answer = "that"
+
+[[exercises]]
+kind = "order"
+answer = "Istanbul, which has two continents, is a big city."
+tr = "İki kıtası olan İstanbul büyük bir şehir."
+
+[[exercises]]
+kind = "translate"
+tr = "Cesaretine gerçekten hayranım."
+answers = ["I really admire your courage", "I really admire your bravery"]
+
+[[exercises]]
+kind = "translate"
+tr = "Son romanını okudun mu?"
+answers = ["Have you read his latest novel", "Have you read her latest novel", "Did you read his latest novel", "Did you read her latest novel"]

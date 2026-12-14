@@ -1,0 +1,166 @@
+id = "b2.aktarma.admit-deny"
+title = "Yaptığını inkâr etti: admit, deny, suggest"
+topics = ["Aktarma fiilleri + -ing / that", "Hukuk"]
+fox = "Sincap fındıklarımı aldığını inkâr etti, ama sonunda itiraf etti! Bu derste söylenenleri daha zengin fiillerle aktarmayı öğreneceksin."
+
+[[words]]
+en = "court"
+tr = "mahkeme; kort"
+example = "The case will go to court."
+example_tr = "Dava mahkemeye gidecek."
+
+[[words]]
+en = "trial"
+tr = "dava, duruşma; deneme"
+example = "The trial lasted two weeks."
+example_tr = "Duruşma iki hafta sürdü."
+
+[[words]]
+en = "jury"
+tr = "jüri"
+example = "The jury found him guilty."
+example_tr = "Jüri onu suçlu buldu."
+
+[[words]]
+en = "accuse"
+tr = "suçlamak"
+example = "Are you trying to accuse me?"
+example_tr = "Beni suçlamaya mı çalışıyorsun?"
+
+[[words]]
+en = "charge"
+tr = "suçlama; ücret; şarj etmek"
+example = "He faces a serious charge."
+example_tr = "Ciddi bir suçlamayla karşı karşıya."
+
+[[words]]
+en = "sentence"
+tr = "ceza; cümle"
+example = "He got a five-year sentence."
+example_tr = "Beş yıl ceza aldı."
+
+[[words]]
+en = "criminal"
+tr = "suçlu; cezai"
+example = "The criminal was caught at the airport."
+example_tr = "Suçlu havalimanında yakalandı."
+
+[[words]]
+en = "illegal"
+tr = "yasa dışı"
+example = "It's illegal to park here."
+example_tr = "Buraya park etmek yasa dışı."
+
+[[words]]
+en = "legal"
+tr = "yasal, hukuki"
+example = "Is it legal to drive at seventeen?"
+example_tr = "On yedi yaşında araba kullanmak yasal mı?"
+
+[[words]]
+en = "justice"
+tr = "adalet"
+example = "The family wants justice."
+example_tr = "Aile adalet istiyor."
+
+[[words]]
+en = "prove"
+tr = "kanıtlamak"
+example = "Can you prove it?"
+example_tr = "Bunu kanıtlayabilir misin?"
+
+[[words]]
+en = "prisoner"
+tr = "mahkûm"
+example = "The prisoner tried to escape."
+example_tr = "Mahkûm kaçmaya çalıştı."
+
+[[words]]
+en = "penalty"
+tr = "ceza; penaltı"
+example = "The penalty for this crime is very high."
+example_tr = "Bu suçun cezası çok ağır."
+
+[grammar]
+title = "admit, deny, suggest, recommend + -ing / that"
+text = """
+said ve told dışında, söylenen şeyin türünü gösteren aktarma fiilleri anlatımı çok zenginleştirir. Her birinin kendi kalıbı vardır.
+
+admit + -ing ya da that: He admitted stealing the money. He admitted that he had stolen it (Parayı çaldığını itiraf etti).
+
+deny + -ing ya da that: She denied taking the car. She denied that she had taken it (Arabayı aldığını inkâr etti).
+
+suggest / recommend + -ing ya da that: He suggested meeting at six. The doctor recommended that I rest.
+
+Geçmişte olan bir şeyi vurgulamak için having + üçüncü hal: He denied having seen her.
+
+Doğrudan sözden aktarmaya: "I didn't do it!" → He denied doing it. "Yes, I lied." → She admitted lying. "Let's go to the cinema." → He suggested going to the cinema.
+"""
+examples = [
+  { en = "He admitted breaking the window.", tr = "Camı kırdığını itiraf etti." },
+  { en = "She denied taking the money.", tr = "Parayı aldığını inkâr etti." },
+  { en = "They suggested having lunch together.", tr = "Birlikte öğle yemeği yemeyi önerdiler." },
+  { en = "The lawyer recommended that he say nothing.", tr = "Avukat hiçbir şey söylememesini tavsiye etti." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "He admitted ___ the window."
+options = ["breaking", "to break", "break"]
+answer = "breaking"
+tr = "Camı kırdığını itiraf etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "She denied ___ the money."
+options = ["taking", "to take", "that take"]
+answer = "taking"
+tr = "Parayı aldığını inkâr etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Let's eat out.\" → He ___ eating out."
+options = ["suggested", "admitted", "denied"]
+answer = "suggested"
+tr = "Dışarıda yemeyi önerdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's ___ to drive without a licence."
+options = ["illegal", "legal", "guilty"]
+answer = "illegal"
+tr = "Ehliyetsiz araba kullanmak yasa dışı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ lasted three weeks."
+options = ["trial", "jury", "justice"]
+answer = "trial"
+tr = "Duruşma üç hafta sürdü."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I didn't do it!\" sözünün aktarımı hangisi?"
+options = ["He denied doing it.", "He admitted doing it.", "He suggested doing it."]
+answer = "He denied doing it."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She admitted lying.", "She admitted to lie.", "She admitted lie."]
+answer = "She admitted lying."
+
+[[exercises]]
+kind = "order"
+answer = "The jury found him guilty."
+tr = "Jüri onu suçlu buldu."
+
+[[exercises]]
+kind = "translate"
+tr = "Bunu kanıtlayabilir misin?"
+answers = ["Can you prove it", "Can you prove that", "Could you prove it"]
+
+[[exercises]]
+kind = "translate"
+tr = "Aile adalet istiyor."
+answers = ["The family wants justice", "The family want justice"]

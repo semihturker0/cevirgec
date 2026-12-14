@@ -1,0 +1,174 @@
+id = "b2.pismanlik.keske"
+title = "Keşke söylemeseydim: wish + past perfect"
+topics = ["I wish / If only", "Pişmanlık", "İlişkiler"]
+fox = "Keşke dün o son fındığı yemeseydim, karnım ağrıdı! Bu derste geçmişe dair pişmanlıkları anlatacaksın."
+
+[[words]]
+en = "friendship"
+tr = "arkadaşlık, dostluk"
+example = "Our friendship is very important to me."
+example_tr = "Dostluğumuz benim için çok önemli."
+
+[[words]]
+en = "marriage"
+tr = "evlilik"
+example = "They have a happy marriage."
+example_tr = "Mutlu bir evlilikleri var."
+
+[[words]]
+en = "marry"
+tr = "evlenmek"
+example = "Will you marry me?"
+example_tr = "Benimle evlenir misin?"
+
+[[words]]
+en = "romantic"
+tr = "romantik"
+example = "It was a very romantic evening."
+example_tr = "Çok romantik bir akşamdı."
+
+[[words]]
+en = "emotion"
+tr = "duygu"
+example = "He doesn't show his emotion."
+example_tr = "Duygusunu göstermiyor."
+
+[[words]]
+en = "emotional"
+tr = "duygusal"
+example = "It was an emotional moment."
+example_tr = "Duygusal bir andı."
+
+[[words]]
+en = "anger"
+tr = "öfke"
+example = "She couldn't hide her anger."
+example_tr = "Öfkesini gizleyemedi."
+
+[[words]]
+en = "sad"
+tr = "üzgün, hüzünlü"
+example = "Why are you so sad?"
+example_tr = "Neden bu kadar üzgünsün?"
+
+[[words]]
+en = "ashamed"
+tr = "utanmış, mahcup"
+example = "I'm ashamed of what I said."
+example_tr = "Söylediğimden utanıyorum."
+
+[[words]]
+en = "tension"
+tr = "gerginlik"
+example = "There was a lot of tension in the room."
+example_tr = "Odada çok gerginlik vardı."
+
+[[words]]
+en = "conflict"
+tr = "çatışma, anlaşmazlık"
+example = "How do you deal with conflict at work?"
+example_tr = "İşteki anlaşmazlıklarla nasıl başa çıkıyorsun?"
+
+[[words]]
+en = "intention"
+tr = "niyet"
+example = "It was never my intention to hurt you."
+example_tr = "Seni incitmek asla niyetim değildi."
+
+[[words]]
+en = "pride"
+tr = "gurur"
+example = "Her pride didn't let her say sorry."
+example_tr = "Gururu özür dilemesine izin vermedi."
+
+[[words]]
+en = "relief"
+tr = "rahatlama, ferahlık"
+example = "What a relief!"
+example_tr = "Ne büyük bir rahatlama!"
+
+[grammar]
+title = "I wish I had...: geçmiş pişmanlık"
+text = """
+B1'de I wish + past simple ile şimdiki durumu değiştirmeyi diledin: I wish I had a car (şu an yok).
+
+Geçmişte olan bir şeye pişmanlık için I wish + past perfect: I wish I hadn't said that (Keşke onu söylemeseydim; ama söyledim).
+
+I wish I had studied harder (Keşke daha çok çalışsaydım). She wishes she had gone to the party.
+
+If only daha duygusal bir "keşke"dir: If only I had listened to you!
+
+Karşılaştır: I wish I knew the answer (şimdi bilmiyorum). I wish I had known the answer (o zaman bilmiyordum).
+
+Başkasının davranışından şikâyet için wish + would: I wish you would stop shouting (Keşke bağırmayı kessen). Bu, kendin için kullanılmaz: "I wish I would" denmez.
+
+Pişmanlığı anlatan diğer kalıplar: I regret saying that. It's a pity I didn't go.
+"""
+examples = [
+  { en = "I wish I hadn't eaten so much.", tr = "Keşke bu kadar çok yemeseydim." },
+  { en = "If only I had listened to my parents!", tr = "Keşke annemle babamı dinleseydim!" },
+  { en = "She wishes she had taken the job.", tr = "Keşke o işi kabul etseydim diye düşünüyor." },
+  { en = "I wish you would tell me the truth.", tr = "Keşke bana gerçeği söylesen." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ said that. It was a mistake."
+options = ["hadn't", "didn't", "wouldn't"]
+answer = "hadn't"
+tr = "Keşke onu söylemeseydim. Bir hataydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ harder at school."
+options = ["had studied", "studied", "would study"]
+answer = "had studied"
+tr = "Keşke okulda daha çok çalışsaydım."
+
+[[exercises]]
+kind = "gap"
+sentence = "If only I ___ to you!"
+options = ["had listened", "listen", "would listen"]
+answer = "had listened"
+tr = "Keşke seni dinleseydim!"
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish you ___ stop interrupting me."
+options = ["would", "had", "will"]
+answer = "would"
+tr = "Keşke sözümü kesmeyi bıraksan."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm ___ of what I said."
+options = ["ashamed", "sad", "emotional"]
+answer = "ashamed"
+tr = "Söylediğimden utanıyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I wish I had known\" ne anlatır?"
+options = ["Geçmişte bilmiyordum, pişmanım.", "Şu an bilmiyorum.", "Gelecekte bilmek istiyorum."]
+answer = "Geçmişte bilmiyordum, pişmanım."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I wish I hadn't bought this car.", "I wish I didn't bought this car.", "I wish I wouldn't have buy this car."]
+answer = "I wish I hadn't bought this car."
+
+[[exercises]]
+kind = "order"
+answer = "It was never my intention to hurt you."
+tr = "Seni incitmek asla niyetim değildi."
+
+[[exercises]]
+kind = "translate"
+tr = "Keşke onu söylemeseydim."
+answers = ["I wish I hadn't said that", "I wish I had not said that", "If only I hadn't said that"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ne büyük bir rahatlama!"
+answers = ["What a relief"]

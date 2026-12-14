@@ -1,0 +1,67 @@
+id = "b2.karsilastirma.tekrar"
+title = "Tekrar: İncelikli karşılaştırma"
+topics = ["Tekrar"]
+fox = "Ne kadar çok tekrar yaparsan o kadar iyi öğrenirsin! Ve bu tekrar kesinlikle harika."
+
+[[exercises]]
+kind = "gap"
+sentence = "The harder you work, the ___ you'll earn."
+options = ["more", "most", "much"]
+answer = "more"
+tr = "Ne kadar çok çalışırsan o kadar çok kazanırsın."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's getting colder and ___."
+options = ["colder", "cold", "more cold"]
+answer = "colder"
+tr = "Hava giderek soğuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The new phone is ___ more expensive than the old one."
+options = ["far", "very", "too"]
+answer = "far"
+tr = "Yeni telefon eskisinden çok daha pahalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "This car is three times as fast ___ that one."
+options = ["as", "than", "like"]
+answer = "as"
+tr = "Bu araba ötekinin üç katı hızlı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The view was absolutely ___."
+options = ["amazing", "good", "nice"]
+answer = "amazing"
+tr = "Manzara kesinlikle muhteşemdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["This is by far the best hotel.", "This is very far the best hotel.", "This is by far the better hotel than."]
+answer = "This is by far the best hotel."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"slightly cheaper\" ne demek?"
+options = ["biraz daha ucuz", "çok daha ucuz", "iki kat ucuz"]
+answer = "biraz daha ucuz"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"big\" sıfatının güçlü hali hangisi değildir?"
+options = ["tiny", "enormous", "huge"]
+answer = "tiny"
+
+[[exercises]]
+kind = "order"
+answer = "The sooner we leave, the earlier we will arrive."
+tr = "Ne kadar erken çıkarsak o kadar erken varırız."
+
+[[exercises]]
+kind = "translate"
+tr = "Kesinlikle haklısın."
+answers = ["You're absolutely right", "You are absolutely right"]

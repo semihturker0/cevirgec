@@ -1,0 +1,172 @@
+id = "b2.gelecekte.will-have-done"
+title = "2030'a kadar bitirmiş olacağım"
+topics = ["Future perfect", "Kariyer", "Hedefler"]
+fox = "Kış gelene kadar yüz fındık toplamış olacağım! Bu derste gelecekte bir ana kadar tamamlanmış olacak şeyleri anlatacaksın."
+
+[[words]]
+en = "graduate"
+tr = "mezun olmak; mezun"
+example = "I'll graduate next year."
+example_tr = "Gelecek yıl mezun olacağım."
+
+[[words]]
+en = "target"
+tr = "hedef"
+example = "We have reached our target."
+example_tr = "Hedefimize ulaştık."
+
+[[words]]
+en = "aim"
+tr = "amaç; amaçlamak"
+example = "What is the aim of this project?"
+example_tr = "Bu projenin amacı ne?"
+
+[[words]]
+en = "prospect"
+tr = "olasılık, beklenti, gelecek"
+example = "The job prospect for engineers is good."
+example_tr = "Mühendisler için iş olanağı iyi."
+
+[[words]]
+en = "pension"
+tr = "emekli maaşı"
+example = "Will my pension be enough?"
+example_tr = "Emekli maaşım yetecek mi?"
+
+[[words]]
+en = "mortgage"
+tr = "konut kredisi, ipotek"
+example = "We'll have paid off the mortgage by 2040."
+example_tr = "2040'a kadar konut kredisini ödemiş olacağız."
+
+[[words]]
+en = "stable"
+tr = "istikrarlı, sabit"
+example = "I want a stable job."
+example_tr = "İstikrarlı bir iş istiyorum."
+
+[[words]]
+en = "permanent"
+tr = "kalıcı, daimi"
+example = "Is it a permanent job?"
+example_tr = "Kalıcı bir iş mi?"
+
+[[words]]
+en = "temporary"
+tr = "geçici"
+example = "It's only a temporary problem."
+example_tr = "Sadece geçici bir sorun."
+
+[[words]]
+en = "expand"
+tr = "genişlemek, büyümek"
+example = "The company plans to expand abroad."
+example_tr = "Şirket yurt dışına açılmayı planlıyor."
+
+[[words]]
+en = "establish"
+tr = "kurmak, tesis etmek"
+example = "They want to establish a new company."
+example_tr = "Yeni bir şirket kurmak istiyorlar."
+
+[[words]]
+en = "profession"
+tr = "meslek"
+example = "Teaching is a difficult profession."
+example_tr = "Öğretmenlik zor bir meslek."
+
+[[words]]
+en = "retirement"
+tr = "emeklilik"
+example = "What will you do in retirement?"
+example_tr = "Emeklilikte ne yapacaksın?"
+
+[[words]]
+en = "by then"
+tr = "o zamana kadar"
+example = "By then, I'll have finished my degree."
+example_tr = "O zamana kadar diplomamı almış olacağım."
+
+[grammar]
+title = "Future perfect: will have + üçüncü hal"
+text = """
+Gelecekteki bir ana kadar tamamlanmış olacak bir eylem için will have + üçüncü hal: By 2030, I'll have finished university (2030'a kadar üniversiteyi bitirmiş olacağım).
+
+by (-e kadar, en geç) bu zamanla çok sık gelir: by tomorrow, by the end of the year, by the time you arrive, by then.
+
+Karşılaştır: At six I'll be cooking (saat altıda pişiriyor olacağım; süreç). By six I'll have cooked dinner (altıya kadar pişirmiş olacağım; iş bitmiş).
+
+Olumsuz: I won't have finished by Friday. Soru: Will you have finished by then?
+
+Süre vurgusu için future perfect continuous da var: By June, I'll have been working here for ten years. Bu yapı B2'de daha seyrek; tanıman yeterli.
+
+by the time'dan sonra geniş zaman gelir, will değil: By the time you get home, I'll have cooked dinner.
+"""
+examples = [
+  { en = "By the end of the year, we'll have opened three new branches.", tr = "Yıl sonuna kadar üç yeni şube açmış olacağız." },
+  { en = "Will you have finished the report by Monday?", tr = "Raporu pazartesiye kadar bitirmiş olacak mısın?" },
+  { en = "By the time you arrive, the film will have started.", tr = "Sen varana kadar film başlamış olacak." },
+  { en = "In June, I'll have been working here for ten years.", tr = "Haziranda burada on yıldır çalışıyor olacağım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "By 2030, I'll have ___ university."
+options = ["finished", "finish", "finishing"]
+answer = "finished"
+tr = "2030'a kadar üniversiteyi bitirmiş olacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Will you have finished ___ Friday?"
+options = ["by", "until", "since"]
+answer = "by"
+tr = "Cumaya kadar bitirmiş olacak mısın?"
+
+[[exercises]]
+kind = "gap"
+sentence = "By the time you ___, I'll have cooked dinner."
+options = ["arrive", "will arrive", "arrived"]
+answer = "arrive"
+tr = "Sen varana kadar akşam yemeğini pişirmiş olacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm sorry, I won't have ___ the report by tomorrow."
+options = ["written", "wrote", "write"]
+answer = "written"
+tr = "Üzgünüm, raporu yarına kadar yazmış olmayacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's only a ___ job, just for the summer."
+options = ["temporary", "permanent", "stable"]
+answer = "temporary"
+tr = "Sadece geçici bir iş, yalnız yaz için."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi gelecekte tamamlanmış bir eylemi anlatır?"
+options = ["By six I'll have cleaned the house.", "At six I'll be cleaning the house.", "I clean the house at six."]
+answer = "By six I'll have cleaned the house."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"by Friday\" ne demek?"
+options = ["en geç cuma, cumaya kadar", "cuma boyunca", "cumadan beri"]
+answer = "en geç cuma, cumaya kadar"
+
+[[exercises]]
+kind = "order"
+answer = "By then, I will have saved enough money."
+tr = "O zamana kadar yeterince para biriktirmiş olacağım."
+
+[[exercises]]
+kind = "translate"
+tr = "Gelecek yıl mezun olacağım."
+answers = ["I'll graduate next year", "I will graduate next year", "I'm going to graduate next year", "I'm graduating next year"]
+
+[[exercises]]
+kind = "translate"
+tr = "İstikrarlı bir iş istiyorum."
+answers = ["I want a stable job", "I'd like a stable job", "I would like a stable job"]

@@ -1,0 +1,172 @@
+id = "b2.ek-bilgi.sanat"
+title = "Sanat ve which ile yorum"
+topics = ["which (bütün cümleye)", "Sanat"]
+fox = "Ressam benim portremi yaptı, ki bu beni çok mutlu etti! Bu derste sanat üzerine konuşmayı ve bir olayı yorumlamayı öğreneceksin."
+
+[[words]]
+en = "exhibition"
+tr = "sergi"
+example = "There's a new exhibition at the museum."
+example_tr = "Müzede yeni bir sergi var."
+
+[[words]]
+en = "portrait"
+tr = "portre"
+example = "She painted a portrait of her mother."
+example_tr = "Annesinin portresini yaptı."
+
+[[words]]
+en = "landscape"
+tr = "manzara; manzara resmi"
+example = "The landscape here is beautiful."
+example_tr = "Buradaki manzara çok güzel."
+
+[[words]]
+en = "architecture"
+tr = "mimari"
+example = "I love the architecture of this city."
+example_tr = "Bu şehrin mimarisine bayılıyorum."
+
+[[words]]
+en = "style"
+tr = "tarz, üslup"
+example = "I like your style."
+example_tr = "Tarzını beğendim."
+
+[[words]]
+en = "classical"
+tr = "klasik"
+example = "Do you listen to classical music?"
+example_tr = "Klasik müzik dinler misin?"
+
+[[words]]
+en = "contemporary"
+tr = "çağdaş"
+example = "This is a museum of contemporary art."
+example_tr = "Burası bir çağdaş sanat müzesi."
+
+[[words]]
+en = "creative"
+tr = "yaratıcı"
+example = "She's a very creative person."
+example_tr = "Çok yaratıcı biri."
+
+[[words]]
+en = "imagination"
+tr = "hayal gücü"
+example = "Children have a great imagination."
+example_tr = "Çocukların harika bir hayal gücü var."
+
+[[words]]
+en = "performance"
+tr = "gösteri, performans"
+example = "The performance starts at eight."
+example_tr = "Gösteri saat sekizde başlıyor."
+
+[[words]]
+en = "critic"
+tr = "eleştirmen"
+example = "The critic loved the film."
+example_tr = "Eleştirmen filme bayıldı."
+
+[[words]]
+en = "beauty"
+tr = "güzellik"
+example = "I was amazed by the beauty of the place."
+example_tr = "Yerin güzelliğine hayran kaldım."
+
+[[words]]
+en = "symbol"
+tr = "sembol, simge"
+example = "The tulip is a symbol of Istanbul."
+example_tr = "Lale İstanbul'un bir simgesidir."
+
+[[words]]
+en = "original"
+tr = "orijinal, özgün"
+example = "Is this the original painting?"
+example_tr = "Bu orijinal tablo mu?"
+
+[grammar]
+title = "which ile bütün cümleye yorum"
+text = """
+Virgüllü which, bir ismi değil bütün bir cümleyi de niteleyebilir. Bu, bir olaya yorum ya da tepki eklemenin çok doğal bir yoludur:
+
+He passed the exam, which surprised everyone (Sınavı geçti, bu da herkesi şaşırttı).
+
+It rained all day, which was a pity (Bütün gün yağmur yağdı, ki bu üzücüydü).
+
+She didn't call me, which made me angry.
+
+Burada which yerine "that" ya da "what" kullanılmaz: "..., what surprised everyone" yanlıştır.
+
+Sanat ve kültürü anlatırken işe yarayan kalıplar: It's a painting of... (... resmi), It was painted by..., It reminds me of... (Bana ... hatırlatıyor), What I like about it is... (Onda sevdiğim şey...), It's worth seeing.
+"""
+examples = [
+  { en = "The museum was free, which was a nice surprise.", tr = "Müze ücretsizdi, ki bu hoş bir sürprizdi." },
+  { en = "He didn't come to the exhibition, which was disappointing.", tr = "Sergiye gelmedi, bu da hayal kırıklığı yarattı." },
+  { en = "This painting reminds me of my childhood.", tr = "Bu tablo bana çocukluğumu hatırlatıyor." },
+  { en = "What I like about her music is its originality.", tr = "Onun müziğinde sevdiğim şey özgünlüğü." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She won the prize, ___ surprised everyone."
+options = ["which", "what", "that"]
+answer = "which"
+tr = "Ödülü kazandı, bu da herkesi şaşırttı."
+
+[[exercises]]
+kind = "gap"
+sentence = "It rained all weekend, ___ was a pity."
+options = ["which", "what", "who"]
+answer = "which"
+tr = "Bütün hafta sonu yağmur yağdı, ki bu üzücüydü."
+
+[[exercises]]
+kind = "gap"
+sentence = "This song reminds me ___ my school days."
+options = ["of", "about", "to"]
+answer = "of"
+tr = "Bu şarkı bana okul günlerimi hatırlatıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ starts at eight, so don't be late."
+options = ["performance", "portrait", "critic"]
+answer = "performance"
+tr = "Gösteri saat sekizde başlıyor, geç kalma."
+
+[[exercises]]
+kind = "gap"
+sentence = "Children have a wonderful ___."
+options = ["imagination", "creative", "imagine"]
+answer = "imagination"
+tr = "Çocukların harika bir hayal gücü var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"He was late again, which made me angry.\" Burada which neyi niteliyor?"
+options = ["Bütün cümleyi (yine geç kalmasını)", "Sadece \"he\"yi", "Sadece \"late\"i"]
+answer = "Bütün cümleyi (yine geç kalmasını)"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"contemporary art\" ne demek?"
+options = ["çağdaş sanat", "klasik sanat", "geçici sanat"]
+answer = "çağdaş sanat"
+
+[[exercises]]
+kind = "order"
+answer = "There is a new exhibition at the museum."
+tr = "Müzede yeni bir sergi var."
+
+[[exercises]]
+kind = "translate"
+tr = "Tarzını beğendim."
+answers = ["I like your style", "I love your style"]
+
+[[exercises]]
+kind = "translate"
+tr = "Klasik müzik dinler misin?"
+answers = ["Do you listen to classical music"]

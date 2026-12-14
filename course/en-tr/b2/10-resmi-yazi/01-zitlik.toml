@@ -1,0 +1,168 @@
+id = "b2.resmi.zitlik"
+title = "Buna rağmen: whereas, nevertheless"
+topics = ["Resmî zıtlık bağlaçları", "Çevre"]
+fox = "Orman küçülüyor; buna rağmen hâlâ umut var! Bu derste resmî yazıda zıtlık kurmayı öğreneceksin."
+
+[[words]]
+en = "whereas"
+tr = "-diği halde, oysa"
+example = "I like the city, whereas my wife prefers the country."
+example_tr = "Ben şehri severim, oysa eşim kırsalı tercih eder."
+
+[[words]]
+en = "nevertheless"
+tr = "yine de, buna rağmen"
+example = "It was difficult. Nevertheless, we finished."
+example_tr = "Zordu. Yine de bitirdik."
+
+[[words]]
+en = "meanwhile"
+tr = "bu arada, o sırada"
+example = "Meanwhile, the ice continues to melt."
+example_tr = "Bu arada buzlar erimeye devam ediyor."
+
+[[words]]
+en = "environmental"
+tr = "çevresel"
+example = "Pollution is a serious environmental problem."
+example_tr = "Kirlilik ciddi bir çevre sorunu."
+
+[[words]]
+en = "carbon"
+tr = "karbon"
+example = "We must reduce carbon in the air."
+example_tr = "Havadaki karbonu azaltmalıyız."
+
+[[words]]
+en = "resource"
+tr = "kaynak"
+example = "Water is a precious resource."
+example_tr = "Su değerli bir kaynaktır."
+
+[[words]]
+en = "sustain"
+tr = "sürdürmek, devam ettirmek"
+example = "We can't sustain this level of growth."
+example_tr = "Bu büyüme düzeyini sürdüremeyiz."
+
+[[words]]
+en = "solar"
+tr = "güneş (enerjisi)"
+example = "Our house uses solar power."
+example_tr = "Evimiz güneş enerjisi kullanıyor."
+
+[[words]]
+en = "fuel"
+tr = "yakıt"
+example = "The price of fuel keeps rising."
+example_tr = "Yakıt fiyatı artmaya devam ediyor."
+
+[[words]]
+en = "generate"
+tr = "üretmek (enerji), oluşturmak"
+example = "Wind can generate electricity."
+example_tr = "Rüzgâr elektrik üretebilir."
+
+[[words]]
+en = "reduce"
+tr = "azaltmak"
+example = "We need to reduce waste."
+example_tr = "Atığı azaltmamız gerek."
+
+[[words]]
+en = "despite the fact that"
+tr = "-e rağmen"
+example = "Despite the fact that it was raining, we went out."
+example_tr = "Yağmur yağmasına rağmen dışarı çıktık."
+
+[[words]]
+en = "on the contrary"
+tr = "aksine"
+example = "It isn't cheap. On the contrary, it's very expensive."
+example_tr = "Ucuz değil. Aksine, çok pahalı."
+
+[grammar]
+title = "Resmî yazıda zıtlık"
+text = """
+B1'de although, however, despite'ı gördün. Resmî yazıda bunlara birkaç güçlü bağlaç eklenir.
+
+whereas / while: iki zıt durumu aynı cümlede karşılaştırır. Northern Europe is cold, whereas the south is warm.
+
+nevertheless / nonetheless: "yine de, buna rağmen"; cümle başında, virgülle. The plan is expensive. Nevertheless, it is necessary.
+
+despite the fact that / in spite of the fact that + cümle: despite'tan sonra cümle getirmenin resmî yolu. Despite the fact that he was ill, he went to work.
+
+on the contrary: önceki fikri tamamen reddeder. "It wasn't boring. On the contrary, it was fascinating." on the other hand ise iki tarafı tartar; ikisini karıştırma.
+
+meanwhile: "bu arada"; aynı zamanda olan başka bir durumu ekler.
+
+Resmî yazıda kısaltmalardan kaçınılır: it's yerine it is, don't yerine do not.
+"""
+examples = [
+  { en = "Solar power is clean, whereas coal causes pollution.", tr = "Güneş enerjisi temizdir, oysa kömür kirliliğe yol açar." },
+  { en = "The project was expensive. Nevertheless, it was a success.", tr = "Proje pahalıydı. Yine de başarılı oldu." },
+  { en = "Despite the fact that prices rose, sales increased.", tr = "Fiyatlar artmasına rağmen satışlar yükseldi." },
+  { en = "The problem is not getting better. On the contrary, it is getting worse.", tr = "Sorun iyileşmiyor. Aksine, kötüleşiyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My brother loves sport, ___ I prefer reading."
+options = ["whereas", "nevertheless", "meanwhile"]
+answer = "whereas"
+tr = "Ağabeyim sporu sever, oysa ben okumayı tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was very cold. ___, we went swimming."
+options = ["Nevertheless", "Whereas", "On the contrary"]
+answer = "Nevertheless"
+tr = "Çok soğuktu. Yine de yüzmeye gittik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Despite the fact ___ he was tired, he kept working."
+options = ["that", "of", "which"]
+answer = "that"
+tr = "Yorgun olmasına rağmen çalışmaya devam etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Is it boring?\" \"No. On the ___, it's fascinating.\""
+options = ["contrary", "other hand", "opposite"]
+answer = "contrary"
+tr = "\"Sıkıcı mı?\" \"Hayır. Aksine, büyüleyici.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "We need to ___ the amount of plastic we use."
+options = ["reduce", "generate", "sustain"]
+answer = "reduce"
+tr = "Kullandığımız plastik miktarını azaltmamız gerek."
+
+[[exercises]]
+kind = "choice"
+prompt = "Resmî yazıya hangisi daha uygun?"
+options = ["It is not possible.", "It's not possible.", "It ain't possible."]
+answer = "It is not possible."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"on the contrary\" ile \"on the other hand\" farkı nedir?"
+options = ["Birincisi önceki fikri reddeder, ikincisi iki tarafı tartar.", "İkisi aynı.", "Birincisi iki tarafı tartar, ikincisi reddeder."]
+answer = "Birincisi önceki fikri reddeder, ikincisi iki tarafı tartar."
+
+[[exercises]]
+kind = "order"
+answer = "Water is a precious resource."
+tr = "Su değerli bir kaynaktır."
+
+[[exercises]]
+kind = "translate"
+tr = "Atığı azaltmamız gerek."
+answers = ["We need to reduce waste", "We have to reduce waste", "We must reduce waste"]
+
+[[exercises]]
+kind = "translate"
+tr = "Evimiz güneş enerjisi kullanıyor."
+answers = ["Our house uses solar power", "Our house uses solar energy", "Our home uses solar power", "Our home uses solar energy"]

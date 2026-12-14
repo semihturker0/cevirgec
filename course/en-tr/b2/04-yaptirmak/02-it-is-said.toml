@@ -1,0 +1,172 @@
+id = "b2.yaptirmak.it-is-said"
+title = "Söylendiğine göre: It is said that"
+topics = ["Edilgen aktarma", "It is said that / is believed to", "Bilim"]
+fox = "Söylendiğine göre ormanın derinliklerinde altın fındıklar varmış! Bu derste söylentileri ve araştırmaları resmî bir dille aktarmayı öğreneceksin."
+
+[[words]]
+en = "research"
+tr = "araştırma; araştırmak"
+example = "Research shows that sleep is important."
+example_tr = "Araştırmalar uykunun önemli olduğunu gösteriyor."
+
+[[words]]
+en = "researcher"
+tr = "araştırmacı"
+example = "She works as a researcher at the university."
+example_tr = "Üniversitede araştırmacı olarak çalışıyor."
+
+[[words]]
+en = "scientific"
+tr = "bilimsel"
+example = "There is no scientific evidence for that."
+example_tr = "Bunun bilimsel bir kanıtı yok."
+
+[[words]]
+en = "theory"
+tr = "kuram, teori"
+example = "It's just a theory."
+example_tr = "Bu sadece bir teori."
+
+[[words]]
+en = "discovery"
+tr = "keşif"
+example = "It was an important discovery."
+example_tr = "Önemli bir keşifti."
+
+[[words]]
+en = "experiment"
+tr = "deney"
+example = "We did an experiment in class."
+example_tr = "Sınıfta bir deney yaptık."
+
+[[words]]
+en = "survey"
+tr = "anket, araştırma"
+example = "According to a survey, most people sleep too little."
+example_tr = "Bir ankete göre çoğu insan çok az uyuyor."
+
+[[words]]
+en = "data"
+tr = "veri"
+example = "We need more data."
+example_tr = "Daha fazla veriye ihtiyacımız var."
+
+[[words]]
+en = "analysis"
+tr = "analiz, çözümleme"
+example = "The analysis took three months."
+example_tr = "Analiz üç ay sürdü."
+
+[[words]]
+en = "reveal"
+tr = "ortaya çıkarmak, açıklamak"
+example = "The study will reveal the results next month."
+example_tr = "Çalışma sonuçları gelecek ay açıklayacak."
+
+[[words]]
+en = "indicate"
+tr = "göstermek, işaret etmek"
+example = "The results indicate a problem."
+example_tr = "Sonuçlar bir soruna işaret ediyor."
+
+[[words]]
+en = "widely"
+tr = "yaygın olarak"
+example = "English is widely spoken."
+example_tr = "İngilizce yaygın olarak konuşulur."
+
+[[words]]
+en = "species"
+tr = "tür (canlı)"
+example = "This species lives only in Turkey."
+example_tr = "Bu tür yalnız Türkiye'de yaşar."
+
+[[words]]
+en = "laboratory"
+tr = "laboratuvar"
+example = "The tests were done in a laboratory."
+example_tr = "Testler bir laboratuvarda yapıldı."
+
+[grammar]
+title = "It is said that..., He is believed to..."
+text = """
+Herkesin söylediği, inandığı ya da bildirdiği bir şeyi kaynağı belirtmeden aktarmanın iki edilgen yolu var. Haberlerde ve bilimsel yazılarda çok kullanılır.
+
+1. It + is said / believed / thought / known / reported + that + cümle: It is said that the castle is haunted (Kalenin perili olduğu söylenir). It is believed that the painting is 500 years old.
+
+2. Özne + is said / believed / thought + to + fiil: The castle is said to be haunted. The painting is believed to be 500 years old.
+
+Geçmişteki bir şey için to have + üçüncü hal: He is thought to have left the country (Ülkeyi terk ettiği düşünülüyor).
+
+Bu fiillerle kullanılır: say, believe, think, know, report, expect, consider, estimate.
+
+Gündelik dilde daha basit kalıplar: People say that..., Apparently,..., According to (-e göre): According to the survey, 60% of people...
+"""
+examples = [
+  { en = "It is said that this tree is 1,000 years old.", tr = "Bu ağacın 1.000 yaşında olduğu söylenir." },
+  { en = "The singer is believed to be living in Paris.", tr = "Şarkıcının Paris'te yaşadığına inanılıyor." },
+  { en = "The thief is thought to have escaped through the window.", tr = "Hırsızın pencereden kaçtığı düşünülüyor." },
+  { en = "According to the research, coffee may be good for you.", tr = "Araştırmaya göre kahve sağlığa iyi gelebilir." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It is ___ that the house is haunted."
+options = ["said", "say", "saying"]
+answer = "said"
+tr = "Evin perili olduğu söylenir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The museum is believed ___ the oldest in the country."
+options = ["to be", "being", "that is"]
+answer = "to be"
+tr = "Müzenin ülkenin en eskisi olduğuna inanılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "He is thought to ___ left the country."
+options = ["have", "has", "having"]
+answer = "have"
+tr = "Ülkeyi terk ettiği düşünülüyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ to the survey, most people want to work from home."
+options = ["According", "Said", "Believed"]
+answer = "According"
+tr = "Ankete göre çoğu insan evden çalışmak istiyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need more ___ before we decide."
+options = ["data", "datas", "a data"]
+answer = "data"
+tr = "Karar vermeden önce daha fazla veriye ihtiyacımız var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It is believed that he is rich\" cümlesinin eş anlamlısı hangisi?"
+options = ["He is believed to be rich.", "He believes to be rich.", "He is believed being rich."]
+answer = "He is believed to be rich."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"English is widely spoken\" ne demek?"
+options = ["İngilizce yaygın olarak konuşulur.", "İngilizce geniş konuşulur.", "İngilizce yavaş konuşulur."]
+answer = "İngilizce yaygın olarak konuşulur."
+
+[[exercises]]
+kind = "order"
+answer = "It is said that the castle is haunted."
+tr = "Kalenin perili olduğu söylenir."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu sadece bir teori."
+answers = ["It's just a theory", "It is just a theory", "It's only a theory", "This is just a theory"]
+
+[[exercises]]
+kind = "translate"
+tr = "Sınıfta bir deney yaptık."
+answers = ["We did an experiment in class", "We did an experiment in the classroom"]

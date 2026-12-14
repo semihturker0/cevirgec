@@ -1,0 +1,174 @@
+id = "b2.karsilastirma.far-slightly"
+title = "Çok daha hızlı, biraz daha ucuz"
+topics = ["Karşılaştırmayı derecelendirme", "twice as ... as", "Teknoloji"]
+fox = "Yeni telefonum eskisinden çok daha hızlı ama pili biraz daha kısa! Bu derste karşılaştırmanın derecesini ayarlamayı öğreneceksin."
+
+[[words]]
+en = "efficient"
+tr = "verimli"
+example = "This car is very efficient."
+example_tr = "Bu araba çok verimli."
+
+[[words]]
+en = "efficiency"
+tr = "verimlilik"
+example = "We need to improve efficiency."
+example_tr = "Verimliliği artırmamız gerek."
+
+[[words]]
+en = "reliable"
+tr = "güvenilir"
+example = "Is this brand reliable?"
+example_tr = "Bu marka güvenilir mi?"
+
+[[words]]
+en = "feature"
+tr = "özellik"
+example = "What's the best feature of this phone?"
+example_tr = "Bu telefonun en iyi özelliği ne?"
+
+[[words]]
+en = "version"
+tr = "sürüm, versiyon"
+example = "Have you installed the new version?"
+example_tr = "Yeni sürümü kurdun mu?"
+
+[[words]]
+en = "accurate"
+tr = "doğru, kesin"
+example = "Is this map accurate?"
+example_tr = "Bu harita doğru mu?"
+
+[[words]]
+en = "capacity"
+tr = "kapasite"
+example = "The stadium has a capacity of 50,000."
+example_tr = "Stadyumun 50.000 kişilik kapasitesi var."
+
+[[words]]
+en = "slightly"
+tr = "biraz, hafifçe"
+example = "This one is slightly cheaper."
+example_tr = "Bu biraz daha ucuz."
+
+[[words]]
+en = "significantly"
+tr = "önemli ölçüde"
+example = "Prices have risen significantly."
+example_tr = "Fiyatlar önemli ölçüde arttı."
+
+[[words]]
+en = "dramatically"
+tr = "çarpıcı biçimde, büyük ölçüde"
+example = "Technology has changed dramatically."
+example_tr = "Teknoloji çarpıcı biçimde değişti."
+
+[[words]]
+en = "advanced"
+tr = "gelişmiş, ileri"
+example = "It's the most advanced phone on the market."
+example_tr = "Piyasadaki en gelişmiş telefon."
+
+[[words]]
+en = "rapid"
+tr = "hızlı"
+example = "There has been rapid growth in online shopping."
+example_tr = "İnternetten alışverişte hızlı bir büyüme oldu."
+
+[[words]]
+en = "brand"
+tr = "marka"
+example = "Which brand do you prefer?"
+example_tr = "Hangi markayı tercih edersin?"
+
+[[words]]
+en = "compete"
+tr = "rekabet etmek, yarışmak"
+example = "Small shops can't compete with big companies."
+example_tr = "Küçük dükkânlar büyük şirketlerle rekabet edemez."
+
+[grammar]
+title = "Farkın derecesi"
+text = """
+Comparative'in önüne gelen kelimeler farkın büyüklüğünü gösterir.
+
+Büyük fark: much, far, a lot, significantly, considerably: This phone is much faster. It's far more expensive. Prices have risen significantly.
+
+Küçük fark: slightly, a bit, a little: This one is slightly cheaper. The new version is a bit heavier.
+
+very comparative'le kullanılmaz: "very faster" yanlıştır, much faster.
+
+Kat olarak karşılaştırma: twice / three times + as ... as: The new model is twice as fast as the old one (Eskisinin iki katı hızlı). It costs three times as much.
+
+Eşitliğe yakınlık: nearly / almost as ... as (neredeyse ... kadar), not nearly as ... as (hiç de ... kadar değil): It's not nearly as good as the first one.
+
+by far + superlative: en ... olanı açık farkla: This is by far the best phone I've ever had.
+"""
+examples = [
+  { en = "The new laptop is much faster than the old one.", tr = "Yeni dizüstü eskisinden çok daha hızlı." },
+  { en = "This brand is slightly more reliable.", tr = "Bu marka biraz daha güvenilir." },
+  { en = "Electric cars are twice as efficient as petrol cars.", tr = "Elektrikli arabalar benzinli arabaların iki katı verimli." },
+  { en = "This is by far the best version.", tr = "Bu açık farkla en iyi sürüm." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This model is ___ faster than the old one."
+options = ["much", "very", "more"]
+answer = "much"
+tr = "Bu model eskisinden çok daha hızlı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The blue one is ___ cheaper, only one pound less."
+options = ["slightly", "far", "dramatically"]
+answer = "slightly"
+tr = "Mavi olan biraz daha ucuz, sadece bir sterlin az."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's twice ___ expensive as the old one."
+options = ["as", "more", "than"]
+answer = "as"
+tr = "Eskisinin iki katı pahalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "This is ___ far the best film this year."
+options = ["by", "so", "much"]
+answer = "by"
+tr = "Bu açık farkla bu yılın en iyi filmi."
+
+[[exercises]]
+kind = "gap"
+sentence = "The sequel is not ___ as good as the first film."
+options = ["nearly", "much", "far"]
+answer = "nearly"
+tr = "Devam filmi ilk film kadar iyi olmaktan çok uzak."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["It's much bigger.", "It's very bigger.", "It's more bigger."]
+answer = "It's much bigger."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"reliable\" ne demek?"
+options = ["güvenilir", "hızlı", "pahalı"]
+answer = "güvenilir"
+
+[[exercises]]
+kind = "order"
+answer = "The new version is far better than the old one."
+tr = "Yeni sürüm eskisinden çok daha iyi."
+
+[[exercises]]
+kind = "translate"
+tr = "Hangi markayı tercih edersin?"
+answers = ["Which brand do you prefer", "Which brand would you prefer"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu biraz daha ucuz."
+answers = ["This one is slightly cheaper", "This is slightly cheaper", "This one is a bit cheaper", "This is a bit cheaper", "This one is a little cheaper"]

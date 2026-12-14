@@ -1,0 +1,168 @@
+id = "b2.aktarma.accuse-of"
+title = "Beni suçladı: accuse of, apologise for"
+topics = ["Fiil + kişi + edat + -ing", "Anlaşmazlıklar"]
+fox = "Komşu tavşan beni bahçesini kazmakla suçladı. Ben de özür diledim, kazmıştım çünkü! Bu derste edatlı aktarma fiillerini öğreneceksin."
+
+[[words]]
+en = "dispute"
+tr = "anlaşmazlık; itiraz etmek"
+example = "There was a dispute between the neighbours."
+example_tr = "Komşular arasında bir anlaşmazlık vardı."
+
+[[words]]
+en = "compromise"
+tr = "uzlaşma; uzlaşmak"
+example = "We need to find a compromise."
+example_tr = "Bir uzlaşma bulmamız gerek."
+
+[[words]]
+en = "negotiate"
+tr = "pazarlık etmek, müzakere etmek"
+example = "They want to negotiate a better price."
+example_tr = "Daha iyi bir fiyat için pazarlık etmek istiyorlar."
+
+[[words]]
+en = "negotiation"
+tr = "müzakere, pazarlık"
+example = "The negotiation took months."
+example_tr = "Müzakere aylar sürdü."
+
+[[words]]
+en = "resolve"
+tr = "çözmek, karara bağlamak"
+example = "We need to resolve this problem."
+example_tr = "Bu sorunu çözmemiz gerek."
+
+[[words]]
+en = "threaten"
+tr = "tehdit etmek"
+example = "Did he threaten you?"
+example_tr = "Seni tehdit etti mi?"
+
+[[words]]
+en = "praise"
+tr = "övmek; övgü"
+example = "The teacher likes to praise her students."
+example_tr = "Öğretmen öğrencilerini övmeyi sever."
+
+[[words]]
+en = "reaction"
+tr = "tepki"
+example = "What was her reaction?"
+example_tr = "Onun tepkisi ne oldu?"
+
+[[words]]
+en = "respond"
+tr = "yanıt vermek, tepki vermek"
+example = "How did he respond?"
+example_tr = "Nasıl tepki verdi?"
+
+[[words]]
+en = "response"
+tr = "yanıt, tepki"
+example = "We're still waiting for a response."
+example_tr = "Hâlâ bir yanıt bekliyoruz."
+
+[[words]]
+en = "mutual"
+tr = "karşılıklı, ortak"
+example = "They have mutual respect."
+example_tr = "Aralarında karşılıklı saygı var."
+
+[[words]]
+en = "relation"
+tr = "ilişki, bağ"
+example = "There is a close relation between diet and health."
+example_tr = "Beslenme ile sağlık arasında yakın bir ilişki var."
+
+[grammar]
+title = "Fiil + kişi + edat + -ing"
+text = """
+Bazı aktarma fiillerinden sonra edat gelir, edattan sonra da -ing:
+
+accuse someone of: She accused him of lying (Onu yalan söylemekle suçladı).
+
+blame someone for: They blamed me for the accident (Kaza için beni suçladılar).
+
+apologise (to someone) for: He apologised for being late (Geç kaldığı için özür diledi).
+
+thank someone for: She thanked us for helping.
+
+congratulate someone on: They congratulated me on passing the exam (Sınavı geçtiğim için beni tebrik ettiler).
+
+warn someone about / against: He warned us about the dog.
+
+insist on: She insisted on paying (Ödemekte ısrar etti).
+
+complain about: They complained about the noise.
+
+Doğrudan sözden: "You lied!" → She accused him of lying. "Sorry I'm late." → He apologised for being late. "Well done!" → They congratulated her.
+"""
+examples = [
+  { en = "She accused me of reading her diary.", tr = "Beni günlüğünü okumakla suçladı." },
+  { en = "He apologised for forgetting her birthday.", tr = "Doğum gününü unuttuğu için özür diledi." },
+  { en = "They blamed the driver for the accident.", tr = "Kaza için şoförü suçladılar." },
+  { en = "My father insisted on paying for dinner.", tr = "Babam akşam yemeğini ödemekte ısrar etti." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She accused him ___ lying."
+options = ["of", "for", "about"]
+answer = "of"
+tr = "Onu yalan söylemekle suçladı."
+
+[[exercises]]
+kind = "gap"
+sentence = "He apologised ___ being late."
+options = ["for", "of", "on"]
+answer = "for"
+tr = "Geç kaldığı için özür diledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "They blamed me ___ the mistake."
+options = ["for", "of", "with"]
+answer = "for"
+tr = "Hata için beni suçladılar."
+
+[[exercises]]
+kind = "gap"
+sentence = "She insisted ___ paying the bill."
+options = ["on", "to", "for"]
+answer = "on"
+tr = "Hesabı ödemekte ısrar etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "They congratulated her ___ winning the prize."
+options = ["on", "to", "of"]
+answer = "on"
+tr = "Ödülü kazandığı için onu tebrik ettiler."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"You stole my phone!\" sözünün aktarımı hangisi?"
+options = ["She accused him of stealing her phone.", "She accused him to steal her phone.", "She accused him for steal her phone."]
+answer = "She accused him of stealing her phone."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"compromise\" ne demek?"
+options = ["uzlaşma", "suçlama", "tehdit"]
+answer = "uzlaşma"
+
+[[exercises]]
+kind = "order"
+answer = "We need to find a compromise."
+tr = "Bir uzlaşma bulmamız gerek."
+
+[[exercises]]
+kind = "translate"
+tr = "Onun tepkisi ne oldu?"
+answers = ["What was her reaction", "What was his reaction", "How did she react", "How did he react"]
+
+[[exercises]]
+kind = "translate"
+tr = "Seni tehdit etti mi?"
+answers = ["Did he threaten you", "Did she threaten you", "Has he threatened you"]

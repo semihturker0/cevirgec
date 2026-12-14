@@ -1,0 +1,166 @@
+id = "b2.sartlar.unless"
+title = "Olmadıkça: unless, as long as, provided that"
+topics = ["unless / as long as / provided that", "Sağlık"]
+fox = "Doktor baykuş dedi ki: Dinlenmedikçe iyileşmeyeceksin, ama ilacını içtiğin sürece sorun yok! Şart bağlaçlarını öğrenelim."
+
+[[words]]
+en = "unless"
+tr = "-medikçe, -mezse"
+example = "You won't get better unless you rest."
+example_tr = "Dinlenmezsen iyileşmezsin."
+
+[[words]]
+en = "provided"
+tr = "şartıyla (provided that)"
+example = "You can go, provided that you're back by ten."
+example_tr = "Saat ona kadar dönmen şartıyla gidebilirsin."
+
+[[words]]
+en = "symptom"
+tr = "belirti"
+example = "The main symptom is a high temperature."
+example_tr = "Ana belirti yüksek ateştir."
+
+[[words]]
+en = "illness"
+tr = "hastalık"
+example = "He's recovering from a serious illness."
+example_tr = "Ciddi bir hastalıktan iyileşiyor."
+
+[[words]]
+en = "disease"
+tr = "hastalık (bulaşıcı, kronik)"
+example = "Heart disease is very common."
+example_tr = "Kalp hastalığı çok yaygın."
+
+[[words]]
+en = "infection"
+tr = "enfeksiyon"
+example = "You have an ear infection."
+example_tr = "Kulak enfeksiyonun var."
+
+[[words]]
+en = "virus"
+tr = "virüs"
+example = "It's a virus, so antibiotics won't help."
+example_tr = "Bu bir virüs, bu yüzden antibiyotik işe yaramaz."
+
+[[words]]
+en = "treatment"
+tr = "tedavi"
+example = "The treatment takes six weeks."
+example_tr = "Tedavi altı hafta sürüyor."
+
+[[words]]
+en = "surgery"
+tr = "ameliyat, cerrahi"
+example = "She needs surgery on her knee."
+example_tr = "Dizinden ameliyat olması gerekiyor."
+
+[[words]]
+en = "condition"
+tr = "durum; şart"
+example = "His condition is getting better."
+example_tr = "Durumu iyiye gidiyor."
+
+[[words]]
+en = "therapy"
+tr = "terapi"
+example = "Music therapy can help patients."
+example_tr = "Müzik terapisi hastalara yardımcı olabilir."
+
+[[words]]
+en = "operation"
+tr = "ameliyat; işlem"
+example = "The operation was a success."
+example_tr = "Ameliyat başarılı geçti."
+
+[[words]]
+en = "blood test"
+tr = "kan tahlili"
+example = "The doctor wants me to have a blood test."
+example_tr = "Doktor kan tahlili yaptırmamı istiyor."
+
+[grammar]
+title = "unless, as long as, provided that, otherwise"
+text = """
+unless = if ... not (-medikçe, -mezse): You won't pass unless you study (= if you don't study). Unless it rains, we'll have a picnic.
+
+unless zaten olumsuz bir anlam taşır; ikinci bir not eklenmez: "unless you don't study" yanlıştır.
+
+as long as / provided (that) / providing (that): ... şartıyla, ... sürece. Şartın önemini vurgular: You can borrow my car as long as you drive carefully. I'll lend you the money provided that you pay me back next week.
+
+Bu bağlaçlardan sonra da, if gibi, gelecek için geniş zaman gelir: As long as you take the medicine, you'll be fine ("as long as you will take" yanlış).
+
+otherwise (yoksa, aksi takdirde): Take your medicine, otherwise you won't get better.
+
+Hastalık konuşmaları için: have a symptom, catch a virus, get an infection, have surgery / an operation, recover from an illness.
+"""
+examples = [
+  { en = "You won't get better unless you rest.", tr = "Dinlenmezsen iyileşmezsin." },
+  { en = "You can go out as long as you finish your homework first.", tr = "Önce ödevini bitirmen şartıyla dışarı çıkabilirsin." },
+  { en = "I'll come, provided that I'm not working.", tr = "Çalışmıyor olursam gelirim." },
+  { en = "Take the tablets, otherwise the infection will get worse.", tr = "İlaçları al, yoksa enfeksiyon kötüleşir." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you take this medicine, you won't get better."
+options = ["Unless", "As long as", "Provided"]
+answer = "Unless"
+tr = "Bu ilacı almazsan iyileşmezsin."
+
+[[exercises]]
+kind = "gap"
+sentence = "You can borrow my bike as ___ as you bring it back."
+options = ["long", "soon", "well"]
+answer = "long"
+tr = "Geri getirdiğin sürece bisikletimi ödünç alabilirsin."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll help you, ___ that you help me later."
+options = ["provided", "unless", "otherwise"]
+answer = "provided"
+tr = "Bana sonra yardım etmen şartıyla sana yardım ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "We'll have a picnic unless it ___."
+options = ["rains", "doesn't rain", "will rain"]
+answer = "rains"
+tr = "Yağmur yağmazsa piknik yapacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "Hurry up, ___ we'll miss the train."
+options = ["otherwise", "unless", "provided"]
+answer = "otherwise"
+tr = "Acele et, yoksa treni kaçıracağız."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Unless you study, you'll fail\" ne demek?"
+options = ["Çalışmazsan kalırsın.", "Çalışırsan kalırsın.", "Çalıştığın sürece geçersin."]
+answer = "Çalışmazsan kalırsın."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Unless you hurry, you'll be late.", "Unless you don't hurry, you'll be late.", "Unless you will hurry, you'll be late."]
+answer = "Unless you hurry, you'll be late."
+
+[[exercises]]
+kind = "order"
+answer = "His condition is getting better."
+tr = "Durumu iyiye gidiyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Kulak enfeksiyonun var."
+answers = ["You have an ear infection", "You've got an ear infection"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ameliyat başarılı geçti."
+answers = ["The operation was a success", "The operation was successful", "The surgery was successful"]

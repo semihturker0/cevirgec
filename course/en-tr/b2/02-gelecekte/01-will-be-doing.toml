@@ -1,0 +1,160 @@
+id = "b2.gelecekte.will-be-doing"
+title = "Yarın bu saatte uçuyor olacağım"
+topics = ["Future continuous", "İş hayatı"]
+fox = "Yarın bu saatte ormanın öbür ucunda koşuyor olacağım! Bu derste gelecekte belli bir anda süren eylemleri anlatacaksın."
+
+[[words]]
+en = "schedule"
+tr = "program, takvim"
+example = "What's your schedule for next week?"
+example_tr = "Gelecek haftaki programın ne?"
+
+[[words]]
+en = "conference"
+tr = "konferans"
+example = "I'll be speaking at a conference in May."
+example_tr = "Mayısta bir konferansta konuşma yapıyor olacağım."
+
+[[words]]
+en = "presentation"
+tr = "sunum"
+example = "I have to give a presentation tomorrow."
+example_tr = "Yarın bir sunum yapmam gerekiyor."
+
+[[words]]
+en = "session"
+tr = "oturum, seans"
+example = "The next session starts at two."
+example_tr = "Bir sonraki oturum saat ikide başlıyor."
+
+[[words]]
+en = "agenda"
+tr = "gündem"
+example = "What's on the agenda today?"
+example_tr = "Bugün gündemde ne var?"
+
+[[words]]
+en = "attend"
+tr = "katılmak (toplantı, ders)"
+example = "Will you attend the meeting?"
+example_tr = "Toplantıya katılacak mısın?"
+
+[[words]]
+en = "arrange"
+tr = "ayarlamak, düzenlemek"
+example = "Can you arrange a meeting for Monday?"
+example_tr = "Pazartesi için bir toplantı ayarlayabilir misin?"
+
+[[words]]
+en = "department"
+tr = "bölüm, departman"
+example = "Which department do you work in?"
+example_tr = "Hangi bölümde çalışıyorsun?"
+
+[[words]]
+en = "director"
+tr = "müdür, yönetmen"
+example = "The director will be visiting our office."
+example_tr = "Müdür ofisimizi ziyaret ediyor olacak."
+
+[[words]]
+en = "branch"
+tr = "şube; dal"
+example = "The bank has a branch in every city."
+example_tr = "Bankanın her şehirde bir şubesi var."
+
+[[words]]
+en = "occupy"
+tr = "meşgul etmek, işgal etmek"
+example = "The children need something to occupy them."
+example_tr = "Çocukların onları oyalayacak bir şeye ihtiyacı var."
+
+[[words]]
+en = "suitable"
+tr = "uygun"
+example = "Is ten o'clock suitable for you?"
+example_tr = "Saat on senin için uygun mu?"
+
+[grammar]
+title = "Future continuous: will be + -ing"
+text = """
+Gelecekte belli bir anda devam etmekte olacak bir eylem için will be + -ing: This time tomorrow I'll be flying to London (Yarın bu saatte Londra'ya uçuyor olacağım).
+
+Bunu past continuous'un gelecekteki karşılığı gibi düşün: At eight last night I was having dinner. At eight tomorrow I'll be having dinner.
+
+Kesin bir plan ya da olağan akışın parçası olan şeyler için de kullanılır: I'll be seeing Ali at work tomorrow, so I can give him the book (Yarın işte zaten Ali'yi göreceğim).
+
+Kibar soru: Will you be using the car tonight? (Bu akşam arabayı kullanacak mısın?) Bu, "Will you use..." sorusundan daha az zorlayıcıdır; karşındakinin planını sorar, ondan bir şey istemez.
+
+Olumsuz: I won't be working on Friday.
+
+Zaman kalıpları: this time tomorrow, at 10 o'clock tomorrow, this time next week, in a few hours.
+"""
+examples = [
+  { en = "This time next week I'll be lying on a beach.", tr = "Gelecek hafta bu saatte bir plajda uzanıyor olacağım." },
+  { en = "Don't call at eight. We'll be having dinner.", tr = "Saat sekizde arama. Akşam yemeği yiyor olacağız." },
+  { en = "Will you be using your laptop this afternoon?", tr = "Bu öğleden sonra dizüstü bilgisayarını kullanacak mısın?" },
+  { en = "I won't be working tomorrow.", tr = "Yarın çalışmıyor olacağım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This time tomorrow I'll be ___ to Paris."
+options = ["flying", "fly", "flown"]
+answer = "flying"
+tr = "Yarın bu saatte Paris'e uçuyor olacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't call me at nine. I'll ___ having a meeting."
+options = ["be", "have", "being"]
+answer = "be"
+tr = "Beni dokuzda arama. Toplantıda olacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you be using the car tonight?"
+options = ["Will", "Are", "Do"]
+answer = "Will"
+tr = "Bu akşam arabayı kullanacak mısın?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Is Monday ___ for you?"
+options = ["suitable", "occupied", "attended"]
+answer = "suitable"
+tr = "Pazartesi senin için uygun mu?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Which ___ do you work in?"
+options = ["department", "agenda", "session"]
+answer = "department"
+tr = "Hangi bölümde çalışıyorsun?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi gelecekte belli bir anda süren eylemi anlatır?"
+options = ["At ten tomorrow I'll be driving.", "I'll drive you home.", "I drive every day."]
+answer = "At ten tomorrow I'll be driving."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Will you be coming to the party?\" neden kibardır?"
+options = ["Karşındakinin planını sorar, ondan bir şey istemez.", "Emir verir.", "Geçmişi sorar."]
+answer = "Karşındakinin planını sorar, ondan bir şey istemez."
+
+[[exercises]]
+kind = "order"
+answer = "What will you be doing this time next year?"
+tr = "Gelecek yıl bu zamanlar ne yapıyor olacaksın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yarın çalışmıyor olacağım."
+answers = ["I won't be working tomorrow", "I will not be working tomorrow", "Tomorrow I won't be working"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bugün gündemde ne var?"
+answers = ["What's on the agenda today", "What is on the agenda today", "What's on today's agenda"]

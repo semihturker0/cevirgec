@@ -1,0 +1,170 @@
+id = "b2.alismak.kultur"
+title = "Kültür şoku"
+topics = ["Kültür farkları", "Görgü kuralları"]
+fox = "Bir keresinde kuzeyden gelen bir tilkiyle tanıştım: selam vermek için kuyruğunu sallamıyordu! Kültür farklarını konuşalım."
+
+[[words]]
+en = "manner"
+tr = "tarz; (çoğul) görgü"
+example = "She has a very calm manner."
+example_tr = "Çok sakin bir tavrı var."
+
+[[words]]
+en = "respect"
+tr = "saygı; saygı duymak"
+example = "You should respect other cultures."
+example_tr = "Diğer kültürlere saygı duymalısın."
+
+[[words]]
+en = "greet"
+tr = "selamlamak, karşılamak"
+example = "How do people greet each other in Japan?"
+example_tr = "Japonya'da insanlar birbirini nasıl selamlar?"
+
+[[words]]
+en = "gesture"
+tr = "jest, el hareketi"
+example = "This gesture means 'no' in Turkey."
+example_tr = "Bu hareket Türkiye'de 'hayır' demektir."
+
+[[words]]
+en = "identity"
+tr = "kimlik"
+example = "Language is part of our identity."
+example_tr = "Dil kimliğimizin bir parçasıdır."
+
+[[words]]
+en = "diversity"
+tr = "çeşitlilik"
+example = "London is known for its diversity."
+example_tr = "Londra çeşitliliğiyle bilinir."
+
+[[words]]
+en = "assume"
+tr = "varsaymak, sanmak"
+example = "Don't assume everyone thinks like you."
+example_tr = "Herkesin senin gibi düşündüğünü varsayma."
+
+[[words]]
+en = "expectation"
+tr = "beklenti"
+example = "The trip was beyond my expectation."
+example_tr = "Gezi beklentimin ötesindeydi."
+
+[[words]]
+en = "confuse"
+tr = "kafasını karıştırmak"
+example = "Don't confuse me!"
+example_tr = "Kafamı karıştırma!"
+
+[[words]]
+en = "confusion"
+tr = "karışıklık"
+example = "There was some confusion about the time."
+example_tr = "Saat konusunda biraz karışıklık oldu."
+
+[[words]]
+en = "appreciate"
+tr = "takdir etmek, minnettar olmak"
+example = "I really appreciate your help."
+example_tr = "Yardımını gerçekten takdir ediyorum."
+
+[[words]]
+en = "acceptable"
+tr = "kabul edilebilir"
+example = "Is it acceptable to be late here?"
+example_tr = "Burada geç kalmak kabul edilebilir mi?"
+
+[[words]]
+en = "aware"
+tr = "farkında"
+example = "I wasn't aware of the rule."
+example_tr = "Kuralın farkında değildim."
+
+[grammar]
+title = "Kültürler hakkında konuşmak"
+text = """
+Bir kültürdeki genel davranışları anlatırken edilgen ve genelleme kalıpları çok kullanılır:
+
+It's considered rude to... (...mak kabalık sayılır): It's considered rude to point at people.
+
+It's common / normal / acceptable to...: It's common to take your shoes off at home.
+
+People tend to... (İnsanlar ...ma eğilimindedir): People tend to eat dinner late in Spain.
+
+You're expected to... (...man beklenir): You're expected to bring a small gift.
+
+You're (not) supposed to... (...man gerekir / gerekmez): You're not supposed to tip in Japan.
+
+Karşılaştırma için B1'deki bağlaçlar: whereas, while, on the other hand: In Turkey we eat breakfast together, whereas in many countries people eat alone.
+
+Alışmayı anlatırken bu ünitenin yapıları: At first I wasn't used to..., but I soon got used to it.
+"""
+examples = [
+  { en = "It's considered rude to arrive late.", tr = "Geç gelmek kabalık sayılır." },
+  { en = "In Turkey, you're expected to take your shoes off at home.", tr = "Türkiye'de evde ayakkabılarını çıkarman beklenir." },
+  { en = "People tend to speak quietly on trains in Japan.", tr = "Japonya'da insanlar trende sessiz konuşma eğilimindedir." },
+  { en = "You're not supposed to tip in some countries.", tr = "Bazı ülkelerde bahşiş vermemen gerekir." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It's considered rude ___ point at people."
+options = ["to", "for", "of"]
+answer = "to"
+tr = "İnsanları işaret etmek kabalık sayılır."
+
+[[exercises]]
+kind = "gap"
+sentence = "You're ___ to take your shoes off."
+options = ["expected", "expect", "expecting"]
+answer = "expected"
+tr = "Ayakkabılarını çıkarman beklenir."
+
+[[exercises]]
+kind = "gap"
+sentence = "People ___ to have dinner late in Spain."
+options = ["tend", "tends", "are tend"]
+answer = "tend"
+tr = "İspanya'da insanlar akşam yemeğini geç yeme eğilimindedir."
+
+[[exercises]]
+kind = "gap"
+sentence = "You're not ___ to smoke here."
+options = ["supposed", "suppose", "supposing"]
+answer = "supposed"
+tr = "Burada sigara içmen gerekmez / yasak."
+
+[[exercises]]
+kind = "gap"
+sentence = "I really ___ your help."
+options = ["appreciate", "assume", "confuse"]
+answer = "appreciate"
+tr = "Yardımını gerçekten takdir ediyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I wasn't aware of the rule\" ne demek?"
+options = ["Kuralın farkında değildim.", "Kurala uymadım.", "Kuralı sevmedim."]
+answer = "Kuralın farkında değildim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Language is part of our identity.", "Language is part of our identify.", "Language is part from our identity."]
+answer = "Language is part of our identity."
+
+[[exercises]]
+kind = "order"
+answer = "How do people greet each other in your country?"
+tr = "Senin ülkende insanlar birbirini nasıl selamlar?"
+
+[[exercises]]
+kind = "translate"
+tr = "Diğer kültürlere saygı duymalısın."
+answers = ["You should respect other cultures", "You must respect other cultures"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kafamı karıştırma!"
+answers = ["Don't confuse me", "Do not confuse me"]

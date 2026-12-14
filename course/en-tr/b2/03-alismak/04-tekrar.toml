@@ -1,0 +1,67 @@
+id = "b2.alismak.tekrar"
+title = "Tekrar: Alışmak"
+topics = ["Tekrar"]
+fox = "Artık bu yapılara alışkınsın, değil mi? Eskiden zor gelirdi, şimdi kolay!"
+
+[[exercises]]
+kind = "gap"
+sentence = "She's used to ___ long hours."
+options = ["working", "work", "worked"]
+answer = "working"
+tr = "Uzun saatler çalışmaya alışkın."
+
+[[exercises]]
+kind = "gap"
+sentence = "It took me a while to get used to ___ on the left."
+options = ["driving", "drive", "drove"]
+answer = "driving"
+tr = "Solda araba kullanmaya alışmam biraz zaman aldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ to have a cat called Pamuk."
+options = ["used", "would", "were used"]
+answer = "used"
+tr = "Eskiden Pamuk adında bir kedimiz vardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Every evening my mother ___ read to us."
+options = ["would", "used", "was used to"]
+answer = "would"
+tr = "Annem her akşam bize kitap okurdu."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's ___ rude to ask someone's salary."
+options = ["considered", "consider", "considering"]
+answer = "considered"
+tr = "Birinin maaşını sormak kabalık sayılır."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I'm not used to this weather.", "I'm not use to this weather.", "I don't used to this weather."]
+answer = "I'm not used to this weather."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I used to smoke\" ile \"I'm used to smoking\" farkı nedir?"
+options = ["Birincisi eskiden içerdim, ikincisi alışkınım.", "İkisi de aynı.", "Birincisi alışkınım, ikincisi eskiden içerdim."]
+answer = "Birincisi eskiden içerdim, ikincisi alışkınım."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"urban\" ne demek?"
+options = ["kentsel", "kırsal", "geleneksel"]
+answer = "kentsel"
+
+[[exercises]]
+kind = "order"
+answer = "You will soon get used to it."
+tr = "Yakında ona alışırsın."
+
+[[exercises]]
+kind = "translate"
+tr = "Erken kalkmaya alışkınım."
+answers = ["I'm used to getting up early", "I am used to getting up early", "I'm used to waking up early"]

@@ -1,0 +1,168 @@
+id = "b2.pismanlik.should-have"
+title = "Gitmeliydin: should have, could have"
+topics = ["should have / could have", "Eleştiri", "Davranış"]
+fox = "Fındıkları kışa saklamalıydım ama hepsini yazın yedim! Bu derste geçmişteki davranışları eleştirmeyi öğreneceksin."
+
+[[words]]
+en = "deserve"
+tr = "hak etmek"
+example = "You deserve a holiday."
+example_tr = "Bir tatili hak ediyorsun."
+
+[[words]]
+en = "criticize"
+tr = "eleştirmek"
+example = "Don't criticize him in front of everyone."
+example_tr = "Onu herkesin önünde eleştirme."
+
+[[words]]
+en = "criticism"
+tr = "eleştiri"
+example = "She can't accept criticism."
+example_tr = "Eleştiriyi kabul edemiyor."
+
+[[words]]
+en = "properly"
+tr = "düzgünce, gerektiği gibi"
+example = "You didn't do it properly."
+example_tr = "Bunu düzgün yapmadın."
+
+[[words]]
+en = "moral"
+tr = "ahlaki; ders (hikâyenin)"
+example = "What's the moral of the story?"
+example_tr = "Hikâyenin ana fikri ne?"
+
+[[words]]
+en = "lesson"
+tr = "ders"
+example = "I've learned my lesson."
+example_tr = "Dersimi aldım."
+
+[[words]]
+en = "behave"
+tr = "davranmak"
+example = "Please behave yourself."
+example_tr = "Lütfen terbiyeli ol."
+
+[[words]]
+en = "behaviour"
+tr = "davranış"
+example = "His behaviour was terrible."
+example_tr = "Davranışı berbattı."
+
+[[words]]
+en = "seriously"
+tr = "ciddi olarak, ciddi şekilde"
+example = "You should take this seriously."
+example_tr = "Bunu ciddiye almalısın."
+
+[[words]]
+en = "prevent"
+tr = "önlemek"
+example = "How can we prevent this?"
+example_tr = "Bunu nasıl önleyebiliriz?"
+
+[[words]]
+en = "responsibility"
+tr = "sorumluluk"
+example = "It's your responsibility."
+example_tr = "Bu senin sorumluluğun."
+
+[[words]]
+en = "judgment"
+tr = "yargı, muhakeme"
+example = "I trust your judgment."
+example_tr = "Muhakemene güveniyorum."
+
+[[words]]
+en = "mature"
+tr = "olgun"
+example = "She's very mature for her age."
+example_tr = "Yaşına göre çok olgun."
+
+[grammar]
+title = "should have, could have, needn't have"
+text = """
+Geçmişte yapılması gereken ama yapılmayan bir şey için should have + üçüncü hal: You should have told me (Bana söylemeliydin; söylemedin).
+
+Olumsuzu, yapılmaması gerekirken yapılan şey için: I shouldn't have eaten so much (Bu kadar çok yememeliydim).
+
+could have: mümkündü ama olmadı. You could have called me! (Beni arayabilirdin!) We could have won the match.
+
+Tehlikeden kıl payı kurtulmayı da anlatır: Be careful! You could have fallen!
+
+needn't have: yaptın ama gerek yoktu. You needn't have brought food. We had plenty.
+
+Konuşmada have kısalır: should've, could've. Yazıda "should of" yanlıştır.
+
+B1'deki must have / can't have ile karıştırma: onlar tahmindir (She must have left = gitmiş olmalı), should have ise eleştiridir (She should have left = gitmeliydi).
+"""
+examples = [
+  { en = "You should have told me earlier.", tr = "Bana daha önce söylemeliydin." },
+  { en = "I shouldn't have said that. I'm sorry.", tr = "Onu söylememeliydim. Özür dilerim." },
+  { en = "You could have called me!", tr = "Beni arayabilirdin!" },
+  { en = "You needn't have waited for me.", tr = "Beni beklemene gerek yoktu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ have told me. I would have helped."
+options = ["should", "must", "can"]
+answer = "should"
+tr = "Bana söylemeliydin. Yardım ederdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I shouldn't have ___ so much coffee."
+options = ["drunk", "drank", "drink"]
+answer = "drunk"
+tr = "Bu kadar çok kahve içmemeliydim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Be careful! You ___ have hurt yourself."
+options = ["could", "should", "needn't"]
+answer = "could"
+tr = "Dikkat et! Kendini yaralayabilirdin."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ have bought milk. We already had some."
+options = ["needn't", "shouldn't", "couldn't"]
+answer = "needn't"
+tr = "Süt almana gerek yoktu. Zaten vardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ a break. You've worked hard."
+options = ["deserve", "behave", "prevent"]
+answer = "deserve"
+tr = "Bir molayı hak ediyorsun. Çok çalıştın."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi eleştiridir?"
+options = ["She should have left earlier.", "She must have left earlier.", "She might have left earlier."]
+answer = "She should have left earlier."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru yazılmış?"
+options = ["You should have asked.", "You should of asked.", "You should have ask."]
+answer = "You should have asked."
+
+[[exercises]]
+kind = "order"
+answer = "I should have listened to your advice."
+tr = "Tavsiyeni dinlemeliydim."
+
+[[exercises]]
+kind = "translate"
+tr = "Dersimi aldım."
+answers = ["I've learned my lesson", "I have learned my lesson", "I've learnt my lesson", "I learned my lesson"]
+
+[[exercises]]
+kind = "translate"
+tr = "Beni arayabilirdin!"
+answers = ["You could have called me", "You could've called me", "You could have phoned me"]

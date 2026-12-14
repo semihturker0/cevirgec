@@ -1,0 +1,156 @@
+id = "b2.anlam.make-let"
+title = "Bana izin verdi: make, let, allow, suggest"
+topics = ["make / let / allow / force", "suggest", "Aile ve eğitim"]
+fox = "Annem bana gece dışarı çıkma izni vermezdi, ama bana her gün kitap okuturdu! Bu derste izin, zorlama ve öneri fiillerini öğreneceksin."
+
+[[words]]
+en = "force"
+tr = "zorlamak; güç"
+example = "Nobody can force you to do it."
+example_tr = "Kimse seni bunu yapmaya zorlayamaz."
+
+[[words]]
+en = "permit"
+tr = "izin vermek; izin belgesi"
+example = "Do you need a permit to park here?"
+example_tr = "Buraya park etmek için izin belgesine ihtiyacın var mı?"
+
+[[words]]
+en = "require"
+tr = "gerektirmek, istemek"
+example = "The job will require a lot of travel."
+example_tr = "İş çok seyahat gerektirecek."
+
+[[words]]
+en = "freedom"
+tr = "özgürlük"
+example = "Teenagers want more freedom."
+example_tr = "Gençler daha fazla özgürlük istiyor."
+
+[[words]]
+en = "independent"
+tr = "bağımsız"
+example = "She's very independent for her age."
+example_tr = "Yaşına göre çok bağımsız."
+
+[[words]]
+en = "reward"
+tr = "ödül; ödüllendirmek"
+example = "Good work deserves a reward."
+example_tr = "İyi iş bir ödülü hak eder."
+
+[[words]]
+en = "pocket"
+tr = "cep"
+example = "What's in your pocket?"
+example_tr = "Cebinde ne var?"
+
+[[words]]
+en = "raise"
+tr = "yetiştirmek (çocuk); kaldırmak; artış"
+example = "It's not easy to raise children."
+example_tr = "Çocuk yetiştirmek kolay değil."
+
+[[words]]
+en = "duty"
+tr = "görev, sorumluluk"
+example = "It's your duty to help."
+example_tr = "Yardım etmek senin görevin."
+
+[[words]]
+en = "obligation"
+tr = "yükümlülük, zorunluluk"
+example = "You have no obligation to buy anything."
+example_tr = "Bir şey satın alma zorunluluğun yok."
+
+[[words]]
+en = "relative"
+tr = "akraba; göreceli"
+example = "We stayed with a relative in Ankara."
+example_tr = "Ankara'da bir akrabamızın yanında kaldık."
+
+[grammar]
+title = "make, let, allow, force, suggest"
+text = """
+make + kişi + yalın fiil: zorlamak, yaptırmak. My mother made me eat vegetables (Annem bana sebze yedirdi). The film made me cry.
+
+let + kişi + yalın fiil: izin vermek. My father let me drive his car. Let me help you.
+
+allow / permit + kişi + to + fiil: izin vermek (daha resmî). They don't allow us to use phones in class.
+
+force + kişi + to + fiil: zorla yaptırmak. Nobody forced him to sign.
+
+make ve let'ten sonra to gelmez: "She made me to wait" yanlıştır. Ama edilgende to gelir: I was made to wait.
+
+let'in edilgeni yoktur; onun yerine be allowed to: We weren't allowed to go out.
+
+suggest'ten sonra "kişi + to" gelmez ("He suggested me to go" yanlış). Doğrusu: suggest + -ing (He suggested going to the beach) ya da suggest (that) + kişi + fiil (He suggested that I go / I should go).
+"""
+examples = [
+  { en = "My parents made me study every evening.", tr = "Annemle babam bana her akşam ders çalıştırırdı." },
+  { en = "Let me carry that for you.", tr = "Onu senin için ben taşıyayım." },
+  { en = "We weren't allowed to watch TV on school nights.", tr = "Okul gecelerinde televizyon izlememize izin verilmezdi." },
+  { en = "The teacher suggested reading more books.", tr = "Öğretmen daha çok kitap okumayı önerdi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My mother made me ___ my room every Saturday."
+options = ["clean", "to clean", "cleaning"]
+answer = "clean"
+tr = "Annem bana her cumartesi odamı temizletirdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "My father let me ___ his car."
+options = ["drive", "to drive", "driving"]
+answer = "drive"
+tr = "Babam arabasını sürmeme izin verdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "They don't allow us ___ phones in class."
+options = ["to use", "use", "using"]
+answer = "to use"
+tr = "Sınıfta telefon kullanmamıza izin vermiyorlar."
+
+[[exercises]]
+kind = "gap"
+sentence = "He suggested ___ to the cinema."
+options = ["going", "to go", "go"]
+answer = "going"
+tr = "Sinemaya gitmeyi önerdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "We weren't ___ to go out after ten."
+options = ["allowed", "let", "made"]
+answer = "allowed"
+tr = "Ondan sonra dışarı çıkmamıza izin verilmezdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She made me wait for an hour.", "She made me to wait for an hour.", "She made me waiting for an hour."]
+answer = "She made me wait for an hour."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["He suggested that I should rest.", "He suggested me to rest.", "He suggested me resting."]
+answer = "He suggested that I should rest."
+
+[[exercises]]
+kind = "order"
+answer = "Let me help you with your bags."
+tr = "Çantalarına yardım edeyim."
+
+[[exercises]]
+kind = "translate"
+tr = "Cebinde ne var?"
+answers = ["What's in your pocket", "What is in your pocket", "What do you have in your pocket"]
+
+[[exercises]]
+kind = "translate"
+tr = "Gençler daha fazla özgürlük istiyor."
+answers = ["Teenagers want more freedom", "Young people want more freedom"]

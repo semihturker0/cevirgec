@@ -1,0 +1,174 @@
+id = "b2.ek-bilgi.participle"
+title = "Eve yürürken...: Participle clauses"
+topics = ["Participle clauses", "Tarih"]
+fox = "Ormanda yürürken eski bir kale buldum. Kapısını açınca içeride bir baykuş gördüm! Bu derste cümleleri kısaltmayı öğreneceksin."
+
+[[words]]
+en = "king"
+tr = "kral"
+example = "The king lived in a huge palace."
+example_tr = "Kral kocaman bir sarayda yaşıyordu."
+
+[[words]]
+en = "army"
+tr = "ordu"
+example = "The army crossed the river at night."
+example_tr = "Ordu nehri gece geçti."
+
+[[words]]
+en = "soldier"
+tr = "asker"
+example = "My grandfather was a soldier."
+example_tr = "Dedem askerdi."
+
+[[words]]
+en = "battle"
+tr = "savaş, muharebe"
+example = "The battle lasted three days."
+example_tr = "Muharebe üç gün sürdü."
+
+[[words]]
+en = "enemy"
+tr = "düşman"
+example = "They attacked the enemy at dawn."
+example_tr = "Şafakta düşmana saldırdılar."
+
+[[words]]
+en = "defeat"
+tr = "yenmek; yenilgi"
+example = "It was a terrible defeat."
+example_tr = "Korkunç bir yenilgiydi."
+
+[[words]]
+en = "victory"
+tr = "zafer"
+example = "The team celebrated their victory."
+example_tr = "Takım zaferini kutladı."
+
+[[words]]
+en = "independence"
+tr = "bağımsızlık"
+example = "The country won its independence in 1923."
+example_tr = "Ülke 1923'te bağımsızlığını kazandı."
+
+[[words]]
+en = "revolution"
+tr = "devrim"
+example = "The industrial revolution changed the world."
+example_tr = "Sanayi devrimi dünyayı değiştirdi."
+
+[[words]]
+en = "defend"
+tr = "savunmak"
+example = "They had to defend the city."
+example_tr = "Şehri savunmak zorunda kaldılar."
+
+[[words]]
+en = "capture"
+tr = "ele geçirmek, yakalamak"
+example = "The police managed to capture the thief."
+example_tr = "Polis hırsızı yakalamayı başardı."
+
+[[words]]
+en = "territory"
+tr = "toprak, bölge"
+example = "The army entered enemy territory."
+example_tr = "Ordu düşman topraklarına girdi."
+
+[[words]]
+en = "border"
+tr = "sınır"
+example = "We crossed the border at night."
+example_tr = "Sınırı gece geçtik."
+
+[[words]]
+en = "attack"
+tr = "saldırmak; saldırı"
+example = "The enemy didn't attack at night."
+example_tr = "Düşman gece saldırmadı."
+
+[grammar]
+title = "Participle clauses: -ing ve üçüncü hal ile kısaltma"
+text = """
+İki cümlenin öznesi aynıysa, birini -ing ya da üçüncü hal ile kısaltabilirsin. Bu, yazıyı daha akıcı yapar.
+
+Aynı anda olan eylemler (-ing): Walking home, I saw an accident (= While I was walking home, I saw...). Türkçedeki "-ken, -arak" gibi.
+
+Neden: Feeling tired, she went to bed early (= Because she felt tired...).
+
+Önce olan eylem: Having finished his work, he went home (= After he had finished...). Türkçedeki "-dıktan sonra".
+
+Edilgen anlam (üçüncü hal): Built in 1453, the castle is very old (= The castle, which was built in 1453...). Written in English, the book is easy to read.
+
+Dikkat: iki kısmın öznesi aynı olmalı. "Walking home, the rain started" yanlıştır, çünkü yağmur yürümüyor.
+
+İsimden sonra da kısaltma olur: The man standing at the door is my uncle (= who is standing). The money stolen from the bank was never found (= which was stolen).
+"""
+examples = [
+  { en = "Walking along the river, we saw a beautiful bird.", tr = "Nehir boyunca yürürken güzel bir kuş gördük." },
+  { en = "Having finished the exam, she went home.", tr = "Sınavı bitirdikten sonra eve gitti." },
+  { en = "Built in the 16th century, the mosque is still used today.", tr = "16. yüzyılda inşa edilen cami bugün hâlâ kullanılıyor." },
+  { en = "The woman sitting next to me was a famous actor.", tr = "Yanımda oturan kadın ünlü bir oyuncuydu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ home, I met an old friend."
+options = ["Walking", "Walked", "To walk"]
+answer = "Walking"
+tr = "Eve yürürken eski bir arkadaşla karşılaştım."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ in 1890, the bridge is still in use."
+options = ["Built", "Building", "Having build"]
+answer = "Built"
+tr = "1890'da inşa edilen köprü hâlâ kullanılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Having ___ dinner, we went for a walk."
+options = ["eaten", "eat", "eating"]
+answer = "eaten"
+tr = "Akşam yemeğini yedikten sonra yürüyüşe çıktık."
+
+[[exercises]]
+kind = "gap"
+sentence = "The girl ___ next to Ali is my sister."
+options = ["standing", "stood", "stands"]
+answer = "standing"
+tr = "Ali'nin yanında duran kız benim kız kardeşim."
+
+[[exercises]]
+kind = "gap"
+sentence = "We crossed the ___ into Greece."
+options = ["border", "battle", "army"]
+answer = "border"
+tr = "Sınırı geçip Yunanistan'a girdik."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Feeling hungry, I made a sandwich.", "Feeling hungry, a sandwich was made.", "Felt hungry, I made a sandwich."]
+answer = "Feeling hungry, I made a sandwich."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Having finished the work\" ne demek?"
+options = ["İşi bitirdikten sonra", "İşi bitirirken", "İş bitirilmişken başkası"]
+answer = "İşi bitirdikten sonra"
+
+[[exercises]]
+kind = "order"
+answer = "The country won its independence in 1923."
+tr = "Ülke 1923'te bağımsızlığını kazandı."
+
+[[exercises]]
+kind = "translate"
+tr = "Takım zaferini kutladı."
+answers = ["The team celebrated their victory", "The team celebrated its victory"]
+
+[[exercises]]
+kind = "translate"
+tr = "Dedem askerdi."
+answers = ["My grandfather was a soldier", "My grandpa was a soldier"]

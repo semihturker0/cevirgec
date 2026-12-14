@@ -1,0 +1,172 @@
+id = "b2.alismak.used-to-doing"
+title = "Alıştım: be used to, get used to"
+topics = ["be used to / get used to", "Yeni bir ülkede hayat"]
+fox = "Şehre taşındığımda gürültüye alışkın değildim, ama yavaş yavaş alıştım! Bu derste alışkanlıkları ve alışma sürecini anlatacaksın."
+
+[[words]]
+en = "adapt"
+tr = "uyum sağlamak"
+example = "Children adapt quickly."
+example_tr = "Çocuklar çabuk uyum sağlar."
+
+[[words]]
+en = "adjust"
+tr = "alışmak, ayarlamak"
+example = "It took me a month to adjust."
+example_tr = "Alışmam bir ay sürdü."
+
+[[words]]
+en = "immigrant"
+tr = "göçmen"
+example = "My grandfather was an immigrant from Greece."
+example_tr = "Dedem Yunanistan'dan gelen bir göçmendi."
+
+[[words]]
+en = "native"
+tr = "yerli, ana (dil)"
+example = "Turkish is my native language."
+example_tr = "Türkçe benim ana dilim."
+
+[[words]]
+en = "routine"
+tr = "rutin, gündelik düzen"
+example = "I like my morning routine."
+example_tr = "Sabah rutinimi severim."
+
+[[words]]
+en = "custom"
+tr = "gelenek, âdet"
+example = "It's a local custom."
+example_tr = "Yerel bir gelenek."
+
+[[words]]
+en = "habit"
+tr = "alışkanlık"
+example = "Smoking is a bad habit."
+example_tr = "Sigara kötü bir alışkanlık."
+
+[[words]]
+en = "settle"
+tr = "yerleşmek; halletmek"
+example = "They decided to settle in Izmir."
+example_tr = "İzmir'e yerleşmeye karar verdiler."
+
+[[words]]
+en = "cope"
+tr = "başa çıkmak"
+example = "How do you cope with stress?"
+example_tr = "Stresle nasıl başa çıkıyorsun?"
+
+[[words]]
+en = "overcome"
+tr = "üstesinden gelmek"
+example = "She managed to overcome her fear."
+example_tr = "Korkusunun üstesinden gelmeyi başardı."
+
+[[words]]
+en = "familiar"
+tr = "tanıdık, aşina"
+example = "Your face looks familiar."
+example_tr = "Yüzün tanıdık geliyor."
+
+[[words]]
+en = "unusual"
+tr = "alışılmadık, sıra dışı"
+example = "It's unusual to see snow here."
+example_tr = "Burada kar görmek alışılmadık bir şey."
+
+[[words]]
+en = "gradually"
+tr = "yavaş yavaş, giderek"
+example = "Gradually, I made new friends."
+example_tr = "Yavaş yavaş yeni arkadaşlar edindim."
+
+[[words]]
+en = "stranger"
+tr = "yabancı, tanımadık kişi"
+example = "I felt like a stranger in my own town."
+example_tr = "Kendi kasabamda kendimi yabancı gibi hissettim."
+
+[grammar]
+title = "be used to, get used to + -ing"
+text = """
+used to + yalın fiil (B1): eskiden yapardım, artık yapmıyorum. I used to live in a village.
+
+be used to + isim / -ing: bir şeye alışkın olmak. I'm used to the cold (Soğuğa alışkınım). She's used to getting up early (Erken kalkmaya alışkın).
+
+get used to + isim / -ing: bir şeye alışmak (süreç). I'm getting used to the noise (Gürültüye alışıyorum). It took me a year to get used to driving on the left.
+
+Buradaki to bir edattır; bu yüzden ardından -ing gelir: "I'm used to get up" yanlıştır, I'm used to getting up.
+
+be used to her zamanda kullanılır: I wasn't used to the food at first. You'll soon get used to it.
+
+Kısa özet: used to do (eskiden yapardım), be used to doing (alışkınım), get used to doing (alışıyorum / alıştım).
+"""
+examples = [
+  { en = "I'm not used to working at night.", tr = "Gece çalışmaya alışkın değilim." },
+  { en = "You'll soon get used to the weather.", tr = "Havaya yakında alışırsın." },
+  { en = "It took me months to get used to living alone.", tr = "Yalnız yaşamaya alışmam aylarımı aldı." },
+  { en = "She used to live in Berlin, so she's used to the cold.", tr = "Eskiden Berlin'de yaşıyordu, bu yüzden soğuğa alışkın." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm used to ___ up early."
+options = ["getting", "get", "got"]
+answer = "getting"
+tr = "Erken kalkmaya alışkınım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ used to the noise yet."
+options = ["haven't got", "don't use", "am not use"]
+answer = "haven't got"
+tr = "Gürültüye henüz alışamadım."
+
+[[exercises]]
+kind = "gap"
+sentence = "When I was a child, I ___ to play outside every day."
+options = ["used", "was used", "got used"]
+answer = "used"
+tr = "Çocukken her gün dışarıda oynardım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't worry, you'll soon get used ___ it."
+options = ["to", "with", "for"]
+answer = "to"
+tr = "Merak etme, yakında alışırsın."
+
+[[exercises]]
+kind = "gap"
+sentence = "How do you ___ with all this stress?"
+options = ["cope", "adapt to", "settle"]
+answer = "cope"
+tr = "Bütün bu stresle nasıl başa çıkıyorsun?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I'm used to driving on the left\" ne demek?"
+options = ["Solda araba kullanmaya alışkınım.", "Eskiden solda araba kullanırdım.", "Solda araba kullanıyorum şu an."]
+answer = "Solda araba kullanmaya alışkınım."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She's getting used to living alone.", "She's getting used to live alone.", "She's get used to living alone."]
+answer = "She's getting used to living alone."
+
+[[exercises]]
+kind = "order"
+answer = "It took me a long time to get used to the food."
+tr = "Yemeklere alışmam uzun zaman aldı."
+
+[[exercises]]
+kind = "translate"
+tr = "Gece çalışmaya alışkın değilim."
+answers = ["I'm not used to working at night", "I am not used to working at night", "I'm not used to working nights"]
+
+[[exercises]]
+kind = "translate"
+tr = "Yüzün tanıdık geliyor."
+answers = ["Your face looks familiar", "Your face is familiar"]

@@ -1,0 +1,172 @@
+id = "b2.resmi.deneme"
+title = "Deneme yazmak: Temkinli dil ve yapı"
+topics = ["Deneme yazımı", "Temkinli dil", "Ekleme bağlaçları"]
+fox = "İyi bir deneme tıpkı iyi bir yuva gibidir: girişi, gövdesi ve sonu sağlam olmalı! Bu derste B1'den B2'ye yazma becerini yükselteceksin."
+
+[[words]]
+en = "tend"
+tr = "eğiliminde olmak"
+example = "People tend to spend more in December."
+example_tr = "İnsanlar aralıkta daha çok harcama eğilimindedir."
+
+[[words]]
+en = "generally"
+tr = "genellikle"
+example = "Generally, the results were positive."
+example_tr = "Genellikle sonuçlar olumluydu."
+
+[[words]]
+en = "moreover"
+tr = "üstelik, ayrıca"
+example = "The flat is cheap. Moreover, it's close to work."
+example_tr = "Daire ucuz. Üstelik işe yakın."
+
+[[words]]
+en = "furthermore"
+tr = "bundan başka, ayrıca"
+example = "Furthermore, the plan will create new jobs."
+example_tr = "Bundan başka, plan yeni işler yaratacak."
+
+[[words]]
+en = "in addition"
+tr = "buna ek olarak"
+example = "In addition, there is a large garden."
+example_tr = "Buna ek olarak büyük bir bahçe var."
+
+[[words]]
+en = "firstly"
+tr = "ilk olarak"
+example = "Firstly, I would like to thank you."
+example_tr = "İlk olarak size teşekkür etmek isterim."
+
+[[words]]
+en = "secondly"
+tr = "ikinci olarak"
+example = "Secondly, we need more time."
+example_tr = "İkinci olarak daha fazla zamana ihtiyacımız var."
+
+[[words]]
+en = "overall"
+tr = "genel olarak; toplam"
+example = "Overall, it was a good year."
+example_tr = "Genel olarak iyi bir yıldı."
+
+[[words]]
+en = "perspective"
+tr = "bakış açısı"
+example = "Let's look at it from a different perspective."
+example_tr = "Ona farklı bir bakış açısından bakalım."
+
+[[words]]
+en = "significant"
+tr = "önemli, kayda değer"
+example = "There is a significant difference."
+example_tr = "Kayda değer bir fark var."
+
+[[words]]
+en = "relevant"
+tr = "ilgili, konuyla bağlantılı"
+example = "That's not relevant to this discussion."
+example_tr = "Bunun bu tartışmayla ilgisi yok."
+
+[[words]]
+en = "summary"
+tr = "özet"
+example = "Can you write a short summary?"
+example_tr = "Kısa bir özet yazabilir misin?"
+
+[[words]]
+en = "in conclusion"
+tr = "sonuç olarak (yazıda)"
+example = "In conclusion, both sides have good points."
+example_tr = "Sonuç olarak her iki tarafın da haklı yanları var."
+
+[grammar]
+title = "Deneme yapısı ve temkinli dil"
+text = """
+Bir B2 denemesi genelde dört bölümden oluşur: giriş (konuyu tanıt), iki gelişme paragrafı (artılar ve eksiler ya da iki görüş), sonuç (kendi görüşün).
+
+Sıralama ve ekleme: Firstly, Secondly, Finally; Moreover, Furthermore, In addition (üstelik, ayrıca). Bunlar yeni cümle başında, virgülle kullanılır.
+
+Sonuç: In conclusion, To sum up, Overall.
+
+Temkinli dil (hedging): Akademik ve resmî yazıda kesin konuşmaktan kaçınılır, görüş yumuşatılır:
+
+tend to: People tend to trust their friends more than experts.
+
+It seems / appears that...: It seems that the problem is getting worse.
+
+may / might / could: This may be the main reason.
+
+generally / in most cases / to some extent: This is generally true.
+
+"Everybody knows that..." ya da "It is 100% true" gibi kesin ifadeler yerine: It is widely believed that..., Many people would argue that...
+"""
+examples = [
+  { en = "Firstly, public transport is cheap. Moreover, it is good for the environment.", tr = "İlk olarak toplu taşıma ucuz. Üstelik çevre için iyi." },
+  { en = "It seems that young people read less than before.", tr = "Görünüşe göre gençler eskisinden daha az okuyor." },
+  { en = "People tend to buy more when prices are low.", tr = "İnsanlar fiyatlar düşükken daha çok alma eğilimindedir." },
+  { en = "In conclusion, I believe the advantages outweigh the disadvantages.", tr = "Sonuç olarak avantajların dezavantajlardan ağır bastığına inanıyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The hotel was cheap. ___, the staff were very friendly."
+options = ["Moreover", "Nevertheless", "Whereas"]
+answer = "Moreover"
+tr = "Otel ucuzdu. Üstelik personel çok güler yüzlüydü."
+
+[[exercises]]
+kind = "gap"
+sentence = "People ___ to eat more in winter."
+options = ["tend", "tends", "are tend"]
+answer = "tend"
+tr = "İnsanlar kışın daha çok yeme eğilimindedir."
+
+[[exercises]]
+kind = "gap"
+sentence = "It ___ that the plan has failed."
+options = ["seems", "tends", "concludes"]
+answer = "seems"
+tr = "Görünüşe göre plan başarısız oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "In ___, both options have advantages."
+options = ["conclusion", "addition", "overall"]
+answer = "conclusion"
+tr = "Sonuç olarak her iki seçeneğin de avantajları var."
+
+[[exercises]]
+kind = "gap"
+sentence = "That point is not ___ to our topic."
+options = ["relevant", "significant", "general"]
+answer = "relevant"
+tr = "O nokta konumuzla ilgili değil."
+
+[[exercises]]
+kind = "choice"
+prompt = "Resmî bir denemeye en uygun cümle hangisi?"
+options = ["It is widely believed that exercise improves health.", "Everybody knows exercise is 100% good.", "Exercise is totally the best thing ever."]
+answer = "It is widely believed that exercise improves health."
+
+[[exercises]]
+kind = "choice"
+prompt = "Deneme sonucunu başlatmak için hangisi?"
+options = ["To sum up,", "Firstly,", "Moreover,"]
+answer = "To sum up,"
+
+[[exercises]]
+kind = "order"
+answer = "Let us look at it from a different perspective."
+tr = "Ona farklı bir bakış açısından bakalım."
+
+[[exercises]]
+kind = "translate"
+tr = "Kısa bir özet yazabilir misin?"
+answers = ["Can you write a short summary", "Could you write a short summary"]
+
+[[exercises]]
+kind = "translate"
+tr = "Genel olarak iyi bir yıldı."
+answers = ["Overall, it was a good year", "Overall it was a good year", "Generally, it was a good year", "In general, it was a good year"]

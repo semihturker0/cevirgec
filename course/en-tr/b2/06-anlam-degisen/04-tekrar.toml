@@ -1,0 +1,67 @@
+id = "b2.anlam.tekrar"
+title = "Tekrar: Anlamı değişen fiiller"
+topics = ["Tekrar"]
+fox = "Bu tekrarı yapmayı unutma! Ve yaptığını hatırlayınca gülümse."
+
+[[exercises]]
+kind = "gap"
+sentence = "Did you remember ___ the door?"
+options = ["to lock", "locking", "lock"]
+answer = "to lock"
+tr = "Kapıyı kilitlemeyi hatırladın mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll never forget ___ you for the first time."
+options = ["meeting", "to meet", "meet"]
+answer = "meeting"
+tr = "Seninle ilk tanıştığımızı asla unutmayacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Stop ___! I'm trying to sleep."
+options = ["talking", "to talk", "talk"]
+answer = "talking"
+tr = "Konuşmayı kes! Uyumaya çalışıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "We stopped ___ the view."
+options = ["to admire", "admiring", "admire"]
+answer = "to admire"
+tr = "Manzaraya hayran kalmak için durduk."
+
+[[exercises]]
+kind = "gap"
+sentence = "The teacher made us ___ the essay again."
+options = ["write", "to write", "writing"]
+answer = "write"
+tr = "Öğretmen bize kompozisyonu yeniden yazdırdı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I regret telling him\" ne demek?"
+options = ["Ona söylediğime pişmanım.", "Ona söylemek zorundayım.", "Ona söylemeyi unuttum."]
+answer = "Ona söylediğime pişmanım."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["They let us leave early.", "They let us to leave early.", "They let us leaving early."]
+answer = "They let us leave early."
+
+[[exercises]]
+kind = "choice"
+prompt = "Uyku sorununa bir yöntem öner: \"Try ___ a book.\""
+options = ["reading", "to reading", "read"]
+answer = "reading"
+
+[[exercises]]
+kind = "order"
+answer = "My parents made me study every evening."
+tr = "Annemle babam bana her akşam ders çalıştırırdı."
+
+[[exercises]]
+kind = "translate"
+tr = "Annemi aramayı unuttum."
+answers = ["I forgot to call my mother", "I forgot to call my mum", "I forgot to phone my mother"]

@@ -1,0 +1,158 @@
+id = "b2.yaptirmak.haber-dili"
+title = "Haber dili"
+topics = ["Edilgen", "Haberler", "Resmî dil"]
+fox = "Ormandan son dakika haberi: Yetkililere göre gece bir olay yaşandı, soruşturma sürüyor! Haber dilinin kalıplarını öğrenelim."
+
+[[words]]
+en = "source"
+tr = "kaynak"
+example = "What's the source of this information?"
+example_tr = "Bu bilginin kaynağı ne?"
+
+[[words]]
+en = "official"
+tr = "resmî; yetkili"
+example = "An official confirmed the news."
+example_tr = "Bir yetkili haberi doğruladı."
+
+[[words]]
+en = "statement"
+tr = "açıklama, beyan"
+example = "The police made a statement."
+example_tr = "Polis bir açıklama yaptı."
+
+[[words]]
+en = "incident"
+tr = "olay"
+example = "Nobody was hurt in the incident."
+example_tr = "Olayda kimse yaralanmadı."
+
+[[words]]
+en = "investigation"
+tr = "soruşturma, inceleme"
+example = "The investigation is still going on."
+example_tr = "Soruşturma hâlâ sürüyor."
+
+[[words]]
+en = "emergency"
+tr = "acil durum"
+example = "In an emergency, call 112."
+example_tr = "Acil durumda 112'yi ara."
+
+[[words]]
+en = "crisis"
+tr = "kriz, bunalım"
+example = "The country is in a crisis."
+example_tr = "Ülke bir kriz içinde."
+
+[[words]]
+en = "threat"
+tr = "tehdit"
+example = "Climate change is a serious threat."
+example_tr = "İklim değişikliği ciddi bir tehdit."
+
+[[words]]
+en = "violence"
+tr = "şiddet"
+example = "We must stop violence against women."
+example_tr = "Kadına yönelik şiddeti durdurmalıyız."
+
+[[words]]
+en = "protest"
+tr = "protesto; protesto etmek"
+example = "Thousands joined the protest."
+example_tr = "Binlerce kişi protestoya katıldı."
+
+[[words]]
+en = "demonstration"
+tr = "gösteri, eylem; gösterim"
+example = "There was a demonstration in the square."
+example_tr = "Meydanda bir gösteri vardı."
+
+[[words]]
+en = "according to"
+tr = "-e göre"
+example = "According to the police, two men were arrested."
+example_tr = "Polise göre iki adam tutuklandı."
+
+[grammar]
+title = "Haber dilinin kalıpları"
+text = """
+Haberlerde yapan kişi çoğu zaman önemsiz ya da bilinmediği için edilgen yapı her yerdedir: Two men have been arrested. The road was closed for six hours. A new hospital is being built.
+
+Şimdiki zamanda edilgen (süren iş): is / are being + üçüncü hal: The bridge is being repaired (Köprü onarılıyor).
+
+Kaynak göstermek: according to the police (polise göre), officials say..., a spokesperson said..., sources report that...
+
+Bu ünitedeki aktarma kalıpları da haberlerin temelidir: The man is said to be in his forties. Three people are reported to have been injured.
+
+Başlık dili çok kısadır; yardımcı fiiller ve the düşer, geçmiş için geniş zaman kullanılır: "Fire destroys factory" (= A fire has destroyed a factory). "Two arrested after protest" (= Two people were arrested).
+"""
+examples = [
+  { en = "A new bridge is being built over the river.", tr = "Nehrin üzerine yeni bir köprü inşa ediliyor." },
+  { en = "Three people have been injured in the incident.", tr = "Olayda üç kişi yaralandı." },
+  { en = "According to officials, the road will be closed until Monday.", tr = "Yetkililere göre yol pazartesiye kadar kapalı kalacak." },
+  { en = "The man is reported to have left the country.", tr = "Adamın ülkeyi terk ettiği bildiriliyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The road is ___ repaired at the moment."
+options = ["being", "been", "be"]
+answer = "being"
+tr = "Yol şu anda onarılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Two people have ___ arrested."
+options = ["been", "being", "be"]
+answer = "been"
+tr = "İki kişi tutuklandı."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ to the police, the man was alone."
+options = ["According", "Reported", "Said"]
+answer = "According"
+tr = "Polise göre adam yalnızdı."
+
+[[exercises]]
+kind = "gap"
+sentence = "In an ___, call this number."
+options = ["emergency", "incident", "crisis of"]
+answer = "emergency"
+tr = "Acil durumda bu numarayı ara."
+
+[[exercises]]
+kind = "gap"
+sentence = "The police made a ___ this morning."
+options = ["statement", "source", "threat"]
+answer = "statement"
+tr = "Polis bu sabah bir açıklama yaptı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Fire destroys factory\" başlığı ne anlatır?"
+options = ["Yangın bir fabrikayı yok etti.", "Fabrika yangını söndürdü.", "Fabrikada yangın çıkacak."]
+answer = "Yangın bir fabrikayı yok etti."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["A new school is being built.", "A new school is been built.", "A new school is building by."]
+answer = "A new school is being built."
+
+[[exercises]]
+kind = "order"
+answer = "Nobody was injured in the incident."
+tr = "Olayda kimse yaralanmadı."
+
+[[exercises]]
+kind = "translate"
+tr = "Soruşturma hâlâ sürüyor."
+answers = ["The investigation is still going on", "The investigation is still continuing", "The investigation is still ongoing"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu bilginin kaynağı ne?"
+answers = ["What's the source of this information", "What is the source of this information"]

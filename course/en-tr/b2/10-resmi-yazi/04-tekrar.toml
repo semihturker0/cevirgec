@@ -1,0 +1,67 @@
+id = "b2.resmi.tekrar"
+title = "Tekrar: Resmî yazı"
+topics = ["Tekrar"]
+fox = "Sonuç olarak B2'nin sonuna geldin! Bu tekrarı da bitirince bir seviye daha tamam. Seninle gurur duyuyorum!"
+
+[[exercises]]
+kind = "gap"
+sentence = "I enjoy cooking, ___ my sister hates it."
+options = ["whereas", "moreover", "consequently"]
+answer = "whereas"
+tr = "Ben yemek yapmayı severim, oysa kız kardeşim nefret eder."
+
+[[exercises]]
+kind = "gap"
+sentence = "The test was hard. ___, most students passed."
+options = ["Nevertheless", "Whereas", "Owing to"]
+answer = "Nevertheless"
+tr = "Sınav zordu. Yine de öğrencilerin çoğu geçti."
+
+[[exercises]]
+kind = "gap"
+sentence = "The flight was delayed ___ to fog."
+options = ["owing", "because", "result"]
+answer = "owing"
+tr = "Uçuş sis nedeniyle gecikti."
+
+[[exercises]]
+kind = "gap"
+sentence = "Poor diet can lead ___ health problems."
+options = ["to", "in", "at"]
+answer = "to"
+tr = "Kötü beslenme sağlık sorunlarına yol açabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The flat is small. ___, it's very expensive."
+options = ["Furthermore", "Whereas", "Owing to"]
+answer = "Furthermore"
+tr = "Daire küçük. Bundan başka, çok pahalı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi temkinli (hedging) bir ifadedir?"
+options = ["This may be the main reason.", "This is definitely the only reason.", "Everybody knows the reason."]
+answer = "This may be the main reason."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Due to the storm, the road was closed.", "Due to it stormed, the road was closed.", "Due the storm, the road was closed."]
+answer = "Due to the storm, the road was closed."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"In addition\" ne demek?"
+options = ["Buna ek olarak", "Buna rağmen", "Sonuç olarak"]
+answer = "Buna ek olarak"
+
+[[exercises]]
+kind = "order"
+answer = "In conclusion, both sides have good points."
+tr = "Sonuç olarak her iki tarafın da haklı yanları var."
+
+[[exercises]]
+kind = "translate"
+tr = "Uçuş kötü hava nedeniyle iptal edildi."
+answers = ["The flight was cancelled due to bad weather", "The flight was cancelled because of bad weather", "The flight was canceled due to bad weather", "The flight was cancelled owing to bad weather"]

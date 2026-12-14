@@ -1,0 +1,67 @@
+id = "b2.gelecekte.tekrar"
+title = "Tekrar: Gelecekte bu saatte"
+topics = ["Tekrar"]
+fox = "Bu tekrarı bitirdiğinde gelecekteki zamanların hepsini öğrenmiş olacaksın! Hadi başlayalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't phone at seven. I'll be ___ the children to bed."
+options = ["putting", "put", "putted"]
+answer = "putting"
+tr = "Yedide arama. Çocukları yatırıyor olacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "By the end of the month, we'll ___ moved house."
+options = ["have", "be", "had"]
+answer = "have"
+tr = "Ay sonuna kadar taşınmış olacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "Hurry! The shop is ___ to close."
+options = ["about", "due", "likely"]
+answer = "about"
+tr = "Acele et! Dükkân kapanmak üzere."
+
+[[exercises]]
+kind = "gap"
+sentence = "The baby is ___ in March."
+options = ["due", "about", "bound"]
+answer = "due"
+tr = "Bebeğin martta doğması bekleniyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "By the time you ___ back, I'll have finished."
+options = ["come", "will come", "came"]
+answer = "come"
+tr = "Sen dönene kadar bitirmiş olacağım."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"At ten I'll be working\" ile \"By ten I'll have worked\" farkı nedir?"
+options = ["Birincisi süreç, ikincisi tamamlanmış iş.", "İkisi de aynı.", "Birincisi geçmiş, ikincisi gelecek."]
+answer = "Birincisi süreç, ikincisi tamamlanmış iş."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Will you have finished by Monday?", "Will you finished by Monday?", "Will you have finish by Monday?"]
+answer = "Will you have finished by Monday?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's bound to rain\" ne demek?"
+options = ["Kesin yağmur yağacak.", "Yağmur yağmaz.", "Yağmur yağmış."]
+answer = "Kesin yağmur yağacak."
+
+[[exercises]]
+kind = "order"
+answer = "This time next week I will be lying on a beach."
+tr = "Gelecek hafta bu saatte bir plajda uzanıyor olacağım."
+
+[[exercises]]
+kind = "translate"
+tr = "Tam seni arayacaktım."
+answers = ["I was about to call you", "I was just about to call you", "I was going to call you"]

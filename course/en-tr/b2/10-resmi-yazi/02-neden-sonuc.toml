@@ -1,0 +1,162 @@
+id = "b2.resmi.neden-sonuc"
+title = "Sonuç olarak: Neden ve sonuç"
+topics = ["Neden ve sonuç bağlaçları", "Toplum"]
+fox = "Kış sertti; sonuç olarak fındıklar erken bitti. Bu yüzden bu yıl daha çok topluyorum! Resmî yazıda neden ve sonuç bağlamayı öğrenelim."
+
+[[words]]
+en = "consequently"
+tr = "sonuç olarak, bu nedenle"
+example = "He didn't study. Consequently, he failed."
+example_tr = "Çalışmadı. Sonuç olarak kaldı."
+
+[[words]]
+en = "thus"
+tr = "böylece, bu yüzden"
+example = "Prices rose, and thus sales fell."
+example_tr = "Fiyatlar arttı ve böylece satışlar düştü."
+
+[[words]]
+en = "hence"
+tr = "bu yüzden, bundan dolayı"
+example = "The road was closed, hence the delay."
+example_tr = "Yol kapalıydı, gecikme bundan."
+
+[[words]]
+en = "due to"
+tr = "yüzünden, nedeniyle"
+example = "The flight was cancelled due to bad weather."
+example_tr = "Uçuş kötü hava nedeniyle iptal edildi."
+
+[[words]]
+en = "owing to"
+tr = "-den dolayı"
+example = "Owing to the rain, the match was postponed."
+example_tr = "Yağmurdan dolayı maç ertelendi."
+
+[[words]]
+en = "as a result"
+tr = "sonuç olarak"
+example = "As a result, many people lost their jobs."
+example_tr = "Sonuç olarak birçok insan işini kaybetti."
+
+[[words]]
+en = "factor"
+tr = "etken, faktör"
+example = "Cost is an important factor."
+example_tr = "Maliyet önemli bir etken."
+
+[[words]]
+en = "contribute"
+tr = "katkıda bulunmak"
+example = "Everyone can contribute to the project."
+example_tr = "Herkes projeye katkıda bulunabilir."
+
+[[words]]
+en = "lead to"
+tr = "-e yol açmak"
+example = "Stress can lead to illness."
+example_tr = "Stres hastalığa yol açabilir."
+
+[[words]]
+en = "result in"
+tr = "ile sonuçlanmak"
+example = "The storm may result in flooding."
+example_tr = "Fırtına selle sonuçlanabilir."
+
+[[words]]
+en = "origin"
+tr = "köken, kaynak"
+example = "What's the origin of this word?"
+example_tr = "Bu kelimenin kökeni ne?"
+
+[[words]]
+en = "tendency"
+tr = "eğilim"
+example = "There is a tendency to eat more fast food."
+example_tr = "Daha çok hazır yemek yeme eğilimi var."
+
+[grammar]
+title = "Resmî yazıda neden ve sonuç"
+text = """
+Neden bildiren yapılar:
+
+because + cümle: Sales fell because prices rose.
+
+because of / due to / owing to + isim: Sales fell due to the rise in prices. Owing to the storm, the flight was delayed.
+
+due to ve owing to'dan sonra doğrudan cümle gelmez: "due to it rained" yanlış; due to the rain ya da due to the fact that it rained.
+
+Sonuç bildiren yapılar (genelde yeni cümlenin başında, virgülle): As a result, ..., Consequently, ..., Therefore, ..., Thus, ...
+
+hence çok resmîdir ve ardından genelde yalnız bir isim gelir: The project was badly planned, hence the problems.
+
+Fiillerle: lead to / result in / cause + isim: Smoking can lead to serious diseases. The accident resulted in two deaths. contribute to (katkıda bulunmak): Many factors contributed to the crisis.
+"""
+examples = [
+  { en = "Owing to bad weather, the concert was cancelled.", tr = "Kötü hava nedeniyle konser iptal edildi." },
+  { en = "He worked hard. As a result, he got a promotion.", tr = "Çok çalıştı. Sonuç olarak terfi aldı." },
+  { en = "Lack of sleep can lead to health problems.", tr = "Uykusuzluk sağlık sorunlarına yol açabilir." },
+  { en = "Several factors contributed to the company's success.", tr = "Birçok etken şirketin başarısına katkıda bulundu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The train was late ___ to a technical problem."
+options = ["due", "because", "result"]
+answer = "due"
+tr = "Tren teknik bir sorun nedeniyle gecikti."
+
+[[exercises]]
+kind = "gap"
+sentence = "He missed the bus. ___, he was late for work."
+options = ["Consequently", "Owing to", "Due to"]
+answer = "Consequently"
+tr = "Otobüsü kaçırdı. Sonuç olarak işe geç kaldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Smoking can lead ___ serious illness."
+options = ["to", "in", "for"]
+answer = "to"
+tr = "Sigara ciddi hastalıklara yol açabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The fire resulted ___ the loss of many homes."
+options = ["in", "to", "from"]
+answer = "in"
+tr = "Yangın birçok evin kaybıyla sonuçlandı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Many people ___ to the success of the project."
+options = ["contributed", "led", "resulted"]
+answer = "contributed"
+tr = "Birçok insan projenin başarısına katkıda bulundu."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The match was cancelled due to the rain.", "The match was cancelled due to it rained.", "The match was cancelled due the rain."]
+answer = "The match was cancelled due to the rain."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"factor\" ne demek?"
+options = ["etken", "fabrika", "sonuç"]
+answer = "etken"
+
+[[exercises]]
+kind = "order"
+answer = "As a result, many people lost their jobs."
+tr = "Sonuç olarak birçok insan işini kaybetti."
+
+[[exercises]]
+kind = "translate"
+tr = "Maliyet önemli bir etken."
+answers = ["Cost is an important factor", "The cost is an important factor"]
+
+[[exercises]]
+kind = "translate"
+tr = "Stres hastalığa yol açabilir."
+answers = ["Stress can lead to illness", "Stress can cause illness", "Stress can lead to disease"]

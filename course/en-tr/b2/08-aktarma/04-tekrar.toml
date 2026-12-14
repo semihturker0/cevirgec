@@ -1,0 +1,67 @@
+id = "b2.aktarma.tekrar"
+title = "Tekrar: Aktarma fiilleri"
+topics = ["Tekrar"]
+fox = "Tilki bu tekrarı yapmanı ısrarla öneriyor! Kimse seni zorlamıyor ama çok işine yarar."
+
+[[exercises]]
+kind = "gap"
+sentence = "He denied ___ the car."
+options = ["taking", "to take", "take"]
+answer = "taking"
+tr = "Arabayı aldığını inkâr etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "She apologised ___ shouting at me."
+options = ["for", "of", "on"]
+answer = "for"
+tr = "Bana bağırdığı için özür diledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "They accused him ___ cheating."
+options = ["of", "for", "with"]
+answer = "of"
+tr = "Onu kopya çekmekle suçladılar."
+
+[[exercises]]
+kind = "gap"
+sentence = "The police warned people ___ drive in the snow."
+options = ["not to", "to not", "don't"]
+answer = "not to"
+tr = "Polis insanları karda araba kullanmamaları konusunda uyardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "He suggested ___ a taxi."
+options = ["taking", "to take", "us to take"]
+answer = "taking"
+tr = "Taksiye binmeyi önerdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Well done!\" sözünün aktarımı hangisi?"
+options = ["She congratulated me.", "She accused me.", "She apologised to me."]
+answer = "She congratulated me."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["My father insisted on paying.", "My father insisted to pay.", "My father insisted paying."]
+answer = "My father insisted on paying."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's illegal\" ne demek?"
+options = ["Yasa dışı.", "Yasal.", "Adil."]
+answer = "Yasa dışı."
+
+[[exercises]]
+kind = "order"
+answer = "She admitted that she had made a mistake."
+tr = "Bir hata yaptığını kabul etti."
+
+[[exercises]]
+kind = "translate"
+tr = "İyi bir restoran tavsiye edebilir misin?"
+answers = ["Can you recommend a good restaurant", "Could you recommend a good restaurant"]

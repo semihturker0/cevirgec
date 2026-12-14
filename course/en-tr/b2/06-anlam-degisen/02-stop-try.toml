@@ -1,0 +1,164 @@
+id = "b2.anlam.stop-try"
+title = "Bıraktı mı, durdu mu? stop, try"
+topics = ["stop / try + -ing / to", "Sağlıklı yaşam"]
+fox = "Fındık yemeyi bırakmayı denedim ama olmadı! Durup bir fındık yemek için mola verdim... stop ve try iki anlam taşır."
+
+[[words]]
+en = "diet"
+tr = "diyet, beslenme"
+example = "I'm on a diet."
+example_tr = "Diyetteyim."
+
+[[words]]
+en = "cigarette"
+tr = "sigara"
+example = "He hasn't had a cigarette for a year."
+example_tr = "Bir yıldır sigara içmedi."
+
+[[words]]
+en = "alcohol"
+tr = "alkol"
+example = "I don't drink alcohol."
+example_tr = "Alkol içmem."
+
+[[words]]
+en = "exercise"
+tr = "egzersiz, spor; egzersiz yapmak"
+example = "Try to exercise every day."
+example_tr = "Her gün spor yapmaya çalış."
+
+[[words]]
+en = "weight"
+tr = "ağırlık, kilo"
+example = "He's trying to lose weight."
+example_tr = "Kilo vermeye çalışıyor."
+
+[[words]]
+en = "gain"
+tr = "kazanmak, almak (kilo)"
+example = "I gain weight in winter."
+example_tr = "Kışın kilo alırım."
+
+[[words]]
+en = "muscle"
+tr = "kas"
+example = "I think I pulled a muscle."
+example_tr = "Sanırım bir kasımı incittim."
+
+[[words]]
+en = "mental"
+tr = "zihinsel, ruhsal"
+example = "Mental health is very important."
+example_tr = "Ruh sağlığı çok önemli."
+
+[[words]]
+en = "physical"
+tr = "fiziksel"
+example = "Physical activity is good for you."
+example_tr = "Fiziksel aktivite sana iyi gelir."
+
+[[words]]
+en = "motivate"
+tr = "motive etmek"
+example = "What can motivate you to exercise?"
+example_tr = "Seni spor yapmaya ne motive edebilir?"
+
+[[words]]
+en = "motivation"
+tr = "motivasyon, istek"
+example = "I have no motivation today."
+example_tr = "Bugün hiç motivasyonum yok."
+
+[[words]]
+en = "consume"
+tr = "tüketmek"
+example = "We consume too much sugar."
+example_tr = "Çok fazla şeker tüketiyoruz."
+
+[[words]]
+en = "strength"
+tr = "güç, kuvvet"
+example = "You need strength for this sport."
+example_tr = "Bu spor için güç gerekir."
+
+[grammar]
+title = "stop ve try: -ing mi, to mu?"
+text = """
+stop + -ing: bir şeyi yapmayı bırakmak. He stopped smoking last year (Geçen yıl sigarayı bıraktı). Stop talking!
+
+stop + to: başka bir şeyi yapmak için durmak. He stopped to smoke (Sigara içmek için durdu). We stopped to have lunch (Öğle yemeği yemek için mola verdik).
+
+try + to: bir şeyi yapmaya çalışmak, uğraşmak (zor olabilir). I'm trying to lose weight. Try to sleep.
+
+try + -ing: sonucu görmek için bir yöntemi denemek. If you can't sleep, try drinking warm milk (Uyuyamıyorsan ılık süt içmeyi dene).
+
+Benzer bir çift: go on + -ing (aynı şeye devam etmek), go on + to (sıradaki işe geçmek). She went on talking. After the introduction, he went on to explain the plan.
+"""
+examples = [
+  { en = "My father stopped smoking ten years ago.", tr = "Babam on yıl önce sigarayı bıraktı." },
+  { en = "We stopped to buy some water.", tr = "Su almak için durduk." },
+  { en = "I'm trying to eat less sugar.", tr = "Daha az şeker yemeye çalışıyorum." },
+  { en = "Try turning it off and on again.", tr = "Kapatıp tekrar açmayı dene." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "He stopped ___ when he was 40. Now he's healthy."
+options = ["smoking", "to smoke", "smoke"]
+answer = "smoking"
+tr = "40 yaşında sigarayı bıraktı. Şimdi sağlıklı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We stopped ___ a coffee on the way."
+options = ["to have", "having", "have"]
+answer = "to have"
+tr = "Yolda kahve içmek için durduk."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm trying ___ more water every day."
+options = ["to drink", "drinking", "drink"]
+answer = "to drink"
+tr = "Her gün daha çok su içmeye çalışıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "If you have a headache, try ___ some rest."
+options = ["getting", "to getting", "get"]
+answer = "getting"
+tr = "Başın ağrıyorsa biraz dinlenmeyi dene."
+
+[[exercises]]
+kind = "gap"
+sentence = "I want to lose ___ before summer."
+options = ["weight", "muscle", "diet"]
+answer = "weight"
+tr = "Yazdan önce kilo vermek istiyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She stopped to talk to me\" ne demek?"
+options = ["Benimle konuşmak için durdu.", "Benimle konuşmayı bıraktı.", "Benimle konuşmaya çalıştı."]
+answer = "Benimle konuşmak için durdu."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Mental health\" ne demek?"
+options = ["Ruh sağlığı", "Fiziksel güç", "Diyet"]
+answer = "Ruh sağlığı"
+
+[[exercises]]
+kind = "order"
+answer = "Try drinking warm milk before bed."
+tr = "Yatmadan önce ılık süt içmeyi dene."
+
+[[exercises]]
+kind = "translate"
+tr = "Diyetteyim."
+answers = ["I'm on a diet", "I am on a diet"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bugün hiç motivasyonum yok."
+answers = ["I have no motivation today", "I don't have any motivation today", "I've got no motivation today"]

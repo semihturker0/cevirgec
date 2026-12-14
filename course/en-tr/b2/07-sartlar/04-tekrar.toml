@@ -1,0 +1,67 @@
+id = "b2.sartlar.tekrar"
+title = "Tekrar: Şartlar"
+topics = ["Tekrar"]
+fox = "Tekrarı yapmadıkça bu üniteyi bitirmiş sayılmazsın! Ama dikkatli okuduğun sürece çok kolay."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I hadn't met you, I ___ be so happy now."
+options = ["wouldn't", "wouldn't have", "won't"]
+answer = "wouldn't"
+tr = "Seninle tanışmasaydım şimdi bu kadar mutlu olmazdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "We'll go to the beach ___ it rains."
+options = ["unless", "as long as", "in case of"]
+answer = "unless"
+tr = "Yağmur yağmazsa plaja gideceğiz."
+
+[[exercises]]
+kind = "gap"
+sentence = "You can stay ___ long as you're quiet."
+options = ["as", "so", "in"]
+answer = "as"
+tr = "Sessiz olduğun sürece kalabilirsin."
+
+[[exercises]]
+kind = "gap"
+sentence = "Bring a jumper in case it ___ cold."
+options = ["gets", "will get", "got"]
+answer = "gets"
+tr = "Hava soğur diye bir kazak getir."
+
+[[exercises]]
+kind = "gap"
+sentence = "Take your keys, ___ you won't be able to get in."
+options = ["otherwise", "unless", "provided"]
+answer = "otherwise"
+tr = "Anahtarlarını al, yoksa içeri giremezsin."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I'll take a book in case I get bored\" ile \"I'll take a book if I get bored\" farkı nedir?"
+options = ["Birincisinde kitabı şimdiden alıyor.", "İkisi aynı.", "İkincisinde kitabı şimdiden alıyor."]
+answer = "Birincisinde kitabı şimdiden alıyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["If I were rich, I would have bought that house.", "If I would be rich, I would have bought that house.", "If I had rich, I would buy that house."]
+answer = "If I were rich, I would have bought that house."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"symptom\" ne demek?"
+options = ["belirti", "tedavi", "ameliyat"]
+answer = "belirti"
+
+[[exercises]]
+kind = "order"
+answer = "Take a torch in case it gets dark."
+tr = "Hava kararır diye el feneri al."
+
+[[exercises]]
+kind = "translate"
+tr = "Dinlenmezsen iyileşmezsin."
+answers = ["You won't get better unless you rest", "You won't get better if you don't rest", "Unless you rest, you won't get better"]

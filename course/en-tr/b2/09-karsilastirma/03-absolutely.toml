@@ -1,0 +1,172 @@
+id = "b2.karsilastirma.absolutely"
+title = "Kesinlikle harika: Güçlü sıfatlar"
+topics = ["Güçlü sıfatlar", "absolutely / very"]
+fox = "Bu fındık iyi değil, kesinlikle muhteşem! Bu derste güçlü sıfatları ve onlarla hangi zarfların gittiğini öğreneceksin."
+
+[[words]]
+en = "absolutely"
+tr = "kesinlikle, tamamen"
+example = "You're absolutely right."
+example_tr = "Kesinlikle haklısın."
+
+[[words]]
+en = "enormous"
+tr = "devasa, kocaman"
+example = "Their house is enormous."
+example_tr = "Evleri devasa."
+
+[[words]]
+en = "tiny"
+tr = "minicik"
+example = "We stayed in a tiny room."
+example_tr = "Minicik bir odada kaldık."
+
+[[words]]
+en = "fantastic"
+tr = "harika, muhteşem"
+example = "We had a fantastic time."
+example_tr = "Harika vakit geçirdik."
+
+[[words]]
+en = "brilliant"
+tr = "parlak, harika"
+example = "What a brilliant idea!"
+example_tr = "Ne parlak bir fikir!"
+
+[[words]]
+en = "massive"
+tr = "kocaman, çok büyük"
+example = "There was a massive queue outside."
+example_tr = "Dışarıda kocaman bir kuyruk vardı."
+
+[[words]]
+en = "huge"
+tr = "çok büyük, dev"
+example = "It was a huge mistake."
+example_tr = "Çok büyük bir hataydı."
+
+[[words]]
+en = "excellent"
+tr = "mükemmel"
+example = "Your English is excellent."
+example_tr = "İngilizcen mükemmel."
+
+[[words]]
+en = "remarkable"
+tr = "dikkat çekici, olağanüstü"
+example = "She made remarkable progress."
+example_tr = "Dikkat çekici bir ilerleme kaydetti."
+
+[[words]]
+en = "extraordinary"
+tr = "olağanüstü"
+example = "It was an extraordinary experience."
+example_tr = "Olağanüstü bir deneyimdi."
+
+[[words]]
+en = "impressive"
+tr = "etkileyici"
+example = "The view is really impressive."
+example_tr = "Manzara gerçekten etkileyici."
+
+[[words]]
+en = "fascinating"
+tr = "büyüleyici"
+example = "The book was absolutely fascinating."
+example_tr = "Kitap kesinlikle büyüleyiciydi."
+
+[[words]]
+en = "delighted"
+tr = "çok memnun, çok sevinmiş"
+example = "I'm delighted to meet you."
+example_tr = "Sizinle tanıştığıma çok sevindim."
+
+[[words]]
+en = "horrible"
+tr = "korkunç, berbat"
+example = "What horrible weather!"
+example_tr = "Ne berbat bir hava!"
+
+[grammar]
+title = "Normal ve güçlü sıfatlar"
+text = """
+Bazı sıfatlar zaten "çok" anlamını içerir; bunlara güçlü (extreme) sıfat denir:
+
+good → excellent, fantastic, brilliant; bad → terrible, awful, horrible; big → huge, enormous, massive; small → tiny; tired → exhausted; cold → freezing; hot → boiling; interesting → fascinating; happy → delighted; hungry → starving.
+
+Normal sıfatlarla very, extremely, really kullanılır: very good, extremely tired.
+
+Güçlü sıfatlarla very kullanılmaz; absolutely, totally, really kullanılır: absolutely fantastic, totally exhausted ("very fantastic" yanlış).
+
+really ikisiyle de gider: really good, really enormous.
+
+quite iki anlam taşır: normal sıfatla "oldukça" (quite good), güçlü sıfatla "tamamen" (quite amazing). Konuşmada tonlama da anlamı değiştirir.
+"""
+examples = [
+  { en = "The film was absolutely brilliant.", tr = "Film kesinlikle harikaydı." },
+  { en = "I'm very tired, but she's totally exhausted.", tr = "Ben çok yorgunum ama o tamamen bitkin." },
+  { en = "Their new house is absolutely enormous.", tr = "Yeni evleri kesinlikle devasa." },
+  { en = "It was a really fascinating talk.", tr = "Gerçekten büyüleyici bir konuşmaydı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The food was absolutely ___."
+options = ["delicious", "good", "nice"]
+answer = "delicious"
+tr = "Yemek kesinlikle nefisti."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm ___ tired after the trip."
+options = ["very", "absolutely", "totally"]
+answer = "very"
+tr = "Yolculuktan sonra çok yorgunum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Their garden is absolutely ___."
+options = ["enormous", "big", "large"]
+answer = "enormous"
+tr = "Bahçeleri kesinlikle devasa."
+
+[[exercises]]
+kind = "gap"
+sentence = "You're ___ right."
+options = ["absolutely", "very", "slightly"]
+answer = "absolutely"
+tr = "Kesinlikle haklısın."
+
+[[exercises]]
+kind = "gap"
+sentence = "We stayed in a ___ room. There was no space at all."
+options = ["tiny", "massive", "huge"]
+answer = "tiny"
+tr = "Minicik bir odada kaldık. Hiç yer yoktu."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The concert was absolutely fantastic.", "The concert was very fantastic.", "The concert was absolutely good."]
+answer = "The concert was absolutely fantastic."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"hungry\" sıfatının güçlü hali hangisi?"
+options = ["starving", "huge", "freezing"]
+answer = "starving"
+
+[[exercises]]
+kind = "order"
+answer = "We had a fantastic time."
+tr = "Harika vakit geçirdik."
+
+[[exercises]]
+kind = "translate"
+tr = "Ne parlak bir fikir!"
+answers = ["What a brilliant idea", "What a great idea"]
+
+[[exercises]]
+kind = "translate"
+tr = "İngilizcen mükemmel."
+answers = ["Your English is excellent", "Your English is perfect"]

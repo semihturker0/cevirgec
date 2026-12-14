@@ -1,0 +1,67 @@
+id = "b2.ek-bilgi.tekrar"
+title = "Tekrar: Ek bilgi"
+topics = ["Tekrar"]
+fox = "Bu üniteyi bitirdin, ki bu harika bir başarı! Tekrara başlarken unutma: virgüller önemli."
+
+[[exercises]]
+kind = "gap"
+sentence = "My sister, ___ is a nurse, works at night."
+options = ["who", "that", "which"]
+answer = "who"
+tr = "Hemşire olan ablam gece çalışıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The Bosphorus, ___ divides Istanbul, is very beautiful."
+options = ["which", "that", "where"]
+answer = "which"
+tr = "İstanbul'u ikiye bölen Boğaz çok güzel."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the news, she started to cry."
+options = ["Hearing", "Heard", "To hear"]
+answer = "Hearing"
+tr = "Haberi duyunca ağlamaya başladı."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ in 1923, the republic is now over 100 years old."
+options = ["Founded", "Founding", "Having found"]
+answer = "Founded"
+tr = "1923'te kurulan cumhuriyet artık 100 yaşından büyük."
+
+[[exercises]]
+kind = "gap"
+sentence = "He forgot my birthday, ___ really upset me."
+options = ["which", "what", "that"]
+answer = "which"
+tr = "Doğum günümü unuttu, bu da beni çok üzdü."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Having finished, we went out.", "Having finish, we went out.", "Had finished, we went out."]
+answer = "Having finished, we went out."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Orhan Pamuk, who is a writer, lives in Istanbul.", "Orhan Pamuk that is a writer lives in Istanbul.", "Orhan Pamuk, that is a writer, lives in Istanbul."]
+answer = "Orhan Pamuk, who is a writer, lives in Istanbul."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The man sitting next to me\" ne demek?"
+options = ["Yanımda oturan adam", "Yanıma oturacak adam", "Yanımda oturmuş olan adamın oturduğu yer"]
+answer = "Yanımda oturan adam"
+
+[[exercises]]
+kind = "order"
+answer = "Walking home, I saw an old friend."
+tr = "Eve yürürken eski bir arkadaşımı gördüm."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu şehrin mimarisine bayılıyorum."
+answers = ["I love the architecture of this city", "I love this city's architecture", "I really like the architecture of this city"]
