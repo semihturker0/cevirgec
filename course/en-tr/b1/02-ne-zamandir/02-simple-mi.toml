@@ -63,6 +63,30 @@ tr = "faydalı, işe yarar"
 example = "This app is very useful."
 example_tr = "Bu uygulama çok faydalı."
 
+[[words]]
+en = "task"
+tr = "görev, iş"
+example = "I've finished every task on my list."
+example_tr = "Listemdeki her görevi bitirdim."
+
+[[words]]
+en = "complete"
+tr = "tamamlamak; tam"
+example = "Have you been able to complete the form?"
+example_tr = "Formu tamamlayabildin mi?"
+
+[[words]]
+en = "record"
+tr = "kayıt, rekor; kaydetmek"
+example = "She has broken the world record."
+example_tr = "Dünya rekorunu kırdı."
+
+[[words]]
+en = "attempt"
+tr = "girişim, deneme; denemek"
+example = "This is my third attempt."
+example_tr = "Bu benim üçüncü denemem."
+
 [grammar]
 title = "Sonuç mu, süreç mi?"
 text = """

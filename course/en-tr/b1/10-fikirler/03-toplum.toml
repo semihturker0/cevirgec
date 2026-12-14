@@ -69,6 +69,36 @@ tr = "konu, mesele, sorun"
 example = "It's an important issue."
 example_tr = "Önemli bir mesele."
 
+[[words]]
+en = "poverty"
+tr = "yoksulluk"
+example = "Poverty is still a big problem."
+example_tr = "Yoksulluk hâlâ büyük bir sorun."
+
+[[words]]
+en = "unemployment"
+tr = "işsizlik"
+example = "Unemployment has increased this year."
+example_tr = "Bu yıl işsizlik arttı."
+
+[[words]]
+en = "equal"
+tr = "eşit"
+example = "Men and women should get equal pay."
+example_tr = "Kadınlar ve erkekler eşit ücret almalı."
+
+[[words]]
+en = "community"
+tr = "topluluk, toplum"
+example = "We live in a small community."
+example_tr = "Küçük bir toplulukta yaşıyoruz."
+
+[[words]]
+en = "citizen"
+tr = "vatandaş"
+example = "Every citizen has the right to vote."
+example_tr = "Her vatandaşın oy kullanma hakkı var."
+
 [grammar]
 title = "so ... that, such ... that; neden ve sonuç"
 text = """

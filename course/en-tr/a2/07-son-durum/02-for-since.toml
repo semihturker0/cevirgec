@@ -45,6 +45,30 @@ tr = "şirket"
 example = "My sister works for a big company."
 example_tr = "Ablam büyük bir şirkette çalışıyor."
 
+[[words]]
+en = "relationship"
+tr = "ilişki"
+example = "They've been in a relationship for two years."
+example_tr = "İki yıldır bir ilişkileri var."
+
+[[words]]
+en = "divorce"
+tr = "boşanma; boşanmak"
+example = "Her parents got a divorce last year."
+example_tr = "Annesiyle babası geçen yıl boşandı."
+
+[[words]]
+en = "partner"
+tr = "partner, eş, ortak"
+example = "This is my partner, Tom."
+example_tr = "Bu benim partnerim Tom."
+
+[[words]]
+en = "engaged"
+tr = "nişanlı; meşgul (telefon)"
+example = "They have been engaged since May."
+example_tr = "Mayıstan beri nişanlılar."
+
 [grammar]
 title = "How long? for ve since"
 text = """

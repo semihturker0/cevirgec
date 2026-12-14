@@ -69,6 +69,24 @@ tr = "tercih etmek"
 example = "I prefer tea to coffee."
 example_tr = "Çayı kahveye tercih ederim."
 
+[[words]]
+en = "wise"
+tr = "bilge, akıllıca"
+example = "That's a wise decision."
+example_tr = "Bu akıllıca bir karar."
+
+[[words]]
+en = "balance"
+tr = "denge; dengelemek"
+example = "It's hard to find a balance between work and life."
+example_tr = "İş ve hayat arasında denge bulmak zor."
+
+[[words]]
+en = "priority"
+tr = "öncelik"
+example = "Your health should be your first priority."
+example_tr = "Sağlığın ilk önceliğin olmalı."
+
 [grammar]
 title = "If I were you, would rather, I'd prefer"
 text = """

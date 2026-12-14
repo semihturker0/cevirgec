@@ -51,6 +51,30 @@ tr = "sınav"
 example = "When is your English exam?"
 example_tr = "İngilizce sınavın ne zaman?"
 
+[[words]]
+en = "newspaper"
+tr = "gazete"
+example = "Do you read a newspaper every day?"
+example_tr = "Her gün gazete okur musun?"
+
+[[words]]
+en = "article"
+tr = "makale, yazı"
+example = "Have you read this article?"
+example_tr = "Bu makaleyi okudun mu?"
+
+[[words]]
+en = "report"
+tr = "rapor; haber vermek"
+example = "I've just finished my report."
+example_tr = "Raporumu daha yeni bitirdim."
+
+[[words]]
+en = "journalist"
+tr = "gazeteci"
+example = "She works as a journalist."
+example_tr = "Gazeteci olarak çalışıyor."
+
 [grammar]
 title = "Yeni haberleri anlatmak"
 text = """

@@ -45,6 +45,30 @@ tr = "yarışma"
 example = "Are you going to enter the competition?"
 example_tr = "Yarışmaya katılacak mısın?"
 
+[[words]]
+en = "catch"
+tr = "yakalamak"
+example = "Catch the ball!"
+example_tr = "Topu yakala!"
+
+[[words]]
+en = "throw"
+tr = "atmak, fırlatmak"
+example = "Don't throw stones."
+example_tr = "Taş atma."
+
+[[words]]
+en = "bite"
+tr = "ısırmak"
+example = "Does your dog bite?"
+example_tr = "Köpeğin ısırır mı?"
+
+[[words]]
+en = "draw"
+tr = "çizmek, resim yapmak"
+example = "Can you draw a cat?"
+example_tr = "Bir kedi çizebilir misin?"
+
 [grammar]
 title = "Düzensiz üçüncü haller"
 text = """

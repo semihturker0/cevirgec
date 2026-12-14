@@ -63,6 +63,24 @@ tr = "korkmuş"
 example = "Are you scared of dogs?"
 example_tr = "Köpeklerden korkar mısın?"
 
+[[words]]
+en = "teenager"
+tr = "genç, ergen"
+example = "I used to be a shy teenager."
+example_tr = "Eskiden utangaç bir gençtim."
+
+[[words]]
+en = "generation"
+tr = "nesil, kuşak"
+example = "My generation didn't use to have smartphones."
+example_tr = "Benim neslimin eskiden akıllı telefonu yoktu."
+
+[[words]]
+en = "photograph"
+tr = "fotoğraf"
+example = "This is an old photograph of my parents."
+example_tr = "Bu, annemle babamın eski bir fotoğrafı."
+
 [grammar]
 title = "used to: eskiden olan alışkanlıklar"
 text = """

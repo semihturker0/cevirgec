@@ -63,6 +63,36 @@ tr = "değer; değerinde"
 example = "It's worth the money."
 example_tr = "Parasına değer."
 
+[[words]]
+en = "coin"
+tr = "madeni para"
+example = "Do you have a coin for the machine?"
+example_tr = "Makine için bozuk paran var mı?"
+
+[[words]]
+en = "discount"
+tr = "indirim"
+example = "Can I get a discount?"
+example_tr = "İndirim alabilir miyim?"
+
+[[words]]
+en = "credit"
+tr = "kredi"
+example = "Can I pay by credit card?"
+example_tr = "Kredi kartıyla ödeyebilir miyim?"
+
+[[words]]
+en = "purchase"
+tr = "satın almak; alışveriş"
+example = "You can purchase tickets online."
+example_tr = "Biletleri internetten satın alabilirsiniz."
+
+[[words]]
+en = "loan"
+tr = "kredi, borç (bankadan)"
+example = "We need a loan to buy a house."
+example_tr = "Ev almak için krediye ihtiyacımız var."
+
 [grammar]
 title = "Para konuşmaları"
 text = """

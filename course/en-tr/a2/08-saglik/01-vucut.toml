@@ -75,6 +75,36 @@ tr = "parmak (el)"
 example = "I cut my finger."
 example_tr = "Parmağımı kestim."
 
+[[words]]
+en = "shoulder"
+tr = "omuz"
+example = "My shoulder hurts."
+example_tr = "Omzum ağrıyor."
+
+[[words]]
+en = "knee"
+tr = "diz"
+example = "He hurt his knee playing football."
+example_tr = "Futbol oynarken dizini incitti."
+
+[[words]]
+en = "heart"
+tr = "kalp"
+example = "Exercise is good for your heart."
+example_tr = "Spor kalbine iyi gelir."
+
+[[words]]
+en = "brain"
+tr = "beyin"
+example = "The brain needs a lot of sleep."
+example_tr = "Beynin çok uykuya ihtiyacı var."
+
+[[words]]
+en = "blood"
+tr = "kan"
+example = "There's blood on your shirt!"
+example_tr = "Gömleğinde kan var!"
+
 [grammar]
 title = "Ağrılar: My head hurts"
 text = """

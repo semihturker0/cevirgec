@@ -45,6 +45,24 @@ tr = "-ıp -madığını, ...mı (dolaylı soru)"
 example = "I don't know whether he's coming."
 example_tr = "Gelip gelmediğini bilmiyorum."
 
+[[words]]
+en = "fact"
+tr = "gerçek, olgu"
+example = "Is that a fact?"
+example_tr = "Bu bir gerçek mi?"
+
+[[words]]
+en = "story"
+tr = "hikâye"
+example = "She told me a funny story."
+example_tr = "Bana komik bir hikâye anlattı."
+
+[[words]]
+en = "apparently"
+tr = "görünüşe göre, anlaşılan"
+example = "Apparently, he's moving to London."
+example_tr = "Anlaşılan Londra'ya taşınıyor."
+
 [grammar]
 title = "Zamanlar nasıl kayar?"
 text = """

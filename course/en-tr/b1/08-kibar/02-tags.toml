@@ -51,6 +51,24 @@ tr = "oldukça (günlük dil); güzel"
 example = "The film was pretty good."
 example_tr = "Film oldukça iyiydi."
 
+[[words]]
+en = "chat"
+tr = "sohbet etmek; sohbet"
+example = "It was nice to chat with you."
+example_tr = "Seninle sohbet etmek güzeldi."
+
+[[words]]
+en = "mood"
+tr = "ruh hali, keyif"
+example = "You're in a good mood today, aren't you?"
+example_tr = "Bugün keyfin yerinde, değil mi?"
+
+[[words]]
+en = "freezing"
+tr = "buz gibi, dondurucu"
+example = "It's freezing today, isn't it?"
+example_tr = "Bugün buz gibi, değil mi?"
+
 [grammar]
 title = "Question tags: ..., değil mi?"
 text = """

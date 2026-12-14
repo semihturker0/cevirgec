@@ -51,6 +51,30 @@ tr = "özür dilemek"
 example = "You should apologize to her."
 example_tr = "Ondan özür dilemelisin."
 
+[[words]]
+en = "repeat"
+tr = "tekrarlamak"
+example = "Could you repeat that, please?"
+example_tr = "Tekrar eder misiniz, lütfen?"
+
+[[words]]
+en = "insist"
+tr = "ısrar etmek"
+example = "If you insist, I'll come."
+example_tr = "Israr ediyorsan gelirim."
+
+[[words]]
+en = "comment"
+tr = "yorum; yorum yapmak"
+example = "He didn't want to comment."
+example_tr = "Yorum yapmak istemedi."
+
+[[words]]
+en = "express"
+tr = "ifade etmek; ekspres"
+example = "It's hard to express my feelings."
+example_tr = "Duygularımı ifade etmek zor."
+
 [grammar]
 title = "Dolaylı anlatım: said ve told"
 text = """

@@ -51,6 +51,30 @@ tr = "mesaj"
 example = "Did you get my message?"
 example_tr = "Mesajımı aldın mı?"
 
+[[words]]
+en = "favour"
+tr = "iyilik"
+example = "I need a favour."
+example_tr = "Bir iyiliğe ihtiyacım var."
+
+[[words]]
+en = "fix"
+tr = "tamir etmek, düzeltmek"
+example = "I'll fix your bike tomorrow."
+example_tr = "Bisikletini yarın tamir ederim."
+
+[[words]]
+en = "bring"
+tr = "getirmek"
+example = "I'll bring some drinks."
+example_tr = "Ben biraz içecek getiririm."
+
+[[words]]
+en = "hold"
+tr = "tutmak"
+example = "Can you hold this for a minute?"
+example_tr = "Bunu bir dakika tutabilir misin?"
+
 [grammar]
 title = "will: teklif, söz, anlık karar"
 text = """

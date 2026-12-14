@@ -69,6 +69,30 @@ tr = "gülümsemek; gülümseme"
 example = "She has a nice smile."
 example_tr = "Güzel bir gülüşü var."
 
+[[words]]
+en = "skin"
+tr = "cilt, deri"
+example = "The sun is bad for your skin."
+example_tr = "Güneş cildine zararlı."
+
+[[words]]
+en = "attractive"
+tr = "çekici"
+example = "He's a very attractive man."
+example_tr = "Çok çekici bir adam."
+
+[[words]]
+en = "ugly"
+tr = "çirkin"
+example = "What an ugly building!"
+example_tr = "Ne çirkin bir bina!"
+
+[[words]]
+en = "appearance"
+tr = "dış görünüş"
+example = "Don't judge people by their appearance."
+example_tr = "İnsanları dış görünüşlerine göre yargılama."
+
 [grammar]
 title = "What does she look like?"
 text = """

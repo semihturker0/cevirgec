@@ -69,6 +69,36 @@ tr = "kızgın"
 example = "Is your father angry?"
 example_tr = "Baban kızgın mı?"
 
+[[words]]
+en = "stupid"
+tr = "aptal, aptalca"
+example = "That's a stupid idea."
+example_tr = "Bu aptalca bir fikir."
+
+[[words]]
+en = "crazy"
+tr = "deli, çılgın"
+example = "Are you crazy?"
+example_tr = "Deli misin?"
+
+[[words]]
+en = "gentle"
+tr = "nazik, yumuşak huylu"
+example = "He's very gentle with children."
+example_tr = "Çocuklara karşı çok yumuşak davranır."
+
+[[words]]
+en = "sensitive"
+tr = "hassas, duyarlı"
+example = "She's a very sensitive person."
+example_tr = "Çok hassas biri."
+
+[[words]]
+en = "strict"
+tr = "katı, sert"
+example = "Our teacher is very strict."
+example_tr = "Öğretmenimiz çok katı."
+
 [grammar]
 title = "What is she like?"
 text = """

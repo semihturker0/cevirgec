@@ -57,6 +57,24 @@ tr = "geciktirmek; gecikme"
 example = "There is a delay of two hours."
 example_tr = "İki saatlik bir gecikme var."
 
+[[words]]
+en = "flood"
+tr = "sel; su basmak"
+example = "Many homes were damaged in the flood."
+example_tr = "Selde birçok ev hasar gördü."
+
+[[words]]
+en = "burn"
+tr = "yanmak, yakmak"
+example = "Don't burn your hand!"
+example_tr = "Elini yakma!"
+
+[[words]]
+en = "victim"
+tr = "kurban, mağdur"
+example = "The victim was taken to hospital."
+example_tr = "Mağdur hastaneye kaldırıldı."
+
 [grammar]
 title = "Gündelik hayatta ve haberlerde edilgen"
 text = """

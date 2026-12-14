@@ -51,6 +51,36 @@ tr = "yasa, kanun"
 example = "It's against the law."
 example_tr = "Bu yasalara aykırı."
 
+[[words]]
+en = "fine"
+tr = "para cezası; iyi"
+example = "You'll have to pay a fine."
+example_tr = "Para cezası ödemek zorunda kalacaksın."
+
+[[words]]
+en = "speed"
+tr = "hız"
+example = "What's the speed limit here?"
+example_tr = "Burada hız sınırı ne?"
+
+[[words]]
+en = "belt"
+tr = "kemer"
+example = "You must wear a seat belt."
+example_tr = "Emniyet kemeri takmalısın."
+
+[[words]]
+en = "limit"
+tr = "sınır"
+example = "There's a limit of two bags."
+example_tr = "İki çanta sınırı var."
+
+[[words]]
+en = "uniform"
+tr = "üniforma"
+example = "Do you have to wear a uniform at school?"
+example_tr = "Okulda üniforma giymek zorunda mısın?"
+
 [grammar]
 title = "must, have to, mustn't, don't have to"
 text = """

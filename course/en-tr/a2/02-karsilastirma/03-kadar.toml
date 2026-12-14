@@ -57,6 +57,30 @@ tr = "doğa"
 example = "I love nature."
 example_tr = "Doğayı çok severim."
 
+[[words]]
+en = "noise"
+tr = "gürültü"
+example = "There's a lot of noise in the city."
+example_tr = "Şehirde çok gürültü var."
+
+[[words]]
+en = "farm"
+tr = "çiftlik"
+example = "My uncle has a farm."
+example_tr = "Amcamın bir çiftliği var."
+
+[[words]]
+en = "field"
+tr = "tarla; alan"
+example = "The children are playing in the field."
+example_tr = "Çocuklar tarlada oynuyor."
+
+[[words]]
+en = "centre"
+tr = "merkez"
+example = "Do you live in the city centre?"
+example_tr = "Şehir merkezinde mi yaşıyorsun?"
+
 [grammar]
 title = "as ... as ve diğer karşılaştırmalar"
 text = """

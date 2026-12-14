@@ -57,6 +57,24 @@ tr = "öte yandan"
 example = "On the other hand, it's very expensive."
 example_tr = "Öte yandan çok pahalı."
 
+[[words]]
+en = "therefore"
+tr = "bu nedenle, dolayısıyla"
+example = "It's expensive; therefore, few people buy it."
+example_tr = "Pahalı; bu nedenle az kişi alıyor."
+
+[[words]]
+en = "otherwise"
+tr = "aksi halde, yoksa"
+example = "Hurry up, otherwise we'll be late."
+example_tr = "Acele et, yoksa geç kalacağız."
+
+[[words]]
+en = "besides"
+tr = "ayrıca, üstelik"
+example = "I don't want to go out. Besides, it's raining."
+example_tr = "Dışarı çıkmak istemiyorum. Üstelik yağmur yağıyor."
+
 [grammar]
 title = "Zıtlık bağlaçları"
 text = """

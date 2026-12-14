@@ -63,6 +63,24 @@ tr = "şans"
 example = "Good luck with your exam!"
 example_tr = "Sınavında bol şans!"
 
+[[words]]
+en = "knock"
+tr = "kapıyı çalmak; vuruş"
+example = "Suddenly there was a knock at the door."
+example_tr = "Birden kapı çalındı."
+
+[[words]]
+en = "silence"
+tr = "sessizlik"
+example = "There was a long silence."
+example_tr = "Uzun bir sessizlik oldu."
+
+[[words]]
+en = "shadow"
+tr = "gölge"
+example = "I saw a shadow on the wall."
+example_tr = "Duvarda bir gölge gördüm."
+
 [grammar]
 title = "Üç geçmiş zaman bir arada"
 text = """

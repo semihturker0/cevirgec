@@ -45,6 +45,24 @@ tr = "dağınıklık"
 example = "Your room is a mess!"
 example_tr = "Odan çok dağınık!"
 
+[[words]]
+en = "bin"
+tr = "çöp kutusu"
+example = "Put it in the bin, please."
+example_tr = "Lütfen çöp kutusuna at."
+
+[[words]]
+en = "iron"
+tr = "ütü; ütülemek; demir"
+example = "Can you iron my shirt?"
+example_tr = "Gömleğimi ütüleyebilir misin?"
+
+[[words]]
+en = "sweep"
+tr = "süpürmek"
+example = "Can you sweep the floor?"
+example_tr = "Yeri süpürebilir misin?"
+
 [grammar]
 title = "just, already, yet"
 text = """

@@ -57,6 +57,30 @@ tr = "derece"
 example = "It's one degree outside."
 example_tr = "Dışarısı bir derece."
 
+[[words]]
+en = "dry"
+tr = "kuru; kurutmak"
+example = "It will be dry tomorrow."
+example_tr = "Yarın hava kuru olacak."
+
+[[words]]
+en = "wet"
+tr = "ıslak"
+example = "The ground is wet."
+example_tr = "Yer ıslak."
+
+[[words]]
+en = "ice"
+tr = "buz"
+example = "There's ice on the road."
+example_tr = "Yolda buz var."
+
+[[words]]
+en = "sky"
+tr = "gökyüzü"
+example = "The sky is very blue today."
+example_tr = "Bugün gökyüzü çok mavi."
+
 [grammar]
 title = "will: tahminler"
 text = """

@@ -57,6 +57,30 @@ tr = "festival"
 example = "There is a music festival in July."
 example_tr = "Temmuzda bir müzik festivali var."
 
+[[words]]
+en = "adventure"
+tr = "macera"
+example = "It was a real adventure."
+example_tr = "Gerçek bir maceraydı."
+
+[[words]]
+en = "tent"
+tr = "çadır"
+example = "Have you ever slept in a tent?"
+example_tr = "Hiç çadırda uyudun mu?"
+
+[[words]]
+en = "wild"
+tr = "vahşi, yabani"
+example = "Have you ever seen a wild bear?"
+example_tr = "Hiç vahşi bir ayı gördün mü?"
+
+[[words]]
+en = "camp"
+tr = "kamp; kamp yapmak"
+example = "We want to camp by the lake."
+example_tr = "Gölün kenarında kamp yapmak istiyoruz."
+
 [grammar]
 title = "Present perfect: Have you ever...?"
 text = """

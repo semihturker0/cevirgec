@@ -57,6 +57,30 @@ tr = "kendi"
 example = "She has her own room."
 example_tr = "Kendi odası var."
 
+[[words]]
+en = "someone"
+tr = "biri, birisi"
+example = "Someone is at the door."
+example_tr = "Kapıda biri var."
+
+[[words]]
+en = "nobody"
+tr = "hiç kimse"
+example = "Nobody knows the answer."
+example_tr = "Cevabı kimse bilmiyor."
+
+[[words]]
+en = "everything"
+tr = "her şey"
+example = "Is everything OK?"
+example_tr = "Her şey yolunda mı?"
+
+[[words]]
+en = "nothing"
+tr = "hiçbir şey"
+example = "There's nothing in the box."
+example_tr = "Kutuda hiçbir şey yok."
+
 [grammar]
 title = "mine, yours, whose"
 text = """

@@ -75,6 +75,24 @@ tr = "harika, muhteşem"
 example = "What a wonderful day!"
 example_tr = "Ne harika bir gün!"
 
+[[words]]
+en = "luxury"
+tr = "lüks"
+example = "If I were rich, I'd live in luxury."
+example_tr = "Zengin olsaydım lüks içinde yaşardım."
+
+[[words]]
+en = "fortune"
+tr = "servet; şans"
+example = "That car costs a fortune."
+example_tr = "O araba bir servet değerinde."
+
+[[words]]
+en = "spare"
+tr = "yedek, boş (zaman)"
+example = "What would you do with more spare time?"
+example_tr = "Daha çok boş vaktin olsa ne yapardın?"
+
 [grammar]
 title = "If + past simple, would + fiil"
 text = """

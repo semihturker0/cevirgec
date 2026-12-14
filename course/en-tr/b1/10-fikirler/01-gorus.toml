@@ -63,6 +63,30 @@ tr = "yanlış, sahte"
 example = "True or false?"
 example_tr = "Doğru mu, yanlış mı?"
 
+[[words]]
+en = "belief"
+tr = "inanç"
+example = "Everyone has the right to their own belief."
+example_tr = "Herkesin kendi inancına hakkı var."
+
+[[words]]
+en = "attitude"
+tr = "tutum, tavır"
+example = "I like her positive attitude."
+example_tr = "Onun olumlu tavrını seviyorum."
+
+[[words]]
+en = "fair"
+tr = "adil; fuar"
+example = "That's not fair!"
+example_tr = "Bu adil değil!"
+
+[[words]]
+en = "reasonable"
+tr = "makul, mantıklı"
+example = "The price is reasonable."
+example_tr = "Fiyat makul."
+
 [grammar]
 title = "Görüş bildirmek"
 text = """

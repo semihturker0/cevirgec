@@ -57,6 +57,24 @@ tr = "hediye"
 example = "This present is for you."
 example_tr = "Bu hediye senin için."
 
+[[words]]
+en = "gift"
+tr = "hediye"
+example = "Thank you for the gift."
+example_tr = "Hediye için teşekkürler."
+
+[[words]]
+en = "invitation"
+tr = "davet, davetiye"
+example = "Thanks for the invitation."
+example_tr = "Davet için teşekkürler."
+
+[[words]]
+en = "host"
+tr = "ev sahibi; ağırlamak"
+example = "Who is the host of the party?"
+example_tr = "Partinin ev sahibi kim?"
+
 [grammar]
 title = "Randevular ve davetler"
 text = """

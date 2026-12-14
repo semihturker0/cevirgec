@@ -51,6 +51,30 @@ tr = "alarm"
 example = "Did you set the alarm?"
 example_tr = "Alarmı kurdun mu?"
 
+[[words]]
+en = "mark"
+tr = "iz, leke; not"
+example = "There's a dirty mark on the wall."
+example_tr = "Duvarda kirli bir iz var."
+
+[[words]]
+en = "guilty"
+tr = "suçlu"
+example = "I think he must be guilty."
+example_tr = "Bence suçlu olmalı."
+
+[[words]]
+en = "innocent"
+tr = "masum"
+example = "She says she's innocent."
+example_tr = "Masum olduğunu söylüyor."
+
+[[words]]
+en = "judge"
+tr = "yargıç; yargılamak"
+example = "The judge listened carefully."
+example_tr = "Yargıç dikkatle dinledi."
+
 [grammar]
 title = "Geçmiş hakkında tahmin"
 text = """

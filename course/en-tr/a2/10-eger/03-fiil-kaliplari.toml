@@ -51,6 +51,24 @@ tr = "reddetmek"
 example = "Why did you refuse?"
 example_tr = "Neden reddettin?"
 
+[[words]]
+en = "keep"
+tr = "tutmak, saklamak; devam etmek"
+example = "Keep trying!"
+example_tr = "Denemeye devam et!"
+
+[[words]]
+en = "manage"
+tr = "başarmak, becermek; yönetmek"
+example = "I hope you manage to finish it."
+example_tr = "Umarım bitirmeyi başarırsın."
+
+[[words]]
+en = "continue"
+tr = "devam etmek"
+example = "Please continue reading."
+example_tr = "Lütfen okumaya devam et."
+
 [grammar]
 title = "Fiil + -ing ya da fiil + to"
 text = """

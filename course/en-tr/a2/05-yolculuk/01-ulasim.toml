@@ -57,6 +57,24 @@ tr = "yol"
 example = "This road goes to the sea."
 example_tr = "Bu yol denize gidiyor."
 
+[[words]]
+en = "platform"
+tr = "peron"
+example = "The train leaves from platform 3."
+example_tr = "Tren 3. perondan kalkıyor."
+
+[[words]]
+en = "driver"
+tr = "sürücü, şoför"
+example = "The bus driver was very friendly."
+example_tr = "Otobüs şoförü çok cana yakındı."
+
+[[words]]
+en = "route"
+tr = "güzergâh, yol"
+example = "What's the fastest route to the airport?"
+example_tr = "Havalimanına en hızlı yol hangisi?"
+
 [grammar]
 title = "Ulaşım: by bus, take a taxi"
 text = """

@@ -63,6 +63,42 @@ tr = "rahat"
 example = "This chair is very comfortable."
 example_tr = "Bu sandalye çok rahat."
 
+[[words]]
+en = "modern"
+tr = "modern, çağdaş"
+example = "Our school is very modern."
+example_tr = "Okulumuz çok modern."
+
+[[words]]
+en = "simple"
+tr = "basit, sade"
+example = "The rules are simple."
+example_tr = "Kurallar basit."
+
+[[words]]
+en = "quick"
+tr = "hızlı, çabuk"
+example = "Can I ask a quick question?"
+example_tr = "Hızlı bir soru sorabilir miyim?"
+
+[[words]]
+en = "deep"
+tr = "derin"
+example = "Is the water deep here?"
+example_tr = "Su burada derin mi?"
+
+[[words]]
+en = "empty"
+tr = "boş"
+example = "The bottle is empty."
+example_tr = "Şişe boş."
+
+[[words]]
+en = "full"
+tr = "dolu; tok"
+example = "The bus is full."
+example_tr = "Otobüs dolu."
+
 [grammar]
 title = "Comparative: -er ve more"
 text = """

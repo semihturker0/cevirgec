@@ -57,6 +57,24 @@ tr = "tanımak (görünce), fark etmek"
 example = "I didn't recognize you!"
 example_tr = "Seni tanıyamadım!"
 
+[[words]]
+en = "designer"
+tr = "tasarımcı"
+example = "She's a designer who makes clothes."
+example_tr = "Giysi yapan bir tasarımcı."
+
+[[words]]
+en = "farmer"
+tr = "çiftçi"
+example = "A farmer is someone who grows food."
+example_tr = "Çiftçi, yiyecek yetiştiren kişidir."
+
+[[words]]
+en = "secretary"
+tr = "sekreter"
+example = "The secretary who works here is very helpful."
+example_tr = "Burada çalışan sekreter çok yardımsever."
+
 [grammar]
 title = "who, which, that"
 text = """

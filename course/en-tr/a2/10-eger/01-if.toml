@@ -57,6 +57,30 @@ tr = "elektrik"
 example = "Turn off the lights to save electricity."
 example_tr = "Elektrik tasarrufu için ışıkları kapat."
 
+[[words]]
+en = "animal"
+tr = "hayvan"
+example = "Which animal do you like best?"
+example_tr = "En çok hangi hayvanı seversin?"
+
+[[words]]
+en = "tree"
+tr = "ağaç"
+example = "If we cut down every tree, there will be no forests."
+example_tr = "Her ağacı kesersek orman kalmaz."
+
+[[words]]
+en = "climate"
+tr = "iklim"
+example = "The climate is changing."
+example_tr = "İklim değişiyor."
+
+[[words]]
+en = "global"
+tr = "küresel"
+example = "Pollution is a global problem."
+example_tr = "Kirlilik küresel bir sorun."
+
 [grammar]
 title = "First conditional: If + geniş zaman, will"
 text = """

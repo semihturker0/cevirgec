@@ -63,6 +63,30 @@ tr = "merak etmek"
 example = "I wonder where he is."
 example_tr = "Nerede olduğunu merak ediyorum."
 
+[[words]]
+en = "possibly"
+tr = "belki, muhtemelen"
+example = "I might possibly be late."
+example_tr = "Belki biraz geç kalabilirim."
+
+[[words]]
+en = "unlikely"
+tr = "olası değil, beklenmedik"
+example = "It's unlikely to snow tomorrow."
+example_tr = "Yarın kar yağması pek olası değil."
+
+[[words]]
+en = "predict"
+tr = "tahmin etmek, öngörmek"
+example = "Nobody can predict the future."
+example_tr = "Kimse geleceği tahmin edemez."
+
+[[words]]
+en = "certainly"
+tr = "kesinlikle, elbette"
+example = "It will certainly rain."
+example_tr = "Kesinlikle yağmur yağacak."
+
 [grammar]
 title = "might, may, could: belki"
 text = """

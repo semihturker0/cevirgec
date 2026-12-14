@@ -51,6 +51,30 @@ tr = "birlikte"
 example = "Let's do it together."
 example_tr = "Hadi birlikte yapalım."
 
+[[words]]
+en = "almost"
+tr = "neredeyse"
+example = "I'm almost ready."
+example_tr = "Neredeyse hazırım."
+
+[[words]]
+en = "nearly"
+tr = "neredeyse, az kalsın"
+example = "It's nearly ten o'clock."
+example_tr = "Saat neredeyse on."
+
+[[words]]
+en = "hardly"
+tr = "neredeyse hiç"
+example = "I can hardly hear you."
+example_tr = "Seni neredeyse hiç duyamıyorum."
+
+[[words]]
+en = "immediately"
+tr = "hemen, derhal"
+example = "Come here immediately!"
+example_tr = "Hemen buraya gel!"
+
 [grammar]
 title = "Sıfat mı, zarf mı?"
 text = """

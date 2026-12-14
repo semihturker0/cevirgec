@@ -51,6 +51,30 @@ tr = "ummak; umut"
 example = "I hope you can come."
 example_tr = "Umarım gelebilirsin."
 
+[[words]]
+en = "prepare"
+tr = "hazırlamak, hazırlanmak"
+example = "I'm going to prepare dinner."
+example_tr = "Akşam yemeğini hazırlayacağım."
+
+[[words]]
+en = "organize"
+tr = "düzenlemek, organize etmek"
+example = "Who is going to organize the party?"
+example_tr = "Partiyi kim düzenleyecek?"
+
+[[words]]
+en = "return"
+tr = "dönmek; geri vermek"
+example = "When are you going to return?"
+example_tr = "Ne zaman döneceksin?"
+
+[[words]]
+en = "pack"
+tr = "(bavul) hazırlamak, toplamak"
+example = "I'm going to pack my bag tonight."
+example_tr = "Bu akşam çantamı hazırlayacağım."
+
 [grammar]
 title = "going to: planlar ve niyetler"
 text = """

@@ -63,6 +63,24 @@ tr = "kulağa gelmek; ses"
 example = "Does it sound strange?"
 example_tr = "Kulağa garip mi geliyor?"
 
+[[words]]
+en = "definitely"
+tr = "kesinlikle"
+example = "It's definitely her car."
+example_tr = "Kesinlikle onun arabası."
+
+[[words]]
+en = "proof"
+tr = "kanıt, ispat"
+example = "Do you have any proof?"
+example_tr = "Herhangi bir kanıtın var mı?"
+
+[[words]]
+en = "conclusion"
+tr = "sonuç, varılan karar"
+example = "What's your conclusion?"
+example_tr = "Vardığın sonuç ne?"
+
 [grammar]
 title = "must ve can't: kesine yakın tahmin"
 text = """

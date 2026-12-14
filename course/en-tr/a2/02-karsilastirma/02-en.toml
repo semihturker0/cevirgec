@@ -63,6 +63,36 @@ tr = "büyük, geniş"
 example = "They live in a large house."
 example_tr = "Büyük bir evde yaşıyorlar."
 
+[[words]]
+en = "earth"
+tr = "dünya (gezegen); toprak"
+example = "The earth goes round the sun."
+example_tr = "Dünya güneşin etrafında döner."
+
+[[words]]
+en = "capital"
+tr = "başkent; büyük harf"
+example = "Ankara is the capital of Turkey."
+example_tr = "Ankara Türkiye'nin başkentidir."
+
+[[words]]
+en = "population"
+tr = "nüfus"
+example = "What is the population of Istanbul?"
+example_tr = "İstanbul'un nüfusu ne kadar?"
+
+[[words]]
+en = "ocean"
+tr = "okyanus"
+example = "The Pacific is the biggest ocean."
+example_tr = "Büyük Okyanus en büyük okyanustur."
+
+[[words]]
+en = "desert"
+tr = "çöl"
+example = "It's very hot in the desert."
+example_tr = "Çölde hava çok sıcak."
+
 [grammar]
 title = "Superlative: -est ve most"
 text = """

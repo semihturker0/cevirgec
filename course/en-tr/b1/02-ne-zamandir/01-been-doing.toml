@@ -51,6 +51,18 @@ tr = "bütün gün"
 example = "It rained all day."
 example_tr = "Bütün gün yağmur yağdı."
 
+[[words]]
+en = "stress"
+tr = "stres"
+example = "I've been under a lot of stress lately."
+example_tr = "Son zamanlarda çok stres altındayım."
+
+[[words]]
+en = "recover"
+tr = "iyileşmek, toparlanmak"
+example = "Has she started to recover?"
+example_tr = "İyileşmeye başladı mı?"
+
 [grammar]
 title = "Present perfect continuous"
 text = """

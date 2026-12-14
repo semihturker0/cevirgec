@@ -33,6 +33,30 @@ tr = "uyanmak; uyandırmak"
 example = "What time do you wake up?"
 example_tr = "Saat kaçta uyanırsın?"
 
+[[words]]
+en = "text"
+tr = "mesaj atmak; metin"
+example = "I'll text you when I arrive."
+example_tr = "Varınca sana mesaj atarım."
+
+[[words]]
+en = "land"
+tr = "inmek (uçak); kara"
+example = "What time does the plane land?"
+example_tr = "Uçak saat kaçta iniyor?"
+
+[[words]]
+en = "brush"
+tr = "fırçalamak; fırça"
+example = "Brush your teeth before you go to bed."
+example_tr = "Yatmadan önce dişlerini fırçala."
+
+[[words]]
+en = "meeting"
+tr = "toplantı"
+example = "I'll call you after the meeting."
+example_tr = "Toplantıdan sonra seni ararım."
+
 [grammar]
 title = "when, before, after, as soon as + geniş zaman"
 text = """

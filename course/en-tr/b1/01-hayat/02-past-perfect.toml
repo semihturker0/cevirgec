@@ -51,6 +51,24 @@ tr = "-dığında (çoktan), -ene kadar"
 example = "By the time we arrived, the film had started."
 example_tr = "Biz vardığımızda film çoktan başlamıştı."
 
+[[words]]
+en = "upset"
+tr = "üzgün, morali bozuk"
+example = "She was upset because she had lost her ring."
+example_tr = "Yüzüğünü kaybettiği için üzgündü."
+
+[[words]]
+en = "disappointed"
+tr = "hayal kırıklığına uğramış"
+example = "I was disappointed with the result."
+example_tr = "Sonuç beni hayal kırıklığına uğrattı."
+
+[[words]]
+en = "embarrassed"
+tr = "utanmış, mahcup"
+example = "I felt embarrassed because I had forgotten his name."
+example_tr = "Adını unuttuğum için mahcup oldum."
+
 [grammar]
 title = "Past perfect: had + üçüncü hal"
 text = """

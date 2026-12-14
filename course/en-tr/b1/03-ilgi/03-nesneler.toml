@@ -63,6 +63,30 @@ tr = "yumuşak"
 example = "This pillow is very soft."
 example_tr = "Bu yastık çok yumuşak."
 
+[[words]]
+en = "sharp"
+tr = "keskin, sivri"
+example = "Be careful, the knife is sharp."
+example_tr = "Dikkat et, bıçak keskin."
+
+[[words]]
+en = "smooth"
+tr = "pürüzsüz, düz"
+example = "The stone is smooth."
+example_tr = "Taş pürüzsüz."
+
+[[words]]
+en = "rough"
+tr = "pürüzlü, kaba; zor"
+example = "The road was very rough."
+example_tr = "Yol çok bozuktu."
+
+[[words]]
+en = "round"
+tr = "yuvarlak"
+example = "We have a round table in the kitchen."
+example_tr = "Mutfakta yuvarlak bir masamız var."
+
 [grammar]
 title = "Zamirsiz ilgi cümlesi ve tarif kalıpları"
 text = """

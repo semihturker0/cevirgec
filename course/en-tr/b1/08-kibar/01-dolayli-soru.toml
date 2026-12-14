@@ -63,6 +63,24 @@ tr = "bahane; affetmek (Excuse me)"
 example = "That's not a good excuse."
 example_tr = "Bu iyi bir bahane değil."
 
+[[words]]
+en = "lift"
+tr = "asansör; kaldırmak"
+example = "Could you tell me where the lift is?"
+example_tr = "Asansörün nerede olduğunu söyleyebilir misiniz?"
+
+[[words]]
+en = "single"
+tr = "tek; bekâr; tek kişilik"
+example = "I'd like a single room, please."
+example_tr = "Tek kişilik bir oda istiyorum, lütfen."
+
+[[words]]
+en = "facility"
+tr = "tesis, olanak"
+example = "Does the hotel have a sports facility?"
+example_tr = "Otelin spor tesisi var mı?"
+
 [grammar]
 title = "Dolaylı sorular"
 text = """

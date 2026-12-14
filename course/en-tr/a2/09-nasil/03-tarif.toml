@@ -63,6 +63,30 @@ tr = "basmak (düğmeye)"
 example = "Press the green button."
 example_tr = "Yeşil düğmeye bas."
 
+[[words]]
+en = "knife"
+tr = "bıçak"
+example = "Be careful with that knife."
+example_tr = "O bıçağa dikkat et."
+
+[[words]]
+en = "plate"
+tr = "tabak"
+example = "Put the cake on a plate."
+example_tr = "Pastayı bir tabağa koy."
+
+[[words]]
+en = "slice"
+tr = "dilim; dilimlemek"
+example = "Can I have a slice of cake?"
+example_tr = "Bir dilim pasta alabilir miyim?"
+
+[[words]]
+en = "pour"
+tr = "dökmek, koymak (sıvı)"
+example = "Pour the milk into a bowl."
+example_tr = "Sütü bir kâseye dök."
+
 [grammar]
 title = "Talimat vermek"
 text = """

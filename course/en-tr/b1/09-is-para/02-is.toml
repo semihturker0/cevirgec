@@ -75,6 +75,24 @@ tr = "nitelik, diploma, yeterlilik"
 example = "What qualification do you need for this job?"
 example_tr = "Bu iş için hangi niteliğe ihtiyacın var?"
 
+[[words]]
+en = "hire"
+tr = "işe almak; kiralamak"
+example = "The company wants to hire new staff."
+example_tr = "Şirket yeni personel almak istiyor."
+
+[[words]]
+en = "promotion"
+tr = "terfi; tanıtım"
+example = "She got a promotion last month."
+example_tr = "Geçen ay terfi aldı."
+
+[[words]]
+en = "shift"
+tr = "vardiya"
+example = "I work the night shift."
+example_tr = "Gece vardiyasında çalışıyorum."
+
 [grammar]
 title = "make mi, do mu?"
 text = """

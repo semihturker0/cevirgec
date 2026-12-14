@@ -51,6 +51,18 @@ tr = "tam olarak; aynen"
 example = "That's exactly what I wanted."
 example_tr = "Tam olarak istediğim buydu."
 
+[[words]]
+en = "opposite"
+tr = "zıt, karşıt; karşısında"
+example = "My brother is the opposite of me."
+example_tr = "Ağabeyim benim tam tersim."
+
+[[words]]
+en = "typical"
+tr = "tipik"
+example = "It's a typical Turkish breakfast."
+example_tr = "Tipik bir Türk kahvaltısı."
+
 [grammar]
 title = "So do I, Neither do I"
 text = """

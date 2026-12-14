@@ -51,6 +51,30 @@ tr = "kariyer, meslek hayatı"
 example = "What do you want from your career?"
 example_tr = "Kariyerinden ne istiyorsun?"
 
+[[words]]
+en = "pilot"
+tr = "pilot"
+example = "He wants to become a pilot."
+example_tr = "Pilot olmak istiyor."
+
+[[words]]
+en = "lawyer"
+tr = "avukat"
+example = "My sister is a lawyer."
+example_tr = "Ablam avukat."
+
+[[words]]
+en = "artist"
+tr = "sanatçı"
+example = "She would like to be an artist."
+example_tr = "Sanatçı olmak istiyor."
+
+[[words]]
+en = "success"
+tr = "başarı"
+example = "Success needs hard work."
+example_tr = "Başarı çok çalışmak ister."
+
 [grammar]
 title = "Fiil + to + fiil"
 text = """

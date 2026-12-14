@@ -63,6 +63,24 @@ tr = "sabırlı; hasta (hastanede)"
 example = "I wish I were more patient."
 example_tr = "Keşke daha sabırlı olsam."
 
+[[words]]
+en = "grateful"
+tr = "minnettar"
+example = "I'm very grateful for your help."
+example_tr = "Yardımın için çok minnettarım."
+
+[[words]]
+en = "happiness"
+tr = "mutluluk"
+example = "Money doesn't always bring happiness."
+example_tr = "Para her zaman mutluluk getirmez."
+
+[[words]]
+en = "satisfied"
+tr = "memnun, tatmin olmuş"
+example = "Are you satisfied with your job?"
+example_tr = "İşinden memnun musun?"
+
 [grammar]
 title = "I wish + geçmiş zaman"
 text = """

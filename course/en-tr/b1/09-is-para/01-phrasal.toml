@@ -63,6 +63,42 @@ tr = "devam etmek"
 example = "Carry on, I'm listening."
 example_tr = "Devam et, dinliyorum."
 
+[[words]]
+en = "take off"
+tr = "çıkarmak (giysi); kalkmak (uçak)"
+example = "Please take off your shoes."
+example_tr = "Lütfen ayakkabılarını çıkar."
+
+[[words]]
+en = "put on"
+tr = "giymek, takmak"
+example = "Put on your coat. It's cold."
+example_tr = "Montunu giy. Hava soğuk."
+
+[[words]]
+en = "turn on"
+tr = "açmak (ışık, cihaz)"
+example = "Can you turn on the light?"
+example_tr = "Işığı açabilir misin?"
+
+[[words]]
+en = "turn off"
+tr = "kapatmak (ışık, cihaz)"
+example = "Don't forget to turn off the TV."
+example_tr = "Televizyonu kapatmayı unutma."
+
+[[words]]
+en = "look up"
+tr = "(sözlükte) bakmak, aramak"
+example = "Look up the word in a dictionary."
+example_tr = "Kelimeye sözlükte bak."
+
+[[words]]
+en = "go out"
+tr = "dışarı çıkmak"
+example = "Do you want to go out tonight?"
+example_tr = "Bu akşam dışarı çıkmak ister misin?"
+
 [grammar]
 title = "Phrasal verbs"
 text = """

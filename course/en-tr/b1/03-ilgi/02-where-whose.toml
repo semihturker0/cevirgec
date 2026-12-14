@@ -51,6 +51,24 @@ tr = "benzer"
 example = "Our phones are very similar."
 example_tr = "Telefonlarımız birbirine çok benziyor."
 
+[[words]]
+en = "theatre"
+tr = "tiyatro"
+example = "This is the theatre where we saw the play."
+example_tr = "Oyunu izlediğimiz tiyatro burası."
+
+[[words]]
+en = "gallery"
+tr = "galeri"
+example = "Is there an art gallery in your town?"
+example_tr = "Kasabanızda bir sanat galerisi var mı?"
+
+[[words]]
+en = "port"
+tr = "liman"
+example = "Izmir is a city with a big port."
+example_tr = "İzmir büyük limanı olan bir şehir."
+
 [grammar]
 title = "where ve whose"
 text = """

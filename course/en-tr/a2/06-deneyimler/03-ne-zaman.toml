@@ -45,6 +45,24 @@ tr = "harita"
 example = "Can you show me on the map?"
 example_tr = "Bana haritada gösterebilir misin?"
 
+[[words]]
+en = "church"
+tr = "kilise"
+example = "There's an old church in the village."
+example_tr = "Köyde eski bir kilise var."
+
+[[words]]
+en = "tour"
+tr = "tur, gezi"
+example = "We went on a tour of the city."
+example_tr = "Bir şehir turuna çıktık."
+
+[[words]]
+en = "visitor"
+tr = "ziyaretçi"
+example = "Every visitor gets a free map."
+example_tr = "Her ziyaretçi ücretsiz bir harita alır."
+
 [grammar]
 title = "Present perfect mi, past simple mı?"
 text = """

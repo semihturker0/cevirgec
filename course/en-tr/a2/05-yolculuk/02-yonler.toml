@@ -63,6 +63,36 @@ tr = "dönmek; sıra"
 example = "Turn left at the bank."
 example_tr = "Bankadan sola dön."
 
+[[words]]
+en = "path"
+tr = "patika, yol"
+example = "Follow the path through the forest."
+example_tr = "Ormanın içindeki patikayı izle."
+
+[[words]]
+en = "gate"
+tr = "kapı (bahçe, havalimanı)"
+example = "Close the gate, please."
+example_tr = "Bahçe kapısını kapat, lütfen."
+
+[[words]]
+en = "stairs"
+tr = "merdiven"
+example = "Go up the stairs and turn left."
+example_tr = "Merdivenlerden çık ve sola dön."
+
+[[words]]
+en = "valley"
+tr = "vadi"
+example = "There's a river in the valley."
+example_tr = "Vadide bir nehir var."
+
+[[words]]
+en = "towards"
+tr = "-e doğru"
+example = "He walked towards me."
+example_tr = "Bana doğru yürüdü."
+
 [grammar]
 title = "Hareket edatları"
 text = """

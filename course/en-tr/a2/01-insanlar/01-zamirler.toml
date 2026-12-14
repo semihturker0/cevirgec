@@ -51,6 +51,36 @@ tr = "göstermek"
 example = "Can you show us the way?"
 example_tr = "Bize yolu gösterebilir misin?"
 
+[[words]]
+en = "thank"
+tr = "teşekkür etmek"
+example = "I want to thank you."
+example_tr = "Sana teşekkür etmek istiyorum."
+
+[[words]]
+en = "touch"
+tr = "dokunmak"
+example = "Don't touch me!"
+example_tr = "Bana dokunma!"
+
+[[words]]
+en = "kiss"
+tr = "öpmek; öpücük"
+example = "She gave him a kiss."
+example_tr = "Ona bir öpücük verdi."
+
+[[words]]
+en = "laugh"
+tr = "gülmek"
+example = "Don't laugh at me!"
+example_tr = "Bana gülme!"
+
+[[words]]
+en = "everyone"
+tr = "herkes"
+example = "Everyone knows him."
+example_tr = "Herkes onu tanır."
+
 [grammar]
 title = "Nesne zamirleri"
 text = """

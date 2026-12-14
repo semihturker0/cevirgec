@@ -63,6 +63,24 @@ tr = "gemi; göndermek (kargo)"
 example = "We travelled by ship."
 example_tr = "Gemiyle seyahat ettik."
 
+[[words]]
+en = "crop"
+tr = "ürün, mahsul"
+example = "Wheat is an important crop."
+example_tr = "Buğday önemli bir üründür."
+
+[[words]]
+en = "quality"
+tr = "kalite"
+example = "The quality is very good."
+example_tr = "Kalitesi çok iyi."
+
+[[words]]
+en = "raw"
+tr = "çiğ, ham"
+example = "Sushi is made with raw fish."
+example_tr = "Suşi çiğ balıkla yapılır."
+
 [grammar]
 title = "Present passive: is made, are sold"
 text = """

@@ -57,6 +57,18 @@ tr = "tavsiye, öğüt"
 example = "Can you give me some advice?"
 example_tr = "Bana biraz tavsiye verebilir misin?"
 
+[[words]]
+en = "cough"
+tr = "öksürmek; öksürük"
+example = "I have a bad cough."
+example_tr = "Kötü bir öksürüğüm var."
+
+[[words]]
+en = "injury"
+tr = "yaralanma, sakatlık"
+example = "It's only a small injury."
+example_tr = "Sadece küçük bir yaralanma."
+
 [grammar]
 title = "should: tavsiye vermek"
 text = """

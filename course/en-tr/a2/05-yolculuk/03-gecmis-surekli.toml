@@ -57,6 +57,30 @@ tr = "çalmak (zil, telefon); yüzük"
 example = "Did the phone ring?"
 example_tr = "Telefon çaldı mı?"
 
+[[words]]
+en = "hit"
+tr = "çarpmak, vurmak"
+example = "Be careful, don't hit your head."
+example_tr = "Dikkat et, başını çarpma."
+
+[[words]]
+en = "crash"
+tr = "kaza; çarpışmak"
+example = "There was a car crash on the road."
+example_tr = "Yolda bir araba kazası oldu."
+
+[[words]]
+en = "drop"
+tr = "düşürmek; damla"
+example = "Don't drop the glass!"
+example_tr = "Bardağı düşürme!"
+
+[[words]]
+en = "slip"
+tr = "kaymak"
+example = "Be careful, you might slip on the ice."
+example_tr = "Dikkat et, buzda kayabilirsin."
+
 [grammar]
 title = "Past continuous ve there was"
 text = """

@@ -51,6 +51,30 @@ tr = "kâğıt; gazete"
 example = "Can I have a piece of paper?"
 example_tr = "Bir kâğıt alabilir miyim?"
 
+[[words]]
+en = "tower"
+tr = "kule"
+example = "The tower was built in 1889."
+example_tr = "Kule 1889'da inşa edildi."
+
+[[words]]
+en = "painting"
+tr = "tablo, resim"
+example = "This painting was sold for millions."
+example_tr = "Bu tablo milyonlara satıldı."
+
+[[words]]
+en = "empire"
+tr = "imparatorluk"
+example = "The empire was destroyed in a war."
+example_tr = "İmparatorluk bir savaşta yıkıldı."
+
+[[words]]
+en = "war"
+tr = "savaş"
+example = "The bridge was damaged in the war."
+example_tr = "Köprü savaşta hasar gördü."
+
 [grammar]
 title = "Past passive: was built, were invented"
 text = """

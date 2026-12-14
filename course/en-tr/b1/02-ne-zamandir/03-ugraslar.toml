@@ -69,6 +69,24 @@ tr = "profesyonel"
 example = "He wants to become a professional player."
 example_tr = "Profesyonel oyuncu olmak istiyor."
 
+[[words]]
+en = "fan"
+tr = "hayran, taraftar; vantilatör"
+example = "I'm a big fan of this band."
+example_tr = "Bu grubun büyük hayranıyım."
+
+[[words]]
+en = "audience"
+tr = "seyirci, dinleyici"
+example = "The audience loved the show."
+example_tr = "Seyirciler gösteriye bayıldı."
+
+[[words]]
+en = "cycling"
+tr = "bisiklet sürme"
+example = "Cycling is good exercise."
+example_tr = "Bisiklet sürmek iyi bir egzersizdir."
+
 [grammar]
 title = "play, go, do ve be into"
 text = """

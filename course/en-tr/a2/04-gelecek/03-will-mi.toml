@@ -63,6 +63,30 @@ tr = "elektrikli"
 example = "My uncle has an electric car."
 example_tr = "Amcamın elektrikli bir arabası var."
 
+[[words]]
+en = "website"
+tr = "web sitesi"
+example = "Our company has a new website."
+example_tr = "Şirketimizin yeni bir web sitesi var."
+
+[[words]]
+en = "digital"
+tr = "dijital"
+example = "Everything will be digital in the future."
+example_tr = "Gelecekte her şey dijital olacak."
+
+[[words]]
+en = "connect"
+tr = "bağlamak, bağlanmak"
+example = "I can't connect to the internet."
+example_tr = "İnternete bağlanamıyorum."
+
+[[words]]
+en = "button"
+tr = "düğme"
+example = "Which button do I press?"
+example_tr = "Hangi düğmeye basayım?"
+
 [grammar]
 title = "will mi, going to mu?"
 text = """

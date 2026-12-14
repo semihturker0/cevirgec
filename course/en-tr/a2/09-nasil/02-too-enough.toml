@@ -51,6 +51,30 @@ tr = "olmak (giysi), uymak, sığmak"
 example = "These shoes don't fit me."
 example_tr = "Bu ayakkabılar bana olmuyor."
 
+[[words]]
+en = "tight"
+tr = "dar, sıkı"
+example = "These jeans are too tight."
+example_tr = "Bu kot pantolon fazla dar."
+
+[[words]]
+en = "loose"
+tr = "bol, gevşek"
+example = "This shirt is a bit loose."
+example_tr = "Bu gömlek biraz bol."
+
+[[words]]
+en = "plenty"
+tr = "bol bol, fazlasıyla"
+example = "Don't worry, we have plenty of time."
+example_tr = "Merak etme, bol bol vaktimiz var."
+
+[[words]]
+en = "extra"
+tr = "ekstra, fazladan"
+example = "Can I have an extra blanket?"
+example_tr = "Fazladan bir battaniye alabilir miyim?"
+
 [grammar]
 title = "too ve enough"
 text = """

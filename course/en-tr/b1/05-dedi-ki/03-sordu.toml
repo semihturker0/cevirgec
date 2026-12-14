@@ -45,6 +45,24 @@ tr = "izin"
 example = "Did you ask for permission?"
 example_tr = "İzin istedin mi?"
 
+[[words]]
+en = "demand"
+tr = "talep etmek; talep"
+example = "They demand better pay."
+example_tr = "Daha iyi maaş talep ediyorlar."
+
+[[words]]
+en = "encourage"
+tr = "cesaretlendirmek, teşvik etmek"
+example = "Parents should encourage their children to read."
+example_tr = "Ebeveynler çocuklarını okumaya teşvik etmeli."
+
+[[words]]
+en = "persuade"
+tr = "ikna etmek"
+example = "Can you persuade him to come?"
+example_tr = "Onu gelmeye ikna edebilir misin?"
+
 [grammar]
 title = "Soruları ve ricaları aktarmak"
 text = """
