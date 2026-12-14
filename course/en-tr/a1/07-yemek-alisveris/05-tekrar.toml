@@ -1,0 +1,67 @@
+id = "a1.yemek.tekrar"
+title = "Tekrar: Yemek ve alışveriş"
+topics = ["Tekrar"]
+fox = "Sepet doldu, hesap ödendi! Şimdi öğrendiklerini bir tur deneyelim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi yanlış?"
+options = ["two breads", "two eggs", "two cups of tea"]
+answer = "two breads"
+
+[[exercises]]
+kind = "gap"
+sentence = "How ___ cheese do we need?"
+options = ["much", "many"]
+answer = "much"
+tr = "Ne kadar peynire ihtiyacımız var?"
+
+[[exercises]]
+kind = "gap"
+sentence = "How ___ potatoes are there?"
+options = ["many", "much"]
+answer = "many"
+tr = "Kaç patates var?"
+
+[[exercises]]
+kind = "gap"
+sentence = "There isn't ___ sugar."
+options = ["any", "some", "a"]
+answer = "any"
+tr = "Hiç şeker yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "How much ___ these cakes?"
+options = ["are", "is", "does"]
+answer = "are"
+tr = "Bu pastalar ne kadar?"
+
+[[exercises]]
+kind = "gap"
+sentence = "This chocolate ___ two pounds."
+options = ["costs", "cost", "are"]
+answer = "costs"
+tr = "Bu çikolata iki sterlin tutuyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "Garson \"Anything else?\" diyor. Başka bir şey istemiyorsun. Ne dersin?"
+options = ["No, thank you.", "Yes, please.", "Here you are."]
+answer = "No, thank you."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Kartla ödüyorum\" nasıl söylenir?"
+options = ["I pay by card.", "I pay in card.", "I am pay by card."]
+answer = "I pay by card."
+
+[[exercises]]
+kind = "order"
+answer = "I'd like a piece of chocolate cake, please."
+tr = "Bir dilim çikolatalı pasta alayım, lütfen."
+
+[[exercises]]
+kind = "translate"
+tr = "Biraz süte ihtiyacımız var."
+answers = ["We need some milk", "We need milk"]

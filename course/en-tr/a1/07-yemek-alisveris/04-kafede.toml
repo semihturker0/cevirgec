@@ -1,0 +1,124 @@
+id = "a1.yemek.kafede"
+title = "Kafede: I'd like a tea, please"
+topics = ["Yemek", "Kafe ve restoran", "Kibar istek"]
+fox = "Bir kafeye oturduk, garson geliyor. Kibarca sipariş vermenin sihirli sözü: I'd like..."
+
+[[words]]
+en = "menu"
+tr = "menü, yemek listesi"
+example = "The menu is on the table."
+example_tr = "Menü masanın üstünde."
+
+[[words]]
+en = "order"
+tr = "sipariş vermek; sipariş"
+example = "Are you ready to order?"
+example_tr = "Sipariş vermeye hazır mısınız?"
+
+[[words]]
+en = "bill"
+tr = "hesap (restoranda)"
+example = "The bill, please."
+example_tr = "Hesap, lütfen."
+
+[[words]]
+en = "hot"
+tr = "sıcak"
+example = "The tea is very hot."
+example_tr = "Çay çok sıcak."
+
+[[words]]
+en = "cold"
+tr = "soğuk"
+example = "A glass of cold water, please."
+example_tr = "Bir bardak soğuk su, lütfen."
+
+[[words]]
+en = "sweet"
+tr = "tatlı"
+example = "This cake is very sweet."
+example_tr = "Bu pasta çok tatlı."
+
+[[words]]
+en = "chocolate"
+tr = "çikolata"
+example = "My son eats a lot of chocolate."
+example_tr = "Oğlum çok çikolata yer."
+
+[[words]]
+en = "anything"
+tr = "bir şey; hiçbir şey"
+example = "Anything else?"
+example_tr = "Başka bir şey?"
+
+[grammar]
+title = "Kibarca istemek: I'd like"
+text = """
+Kafede, restoranda ya da dükkânda bir şey isterken I want yerine I'd like denir. I'd like, I would like'ın kısasıdır ve "... alabilir miyim, ... istiyorum" kibarlığındadır: I'd like a tea, please.
+
+Garson sana teklif ederken Would you like ...? der: Would you like some water? (Biraz su ister misiniz?) Cevap: Yes, please. / No, thank you.
+
+Bu iki kalıbı olduğu gibi ezberle. like'ın kendi başına "sevmek" anlamını 8. ünitede göreceğiz; I'd like ise sevmek değil, kibarca istemektir.
+
+Kafede sık duyacakların: Are you ready to order? (Sipariş vermeye hazır mısınız?), Anything else? (Başka bir şey?), Here you are (Buyurun), The bill, please (Hesap, lütfen).
+"""
+examples = [
+  { en = "I'd like a coffee, please.", tr = "Bir kahve alayım, lütfen." },
+  { en = "Would you like some cake? Yes, please.", tr = "Biraz pasta ister misiniz? Evet, lütfen." },
+  { en = "We'd like the menu, please.", tr = "Menüyü alabilir miyiz, lütfen." },
+  { en = "Anything else? No, thank you.", tr = "Başka bir şey? Hayır, teşekkürler." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I'd ___ a cup of tea, please."
+options = ["like", "likes", "want to"]
+answer = "like"
+tr = "Bir fincan çay alayım, lütfen."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you like some water?"
+options = ["Would", "Do", "Are"]
+answer = "Would"
+tr = "Biraz su ister misiniz?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Anything ___?"
+options = ["else", "more", "other"]
+answer = "else"
+tr = "Başka bir şey?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Garson \"Would you like some cake?\" diyor. Kibarca evet de."
+options = ["Yes, please.", "Yes, I would like.", "Yes, I like."]
+answer = "Yes, please."
+
+[[exercises]]
+kind = "choice"
+prompt = "Yemeğin sonunda hesabı istiyorsun. Ne dersin?"
+options = ["The bill, please.", "The menu, please.", "Here you are."]
+answer = "The bill, please."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi daha kibar?"
+options = ["I'd like a coffee, please.", "I want coffee.", "Give coffee."]
+answer = "I'd like a coffee, please."
+
+[[exercises]]
+kind = "order"
+answer = "I'd like a glass of water, please."
+tr = "Bir bardak su alayım, lütfen."
+
+[[exercises]]
+kind = "translate"
+tr = "Hesap, lütfen."
+answers = ["The bill, please", "The bill please", "Bill, please", "Can I have the bill, please"]
+
+[[exercises]]
+kind = "translate"
+tr = "Biraz çay ister misin?"
+answers = ["Would you like some tea", "Do you want some tea", "Would you like tea", "Do you want tea"]

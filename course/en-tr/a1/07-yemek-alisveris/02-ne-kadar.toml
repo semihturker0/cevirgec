@@ -1,0 +1,133 @@
+id = "a1.yemek.ne-kadar"
+title = "Ne kadar? Kaç tane?"
+topics = ["Yemek", "some, any", "How much / How many"]
+fox = "Mutfakta ne kadar şey var, sayalım! Sayılabilenler için bir soru, sayılamayanlar için başka bir soru var."
+
+[[words]]
+en = "want"
+tr = "istemek"
+example = "Do you want some tea?"
+example_tr = "Biraz çay ister misin?"
+
+[[words]]
+en = "need"
+tr = "ihtiyacı olmak, gerekmek"
+example = "We need some milk."
+example_tr = "Biraz süte ihtiyacımız var."
+
+[[words]]
+en = "hungry"
+tr = "aç"
+example = "Are you hungry?"
+example_tr = "Aç mısın?"
+
+[[words]]
+en = "much"
+tr = "çok; ne kadar (how much)"
+example = "How much sugar do you want?"
+example_tr = "Ne kadar şeker istersin?"
+
+[[words]]
+en = "a lot of"
+tr = "çok, bir sürü"
+example = "There is a lot of food in the kitchen."
+example_tr = "Mutfakta bir sürü yiyecek var."
+
+[[words]]
+en = "potato"
+tr = "patates"
+example = "Is a potato a vegetable?"
+example_tr = "Patates bir sebze mi?"
+
+[[words]]
+en = "salt"
+tr = "tuz"
+example = "There isn't any salt on the table."
+example_tr = "Masada hiç tuz yok."
+
+[[words]]
+en = "cake"
+tr = "pasta, kek"
+example = "There is a cake on the table."
+example_tr = "Masada bir pasta var."
+
+[[words]]
+en = "piece"
+tr = "parça, dilim"
+example = "Do you want a piece of cake?"
+example_tr = "Bir dilim pasta ister misin?"
+
+[grammar]
+title = "some, any, how much, how many"
+text = """
+some ve any'yi there is dersinde gördün. Sayılamayan isimlerle de kullanılırlar ve "biraz" demek olurlar: I want some water (Biraz su istiyorum).
+
+Kural aynı: olumlu cümlede some, olumsuzda any: We don't have any bread (Hiç ekmeğimiz yok). Soruda genelde any: Is there any milk? Ama bir şey teklif ederken ya da isterken soruda da some denir: Do you want some tea?
+
+Miktarı sormak için: sayılabilen isimle How many + çoğul (How many eggs?), sayılamayanla How much (How much water?). Kısaca: tane tane sayabiliyorsan many, sayamıyorsan much.
+
+"Çok" için a lot of ikisiyle de olur: a lot of eggs, a lot of water. much daha çok olumsuz cümlede ve soruda kullanılır: We don't have much time.
+"""
+examples = [
+  { en = "I want some coffee, please.", tr = "Biraz kahve istiyorum, lütfen." },
+  { en = "There isn't any bread.", tr = "Hiç ekmek yok." },
+  { en = "How many eggs do we need?", tr = "Kaç yumurtaya ihtiyacımız var?" },
+  { en = "How much milk is there?", tr = "Ne kadar süt var?" },
+  { en = "She drinks a lot of water.", tr = "Çok su içer." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "How ___ water do you drink?"
+options = ["much", "many"]
+answer = "much"
+tr = "Ne kadar su içersin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "How ___ eggs are there?"
+options = ["many", "much"]
+answer = "many"
+tr = "Kaç yumurta var?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We don't have ___ cheese."
+options = ["any", "some", "a"]
+answer = "any"
+tr = "Hiç peynirimiz yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "I want ___ rice, please."
+options = ["some", "any", "a"]
+answer = "some"
+tr = "Biraz pilav istiyorum, lütfen."
+
+[[exercises]]
+kind = "gap"
+sentence = "He eats a lot ___ fruit."
+options = ["of", "much", "many"]
+answer = "of"
+tr = "Çok meyve yer."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["How much sugar do you want?", "How many sugar do you want?", "How much sugars do you want?"]
+answer = "How much sugar do you want?"
+
+[[exercises]]
+kind = "order"
+answer = "Do you want a piece of cake?"
+tr = "Bir dilim pasta ister misin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Hiç süt yok."
+answers = ["There isn't any milk", "There is no milk", "There's no milk", "There is not any milk"]
+
+[[exercises]]
+kind = "translate"
+tr = "Aç mısın?"
+answers = ["Are you hungry"]

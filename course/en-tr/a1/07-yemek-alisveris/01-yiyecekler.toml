@@ -1,0 +1,154 @@
+id = "a1.yemek.yiyecekler"
+title = "Yiyecek ve içecek"
+topics = ["Yemek", "Sayılabilen ve sayılamayan"]
+fox = "Karnın aç mı? Bu derste mutfağa giriyoruz. Ekmek, peynir, çay... Bir de küçük bir sır: suyu sayamazsın!"
+
+[[words]]
+en = "food"
+tr = "yiyecek, yemek"
+example = "The food in this restaurant is very good."
+example_tr = "Bu restoranın yemekleri çok iyi."
+
+[[words]]
+en = "bread"
+tr = "ekmek"
+example = "We eat bread every day."
+example_tr = "Her gün ekmek yeriz."
+
+[[words]]
+en = "cheese"
+tr = "peynir"
+example = "I have bread and cheese for breakfast."
+example_tr = "Kahvaltıda ekmek ve peynir yerim."
+
+[[words]]
+en = "water"
+tr = "su"
+example = "Is there any water in the bottle?"
+example_tr = "Şişede hiç su var mı?"
+
+[[words]]
+en = "tea"
+tr = "çay"
+example = "My grandmother drinks tea in the afternoon."
+example_tr = "Büyükannem öğleden sonra çay içer."
+
+[[words]]
+en = "coffee"
+tr = "kahve"
+example = "A cup of coffee, please."
+example_tr = "Bir fincan kahve, lütfen."
+
+[[words]]
+en = "milk"
+tr = "süt"
+example = "The baby drinks milk."
+example_tr = "Bebek süt içer."
+
+[[words]]
+en = "rice"
+tr = "pirinç; pilav"
+example = "We often eat rice with chicken."
+example_tr = "Sık sık tavukla pilav yeriz."
+
+[[words]]
+en = "chicken"
+tr = "tavuk"
+example = "Is the chicken hot?"
+example_tr = "Tavuk sıcak mı?"
+
+[[words]]
+en = "fish"
+tr = "balık"
+example = "They eat fish on Friday."
+example_tr = "Cuma günü balık yerler."
+
+[[words]]
+en = "meat"
+tr = "et"
+example = "My sister doesn't eat meat."
+example_tr = "Kız kardeşim et yemez."
+
+[[words]]
+en = "fruit"
+tr = "meyve"
+example = "There is some fruit on the table."
+example_tr = "Masada biraz meyve var."
+
+[[words]]
+en = "vegetable"
+tr = "sebze"
+example = "This is my favourite vegetable."
+example_tr = "Bu benim en sevdiğim sebze."
+
+[[words]]
+en = "sugar"
+tr = "şeker"
+example = "I don't take sugar in my tea."
+example_tr = "Çayıma şeker koymam."
+
+[grammar]
+title = "Sayılabilen ve sayılamayan"
+text = """
+Bazı şeyleri tek tek sayarız: an egg, two eggs; a cup, three cups. Bunlar sayılabilen isimlerdir; tekilde a/an alır, çoğulda -s.
+
+Bazılarını ise sayamayız: water, milk, tea, coffee, bread, cheese, rice, sugar, meat, food. Bunlar sayılamayan isimlerdir: a/an almaz, -s almaz. "a water" ya da "two breads" denmez.
+
+Saymak istersen bir kap ya da ölçü eklersin: a glass of water (bir bardak su), a cup of tea (bir fincan çay), a bottle of milk (bir şişe süt). Çoğulda kap çoğul olur: two cups of coffee.
+
+Türkçede "iki ekmek" deriz ama İngilizcede bread sayılmaz. Dikkat et: chicken ve fish yemek olarak sayılamaz (I eat fish), hayvan olarak sayılır (a fish, two fish; fish'in çoğulu da fish).
+"""
+examples = [
+  { en = "I have an egg and some bread.", tr = "Bir yumurtam ve biraz ekmeğim var." },
+  { en = "Two glasses of water, please.", tr = "İki bardak su, lütfen." },
+  { en = "She drinks a cup of tea every morning.", tr = "Her sabah bir fincan çay içer." },
+  { en = "We don't eat meat.", tr = "Et yemeyiz." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I drink ___ every morning."
+options = ["milk", "a milk", "milks"]
+answer = "milk"
+tr = "Her sabah süt içerim."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is ___ on the table."
+options = ["an egg", "a bread", "eggs"]
+answer = "an egg"
+tr = "Masada bir yumurta var."
+
+[[exercises]]
+kind = "gap"
+sentence = "A ___ of water, please."
+options = ["glass", "glasses", "water"]
+answer = "glass"
+tr = "Bir bardak su, lütfen."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi sayılamaz?"
+options = ["rice", "egg", "cup"]
+answer = "rice"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"İki fincan kahve\" nasıl söylenir?"
+options = ["two cups of coffee", "two coffees cup", "two cup of coffees"]
+answer = "two cups of coffee"
+
+[[exercises]]
+kind = "order"
+answer = "We eat fish on Friday."
+tr = "Cuma günü balık yeriz."
+
+[[exercises]]
+kind = "translate"
+tr = "Bir fincan çay, lütfen."
+answers = ["A cup of tea, please", "A cup of tea please", "One cup of tea, please"]
+
+[[exercises]]
+kind = "translate"
+tr = "Babam et yemez."
+answers = ["My father doesn't eat meat", "My father does not eat meat", "My dad doesn't eat meat", "My dad does not eat meat"]

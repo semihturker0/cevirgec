@@ -1,0 +1,143 @@
+id = "a1.yemek.alisveris"
+title = "Kaç para? Alışveriş"
+topics = ["Alışveriş", "Fiyatlar", "How much is it?"]
+fox = "Cüzdanını al, pazara gidiyoruz! Bu derste fiyat sormayı ve ödemeyi öğreneceksin."
+
+[[words]]
+en = "buy"
+tr = "satın almak"
+example = "I buy bread every morning."
+example_tr = "Her sabah ekmek alırım."
+
+[[words]]
+en = "sell"
+tr = "satmak"
+example = "Do they sell fruit in this shop?"
+example_tr = "Bu dükkânda meyve satıyorlar mı?"
+
+[[words]]
+en = "pay"
+tr = "ödemek"
+example = "Where do I pay?"
+example_tr = "Nerede ödüyorum?"
+
+[[words]]
+en = "cost"
+tr = "(fiyatı) tutmak"
+example = "How much does this bag cost?"
+example_tr = "Bu çanta ne kadar?"
+
+[[words]]
+en = "price"
+tr = "fiyat"
+example = "The price is on the box."
+example_tr = "Fiyat kutunun üstünde."
+
+[[words]]
+en = "money"
+tr = "para"
+example = "I don't have any money."
+example_tr = "Hiç param yok."
+
+[[words]]
+en = "pound"
+tr = "sterlin (İngiliz parası)"
+example = "It's one pound fifty."
+example_tr = "Bir sterlin elli peni."
+
+[[words]]
+en = "cash"
+tr = "nakit"
+example = "Do you have cash?"
+example_tr = "Nakit paran var mı?"
+
+[[words]]
+en = "card"
+tr = "kart"
+example = "I always pay by card."
+example_tr = "Hep kartla öderim."
+
+[[words]]
+en = "change"
+tr = "para üstü; bozuk para"
+example = "Here is your change."
+example_tr = "Buyurun para üstünüz."
+
+[[words]]
+en = "market"
+tr = "pazar, çarşı"
+example = "There is a market in the city on Saturday."
+example_tr = "Cumartesi şehirde pazar kuruluyor."
+
+[grammar]
+title = "Fiyat sormak: How much is it?"
+text = """
+Fiyat sormak için How much kullanılır. Tek bir şey için How much is it? ya da How much is this bag? Birden çok şey için How much are they? ya da How much are these cups? Cevap: It's five pounds. / They're three pounds.
+
+cost fiili de aynı işi görür: How much does it cost? It costs ten pounds. Geniş zaman kuralı burada da geçerli: it ile costs, sonra Does + yalın cost.
+
+İngiltere'de para pound (£) ve penny'dir (çoğulu pence; 100 pence = 1 pound). £2.50 "two pounds fifty" diye okunur, kısaca "two fifty" da denir. Türk parası için lira: It's twenty lira. Bir şeyin "kaç para" olduğu sorusu How much'tır; "How many money" denmez, çünkü money sayılamaz.
+
+Ödemek için pay: pay by card (kartla), pay in cash (nakit). Alışverişte sık duyacakların: Here you are (Buyurun), Here is your change (Para üstünüz), Thank you!
+"""
+examples = [
+  { en = "How much is this book? It's eight pounds.", tr = "Bu kitap ne kadar? Sekiz sterlin." },
+  { en = "How much are these eggs? They're two pounds.", tr = "Bu yumurtalar ne kadar? İki sterlin." },
+  { en = "How much does the bag cost? It costs twenty pounds.", tr = "Çanta ne kadar tutuyor? Yirmi sterlin tutuyor." },
+  { en = "I pay in cash.", tr = "Nakit öderim." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "How much ___ these cups?"
+options = ["are", "is", "do"]
+answer = "are"
+tr = "Bu fincanlar ne kadar?"
+
+[[exercises]]
+kind = "gap"
+sentence = "How much ___ it cost?"
+options = ["does", "is", "do"]
+answer = "does"
+tr = "Ne kadar tutuyor?"
+
+[[exercises]]
+kind = "gap"
+sentence = "The bag ___ ten pounds."
+options = ["costs", "cost", "is cost"]
+answer = "costs"
+tr = "Çanta on sterlin tutuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I always pay ___ card."
+options = ["by", "in", "with a"]
+answer = "by"
+tr = "Hep kartla öderim."
+
+[[exercises]]
+kind = "choice"
+prompt = "£3.50 nasıl okunur?"
+options = ["three pounds fifty", "three fifty pounds", "three and fifty pound"]
+answer = "three pounds fifty"
+
+[[exercises]]
+kind = "choice"
+prompt = "Kasiyer \"Here is your change\" diyor. Ne veriyor?"
+options = ["Para üstünü", "Fişi", "Poşeti"]
+answer = "Para üstünü"
+
+[[exercises]]
+kind = "order"
+answer = "How much is this cake?"
+tr = "Bu pasta ne kadar?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu çanta ne kadar?"
+answers = ["How much is this bag", "How much does this bag cost", "How much is the bag"]
+
+[[exercises]]
+kind = "translate"
+tr = "Nakit öderim."
+answers = ["I pay in cash", "I pay cash"]
