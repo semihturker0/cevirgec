@@ -1,0 +1,130 @@
+id = "a2.insanlar.zamirler"
+title = "Beni, onu, onları: me, him, them"
+topics = ["Nesne zamirleri"]
+fox = "A2'ye hoş geldin! Artık insanları anlatacağız. İlk iş: \"beni, onu, onları\" demek. I seni, you beni... yani beni tanıyorsun!"
+
+[[words]]
+en = "me"
+tr = "beni, bana"
+example = "Can you help me?"
+example_tr = "Bana yardım edebilir misin?"
+
+[[words]]
+en = "him"
+tr = "onu, ona (erkek)"
+example = "I don't know him."
+example_tr = "Onu tanımıyorum."
+
+[[words]]
+en = "us"
+tr = "bizi, bize"
+example = "Our teacher always helps us."
+example_tr = "Öğretmenimiz bize hep yardım eder."
+
+[[words]]
+en = "them"
+tr = "onları, onlara"
+example = "Where are my keys? I can't find them."
+example_tr = "Anahtarlarım nerede? Onları bulamıyorum."
+
+[[words]]
+en = "know"
+tr = "bilmek; tanımak"
+example = "Do you know her?"
+example_tr = "Onu tanıyor musun?"
+
+[[words]]
+en = "remember"
+tr = "hatırlamak"
+example = "Do you remember me?"
+example_tr = "Beni hatırlıyor musun?"
+
+[[words]]
+en = "hear"
+tr = "duymak"
+example = "Can you hear me?"
+example_tr = "Beni duyabiliyor musun?"
+
+[[words]]
+en = "show"
+tr = "göstermek"
+example = "Can you show us the way?"
+example_tr = "Bize yolu gösterebilir misin?"
+
+[grammar]
+title = "Nesne zamirleri"
+text = """
+Fiilden önce gelen özne zamirlerini biliyorsun: I, you, he, she, it, we, they. Fiilden sonra gelen, yani "beni, seni, onu" anlamındaki zamirler farklıdır:
+
+I → me, you → you, he → him, she → her, it → it, we → us, they → them.
+
+Fiilden sonra: She loves him (Onu seviyor). I can't find them (Onları bulamıyorum). Edattan sonra: Come with me (Benimle gel). This is for you (Bu senin için). Look at them (Onlara bak).
+
+Türkçede "beni, bana, benimle" diye ayrı ekler var; İngilizcede hepsi me: He sees me, give it to me, come with me.
+
+Dikkat: her iki iş görür. Fiilden sonra "onu" (I know her), isimden önce "onun" (her bag). Bağlamdan anlaşılır.
+
+Kısa cevaplarda da nesne zamiri kullanılır: Who is it? It's me. Who wants tea? Me!
+"""
+examples = [
+  { en = "I see him every day.", tr = "Onu her gün görürüm." },
+  { en = "Can you give me the book?", tr = "Bana kitabı verebilir misin?" },
+  { en = "We visited them last week.", tr = "Geçen hafta onları ziyaret ettik." },
+  { en = "She always talks to us.", tr = "Bizimle hep konuşur." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This is Ali. Do you know ___?"
+options = ["him", "he", "his"]
+answer = "him"
+tr = "Bu Ali. Onu tanıyor musun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you help ___, please?"
+options = ["me", "I", "my"]
+answer = "me"
+tr = "Bana yardım edebilir misin, lütfen?"
+
+[[exercises]]
+kind = "gap"
+sentence = "My grandparents live in Izmir. I visit ___ every summer."
+options = ["them", "they", "their"]
+answer = "them"
+tr = "Büyükannemle büyükbabam İzmir'de yaşıyor. Her yaz onları ziyaret ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ece is my friend. I often talk to ___."
+options = ["her", "she", "hers"]
+answer = "her"
+tr = "Ece arkadaşım. Onunla sık sık konuşurum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Our teacher gave ___ a lot of homework."
+options = ["us", "we", "our"]
+answer = "us"
+tr = "Öğretmenimiz bize çok ödev verdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Kapı çalıyor: \"Who is it?\" Cevap hangisi?"
+options = ["It's me.", "It's I.", "It's my."]
+answer = "It's me."
+
+[[exercises]]
+kind = "order"
+answer = "Do you remember me?"
+tr = "Beni hatırlıyor musun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Onu tanımıyorum."
+answers = ["I don't know him", "I don't know her", "I do not know him", "I do not know her"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bize yolu gösterebilir misin?"
+answers = ["Can you show us the way"]

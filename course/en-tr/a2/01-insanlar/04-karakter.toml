@@ -1,0 +1,147 @@
+id = "a2.insanlar.karakter"
+title = "Nasıl biri? Karakter"
+topics = ["Karakter", "Kişilik"]
+fox = "Ben meraklı, biraz tembel ama çok dost canlısı bir tilkiyim! Sen kendini nasıl anlatırsın?"
+
+[[words]]
+en = "kind"
+tr = "nazik, iyi kalpli"
+example = "Our neighbour is very kind."
+example_tr = "Komşumuz çok iyi kalpli."
+
+[[words]]
+en = "friendly"
+tr = "cana yakın, dost canlısı"
+example = "The people here are friendly."
+example_tr = "Buradaki insanlar cana yakın."
+
+[[words]]
+en = "funny"
+tr = "komik, eğlenceli"
+example = "My uncle is very funny."
+example_tr = "Amcam çok komik."
+
+[[words]]
+en = "quiet"
+tr = "sessiz, sakin"
+example = "She is a quiet student."
+example_tr = "O sessiz bir öğrenci."
+
+[[words]]
+en = "smart"
+tr = "zeki, akıllı"
+example = "Your daughter is very smart."
+example_tr = "Kızın çok zeki."
+
+[[words]]
+en = "lazy"
+tr = "tembel"
+example = "I'm a bit lazy on Sunday."
+example_tr = "Pazar günleri biraz tembelimdir."
+
+[[words]]
+en = "honest"
+tr = "dürüst"
+example = "He is an honest man."
+example_tr = "O dürüst bir adam."
+
+[[words]]
+en = "serious"
+tr = "ciddi"
+example = "Why are you so serious?"
+example_tr = "Neden bu kadar ciddisin?"
+
+[[words]]
+en = "interesting"
+tr = "ilginç"
+example = "Our new teacher is very interesting."
+example_tr = "Yeni öğretmenimiz çok ilginç."
+
+[[words]]
+en = "boring"
+tr = "sıkıcı"
+example = "This film is boring."
+example_tr = "Bu film sıkıcı."
+
+[[words]]
+en = "angry"
+tr = "kızgın"
+example = "Is your father angry?"
+example_tr = "Baban kızgın mı?"
+
+[grammar]
+title = "What is she like?"
+text = """
+Birinin nasıl biri olduğunu, yani karakterini sormak için What is he/she like? (Nasıl biri?) Bunu önceki dersteki What does she look like? ile karıştırma:
+
+What does she look like? → Dış görünüş: She's tall. She has long hair.
+
+What is she like? → Karakter: She's kind and funny.
+
+Burada da like "sevmek" değildir. Does she like…? (Sever mi?) ise bambaşka bir sorudur.
+
+Sıfatı yumuşatmak ya da güçlendirmek için: a bit (biraz) → I'm a bit lazy. quite (oldukça) → He's quite quiet. very (çok) → She's very smart. really (gerçekten) → He's really funny. Olumsuz şeyler için a bit kibardır.
+
+-ing ve -ed: boring "sıkıcı" (sıkan şey), bored "sıkılmış" (sıkılan kişi). The film is boring. I'm bored. Aynı şey interesting / interested için de geçerli.
+"""
+examples = [
+  { en = "What is your new boss like? She's friendly but a bit serious.", tr = "Yeni patronun nasıl biri? Cana yakın ama biraz ciddi." },
+  { en = "My best friend is really funny.", tr = "En yakın arkadaşım gerçekten çok komik." },
+  { en = "The lesson is boring. I'm bored.", tr = "Ders sıkıcı. Sıkıldım." },
+  { en = "He's quite quiet, but he's very kind.", tr = "Oldukça sessiz ama çok iyi kalpli." },
+]
+
+[[exercises]]
+kind = "choice"
+prompt = "Karakteri sormak için hangisi?"
+options = ["What is she like?", "What does she look like?", "Does she like?"]
+answer = "What is she like?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"What is your brother like?\" sorusuna uygun cevap hangisi?"
+options = ["He's funny and friendly.", "He's tall with short hair.", "He likes football."]
+answer = "He's funny and friendly."
+
+[[exercises]]
+kind = "gap"
+sentence = "This book is very ___. I can't stop reading it."
+options = ["interesting", "interested", "boring"]
+answer = "interesting"
+tr = "Bu kitap çok ilginç. Okumayı bırakamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm ___. Let's go out!"
+options = ["bored", "boring", "angry"]
+answer = "bored"
+tr = "Sıkıldım. Hadi dışarı çıkalım!"
+
+[[exercises]]
+kind = "gap"
+sentence = "He never tells lies. He's very ___."
+options = ["honest", "lazy", "boring"]
+answer = "honest"
+tr = "Asla yalan söylemez. Çok dürüsttür."
+
+[[exercises]]
+kind = "gap"
+sentence = "She never works. She's very ___."
+options = ["lazy", "kind", "smart"]
+answer = "lazy"
+tr = "Hiç çalışmaz. Çok tembeldir."
+
+[[exercises]]
+kind = "order"
+answer = "What is your best friend like?"
+tr = "En yakın arkadaşın nasıl biri?"
+
+[[exercises]]
+kind = "translate"
+tr = "Annem çok iyi kalpli."
+answers = ["My mother is very kind", "My mum is very kind", "My mom is very kind"]
+
+[[exercises]]
+kind = "translate"
+tr = "Biraz tembelim."
+answers = ["I'm a bit lazy", "I am a bit lazy", "I'm a little lazy", "I am a little lazy"]

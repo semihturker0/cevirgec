@@ -1,0 +1,67 @@
+id = "a2.insanlar.tekrar"
+title = "Tekrar: İnsanlar"
+topics = ["Tekrar"]
+fox = "Artık insanları baştan ayağa anlatabiliyorsun! Bir tur deneyelim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I called Ali, but he didn't answer ___."
+options = ["me", "I", "my"]
+answer = "me"
+tr = "Ali'yi aradım ama bana cevap vermedi."
+
+[[exercises]]
+kind = "gap"
+sentence = "These aren't my keys. Are they ___?"
+options = ["yours", "your", "you"]
+answer = "yours"
+tr = "Bunlar benim anahtarlarım değil. Senin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "___ car is that? It's my neighbour's."
+options = ["Whose", "Who", "Which"]
+answer = "Whose"
+tr = "O araba kimin? Komşumun."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ long straight hair."
+options = ["has", "is", "does"]
+answer = "has"
+tr = "Uzun düz saçları var."
+
+[[exercises]]
+kind = "gap"
+sentence = "The film was very ___. I slept."
+options = ["boring", "bored", "funny"]
+answer = "boring"
+tr = "Film çok sıkıcıydı. Uyudum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"What does he look like?\" sorusuna uygun cevap hangisi?"
+options = ["He's tall and wears glasses.", "He's honest and kind.", "He likes music."]
+answer = "He's tall and wears glasses."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Our children are friends with theirs.", "Our children are friends with their.", "Our children are friends with them's."]
+answer = "Our children are friends with theirs."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She has beautiful blue eyes.", "She has blues beautiful eyes.", "She has eyes blue beautiful."]
+answer = "She has beautiful blue eyes."
+
+[[exercises]]
+kind = "order"
+answer = "You look like your mother."
+tr = "Annene benziyorsun."
+
+[[exercises]]
+kind = "translate"
+tr = "O kimin çantası?"
+answers = ["Whose bag is that", "Whose bag is it", "Whose is that bag"]

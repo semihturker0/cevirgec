@@ -1,0 +1,134 @@
+id = "a2.insanlar.benimki"
+title = "Benimki, seninki: mine, yours"
+topics = ["İyelik zamirleri", "whose"]
+fox = "Bu kuyruk kimin? Benim! Yani... it's mine! Bu derste \"benimki, seninki\" demeyi öğreneceksin."
+
+[[words]]
+en = "mine"
+tr = "benimki"
+example = "This bag is mine."
+example_tr = "Bu çanta benim."
+
+[[words]]
+en = "yours"
+tr = "seninki; sizinki"
+example = "Is this phone yours?"
+example_tr = "Bu telefon senin mi?"
+
+[[words]]
+en = "hers"
+tr = "onunki (kadın)"
+example = "The red car is hers."
+example_tr = "Kırmızı araba onun."
+
+[[words]]
+en = "ours"
+tr = "bizimki"
+example = "That house is ours."
+example_tr = "Şu ev bizim."
+
+[[words]]
+en = "theirs"
+tr = "onlarınki"
+example = "These books aren't ours. They're theirs."
+example_tr = "Bu kitaplar bizim değil. Onların."
+
+[[words]]
+en = "whose"
+tr = "kimin"
+example = "Whose coat is this?"
+example_tr = "Bu mont kimin?"
+
+[[words]]
+en = "same"
+tr = "aynı"
+example = "We have the same phone."
+example_tr = "Aynı telefona sahibiz."
+
+[[words]]
+en = "different"
+tr = "farklı"
+example = "My brother and I are very different."
+example_tr = "Ağabeyimle ben çok farklıyız."
+
+[[words]]
+en = "own"
+tr = "kendi"
+example = "She has her own room."
+example_tr = "Kendi odası var."
+
+[grammar]
+title = "mine, yours, whose"
+text = """
+my, your, his gibi sözcükler isimden önce gelir: my bag. İsmi tekrar etmek istemezsen iyelik zamiri kullanırsın: This bag is mine (Bu çanta benimki / benim).
+
+Tam liste: my → mine, your → yours, his → his, her → hers, our → ours, their → theirs. Yalnız his ikisinde de aynıdır.
+
+İyelik zamirinden sonra isim gelmez: "mine bag" yanlıştır. Kesme işareti de almaz: "your's" ya da "her's" yanlıştır.
+
+Sahibini sormak için Whose: Whose bag is this? (Bu çanta kimin?) Cevap: It's mine. / It's Ali's. Kişi adlarıyla 's kullanılır: Is this Ece's? Yes, it's hers.
+
+Kendine ait olanı vurgulamak için my own, her own: I have my own car (Kendi arabam var).
+"""
+examples = [
+  { en = "Whose phone is this? It's mine.", tr = "Bu telefon kimin? Benim." },
+  { en = "Your house is big, but ours is small.", tr = "Sizin eviniz büyük ama bizimki küçük." },
+  { en = "Is this Tom's pen? Yes, it's his.", tr = "Bu Tom'un kalemi mi? Evet, onun." },
+  { en = "They don't have a car. That car isn't theirs.", tr = "Arabaları yok. O araba onların değil." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This book isn't yours. It's ___."
+options = ["mine", "my", "me"]
+answer = "mine"
+tr = "Bu kitap senin değil. Benim."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ shoes are these?"
+options = ["Whose", "Who", "Who's"]
+answer = "Whose"
+tr = "Bu ayakkabılar kimin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Ece has a cat. The black cat is ___."
+options = ["hers", "her", "her's"]
+answer = "hers"
+tr = "Ece'nin bir kedisi var. Siyah kedi onun."
+
+[[exercises]]
+kind = "gap"
+sentence = "Our flat is small, but ___ is big."
+options = ["theirs", "their", "them"]
+answer = "theirs"
+tr = "Bizim dairemiz küçük ama onlarınki büyük."
+
+[[exercises]]
+kind = "gap"
+sentence = "We live in the ___ street."
+options = ["same", "different", "own"]
+answer = "same"
+tr = "Aynı sokakta yaşıyoruz."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Is this pen yours?", "Is this pen your?", "Is this pen your's?"]
+answer = "Is this pen yours?"
+
+[[exercises]]
+kind = "order"
+answer = "Whose bag is this?"
+tr = "Bu çanta kimin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu ev bizim."
+answers = ["This house is ours", "This is our house", "This house is our house"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kendi odam var."
+answers = ["I have my own room", "I've got my own room"]

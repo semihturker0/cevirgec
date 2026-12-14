@@ -1,0 +1,145 @@
+id = "a2.insanlar.gorunus"
+title = "Neye benziyor? Dış görünüş"
+topics = ["Dış görünüş", "look like"]
+fox = "Ben turuncu, sivri kulaklı, kabarık kuyruklu bir tilkiyim. Peki senin en iyi arkadaşın neye benziyor?"
+
+[[words]]
+en = "tall"
+tr = "uzun boylu"
+example = "My father is very tall."
+example_tr = "Babam çok uzun boylu."
+
+[[words]]
+en = "short"
+tr = "kısa; kısa boylu"
+example = "She has short hair."
+example_tr = "Kısa saçları var."
+
+[[words]]
+en = "long"
+tr = "uzun"
+example = "Her hair is long and black."
+example_tr = "Saçları uzun ve siyah."
+
+[[words]]
+en = "hair"
+tr = "saç"
+example = "He has brown hair."
+example_tr = "Kahverengi saçları var."
+
+[[words]]
+en = "eye"
+tr = "göz"
+example = "Her left eye is green."
+example_tr = "Sol gözü yeşil."
+
+[[words]]
+en = "face"
+tr = "yüz"
+example = "The baby has a round face."
+example_tr = "Bebeğin yuvarlak bir yüzü var."
+
+[[words]]
+en = "beautiful"
+tr = "güzel"
+example = "Your sister is beautiful."
+example_tr = "Kız kardeşin çok güzel."
+
+[[words]]
+en = "thin"
+tr = "zayıf; ince"
+example = "He is tall and thin."
+example_tr = "Uzun boylu ve zayıf."
+
+[[words]]
+en = "glasses"
+tr = "gözlük"
+example = "My grandmother wears glasses."
+example_tr = "Büyükannem gözlük takar."
+
+[[words]]
+en = "straight"
+tr = "düz"
+example = "She has long straight hair."
+example_tr = "Uzun düz saçları var."
+
+[[words]]
+en = "smile"
+tr = "gülümsemek; gülümseme"
+example = "She has a nice smile."
+example_tr = "Güzel bir gülüşü var."
+
+[grammar]
+title = "What does she look like?"
+text = """
+Birinin dış görünüşünü sormak için What does he/she look like? (Neye benziyor? Nasıl görünüyor?) Buradaki like "sevmek" değil, "gibi" anlamındadır.
+
+Cevapta iki kalıp var. be + sıfat: She is tall. He is thin. have + isim: She has long hair. He has blue eyes. Türkçedeki "saçları uzun" hem She has long hair hem Her hair is long diye söylenebilir.
+
+Sıfatlar isimden önce gelir ve çoğul olmaz: long black hair, blue eyes ("blues eyes" değil). Birden çok sıfat varsa önce uzunluk/boy, sonra renk: long brown hair, short black hair.
+
+hair sayılamaz: She has long hair ("long hairs" değil, "a long hair" tek bir tel saç demektir). glasses ise hep çoğuldur, tek bir gözlük için bile: He wears glasses.
+
+look like ile benzerlik de anlatılır: You look like your mother (Annene benziyorsun).
+"""
+examples = [
+  { en = "What does your brother look like? He's tall and he has short hair.", tr = "Ağabeyin neye benziyor? Uzun boylu ve kısa saçlı." },
+  { en = "She has big brown eyes.", tr = "Büyük kahverengi gözleri var." },
+  { en = "My grandfather has white hair and wears glasses.", tr = "Dedemin beyaz saçları var ve gözlük takıyor." },
+  { en = "You look like your father.", tr = "Babana benziyorsun." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "What does she look ___?"
+options = ["like", "as", "how"]
+answer = "like"
+tr = "Neye benziyor?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ blue eyes."
+options = ["has", "is", "have"]
+answer = "has"
+tr = "Mavi gözleri var."
+
+[[exercises]]
+kind = "gap"
+sentence = "She has long ___."
+options = ["hair", "hairs", "a hair"]
+answer = "hair"
+tr = "Uzun saçları var."
+
+[[exercises]]
+kind = "gap"
+sentence = "My mother wears ___."
+options = ["glasses", "a glasses", "glass"]
+answer = "glasses"
+tr = "Annem gözlük takar."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru sırada?"
+options = ["long black hair", "black long hair", "hair long black"]
+answer = "long black hair"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Babana benziyorsun\" nasıl söylenir?"
+options = ["You look like your father.", "You like your father.", "You are look your father."]
+answer = "You look like your father."
+
+[[exercises]]
+kind = "order"
+answer = "What does your sister look like?"
+tr = "Kız kardeşin neye benziyor?"
+
+[[exercises]]
+kind = "translate"
+tr = "Kısa siyah saçları var."
+answers = ["He has short black hair", "She has short black hair", "He's got short black hair", "She's got short black hair"]
+
+[[exercises]]
+kind = "translate"
+tr = "Babam uzun boylu ve zayıf."
+answers = ["My father is tall and thin", "My dad is tall and thin"]
