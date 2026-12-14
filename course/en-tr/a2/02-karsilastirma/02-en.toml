@@ -1,0 +1,143 @@
+id = "a2.karsilastirma.en"
+title = "En büyük: the biggest, the most famous"
+topics = ["Karşılaştırma", "Superlative"]
+fox = "Ormanın en kabarık kuyruğu kimde? Tabii ki bende! Bu derste \"en\" demeyi öğreneceksin."
+
+[[words]]
+en = "world"
+tr = "dünya"
+example = "There are many languages in the world."
+example_tr = "Dünyada birçok dil var."
+
+[[words]]
+en = "high"
+tr = "yüksek"
+example = "This mountain is very high."
+example_tr = "Bu dağ çok yüksek."
+
+[[words]]
+en = "mountain"
+tr = "dağ"
+example = "We can see the mountain from our window."
+example_tr = "Penceremizden dağı görebiliyoruz."
+
+[[words]]
+en = "river"
+tr = "nehir, ırmak"
+example = "There is a river near the village."
+example_tr = "Köyün yakınında bir nehir var."
+
+[[words]]
+en = "sea"
+tr = "deniz"
+example = "Our hotel is near the sea."
+example_tr = "Otelimiz denizin yakınında."
+
+[[words]]
+en = "building"
+tr = "bina"
+example = "My office is in that building."
+example_tr = "Ofisim şu binada."
+
+[[words]]
+en = "famous"
+tr = "ünlü"
+example = "Is he famous in Turkey?"
+example_tr = "Türkiye'de ünlü mü?"
+
+[[words]]
+en = "popular"
+tr = "popüler, sevilen"
+example = "Football is very popular here."
+example_tr = "Burada futbol çok sevilir."
+
+[[words]]
+en = "bad"
+tr = "kötü"
+example = "The weather is bad today."
+example_tr = "Bugün hava kötü."
+
+[[words]]
+en = "large"
+tr = "büyük, geniş"
+example = "They live in a large house."
+example_tr = "Büyük bir evde yaşıyorlar."
+
+[grammar]
+title = "Superlative: -est ve most"
+text = """
+Bir grubun içinde "en" demek için the + -est ya da the most: Ali is the tallest student in the class (Ali sınıfın en uzun öğrencisi).
+
+Kurallar comparative ile aynı. Kısa sıfata -est: tall → the tallest, cheap → the cheapest. e ile bitene -st: large → the largest. Son harf ikilenir: big → the biggest, hot → the hottest. y → iest: easy → the easiest, funny → the funniest.
+
+Uzun sıfatlarda the most: famous → the most famous, popular → the most popular, dangerous → the most dangerous.
+
+Düzensizler: good → better → the best, bad → worse → the worst, far → further → the furthest.
+
+the'yi unutma: "She is best student" yanlış, She is the best student. Yer için in (in the world, in my family), zaman için of (the best day of my life).
+
+Cümlede iki yapıyı birlikte görebilirsin: The Nile is longer than the Danube. It's the longest river in the world.
+"""
+examples = [
+  { en = "Everest is the highest mountain in the world.", tr = "Everest dünyanın en yüksek dağı." },
+  { en = "This is the cheapest hotel in the city.", tr = "Bu şehrin en ucuz oteli." },
+  { en = "Who is the most famous singer in Turkey?", tr = "Türkiye'nin en ünlü şarkıcısı kim?" },
+  { en = "It was the best day of my life.", tr = "Hayatımın en güzel günüydü." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This is the ___ building in the city."
+options = ["highest", "higher", "most high"]
+answer = "highest"
+tr = "Bu şehrin en yüksek binası."
+
+[[exercises]]
+kind = "gap"
+sentence = "She is the ___ singer in the country."
+options = ["most popular", "popularest", "more popular"]
+answer = "most popular"
+tr = "Ülkenin en sevilen şarkıcısı o."
+
+[[exercises]]
+kind = "gap"
+sentence = "Today is the ___ day of the year."
+options = ["hottest", "hotest", "most hot"]
+answer = "hottest"
+tr = "Bugün yılın en sıcak günü."
+
+[[exercises]]
+kind = "gap"
+sentence = "That was the ___ film of my life. I hated it!"
+options = ["worst", "baddest", "most bad"]
+answer = "worst"
+tr = "Hayatımın en kötü filmiydi. Nefret ettim!"
+
+[[exercises]]
+kind = "gap"
+sentence = "He is the best player ___ the team."
+options = ["in", "of", "than"]
+answer = "in"
+tr = "Takımın en iyi oyuncusu o."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She is the best student in the class.", "She is best student in the class.", "She is the most good student in the class."]
+answer = "She is the best student in the class."
+
+[[exercises]]
+kind = "choice"
+prompt = "easy sıfatının \"en\" hali hangisi?"
+options = ["the easiest", "the easyest", "the most easy"]
+answer = "the easiest"
+
+[[exercises]]
+kind = "order"
+answer = "What is the longest river in the world?"
+tr = "Dünyanın en uzun nehri hangisi?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu şehrin en ucuz oteli."
+answers = ["This is the cheapest hotel in the city", "This is the cheapest hotel in this city", "It's the cheapest hotel in the city", "It is the cheapest hotel in the city"]

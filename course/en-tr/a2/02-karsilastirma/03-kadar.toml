@@ -1,0 +1,134 @@
+id = "a2.karsilastirma.kadar"
+title = "Şehir mi, köy mü? as ... as"
+topics = ["Karşılaştırma", "as ... as", "Şehir ve köy"]
+fox = "Ben ormanda yaşarım; şehir kadar gürültülü değil ama market de yok! Sen şehri mi seversin, köyü mü?"
+
+[[words]]
+en = "town"
+tr = "kasaba, küçük şehir"
+example = "I live in a small town."
+example_tr = "Küçük bir kasabada yaşıyorum."
+
+[[words]]
+en = "village"
+tr = "köy"
+example = "My grandparents live in a village."
+example_tr = "Büyükannemle büyükbabam bir köyde yaşıyor."
+
+[[words]]
+en = "life"
+tr = "hayat, yaşam"
+example = "Life in the city is busy."
+example_tr = "Şehirde hayat yoğun."
+
+[[words]]
+en = "air"
+tr = "hava (soluduğumuz)"
+example = "The air in the village is clean."
+example_tr = "Köyde hava temiz."
+
+[[words]]
+en = "traffic"
+tr = "trafik"
+example = "There is a lot of traffic in the morning."
+example_tr = "Sabahları çok trafik var."
+
+[[words]]
+en = "crowded"
+tr = "kalabalık"
+example = "The bus is always crowded."
+example_tr = "Otobüs hep kalabalık."
+
+[[words]]
+en = "fresh"
+tr = "taze; temiz (hava)"
+example = "We buy fresh bread every morning."
+example_tr = "Her sabah taze ekmek alırız."
+
+[[words]]
+en = "healthy"
+tr = "sağlıklı"
+example = "Fruit is healthy."
+example_tr = "Meyve sağlıklıdır."
+
+[[words]]
+en = "nature"
+tr = "doğa"
+example = "I love nature."
+example_tr = "Doğayı çok severim."
+
+[grammar]
+title = "as ... as ve diğer karşılaştırmalar"
+text = """
+İki şey eşitse as + sıfat + as: Ali is as tall as Ece (Ali, Ece kadar uzun). Burada sıfat değişmez: "as taller as" yanlıştır.
+
+Olumsuzu not as ... as: The village isn't as crowded as the city (Köy şehir kadar kalabalık değil). Bu, "şehir daha kalabalık" demenin kibar ve sık kullanılan yoludur.
+
+Aynı ve farklı için: the same as (ile aynı), different from (-den farklı): My phone is the same as yours. Village life is different from city life.
+
+less (daha az) more'un tersidir ve uzun sıfatlarla kullanılır: The train is less expensive than the plane. Kısa sıfatlarda genelde not as ... as tercih edilir.
+
+Hatırlatma: comparative → than, as ... as → as, the same → as, different → from. "different than" Amerikan İngilizcesinde de duyulur.
+"""
+examples = [
+  { en = "My town isn't as big as Istanbul.", tr = "Kasabam İstanbul kadar büyük değil." },
+  { en = "Is the air in the city as fresh as in the village?", tr = "Şehirde hava köydeki kadar temiz mi?" },
+  { en = "Life in a village is different from life in a city.", tr = "Köy hayatı şehir hayatından farklı." },
+  { en = "His bag is the same as mine.", tr = "Onun çantası benimkiyle aynı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My sister is as tall ___ my mother."
+options = ["as", "than", "like"]
+answer = "as"
+tr = "Kız kardeşim annem kadar uzun."
+
+[[exercises]]
+kind = "gap"
+sentence = "The village isn't as ___ as the city."
+options = ["crowded", "more crowded", "crowdeder"]
+answer = "crowded"
+tr = "Köy şehir kadar kalabalık değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "Her answer is different ___ mine."
+options = ["from", "as", "of"]
+answer = "from"
+tr = "Onun cevabı benimkinden farklı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We have the same teacher ___ you."
+options = ["as", "than", "from"]
+answer = "as"
+tr = "Sizinle aynı öğretmenimiz var."
+
+[[exercises]]
+kind = "gap"
+sentence = "The bus is ___ expensive than the taxi."
+options = ["less", "fewer", "not as"]
+answer = "less"
+tr = "Otobüs taksiden daha ucuz."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The city isn't as safe as the village\" ne demek?"
+options = ["Köy şehirden daha güvenli.", "Şehir köyden daha güvenli.", "Şehir ve köy aynı derecede güvenli."]
+answer = "Köy şehirden daha güvenli."
+
+[[exercises]]
+kind = "order"
+answer = "Life in the city is different from life in the village."
+tr = "Şehirde hayat köydeki hayattan farklı."
+
+[[exercises]]
+kind = "translate"
+tr = "Kasabam İstanbul kadar büyük değil."
+answers = ["My town isn't as big as Istanbul", "My town is not as big as Istanbul", "My town isn't as large as Istanbul"]
+
+[[exercises]]
+kind = "translate"
+tr = "Sebzeler sağlıklıdır."
+answers = ["Vegetables are healthy"]

@@ -1,0 +1,150 @@
+id = "a2.karsilastirma.daha"
+title = "Daha büyük: bigger, more expensive"
+topics = ["Karşılaştırma", "Comparative"]
+fox = "Ben kediden daha hızlıyım ama kartaldan daha yavaşım! Bu derste iki şeyi karşılaştırmayı öğreneceksin."
+
+[[words]]
+en = "than"
+tr = "-den, -dan (karşılaştırmada)"
+example = "My brother is older than me."
+example_tr = "Ağabeyim benden büyük."
+
+[[words]]
+en = "easy"
+tr = "kolay"
+example = "This exercise is easy."
+example_tr = "Bu alıştırma kolay."
+
+[[words]]
+en = "difficult"
+tr = "zor"
+example = "Is English difficult?"
+example_tr = "İngilizce zor mu?"
+
+[[words]]
+en = "slow"
+tr = "yavaş"
+example = "The bus is very slow."
+example_tr = "Otobüs çok yavaş."
+
+[[words]]
+en = "safe"
+tr = "güvenli"
+example = "Is this street safe at night?"
+example_tr = "Bu sokak gece güvenli mi?"
+
+[[words]]
+en = "dangerous"
+tr = "tehlikeli"
+example = "Swimming here is dangerous."
+example_tr = "Burada yüzmek tehlikeli."
+
+[[words]]
+en = "clean"
+tr = "temiz; temizlemek"
+example = "The kitchen is clean."
+example_tr = "Mutfak temiz."
+
+[[words]]
+en = "dirty"
+tr = "kirli"
+example = "Your shoes are dirty."
+example_tr = "Ayakkabıların kirli."
+
+[[words]]
+en = "heavy"
+tr = "ağır"
+example = "This box is very heavy."
+example_tr = "Bu kutu çok ağır."
+
+[[words]]
+en = "comfortable"
+tr = "rahat"
+example = "This chair is very comfortable."
+example_tr = "Bu sandalye çok rahat."
+
+[grammar]
+title = "Comparative: -er ve more"
+text = """
+İki şeyi karşılaştırırken sıfat değişir ve ardından than (-den) gelir: Ali is taller than Ece (Ali Ece'den uzun).
+
+Kısa (tek heceli) sıfatlara -er: tall → taller, cheap → cheaper, old → older. e ile bitene yalnız -r: safe → safer, nice → nicer. Tek ünlü + tek ünsüzde son harf ikilenir: big → bigger, hot → hotter, thin → thinner.
+
+y ile biten iki heceli sıfatlarda y → ier: easy → easier, busy → busier, dirty → dirtier, funny → funnier.
+
+Uzun sıfatların önüne more: expensive → more expensive, dangerous → more dangerous, comfortable → more comfortable, difficult → more difficult. "more bigger" ya da "expensiver" yanlıştır.
+
+Düzensizler: good → better, bad → worse, far → further.
+
+than'den sonra nesne zamiri gelir: She is older than me. "than I am" da doğrudur.
+
+Farkı büyütmek için much, küçültmek için a bit: much bigger (çok daha büyük), a bit cheaper (biraz daha ucuz).
+"""
+examples = [
+  { en = "The train is faster than the bus.", tr = "Tren otobüsten daha hızlı." },
+  { en = "This test is easier than the last one.", tr = "Bu sınav öncekinden daha kolay." },
+  { en = "London is more expensive than Ankara.", tr = "Londra Ankara'dan daha pahalı." },
+  { en = "My new job is much better than my old job.", tr = "Yeni işim eskisinden çok daha iyi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My bag is ___ than yours."
+options = ["heavier", "heavyer", "more heavy"]
+answer = "heavier"
+tr = "Benim çantam seninkinden daha ağır."
+
+[[exercises]]
+kind = "gap"
+sentence = "A car is ___ than a bike."
+options = ["more expensive", "expensiver", "more expensiver"]
+answer = "more expensive"
+tr = "Araba bisikletten daha pahalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Today is ___ than yesterday."
+options = ["hotter", "hoter", "more hot"]
+answer = "hotter"
+tr = "Bugün dünden daha sıcak."
+
+[[exercises]]
+kind = "gap"
+sentence = "Your English is ___ than mine."
+options = ["better", "gooder", "more good"]
+answer = "better"
+tr = "Senin İngilizcen benimkinden daha iyi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Ece is taller ___ her mother."
+options = ["than", "from", "as"]
+answer = "than"
+tr = "Ece annesinden daha uzun."
+
+[[exercises]]
+kind = "choice"
+prompt = "bad sıfatının \"daha\" hali hangisi?"
+options = ["worse", "badder", "more bad"]
+answer = "worse"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Çok daha ucuz\" nasıl söylenir?"
+options = ["much cheaper", "very cheaper", "more cheaper"]
+answer = "much cheaper"
+
+[[exercises]]
+kind = "order"
+answer = "Is the train faster than the bus?"
+tr = "Tren otobüsten daha hızlı mı?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu sandalye daha rahat."
+answers = ["This chair is more comfortable"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ablam benden büyük."
+answers = ["My sister is older than me", "My sister is older than I am"]

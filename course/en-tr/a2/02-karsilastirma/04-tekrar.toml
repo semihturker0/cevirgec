@@ -1,0 +1,67 @@
+id = "a2.karsilastirma.tekrar"
+title = "Tekrar: Karşılaştırma"
+topics = ["Tekrar"]
+fox = "Daha iyi, en iyi... Sen bu ünitenin en iyisisin! Hadi son bir tur."
+
+[[exercises]]
+kind = "gap"
+sentence = "The plane is ___ than the train."
+options = ["faster", "more fast", "fastest"]
+answer = "faster"
+tr = "Uçak trenden daha hızlı."
+
+[[exercises]]
+kind = "gap"
+sentence = "This is the ___ question in the test."
+options = ["most difficult", "difficultest", "more difficult"]
+answer = "most difficult"
+tr = "Bu sınavın en zor sorusu."
+
+[[exercises]]
+kind = "gap"
+sentence = "My room is ___ than my brother's room."
+options = ["dirtier", "dirtyer", "more dirty"]
+answer = "dirtier"
+tr = "Benim odam ağabeyimin odasından daha kirli."
+
+[[exercises]]
+kind = "gap"
+sentence = "Who is the ___ player in your team?"
+options = ["best", "better", "goodest"]
+answer = "best"
+tr = "Takımınızın en iyi oyuncusu kim?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Tea isn't as expensive ___ coffee here."
+options = ["as", "than", "from"]
+answer = "as"
+tr = "Burada çay kahve kadar pahalı değil."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["My car is bigger than yours.", "My car is more big than yours.", "My car is biger than yours."]
+answer = "My car is bigger than yours."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Your bag is the same as mine.", "Your bag is the same than mine.", "Your bag is same mine."]
+answer = "Your bag is the same as mine."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Çok daha kolay\" nasıl söylenir?"
+options = ["much easier", "very easier", "more easier"]
+answer = "much easier"
+
+[[exercises]]
+kind = "order"
+answer = "Is the city safer than the village?"
+tr = "Şehir köyden daha güvenli mi?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu dünyanın en yüksek binası mı?"
+answers = ["Is this the highest building in the world", "Is this the tallest building in the world", "Is it the highest building in the world", "Is it the tallest building in the world"]
