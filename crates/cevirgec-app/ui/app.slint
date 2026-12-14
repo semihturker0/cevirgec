@@ -66,6 +66,15 @@ global Icons {
     out property <string> more: "M5 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z M19 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z";
 }
 
+// The software keyboard (phones): where the focused text field is, so the
+// page can scroll it out from under the keyboard. Fields report themselves.
+global Keyboard {
+    in-out property <length> field-top;
+    in-out property <length> field-bottom;
+    // Counts up each time a field gains focus.
+    in-out property <int> focused;
+}
+
 // A byte range in a string; start = -1 means "nothing".
 export struct Span {
     start: int,
@@ -1112,7 +1121,7 @@ component Field inherits VerticalLayout {
         font-weight: 500;
         color: Theme.ink;
     }
-    Rectangle {
+    box := Rectangle {
         height: 44px;
         border-radius: 10px;
         background: Theme.surface;
@@ -1123,6 +1132,13 @@ component Field inherits VerticalLayout {
             padding-right: 12px;
             input := TextInput {
                 text <=> root.text;
+                changed has-focus => {
+                    if (self.has-focus) {
+                        Keyboard.field-top = box.absolute-position.y;
+                        Keyboard.field-bottom = box.absolute-position.y + box.height;
+                        Keyboard.focused += 1;
+                    }
+                }
                 edited => { root.edited(self.text); }
                 single-line: true;
                 input-type: root.secret ? InputType.password : InputType.text;
@@ -2365,7 +2381,57 @@ export component AppWindow inherits Window {
     // Phone layout: the analysis panel as a sheet over the text. It opens
     // when something is selected and covers about half the page.
     in-out property <bool> word-sheet-open;
-    out property <length> word-sheet-height: max(320px, root.height * 0.55);
+    out property <length> word-sheet-height: min(max(320px, root.height * 0.55),
+        root.height - root.keyboard-height - root.safe-area-insets.top - 140px);
+
+    // The software keyboard: how much of the window's bottom it covers. The
+    // pages end above it (the tab bar hides meanwhile), and the focused
+    // field is scrolled into view. keyboard-test: snapshot only (the real
+    // keyboard cannot be faked from outside).
+    in-out property <length> keyboard-test;
+    out property <length> keyboard-height: max(root.keyboard-test,
+        root.virtual-keyboard-size.height > 0 ? max(0px, root.height - root.virtual-keyboard-position.y) : 0px);
+    property <int> field-focused: Keyboard.focused;
+    changed keyboard-height => { root.reveal-field(); }
+    changed field-focused => { root.reveal-field(); }
+
+    // A page's new scroll position, `shift` further down, within its bounds.
+    pure function scrolled(y: length, height: length, content: length, shift: length) -> length {
+        return max(min(0px, height - content), y - shift);
+    }
+
+    function reveal-field() {
+        if (root.keyboard-height <= 0) {
+            return;
+        }
+        let limit = root.height - root.keyboard-height - 16px;
+        if (Keyboard.field-bottom <= limit) {
+            return;
+        }
+        // Down far enough to show the field, but never past its top.
+        let shift = min(Keyboard.field-bottom - limit, Keyboard.field-top - root.safe-area-insets.top - 16px);
+        if (root.page == 6) {
+            let y = root.scrolled(practice-scroll.content-y, practice-scroll.height, practice-scroll.content-height, shift);
+            Keyboard.field-bottom += y - practice-scroll.content-y;
+            Keyboard.field-top += y - practice-scroll.content-y;
+            practice-scroll.content-y = y;
+        } else if (root.page == 2) {
+            let y = root.scrolled(settings-scroll.content-y, settings-scroll.height, settings-scroll.content-height, shift);
+            Keyboard.field-bottom += y - settings-scroll.content-y;
+            Keyboard.field-top += y - settings-scroll.content-y;
+            settings-scroll.content-y = y;
+        } else if (root.page == 3) {
+            let y = root.scrolled(library-scroll.content-y, library-scroll.height, library-scroll.content-height, shift);
+            Keyboard.field-bottom += y - library-scroll.content-y;
+            Keyboard.field-top += y - library-scroll.content-y;
+            library-scroll.content-y = y;
+        } else if (root.page == 4) {
+            let y = root.scrolled(cards-scroll.content-y, cards-scroll.height, cards-scroll.content-height, shift);
+            Keyboard.field-bottom += y - cards-scroll.content-y;
+            Keyboard.field-top += y - cards-scroll.content-y;
+            cards-scroll.content-y = y;
+        }
+    }
 
     public function close-word-sheet() {
         root.word-sheet-open = false;
@@ -2503,7 +2569,10 @@ export component AppWindow inherits Window {
     }
 
     HorizontalLayout {
-        padding-top: Theme.compact ? root.safe-area-insets.top : 0;
+        // The system's bars (phones), and the keyboard while it is up.
+        padding-top: root.safe-area-insets.top;
+        padding-bottom: root.keyboard-height > 0 ? root.keyboard-height
+            : Theme.compact ? 0 : root.safe-area-insets.bottom;
         // ── Side menu (wide windows) ───────────────────────────────
         Rectangle {
             visible: !Theme.compact;
@@ -3922,7 +3991,7 @@ export component AppWindow inherits Window {
                     return reject;
                 }
 
-                Flickable {
+                practice-scroll := Flickable {
                     width: parent.width;
                     height: parent.height;
                     content-height: practice-page.preferred-height;
@@ -4622,7 +4691,7 @@ export component AppWindow inherits Window {
                 height: parent.height;
 
                 // Scrolls once the cards are taller than the window.
-                Flickable {
+                settings-scroll := Flickable {
                     width: parent.width;
                     height: parent.height;
                     content-height: settings-page.preferred-height;
@@ -5573,7 +5642,7 @@ export component AppWindow inherits Window {
                 width: parent.width;
                 height: parent.height;
 
-                Flickable {
+                library-scroll := Flickable {
                     width: parent.width;
                     height: parent.height;
                     content-height: library.preferred-height;
@@ -5630,7 +5699,7 @@ export component AppWindow inherits Window {
                                                 font-weight: 500;
                                                 color: Theme.ink;
                                             }
-                                            Rectangle {
+                                            body-box := Rectangle {
                                                 height: 180px;
                                                 border-radius: 10px;
                                                 background: Theme.surface;
@@ -5646,6 +5715,13 @@ export component AppWindow inherits Window {
                                                     body := TextInput {
                                                         width: body-scroll.width;
                                                         text <=> root.import-body;
+                                                        changed has-focus => {
+                                                            if (self.has-focus) {
+                                                                Keyboard.field-top = body-box.absolute-position.y;
+                                                                Keyboard.field-bottom = body-box.absolute-position.y + body-box.height;
+                                                                Keyboard.focused += 1;
+                                                            }
+                                                        }
                                                         single-line: false;
                                                         wrap: word-wrap;
                                                         font-size: 14px;
@@ -5966,7 +6042,7 @@ export component AppWindow inherits Window {
                 width: parent.width;
                 height: parent.height;
 
-                Flickable {
+                cards-scroll := Flickable {
                     width: parent.width;
                     height: parent.height;
                     content-height: card-page.preferred-height;
@@ -6251,8 +6327,8 @@ export component AppWindow inherits Window {
             }
         } // pages
 
-            // ── Tab bar (phone layout) ─────────────────────────────
-            if Theme.compact: Rectangle {
+            // ── Tab bar (phone layout; hidden while typing) ────────
+            if Theme.compact && root.keyboard-height <= 0: Rectangle {
                 height: root.tab-bar-height;
                 background: Theme.surface;
                 Rectangle {

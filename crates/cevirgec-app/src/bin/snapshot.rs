@@ -513,6 +513,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     if args.iter().any(|a| a == "--touch") {
         ui.global::<cevirgec_app::Theme>().set_touch(true);
     }
+    // --keyboard N: as if a software keyboard N pixels high were up.
+    if let Some(h) = arg_value(&args, "--keyboard").and_then(|h| h.parse::<f32>().ok()) {
+        ui.set_keyboard_test(h);
+    }
     // --more: the phone layout's "More" sheet, open (with --width under 720).
     if args.iter().any(|a| a == "--more") {
         ui.set_more_open(true);
