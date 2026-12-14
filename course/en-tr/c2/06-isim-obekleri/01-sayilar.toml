@@ -1,0 +1,156 @@
+id = "c2.isim.sayilar"
+title = "Rakamlar ve eğilimler"
+topics = ["Veri anlatımı", "Grafik ve istatistik"]
+fox = "Grafikte fındık fiyatları önce istikrarlı, sonra çarpıcı biçimde yükseliyor! Bu derste verileri ve eğilimleri kesin bir dille anlatmayı öğreneceksin."
+
+[[words]]
+en = "figure"
+tr = "rakam; şekil; figür"
+example = "The final figure was higher than expected."
+example_tr = "Son rakam beklenenden yüksekti."
+
+[[words]]
+en = "proportion"
+tr = "oran, pay"
+example = "A large proportion of students live at home."
+example_tr = "Öğrencilerin büyük bir kısmı evde yaşıyor."
+
+[[words]]
+en = "percentage"
+tr = "yüzde"
+example = "What percentage of people own a car?"
+example_tr = "İnsanların yüzde kaçının arabası var?"
+
+[[words]]
+en = "ratio"
+tr = "oran"
+example = "The ratio of teachers to students is 1 to 20."
+example_tr = "Öğretmen-öğrenci oranı 1'e 20."
+
+[[words]]
+en = "annual"
+tr = "yıllık"
+example = "The annual report is published in May."
+example_tr = "Yıllık rapor mayısta yayımlanıyor."
+
+[[words]]
+en = "peak"
+tr = "zirve; zirveye ulaşmak"
+example = "Sales reached a peak in December."
+example_tr = "Satışlar aralıkta zirveye ulaştı."
+
+[[words]]
+en = "steady"
+tr = "istikrarlı, sabit"
+example = "There was a steady increase in prices."
+example_tr = "Fiyatlarda istikrarlı bir artış oldu."
+
+[[words]]
+en = "dramatic"
+tr = "çarpıcı, büyük"
+example = "There was a dramatic fall in profits."
+example_tr = "Kârlarda çarpıcı bir düşüş oldu."
+
+[[words]]
+en = "statistic"
+tr = "istatistik"
+example = "This statistic is very worrying."
+example_tr = "Bu istatistik çok endişe verici."
+
+[[words]]
+en = "fraction"
+tr = "küçük bir kısım; kesir"
+example = "Only a fraction of the money was spent."
+example_tr = "Paranın yalnız küçük bir kısmı harcandı."
+
+[[words]]
+en = "gradual"
+tr = "kademeli, yavaş yavaş"
+example = "There has been a gradual improvement."
+example_tr = "Kademeli bir iyileşme oldu."
+
+[grammar]
+title = "Eğilimleri anlatmak"
+text = """
+Grafik ve verileri anlatırken iki yol var: fiil + zarf ya da sıfat + isim.
+
+Fiil + zarf: Prices rose sharply. Sales fell slightly. Unemployment remained steady.
+
+Sıfat + isim (daha yoğun, daha resmî): There was a sharp rise in prices. There was a slight fall in sales.
+
+Fiiller: rise / increase / grow / climb (artmak), fall / decrease / decline / drop (azalmak), peak (zirveye çıkmak), level off (sabitlenmek), fluctuate (dalgalanmak).
+
+Derece: dramatic / sharp / significant (büyük), steady / gradual (istikrarlı, yavaş), slight / marginal (küçük).
+
+Edatlar: rise by 10% (10 puan / yüzde 10 artış), rise to 50% (yüzde 50'ye çıkmak), from 20 to 30, a rise of 10%.
+
+Oran: a large / small proportion of, the majority of, one in five (beşte bir), three times as many.
+"""
+examples = [
+  { en = "Prices rose sharply in 2022.", tr = "Fiyatlar 2022'de keskin bir şekilde arttı." },
+  { en = "There was a sharp rise in prices in 2022.", tr = "2022'de fiyatlarda keskin bir artış oldu." },
+  { en = "Unemployment fell by 2% to 8%.", tr = "İşsizlik 2 puan düşerek %8'e indi." },
+  { en = "One in five people works from home.", tr = "Her beş kişiden biri evden çalışıyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "There was a sharp ___ in prices."
+options = ["rise", "risen", "raise"]
+answer = "rise"
+tr = "Fiyatlarda keskin bir artış oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "Sales increased ___ 10% last year."
+options = ["by", "with", "of"]
+answer = "by"
+tr = "Satışlar geçen yıl %10 arttı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Unemployment rose ___ 12%."
+options = ["to", "at", "on"]
+answer = "to"
+tr = "İşsizlik %12'ye yükseldi."
+
+[[exercises]]
+kind = "gap"
+sentence = "A large ___ of the population lives in cities."
+options = ["proportion", "ratio", "statistic"]
+answer = "proportion"
+tr = "Nüfusun büyük bir kısmı şehirlerde yaşıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Visitor numbers reached a ___ in August."
+options = ["peak", "fraction", "figure"]
+answer = "peak"
+tr = "Ziyaretçi sayısı ağustosta zirveye ulaştı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Prices fell slightly\" cümlesinin isimli hali hangisi?"
+options = ["There was a slight fall in prices.", "There was a slightly fall in prices.", "There was slight falling prices."]
+answer = "There was a slight fall in prices."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"one in five\" ne demek?"
+options = ["beşte bir", "beş tanede bir kez", "beşin içinde"]
+answer = "beşte bir"
+
+[[exercises]]
+kind = "order"
+answer = "There was a steady increase in prices."
+tr = "Fiyatlarda istikrarlı bir artış oldu."
+
+[[exercises]]
+kind = "translate"
+tr = "Yıllık rapor mayısta yayımlanıyor."
+answers = ["The annual report is published in May", "The annual report comes out in May"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu istatistik çok endişe verici."
+answers = ["This statistic is very worrying", "This statistic is very alarming", "This figure is very worrying"]

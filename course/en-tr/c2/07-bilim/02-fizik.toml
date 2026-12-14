@@ -1,0 +1,162 @@
+id = "c2.bilim.fizik"
+title = "Atomdan evrene: Fizik"
+topics = ["Fizik", "Bilimsel açıklama"]
+fox = "Bir elma neden yere düşer? Kütleçekim! Bu derste fiziğin temel kavramlarını ve neden-sonuç anlatımını öğreneceksin."
+
+[[words]]
+en = "electron"
+tr = "elektron"
+example = "An electron has a negative charge."
+example_tr = "Bir elektronun negatif yükü vardır."
+
+[[words]]
+en = "particle"
+tr = "parçacık"
+example = "A single particle of dust is invisible."
+example_tr = "Tek bir toz parçacığı görünmez."
+
+[[words]]
+en = "velocity"
+tr = "hız (yönlü)"
+example = "The velocity of the car was measured."
+example_tr = "Arabanın hızı ölçüldü."
+
+[[words]]
+en = "gravity"
+tr = "yerçekimi, kütleçekim"
+example = "Gravity keeps us on the ground."
+example_tr = "Yerçekimi bizi yerde tutar."
+
+[[words]]
+en = "radiation"
+tr = "radyasyon, ışınım"
+example = "Too much radiation is dangerous."
+example_tr = "Çok fazla radyasyon tehlikelidir."
+
+[[words]]
+en = "magnetic"
+tr = "manyetik"
+example = "The earth has a magnetic field."
+example_tr = "Dünyanın manyetik bir alanı var."
+
+[[words]]
+en = "quantum"
+tr = "kuantum"
+example = "Quantum physics is very complex."
+example_tr = "Kuantum fiziği çok karmaşıktır."
+
+[[words]]
+en = "atom"
+tr = "atom"
+example = "An atom is extremely small."
+example_tr = "Bir atom son derece küçüktür."
+
+[[words]]
+en = "nuclear"
+tr = "nükleer"
+example = "Nuclear power is controversial."
+example_tr = "Nükleer enerji tartışmalıdır."
+
+[[words]]
+en = "mass"
+tr = "kütle; kitle"
+example = "The mass of the object is 5 kg."
+example_tr = "Nesnenin kütlesi 5 kg."
+
+[[words]]
+en = "wavelength"
+tr = "dalga boyu"
+example = "Blue light has a short wavelength."
+example_tr = "Mavi ışığın dalga boyu kısadır."
+
+[[words]]
+en = "physics"
+tr = "fizik"
+example = "She studied physics at university."
+example_tr = "Üniversitede fizik okudu."
+
+[grammar]
+title = "Bilimsel açıklama ve neden-sonuç"
+text = """
+Fiziksel olayları açıklarken neden-sonuç ilişkisi kesin kurulur.
+
+Neden: due to, as a result of, because of, owing to: The ice melted as a result of the heat.
+
+Sonuç fiilleri: cause, lead to, result in, give rise to (yol açmak): Heat causes metals to expand.
+
+Koşul ve genel doğrular (zero conditional): If you heat water to 100°C, it boils. When light passes through a prism, it splits into colours.
+
+Oran ve orantı: The higher the temperature, the faster the reaction. X is proportional to Y (X, Y ile orantılıdır).
+
+Süreç anlatımı (edilgen + sıralama): First, the gas is heated. It is then compressed, and finally it is cooled.
+
+Bilimsel temkin: This may be explained by... / This suggests that... / Further research is needed.
+"""
+examples = [
+  { en = "When water is heated to 100°C, it boils.", tr = "Su 100°C'ye ısıtıldığında kaynar." },
+  { en = "The higher the temperature, the faster the reaction.", tr = "Sıcaklık ne kadar yüksekse tepkime o kadar hızlıdır." },
+  { en = "Exposure to radiation can give rise to serious illness.", tr = "Radyasyona maruz kalmak ciddi hastalıklara yol açabilir." },
+  { en = "Further research is needed to confirm this.", tr = "Bunu doğrulamak için daha fazla araştırma gerekiyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "When ice is heated, it ___."
+options = ["melts", "will melt", "melted"]
+answer = "melts"
+tr = "Buz ısıtıldığında erir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The higher the speed, the ___ the risk."
+options = ["greater", "great", "greatest"]
+answer = "greater"
+tr = "Hız ne kadar yüksekse risk o kadar büyük."
+
+[[exercises]]
+kind = "gap"
+sentence = "Radiation can give ___ to cancer."
+options = ["rise", "raise", "result"]
+answer = "rise"
+tr = "Radyasyon kansere yol açabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ keeps the moon in orbit around the earth."
+options = ["Gravity", "Velocity", "Radiation"]
+answer = "Gravity"
+tr = "Kütleçekim ayı dünyanın etrafındaki yörüngede tutar."
+
+[[exercises]]
+kind = "gap"
+sentence = "An ___ has a negative charge."
+options = ["electron", "atom", "mass"]
+answer = "electron"
+tr = "Bir elektronun negatif yükü vardır."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Further research is needed\" ne anlatır?"
+options = ["Daha fazla araştırma gerekiyor.", "Araştırma bitti.", "Araştırma gereksiz."]
+answer = "Daha fazla araştırma gerekiyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"X is proportional to Y\" ne demek?"
+options = ["X, Y ile orantılıdır.", "X, Y'nin bir parçasıdır.", "X, Y'den büyüktür."]
+answer = "X, Y ile orantılıdır."
+
+[[exercises]]
+kind = "order"
+answer = "Gravity keeps us on the ground."
+tr = "Yerçekimi bizi yerde tutar."
+
+[[exercises]]
+kind = "translate"
+tr = "Nükleer enerji tartışmalıdır."
+answers = ["Nuclear power is controversial", "Nuclear energy is controversial"]
+
+[[exercises]]
+kind = "translate"
+tr = "Üniversitede fizik okudu."
+answers = ["She studied physics at university", "He studied physics at university", "She studied physics at college", "He studied physics at college"]

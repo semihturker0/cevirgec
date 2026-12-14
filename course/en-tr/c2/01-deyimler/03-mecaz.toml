@@ -1,0 +1,162 @@
+id = "c2.deyimler.mecaz"
+title = "Fikirler kök salar: Mecazlar"
+topics = ["Mecaz (metaphor)", "Kavramsal mecazlar"]
+fox = "Fikirler tohum gibidir: ekilir, kök salar, meyve verir! İngilizce de Türkçe gibi mecazlarla doludur. Bu derste onları fark etmeyi öğreneceksin."
+
+[[words]]
+en = "grasp"
+tr = "kavramak, anlamak; kavrayış"
+example = "I couldn't grasp the main idea."
+example_tr = "Ana fikri kavrayamadım."
+
+[[words]]
+en = "absorb"
+tr = "emmek, özümsemek"
+example = "Children absorb information quickly."
+example_tr = "Çocuklar bilgiyi hızla özümser."
+
+[[words]]
+en = "wave"
+tr = "dalga; el sallamak"
+example = "A wave of protests swept the country."
+example_tr = "Ülkeyi bir protesto dalgası sardı."
+
+[[words]]
+en = "root"
+tr = "kök; köken"
+example = "Money is the root of the problem."
+example_tr = "Para sorunun kökü."
+
+[[words]]
+en = "seed"
+tr = "tohum"
+example = "The seed of the idea came from a book."
+example_tr = "Fikrin tohumu bir kitaptan geldi."
+
+[[words]]
+en = "harvest"
+tr = "hasat; hasat etmek"
+example = "We will harvest the benefits later."
+example_tr = "Faydalarını sonra toplayacağız."
+
+[[words]]
+en = "flow"
+tr = "akış; akmak"
+example = "The flow of information is very fast."
+example_tr = "Bilgi akışı çok hızlı."
+
+[[words]]
+en = "foundation"
+tr = "temel; vakıf"
+example = "Trust is the foundation of a good relationship."
+example_tr = "Güven iyi bir ilişkinin temelidir."
+
+[[words]]
+en = "frame"
+tr = "çerçeve; çerçevelemek"
+example = "How you frame the question matters."
+example_tr = "Soruyu nasıl çerçevelediğin önemli."
+
+[[words]]
+en = "core"
+tr = "öz, çekirdek"
+example = "This is the core of the problem."
+example_tr = "Sorunun özü bu."
+
+[[words]]
+en = "trigger"
+tr = "tetiklemek; tetik"
+example = "Stress can trigger headaches."
+example_tr = "Stres baş ağrılarını tetikleyebilir."
+
+[[words]]
+en = "thread"
+tr = "iplik; ana fikir"
+example = "I lost the thread of the conversation."
+example_tr = "Konuşmanın ipini kaçırdım."
+
+[grammar]
+title = "Kavramsal mecazlar"
+text = """
+Günlük dil, çoğu zaman fark etmeden kullandığımız mecazlarla doludur. Bunlar sistemlidir: bir kavram başka bir kavram üzerinden anlatılır.
+
+Fikirler bitkidir: an idea takes root (kök salar), plant a seed (tohum ekmek), the fruit of our work (emeğimizin meyvesi).
+
+Anlamak tutmaktır: grasp an idea (kavramak), hold a view (bir görüşe sahip olmak), I can't get hold of it.
+
+Zaman paradır: spend / waste / save time, time is running out.
+
+Tartışma savaştır: attack an argument, defend a position, win an argument, shoot down an idea.
+
+Bilgi sudur: a flood of information, absorb knowledge, information flows.
+
+Mecazları fark etmek hem anlamayı hem de zengin bir üslubu destekler. Türkçe ile çoğu zaman örtüşür (kök salmak, kavramak), bazen örtüşmez.
+"""
+examples = [
+  { en = "The idea quickly took root.", tr = "Fikir hızla kök saldı." },
+  { en = "We're running out of time.", tr = "Zamanımız tükeniyor." },
+  { en = "She shot down every idea I had.", tr = "Bütün fikirlerimi yerle bir etti." },
+  { en = "We were hit by a flood of emails.", tr = "E-posta selinin altında kaldık." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It's hard to ___ such a complex idea."
+options = ["grasp", "harvest", "flow"]
+answer = "grasp"
+tr = "Böyle karmaşık bir fikri kavramak zor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Trust is the ___ of every friendship."
+options = ["foundation", "seed", "wave"]
+answer = "foundation"
+tr = "Güven her dostluğun temelidir."
+
+[[exercises]]
+kind = "gap"
+sentence = "We are running ___ of time."
+options = ["out", "away", "off"]
+answer = "out"
+tr = "Zamanımız tükeniyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Bright lights can ___ a headache."
+options = ["trigger", "frame", "absorb"]
+answer = "trigger"
+tr = "Parlak ışıklar baş ağrısını tetikleyebilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "I lost the ___ of his argument."
+options = ["thread", "root", "core"]
+answer = "thread"
+tr = "Argümanının ipini kaçırdım."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Time is money\" mecazına uyan ifade hangisi?"
+options = ["Don't waste my time.", "Time flies.", "Time will tell."]
+answer = "Don't waste my time."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The idea took root\" ne demek?"
+options = ["Fikir kök saldı, yerleşti.", "Fikir kökünden söküldü.", "Fikir unutuldu."]
+answer = "Fikir kök saldı, yerleşti."
+
+[[exercises]]
+kind = "order"
+answer = "Money is the root of the problem."
+tr = "Para sorunun kökü."
+
+[[exercises]]
+kind = "translate"
+tr = "Sorunun özü bu."
+answers = ["This is the core of the problem", "That is the core of the problem", "This is the heart of the problem"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ana fikri kavrayamadım."
+answers = ["I couldn't grasp the main idea", "I could not grasp the main idea", "I couldn't understand the main idea"]

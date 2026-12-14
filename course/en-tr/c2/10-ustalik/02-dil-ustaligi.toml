@@ -1,0 +1,152 @@
+id = "c2.ustalik.dil"
+title = "Dil ustalığı"
+topics = ["Dil öğrenimi", "Akıcılık ve doğruluk"]
+fox = "Bir dili ustaca kullanmak, kelimeleri bilmekten fazlasıdır: içgüdü, kendiliğindenlik, güven... Bu derste dil öğrenimini İngilizce konuşabileceksin."
+
+[[words]]
+en = "articulate"
+tr = "kendini iyi ifade eden; ifade etmek"
+example = "She's very articulate."
+example_tr = "Kendini çok iyi ifade ediyor."
+
+[[words]]
+en = "competence"
+tr = "yeterlilik, yetkinlik"
+example = "He has a high level of competence in English."
+example_tr = "İngilizcede yüksek düzeyde yetkinliği var."
+
+[[words]]
+en = "comprehension"
+tr = "anlama, kavrama"
+example = "The test checks reading comprehension."
+example_tr = "Sınav okuduğunu anlamayı ölçüyor."
+
+[[words]]
+en = "spontaneous"
+tr = "kendiliğinden, doğaçlama"
+example = "Her answer was quick and spontaneous."
+example_tr = "Cevabı hızlı ve doğaldı."
+
+[[words]]
+en = "fascinate"
+tr = "büyülemek"
+example = "Old maps fascinate me."
+example_tr = "Eski haritalar beni büyülüyor."
+
+[[words]]
+en = "expertise"
+tr = "uzmanlık"
+example = "We need someone with technical expertise."
+example_tr = "Teknik uzmanlığı olan birine ihtiyacımız var."
+
+[[words]]
+en = "acquire"
+tr = "edinmek, kazanmak"
+example = "Children acquire language naturally."
+example_tr = "Çocuklar dili doğal olarak edinir."
+
+[[words]]
+en = "retain"
+tr = "akılda tutmak, korumak"
+example = "It's hard to retain so much new vocabulary."
+example_tr = "Bu kadar çok yeni kelimeyi akılda tutmak zor."
+
+[[words]]
+en = "instinct"
+tr = "içgüdü"
+example = "Trust your instinct."
+example_tr = "İçgüdüne güven."
+
+[[words]]
+en = "master"
+tr = "ustalaşmak; usta"
+example = "It takes years to master a language."
+example_tr = "Bir dilde ustalaşmak yıllar alır."
+
+[[words]]
+en = "confidence"
+tr = "güven, özgüven"
+example = "Practice will give you confidence."
+example_tr = "Pratik sana özgüven verecek."
+
+[grammar]
+title = "Akıcılık ve doğruluk"
+text = """
+Dil becerisi iki ayağa dayanır: doğruluk (accuracy: hatasız kullanmak) ve akıcılık (fluency: takılmadan, doğal konuşmak). C2'de ikisi dengededir.
+
+Doğal konuşmanın işaretleri: söylem belirleyicileri (well, actually, mind you), belirsiz dil (sort of, or so), kısaltma ve eksiltme (I'd love to, I think so), collocation'lar (make a decision, take a risk).
+
+Kalıcı öğrenme için: kelimeyi cümle içinde öğren (bu kursun kelime kartları gibi), düzenli tekrar et (aralıklı tekrar), aktif kullan (yaz, konuş), bol oku ve dinle (exposure).
+
+Dil öğrenimi kelimeleri: acquire a language (edinmek), pick up a language (doğal olarak kapmak), brush up on (tazelemek), get by in (idare edecek kadar bilmek), be fluent in, have a good command of (iyi derecede hâkim olmak).
+
+I can get by in German, but I'm fluent in English.
+"""
+examples = [
+  { en = "She has a good command of English.", tr = "İngilizceye iyi derecede hâkim." },
+  { en = "I picked up some Spanish while travelling.", tr = "Seyahat ederken biraz İspanyolca kaptım." },
+  { en = "I need to brush up on my French.", tr = "Fransızcamı tazelemem gerek." },
+  { en = "I can get by in Italian.", tr = "İtalyancada idare edebiliyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I need to brush ___ on my German before the trip."
+options = ["up", "out", "off"]
+answer = "up"
+tr = "Yolculuktan önce Almancamı tazelemem gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "She has an excellent ___ of English."
+options = ["command", "comprehension", "instinct"]
+answer = "command"
+tr = "İngilizceye mükemmel derecede hâkim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I can ___ by in Spanish, but I'm not fluent."
+options = ["get", "go", "make"]
+answer = "get"
+tr = "İspanyolcada idare edebiliyorum ama akıcı değilim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Children ___ languages very easily."
+options = ["acquire", "retain", "fascinate"]
+answer = "acquire"
+tr = "Çocuklar dilleri çok kolay edinir."
+
+[[exercises]]
+kind = "gap"
+sentence = "It takes years to ___ an instrument."
+options = ["master", "fascinate", "articulate"]
+answer = "master"
+tr = "Bir enstrümanda ustalaşmak yıllar alır."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"accuracy\" ile \"fluency\" farkı nedir?"
+options = ["Biri hatasızlık, diğeri akıcılık.", "İkisi aynı.", "Biri yazma, diğeri okuma."]
+answer = "Biri hatasızlık, diğeri akıcılık."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"pick up a language\" ne demek?"
+options = ["bir dili doğal yoldan kapmak", "bir dili yerden almak", "bir dili unutmak"]
+answer = "bir dili doğal yoldan kapmak"
+
+[[exercises]]
+kind = "order"
+answer = "Practice will give you confidence."
+tr = "Pratik sana özgüven verecek."
+
+[[exercises]]
+kind = "translate"
+tr = "İçgüdüne güven."
+answers = ["Trust your instinct", "Trust your instincts"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kendini çok iyi ifade ediyor."
+answers = ["She's very articulate", "He's very articulate", "She is very articulate", "He is very articulate"]

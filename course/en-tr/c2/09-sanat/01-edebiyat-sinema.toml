@@ -1,0 +1,150 @@
+id = "c2.sanat.edebiyat"
+title = "Edebiyat ve sinema"
+topics = ["Edebiyat ve sinema", "Eser çözümleme"]
+fox = "Bir film yalnız hikâye değildir: mekân, simgeler, tekrar eden motifler... Bu derste bir eseri derinlemesine çözümlemeyi öğreneceksin."
+
+[[words]]
+en = "portray"
+tr = "canlandırmak, tasvir etmek"
+example = "The director wanted to portray village life honestly."
+example_tr = "Yönetmen köy hayatını dürüstçe tasvir etmek istedi."
+
+[[words]]
+en = "depict"
+tr = "betimlemek, resmetmek"
+example = "The artist tried to depict a storm at sea."
+example_tr = "Sanatçı denizdeki bir fırtınayı resmetmeye çalıştı."
+
+[[words]]
+en = "symbolic"
+tr = "sembolik, simgesel"
+example = "The red door is symbolic of danger."
+example_tr = "Kırmızı kapı tehlikenin simgesi."
+
+[[words]]
+en = "motif"
+tr = "motif"
+example = "Water is a recurring motif in the novel."
+example_tr = "Su, romanda tekrar eden bir motif."
+
+[[words]]
+en = "comedy"
+tr = "komedi"
+example = "It's a romantic comedy."
+example_tr = "Romantik bir komedi."
+
+[[words]]
+en = "drama"
+tr = "dram; tiyatro"
+example = "She studied drama at university."
+example_tr = "Üniversitede tiyatro okudu."
+
+[[words]]
+en = "setting"
+tr = "mekân, zaman ve yer; ayar"
+example = "The setting of the story is Istanbul in the 1950s."
+example_tr = "Hikâyenin mekânı 1950'lerin İstanbul'u."
+
+[[words]]
+en = "episode"
+tr = "bölüm (dizi); olay"
+example = "I watched the last episode last night."
+example_tr = "Son bölümü dün gece izledim."
+
+[[words]]
+en = "cast"
+tr = "oyuncu kadrosu; atmak"
+example = "The film has an excellent cast."
+example_tr = "Filmin mükemmel bir oyuncu kadrosu var."
+
+[[words]]
+en = "cinema"
+tr = "sinema"
+example = "Turkish cinema has produced many great films."
+example_tr = "Türk sineması birçok harika film üretti."
+
+[grammar]
+title = "Bir eseri çözümlemek"
+text = """
+Edebî ve sinemasal eleştiride kullanılan kalıplar:
+
+Konu ve tema: The novel explores / deals with / focuses on the theme of loss.
+
+Tasvir: The film portrays / depicts / presents the city as a dark and dangerous place.
+
+Simge: The red door symbolises / represents / stands for danger. Water is a recurring motif.
+
+Teknik: The story is told from the point of view of a child. The narrative moves back and forth in time.
+
+Değerlendirme: The ending is deliberately ambiguous. The characters are vividly drawn. The plot is somewhat predictable.
+
+Eserin içeriğini anlatırken genelde geniş zaman kullanılır (historic present): In the first chapter, the hero leaves home and meets a stranger.
+"""
+examples = [
+  { en = "The novel explores the theme of identity.", tr = "Roman kimlik temasını işliyor." },
+  { en = "The city is portrayed as cold and lonely.", tr = "Şehir soğuk ve yalnız bir yer olarak tasvir ediliyor." },
+  { en = "The story is told from the point of view of a child.", tr = "Hikâye bir çocuğun bakış açısından anlatılıyor." },
+  { en = "In the final scene, the hero returns home.", tr = "Son sahnede kahraman eve döner." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The novel ___ the theme of loss."
+options = ["explores", "explore", "exploring"]
+answer = "explores"
+tr = "Roman kayıp temasını işliyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The story is told from the point of ___ of a soldier."
+options = ["view", "sight", "look"]
+answer = "view"
+tr = "Hikâye bir askerin bakış açısından anlatılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The dove is ___ of peace."
+options = ["symbolic", "symbol", "symbolise"]
+answer = "symbolic"
+tr = "Güvercin barışın simgesidir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ of the film is a small town in Scotland."
+options = ["setting", "cast", "episode"]
+answer = "setting"
+tr = "Filmin mekânı İskoçya'da küçük bir kasaba."
+
+[[exercises]]
+kind = "gap"
+sentence = "In the first chapter, the hero ___ home."
+options = ["leaves", "left", "will leave"]
+answer = "leaves"
+tr = "İlk bölümde kahraman evden ayrılır."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"cast\" bir filmde ne demek?"
+options = ["oyuncu kadrosu", "senaryo", "kamera"]
+answer = "oyuncu kadrosu"
+
+[[exercises]]
+kind = "choice"
+prompt = "Bir eserin olay örgüsü anlatılırken genelde hangi zaman kullanılır?"
+options = ["Geniş zaman (present simple)", "Gelecek zaman", "Past perfect"]
+answer = "Geniş zaman (present simple)"
+
+[[exercises]]
+kind = "order"
+answer = "The film portrays life in a small village."
+tr = "Film küçük bir köydeki hayatı tasvir ediyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Son bölümü dün gece izledim."
+answers = ["I watched the last episode last night", "I watched the final episode last night", "Last night I watched the last episode"]
+
+[[exercises]]
+kind = "translate"
+tr = "Romantik bir komedi."
+answers = ["It's a romantic comedy", "It is a romantic comedy"]

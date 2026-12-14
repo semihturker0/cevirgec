@@ -1,0 +1,162 @@
+id = "c2.toplum.yonetim"
+title = "İdeolojiler ve yönetim"
+topics = ["Siyaset", "Yönetim ve ideolojiler"]
+fox = "Ormanın anayasası kısa ama net: \"Herkes fındığını paylaşır!\" Bu derste siyaset ve yönetim üzerine ileri düzey kelimeleri öğreneceksin."
+
+[[words]]
+en = "ideology"
+tr = "ideoloji"
+example = "Each ideology has its supporters."
+example_tr = "Her ideolojinin destekçileri var."
+
+[[words]]
+en = "constitution"
+tr = "anayasa"
+example = "The constitution protects freedom of speech."
+example_tr = "Anayasa ifade özgürlüğünü korur."
+
+[[words]]
+en = "corruption"
+tr = "yolsuzluk"
+example = "Corruption is a serious problem in many countries."
+example_tr = "Yolsuzluk birçok ülkede ciddi bir sorun."
+
+[[words]]
+en = "civil"
+tr = "sivil, medeni"
+example = "Civil rights were won after a long struggle."
+example_tr = "Medeni haklar uzun bir mücadeleden sonra kazanıldı."
+
+[[words]]
+en = "liberal"
+tr = "liberal, özgürlükçü"
+example = "She has very liberal views."
+example_tr = "Çok özgürlükçü görüşleri var."
+
+[[words]]
+en = "conservative"
+tr = "muhafazakâr"
+example = "He's quite conservative."
+example_tr = "Oldukça muhafazakâr biri."
+
+[[words]]
+en = "radical"
+tr = "radikal, köklü"
+example = "We need radical change."
+example_tr = "Köklü bir değişikliğe ihtiyacımız var."
+
+[[words]]
+en = "elite"
+tr = "seçkinler, elit"
+example = "Power is held by a small elite."
+example_tr = "Güç küçük bir seçkin grubun elinde."
+
+[[words]]
+en = "capitalism"
+tr = "kapitalizm"
+example = "Capitalism has both supporters and critics."
+example_tr = "Kapitalizmin hem destekçileri hem eleştirmenleri var."
+
+[[words]]
+en = "federal"
+tr = "federal"
+example = "Germany has a federal system."
+example_tr = "Almanya'nın federal bir sistemi var."
+
+[[words]]
+en = "governor"
+tr = "vali"
+example = "The governor visited the flood area."
+example_tr = "Vali sel bölgesini ziyaret etti."
+
+[[words]]
+en = "assembly"
+tr = "meclis; toplanma; montaj"
+example = "The law was passed by the national assembly."
+example_tr = "Yasa ulusal meclis tarafından kabul edildi."
+
+[grammar]
+title = "Siyasi tartışmanın dili"
+text = """
+Siyasi metinlerde fiiller ve isimler belli kalıplarla gelir:
+
+pass a law (yasa çıkarmak), introduce a bill (yasa tasarısı sunmak), hold an election (seçim yapmak), form a government (hükümet kurmak), seize power (iktidarı ele geçirmek), resign from office (görevden istifa etmek).
+
+Tutum bildiren sıfatlar: left-wing / right-wing (sol / sağ), liberal, conservative, radical, moderate.
+
+Dikkat: liberal İngiliz ve Amerikan bağlamında farklı çağrışımlar taşıyabilir; bağlama bak.
+
+Çekinceli eleştiri: The government has been criticised for... / Critics argue that... / The policy has come under fire (eleştirilerin hedefi oldu).
+
+Destek: The policy has been widely praised. / Supporters claim that...
+
+Tarafsız aktarım için aktarma fiillerini dikkatle seç (B2): claim ve allege şüphe, state ve report tarafsızlık bildirir.
+"""
+examples = [
+  { en = "The new law was passed by parliament last week.", tr = "Yeni yasa geçen hafta meclis tarafından kabul edildi." },
+  { en = "The government has come under fire for its tax policy.", tr = "Hükümet vergi politikası yüzünden eleştirilerin hedefi oldu." },
+  { en = "Critics argue that the reform goes too far.", tr = "Eleştirmenler reformun çok ileri gittiğini savunuyor." },
+  { en = "The election will be held in the spring.", tr = "Seçim ilkbaharda yapılacak." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Parliament ___ the law last year."
+options = ["passed", "made", "did"]
+answer = "passed"
+tr = "Meclis yasayı geçen yıl kabul etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "The minister has come under ___ for his comments."
+options = ["fire", "attack", "criticise"]
+answer = "fire"
+tr = "Bakan sözleri yüzünden eleştirilerin hedefi oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ argue that the plan is too expensive."
+options = ["Critics", "Critic", "Critical"]
+answer = "Critics"
+tr = "Eleştirmenler planın çok pahalı olduğunu savunuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ protects the rights of every citizen."
+options = ["constitution", "ideology", "elite"]
+answer = "constitution"
+tr = "Anayasa her vatandaşın haklarını korur."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ is one of the biggest problems in politics."
+options = ["Corruption", "Capitalism", "Federal"]
+answer = "Corruption"
+tr = "Yolsuzluk siyasetteki en büyük sorunlardan biri."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"conservative\" kelimesinin zıt anlamlısı hangisi?"
+options = ["liberal", "radical", "civil"]
+answer = "liberal"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"hold an election\" ne demek?"
+options = ["seçim yapmak", "seçimi durdurmak", "seçim kazanmak"]
+answer = "seçim yapmak"
+
+[[exercises]]
+kind = "order"
+answer = "The constitution protects freedom of speech."
+tr = "Anayasa ifade özgürlüğünü korur."
+
+[[exercises]]
+kind = "translate"
+tr = "Köklü bir değişikliğe ihtiyacımız var."
+answers = ["We need radical change", "We need a radical change"]
+
+[[exercises]]
+kind = "translate"
+tr = "Oldukça muhafazakâr biri."
+answers = ["He's quite conservative", "She's quite conservative", "He is quite conservative", "She is quite conservative"]

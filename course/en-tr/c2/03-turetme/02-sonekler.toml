@@ -1,0 +1,162 @@
+id = "c2.turetme.sonekler"
+title = "Evsiz, anlamlı, güçlendirmek: Sonekler"
+topics = ["Sonekler (suffixes)", "Kelime türü değiştirme"]
+fox = "Bir ek, fiili isme, ismi sıfata dönüştürür: power → powerless → powerful! Bu derste kelime ailelerini kurmayı öğreneceksin."
+
+[[words]]
+en = "homeless"
+tr = "evsiz"
+example = "There are many homeless people in the city."
+example_tr = "Şehirde birçok evsiz insan var."
+
+[[words]]
+en = "powerless"
+tr = "güçsüz, çaresiz"
+example = "I felt powerless to help."
+example_tr = "Yardım etmekte çaresiz hissettim."
+
+[[words]]
+en = "harmless"
+tr = "zararsız"
+example = "The snake is harmless."
+example_tr = "Yılan zararsız."
+
+[[words]]
+en = "meaningful"
+tr = "anlamlı"
+example = "We had a meaningful conversation."
+example_tr = "Anlamlı bir sohbet ettik."
+
+[[words]]
+en = "awareness"
+tr = "farkındalık"
+example = "We need to raise awareness of the problem."
+example_tr = "Sorunla ilgili farkındalığı artırmamız gerek."
+
+[[words]]
+en = "weakness"
+tr = "zayıflık, zaaf"
+example = "Everyone has a weakness."
+example_tr = "Herkesin bir zaafı vardır."
+
+[[words]]
+en = "strengthen"
+tr = "güçlendirmek"
+example = "Exercise can strengthen your bones."
+example_tr = "Egzersiz kemiklerini güçlendirebilir."
+
+[[words]]
+en = "simplify"
+tr = "basitleştirmek"
+example = "Can you simplify the explanation?"
+example_tr = "Açıklamayı basitleştirebilir misin?"
+
+[[words]]
+en = "widen"
+tr = "genişletmek, genişlemek"
+example = "They plan to widen the road."
+example_tr = "Yolu genişletmeyi planlıyorlar."
+
+[[words]]
+en = "effortless"
+tr = "zahmetsiz, kolay görünen"
+example = "She makes it look effortless."
+example_tr = "Bunu zahmetsizmiş gibi gösteriyor."
+
+[[words]]
+en = "priceless"
+tr = "paha biçilmez"
+example = "This painting is priceless."
+example_tr = "Bu tablo paha biçilmez."
+
+[[words]]
+en = "readiness"
+tr = "hazır olma, istekli olma"
+example = "They showed their readiness to help."
+example_tr = "Yardıma hazır olduklarını gösterdiler."
+
+[grammar]
+title = "Sonekler ve kelime türleri"
+text = """
+Sonek (suffix), kelimenin sonuna gelir ve genelde kelimenin türünü değiştirir.
+
+İsim yapan: -ness (aware → awareness, weak → weakness), -ity (able → ability, real → reality), -ment (develop → development), -tion / -sion (decide → decision), -er / -or (teach → teacher), -ship (friend → friendship), -hood (child → childhood).
+
+Sıfat yapan: -ful (... dolu: meaningful, careful), -less (... sız: homeless, harmless), -able / -ible (yapılabilir: readable), -ous (danger → dangerous), -al (nation → national), -ive (create → creative).
+
+Fiil yapan: -en (strong → strengthen, wide → widen), -ify (simple → simplify), -ise / -ize (modern → modernise).
+
+Zarf yapan: -ly (quick → quickly).
+
+Dikkat: -less her zaman -ful'ün tersi değildir: priceless = paha biçilmez (çok değerli), worthless = değersiz.
+
+Kelime türetme sınavlarda sık sorulur: The ___ (decide) was difficult. → decision.
+"""
+examples = [
+  { en = "Awareness of climate change is growing.", tr = "İklim değişikliğine dair farkındalık artıyor." },
+  { en = "The painting turned out to be priceless.", tr = "Tablonun paha biçilmez olduğu ortaya çıktı." },
+  { en = "We need to strengthen our team.", tr = "Takımımızı güçlendirmemiz gerek." },
+  { en = "His help was meaningful to me.", tr = "Yardımı benim için anlamlıydı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ (weak) of the plan is its cost."
+options = ["weakness", "weakly", "weaken"]
+answer = "weakness"
+tr = "Planın zayıflığı maliyeti."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need to ___ (strong) our relationship."
+options = ["strengthen", "strongly", "strength"]
+answer = "strengthen"
+tr = "İlişkimizi güçlendirmemiz gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "The dog looks scary, but it's ___ (harm)."
+options = ["harmless", "harmful", "harmed"]
+answer = "harmless"
+tr = "Köpek korkutucu görünüyor ama zararsız."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you ___ (simple) this sentence?"
+options = ["simplify", "simply", "simplicity"]
+answer = "simplify"
+tr = "Bu cümleyi basitleştirebilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "There's a lack of public ___ (aware)."
+options = ["awareness", "aware", "awarely"]
+answer = "awareness"
+tr = "Kamuoyunda farkındalık eksikliği var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"priceless\" ne demek?"
+options = ["paha biçilmez, çok değerli", "fiyatsız, değersiz", "ucuz"]
+answer = "paha biçilmez, çok değerli"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"danger\" kelimesinden sıfat hangisi?"
+options = ["dangerous", "dangerful", "dangerless"]
+answer = "dangerous"
+
+[[exercises]]
+kind = "order"
+answer = "We had a meaningful conversation."
+tr = "Anlamlı bir sohbet ettik."
+
+[[exercises]]
+kind = "translate"
+tr = "Herkesin bir zaafı vardır."
+answers = ["Everyone has a weakness", "Everybody has a weakness"]
+
+[[exercises]]
+kind = "translate"
+tr = "Yolu genişletmeyi planlıyorlar."
+answers = ["They plan to widen the road", "They are planning to widen the road", "They're planning to widen the road"]

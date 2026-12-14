@@ -1,0 +1,158 @@
+id = "c2.deyimler.gunluk"
+title = "Buzları kırmak: Günlük deyimler"
+topics = ["Deyimler (idioms)", "Gündelik dil"]
+fox = "C2'ye, yani son seviyeye hoş geldin! Artık dilin tuzuyla biberiyle uğraşacağız. İlk durak: anlamı kelimelerinden çıkarılamayan deyimler."
+
+[[words]]
+en = "break the ice"
+tr = "buzları kırmak, ortamı yumuşatmak"
+example = "He told a joke to break the ice."
+example_tr = "Buzları kırmak için bir fıkra anlattı."
+
+[[words]]
+en = "a piece of cake"
+tr = "çocuk oyuncağı, çok kolay"
+example = "The exam was a piece of cake."
+example_tr = "Sınav çocuk oyuncağıydı."
+
+[[words]]
+en = "under the weather"
+tr = "keyifsiz, biraz hasta"
+example = "I'm feeling a bit under the weather."
+example_tr = "Kendimi biraz keyifsiz hissediyorum."
+
+[[words]]
+en = "once in a blue moon"
+tr = "kırk yılda bir"
+example = "We only see each other once in a blue moon."
+example_tr = "Kırk yılda bir görüşüyoruz."
+
+[[words]]
+en = "cost an arm and a leg"
+tr = "çok pahalıya mal olmak, servet tutmak"
+example = "That car must cost an arm and a leg."
+example_tr = "O araba bir servet tutuyor olmalı."
+
+[[words]]
+en = "keep an eye on"
+tr = "göz kulak olmak"
+example = "Can you keep an eye on my bag?"
+example_tr = "Çantama göz kulak olabilir misin?"
+
+[[words]]
+en = "get cold feet"
+tr = "son anda korkup vazgeçmek"
+example = "Don't get cold feet now!"
+example_tr = "Şimdi son anda vazgeçme!"
+
+[[words]]
+en = "call it a day"
+tr = "paydos etmek, bugünlük bitirmek"
+example = "Let's call it a day."
+example_tr = "Bugünlük paydos edelim."
+
+[[words]]
+en = "on the same page"
+tr = "aynı fikirde, aynı noktada"
+example = "Are we all on the same page?"
+example_tr = "Hepimiz aynı noktada mıyız?"
+
+[[words]]
+en = "in hot water"
+tr = "başı dertte"
+example = "He's in hot water with his boss."
+example_tr = "Patronuyla başı dertte."
+
+[[words]]
+en = "out of the blue"
+tr = "durup dururken, birdenbire"
+example = "She called me out of the blue."
+example_tr = "Durup dururken beni aradı."
+
+[[words]]
+en = "by heart"
+tr = "ezbere"
+example = "I know the poem by heart."
+example_tr = "Şiiri ezbere biliyorum."
+
+[grammar]
+title = "Deyimler nasıl öğrenilir?"
+text = """
+Deyim (idiom), anlamı kelimelerinin toplamından çıkarılamayan kalıplaşmış bir ifadedir. "Break the ice" buz kırmak değil, bir ortamın gerginliğini gidermektir.
+
+Deyimler kelime kelime çevrilmez; Türkçede çoğu zaman tamamen farklı bir karşılıkları vardır: once in a blue moon = kırk yılda bir, a piece of cake = çocuk oyuncağı.
+
+Deyimlerin çoğunun kalıbı sabittir; kelimeleri değiştirilemez: "a slice of cake" ya da "break the snow" denmez. Ama fiil zamanı değişir: She broke the ice. They've got cold feet.
+
+Üslup: deyimlerin çoğu günlük ve yarı resmîdir. Resmî yazıda (akademik makale, resmî e-posta) dikkatli kullanılmalıdır.
+
+Bağlam önemlidir: bir deyimi doğal kullanmak için onu cümle içinde birkaç kez duymak gerekir. Bu yüzden her kartın örnek cümlesine dikkat et.
+"""
+examples = [
+  { en = "The test was a piece of cake.", tr = "Sınav çocuk oyuncağıydı." },
+  { en = "He called me out of the blue after ten years.", tr = "On yıl sonra durup dururken beni aradı." },
+  { en = "It's late; let's call it a day.", tr = "Geç oldu; bugünlük paydos edelim." },
+  { en = "I'm a bit under the weather today.", tr = "Bugün biraz keyifsizim." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The exam was a piece of ___."
+options = ["cake", "bread", "pie"]
+answer = "cake"
+tr = "Sınav çocuk oyuncağıydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We meet once in a blue ___."
+options = ["moon", "sky", "sea"]
+answer = "moon"
+tr = "Kırk yılda bir buluşuruz."
+
+[[exercises]]
+kind = "gap"
+sentence = "Could you keep an ___ on the children?"
+options = ["eye", "ear", "hand"]
+answer = "eye"
+tr = "Çocuklara göz kulak olabilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He told a funny story to break the ___."
+options = ["ice", "snow", "silence"]
+answer = "ice"
+tr = "Buzları kırmak için komik bir hikâye anlattı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I know all the words by ___."
+options = ["heart", "head", "mind"]
+answer = "heart"
+tr = "Bütün sözleri ezbere biliyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She's in hot water\" ne demek?"
+options = ["Başı dertte.", "Sıcak suda yüzüyor.", "Çok mutlu."]
+answer = "Başı dertte."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"under the weather\" ne demek?"
+options = ["keyifsiz, biraz hasta", "kötü havada dışarıda", "hava durumunu izleyen"]
+answer = "keyifsiz, biraz hasta"
+
+[[exercises]]
+kind = "order"
+answer = "Let's call it a day."
+tr = "Bugünlük paydos edelim."
+
+[[exercises]]
+kind = "translate"
+tr = "Durup dururken beni aradı."
+answers = ["She called me out of the blue", "He called me out of the blue", "She phoned me out of the blue", "He phoned me out of the blue"]
+
+[[exercises]]
+kind = "translate"
+tr = "Hepimiz aynı noktada mıyız?"
+answers = ["Are we all on the same page"]

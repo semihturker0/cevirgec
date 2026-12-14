@@ -1,0 +1,67 @@
+id = "c2.baglilik.tekrar"
+title = "Tekrar: Metin bağlılığı"
+topics = ["Tekrar"]
+fox = "Bu tekrar, önceki derslerin üstüne kurulu; böylece hepsini birbirine bağlayacaksın!"
+
+[[exercises]]
+kind = "gap"
+sentence = "Costs rose by 20%. This ___ forced the firm to act."
+options = ["increase", "it", "such"]
+answer = "increase"
+tr = "Maliyetler %20 arttı. Bu artış firmayı harekete geçmeye zorladı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The new law protects workers, ___ improving their lives."
+options = ["thereby", "whereby", "namely"]
+answer = "thereby"
+tr = "Yeni yasa çalışanları koruyor, böylece hayatlarını iyileştiriyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Only one thing matters, ___ your health."
+options = ["namely", "likewise", "merely"]
+answer = "namely"
+tr = "Önemli olan tek şey var, yani sağlığın."
+
+[[exercises]]
+kind = "gap"
+sentence = "The result was ___ due to poor planning."
+options = ["largely", "simultaneously", "namely"]
+answer = "largely"
+tr = "Sonuç büyük ölçüde kötü planlamadan kaynaklanıyordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "I need to ___ my essay before I submit it."
+options = ["revise", "elaborate", "extract"]
+answer = "revise"
+tr = "Teslim etmeden önce kompozisyonumu gözden geçirmem gerek."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"whereby\" ne işe yarar?"
+options = ["Bir sistemi ya da yöntemi tanımlar.", "Zaman bildirir.", "Karşıtlık bildirir."]
+answer = "Bir sistemi ya da yöntemi tanımlar."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi \"at the same time\" anlamına gelir?"
+options = ["simultaneously", "subsequently", "previously"]
+answer = "simultaneously"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Such problems\" ne demek?"
+options = ["Bu tür sorunlar", "Çok sorunlar", "Sorunlar gibi"]
+answer = "Bu tür sorunlar"
+
+[[exercises]]
+kind = "order"
+answer = "He was arrested and subsequently released."
+tr = "Tutuklandı ve ardından serbest bırakıldı."
+
+[[exercises]]
+kind = "translate"
+tr = "Sadece bir öneriydi."
+answers = ["It was merely a suggestion", "It was just a suggestion", "It was only a suggestion"]

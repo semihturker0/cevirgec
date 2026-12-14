@@ -1,0 +1,156 @@
+id = "c2.baglilik.iliski"
+title = "Böylece, ki bununla: thereby, whereby, likewise"
+topics = ["İleri bağlaçlar", "Akademik ve resmî yazı"]
+fox = "Kunduz baraj yaptı, böylece göl oluştu ve bununla balıklar çoğaldı! Bu derste resmî yazının en ince bağlantı kelimelerini öğreneceksin."
+
+[[words]]
+en = "thereby"
+tr = "böylece, bu suretle"
+example = "The new road shortens the journey, thereby saving time."
+example_tr = "Yeni yol yolculuğu kısaltıyor, böylece zaman kazandırıyor."
+
+[[words]]
+en = "whereby"
+tr = "ki onunla, sayesinde"
+example = "They created a system whereby everyone can vote online."
+example_tr = "Herkesin çevrim içi oy verebildiği bir sistem kurdular."
+
+[[words]]
+en = "likewise"
+tr = "aynı şekilde, keza"
+example = "She worked hard, and her brother did likewise."
+example_tr = "O çok çalıştı, kardeşi de aynısını yaptı."
+
+[[words]]
+en = "subsequently"
+tr = "sonradan, ardından"
+example = "He was arrested and subsequently released."
+example_tr = "Tutuklandı ve ardından serbest bırakıldı."
+
+[[words]]
+en = "simultaneously"
+tr = "aynı anda"
+example = "Two events happened simultaneously."
+example_tr = "İki olay aynı anda oldu."
+
+[[words]]
+en = "merely"
+tr = "sadece, yalnızca"
+example = "It was merely a suggestion."
+example_tr = "Sadece bir öneriydi."
+
+[[words]]
+en = "primarily"
+tr = "öncelikle, esas olarak"
+example = "The book is primarily for children."
+example_tr = "Kitap esas olarak çocuklar için."
+
+[[words]]
+en = "largely"
+tr = "büyük ölçüde"
+example = "The plan was largely successful."
+example_tr = "Plan büyük ölçüde başarılı oldu."
+
+[[words]]
+en = "partly"
+tr = "kısmen"
+example = "It was partly my fault."
+example_tr = "Kısmen benim hatamdı."
+
+[[words]]
+en = "mainly"
+tr = "başlıca, çoğunlukla"
+example = "The audience was mainly young people."
+example_tr = "Seyirciler çoğunlukla gençti."
+
+[[words]]
+en = "explicitly"
+tr = "açıkça"
+example = "The rules explicitly forbid this."
+example_tr = "Kurallar bunu açıkça yasaklıyor."
+
+[grammar]
+title = "thereby, whereby ve derece zarfları"
+text = """
+thereby (böylece, bu yolla): bir eylemin doğrudan sonucunu bağlar; genelde -ing ile gelir. The company cut costs, thereby increasing profits.
+
+whereby (ki onunla, aracılığıyla): bir sistemi, düzenlemeyi ya da yöntemi tanımlar. It's an agreement whereby both sides share the costs.
+
+likewise (aynı şekilde): benzerlik bildirir. Students must register; likewise, teachers must sign in.
+
+subsequently (ardından): sıralama bildirir, resmîdir. Türkçedeki "akabinde" gibi.
+
+simultaneously (aynı anda): at the same time'ın resmî karşılığı.
+
+Derece zarfları iddianın gücünü ayarlar: merely / solely (yalnızca), primarily / mainly (esas olarak), largely (büyük ölçüde), partly (kısmen), entirely (tamamen). The failure was partly due to bad weather.
+
+Bu kelimeler C2 yazısını hem kesin hem resmî yapar; ama tek paragrafta çok sayıda kullanmak metni ağırlaştırır.
+"""
+examples = [
+  { en = "The factory closed, thereby causing hundreds of job losses.", tr = "Fabrika kapandı ve böylece yüzlerce kişi işini kaybetti." },
+  { en = "This is a system whereby patients can book online.", tr = "Bu, hastaların çevrim içi randevu alabildiği bir sistem." },
+  { en = "The delay was partly due to the weather.", tr = "Gecikme kısmen havadan kaynaklanıyordu." },
+  { en = "He was questioned and subsequently arrested.", tr = "Sorgulandı ve ardından tutuklandı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "They lowered prices, ___ attracting more customers."
+options = ["thereby", "whereby", "likewise"]
+answer = "thereby"
+tr = "Fiyatları düşürdüler, böylece daha çok müşteri çektiler."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's a scheme ___ workers can buy shares."
+options = ["whereby", "thereby", "likewise"]
+answer = "whereby"
+tr = "Çalışanların hisse alabildiği bir program."
+
+[[exercises]]
+kind = "gap"
+sentence = "The success was ___ due to luck."
+options = ["partly", "simultaneously", "likewise"]
+answer = "partly"
+tr = "Başarı kısmen şansa bağlıydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was ___ a misunderstanding, nothing more."
+options = ["merely", "largely", "primarily"]
+answer = "merely"
+tr = "Sadece bir yanlış anlamaydı, fazlası değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "The two lights came on ___."
+options = ["simultaneously", "subsequently", "likewise"]
+answer = "simultaneously"
+tr = "İki ışık aynı anda yandı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"subsequently\" ne demek?"
+options = ["ardından, sonradan", "aynı anda", "önceden"]
+answer = "ardından, sonradan"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The rules explicitly forbid smoking.", "The rules explicit forbid smoking.", "The rules forbid explicitly of smoking."]
+answer = "The rules explicitly forbid smoking."
+
+[[exercises]]
+kind = "order"
+answer = "The plan was largely successful."
+tr = "Plan büyük ölçüde başarılı oldu."
+
+[[exercises]]
+kind = "translate"
+tr = "Kısmen benim hatamdı."
+answers = ["It was partly my fault", "It was partly my mistake"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kitap esas olarak çocuklar için."
+answers = ["The book is primarily for children", "The book is mainly for children"]

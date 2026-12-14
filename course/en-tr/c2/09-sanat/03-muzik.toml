@@ -1,0 +1,142 @@
+id = "c2.sanat.muzik"
+title = "Müzik ve sahne"
+topics = ["Müzik", "Sahne sanatları"]
+fox = "Ormanda gece konseri var: kurbağalar ritmi tutuyor, kuşlar ezgiyi söylüyor! Bu derste müziği ve sahne performansını anlatmayı öğreneceksin."
+
+[[words]]
+en = "rhythm"
+tr = "ritim"
+example = "I love the rhythm of this song."
+example_tr = "Bu şarkının ritmine bayılıyorum."
+
+[[words]]
+en = "composer"
+tr = "besteci"
+example = "Mozart was a great composer."
+example_tr = "Mozart büyük bir besteciydi."
+
+[[words]]
+en = "album"
+tr = "albüm"
+example = "Their new album comes out next week."
+example_tr = "Yeni albümleri gelecek hafta çıkıyor."
+
+[[words]]
+en = "singer"
+tr = "şarkıcı"
+example = "She's my favourite singer."
+example_tr = "En sevdiğim şarkıcı o."
+
+[[words]]
+en = "tune"
+tr = "ezgi, melodi; akort etmek"
+example = "I can't get this tune out of my head."
+example_tr = "Bu ezgiyi kafamdan çıkaramıyorum."
+
+[[words]]
+en = "stage"
+tr = "sahne; aşama"
+example = "The band came on stage at nine."
+example_tr = "Grup saat dokuzda sahneye çıktı."
+
+[[words]]
+en = "band"
+tr = "müzik grubu; bant"
+example = "He plays in a rock band."
+example_tr = "Bir rock grubunda çalıyor."
+
+[[words]]
+en = "volume"
+tr = "ses düzeyi; hacim; cilt"
+example = "Can you turn up the volume?"
+example_tr = "Sesi açabilir misin?"
+
+[[words]]
+en = "perform"
+tr = "sahne almak, icra etmek"
+example = "The band will perform live tonight."
+example_tr = "Grup bu akşam canlı çalacak."
+
+[grammar]
+title = "Müzik ve performans hakkında konuşmak"
+text = """
+Müzik ve sahne üzerine konuşurken kullanılan kalıplar:
+
+Performans: give a performance, perform live, be on tour (turnede olmak), sell out (biletleri tükenmek): The concert sold out in minutes.
+
+Albüm ve şarkı: release an album, a hit single, top the charts (listelerin zirvesine çıkmak), cover a song (bir şarkıyı yeniden yorumlamak).
+
+Değerlendirme: catchy (akılda kalıcı), moving (dokunaklı), upbeat (hareketli), haunting (insanın aklından çıkmayan), out of tune (akortsuz, detone).
+
+Bir şarkıyı betimlemek: It has a slow rhythm and a haunting melody. The lyrics are about lost love.
+
+Dikkat: audience tekil bir topluluk ismidir; İngiliz İngilizcesinde fiil çoğul da olabilir: The audience was / were delighted.
+"""
+examples = [
+  { en = "The concert sold out in minutes.", tr = "Konserin biletleri dakikalar içinde tükendi." },
+  { en = "The band is on tour in Europe.", tr = "Grup Avrupa'da turnede." },
+  { en = "Her new single went straight to the top of the charts.", tr = "Yeni şarkısı doğrudan listelerin zirvesine çıktı." },
+  { en = "It's a really catchy tune.", tr = "Gerçekten akılda kalıcı bir ezgi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The tickets sold ___ in an hour."
+options = ["out", "off", "up"]
+answer = "out"
+tr = "Biletler bir saatte tükendi."
+
+[[exercises]]
+kind = "gap"
+sentence = "The band is on ___ in Japan."
+options = ["tour", "travel", "stage"]
+answer = "tour"
+tr = "Grup Japonya'da turnede."
+
+[[exercises]]
+kind = "gap"
+sentence = "The singer came on ___ at ten."
+options = ["stage", "scene", "band"]
+answer = "stage"
+tr = "Şarkıcı saat onda sahneye çıktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you turn up the ___? I can't hear."
+options = ["volume", "rhythm", "stage"]
+answer = "volume"
+tr = "Sesi açabilir misin? Duyamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Beethoven was a German ___."
+options = ["composer", "singer", "audience"]
+answer = "composer"
+tr = "Beethoven Alman bir besteciydi."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"a catchy tune\" ne demek?"
+options = ["akılda kalıcı bir ezgi", "yakalanmış bir şarkı", "akortsuz bir melodi"]
+answer = "akılda kalıcı bir ezgi"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"out of tune\" ne demek?"
+options = ["akortsuz, detone", "moda dışı", "şarkının sonunda"]
+answer = "akortsuz, detone"
+
+[[exercises]]
+kind = "order"
+answer = "Their new album comes out next week."
+tr = "Yeni albümleri gelecek hafta çıkıyor."
+
+[[exercises]]
+kind = "translate"
+tr = "En sevdiğim şarkıcı o."
+answers = ["She's my favourite singer", "He's my favourite singer", "She is my favourite singer", "He is my favourite singer", "She's my favorite singer"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bir rock grubunda çalıyor."
+answers = ["He plays in a rock band", "She plays in a rock band"]

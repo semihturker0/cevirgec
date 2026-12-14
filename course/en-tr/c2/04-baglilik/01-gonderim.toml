@@ -1,0 +1,164 @@
+id = "c2.baglilik.gonderim"
+title = "Yukarıda adı geçen: Gönderim"
+topics = ["Gönderim (reference)", "Okuma becerisi"]
+fox = "İyi bir metin, kendi içinde ileri geri işaret eder: \"bu\", \"söz konusu\", \"ikincisi\"... Bu derste metinleri birbirine bağlayan gönderim araçlarını öğreneceksin."
+
+[[words]]
+en = "passage"
+tr = "parça, pasaj; geçit"
+example = "Read the passage and answer the questions."
+example_tr = "Parçayı oku ve soruları cevapla."
+
+[[words]]
+en = "paragraph"
+tr = "paragraf"
+example = "The main idea is in the first paragraph."
+example_tr = "Ana fikir ilk paragrafta."
+
+[[words]]
+en = "subsequent"
+tr = "sonraki, ardından gelen"
+example = "The problem is discussed in a subsequent chapter."
+example_tr = "Sorun sonraki bir bölümde tartışılıyor."
+
+[[words]]
+en = "previous"
+tr = "önceki"
+example = "As we saw in the previous section, ..."
+example_tr = "Önceki bölümde gördüğümüz gibi, ..."
+
+[[words]]
+en = "namely"
+tr = "yani, şöyle ki"
+example = "Two students were late, namely Ali and Ece."
+example_tr = "İki öğrenci geç kaldı, yani Ali ve Ece."
+
+[[words]]
+en = "notion"
+tr = "kavram, düşünce"
+example = "I reject the notion that money brings happiness."
+example_tr = "Paranın mutluluk getirdiği düşüncesini reddediyorum."
+
+[[words]]
+en = "instance"
+tr = "örnek, durum"
+example = "In this instance, the rule doesn't apply."
+example_tr = "Bu durumda kural geçerli değil."
+
+[[words]]
+en = "regarding"
+tr = "... ile ilgili olarak"
+example = "I'm writing regarding your order."
+example_tr = "Siparişinizle ilgili yazıyorum."
+
+[[words]]
+en = "concerning"
+tr = "... hakkında, ilişkin"
+example = "Questions concerning the exam should go to the teacher."
+example_tr = "Sınavla ilgili sorular öğretmene sorulmalı."
+
+[[words]]
+en = "content"
+tr = "içerik"
+example = "The content of the course is excellent."
+example_tr = "Kursun içeriği mükemmel."
+
+[[words]]
+en = "extract"
+tr = "alıntı, parça; çıkarmak"
+example = "Read this extract from the novel."
+example_tr = "Romandan bu parçayı oku."
+
+[[words]]
+en = "quote"
+tr = "alıntı; alıntı yapmak"
+example = "Can I quote you on that?"
+example_tr = "Bunu senden alıntılayabilir miyim?"
+
+[grammar]
+title = "Gönderim araçları"
+text = """
+Metin bağlılığı (cohesion), cümlelerin birbirine bağlanmasıdır. En önemli araçlardan biri gönderimdir: daha önce ya da sonra geçen bir şeye işaret etmek.
+
+Zamirler ve belirleyiciler: it, they, this, that, these, those. Bu kısa olmalı ve neyi gösterdiği açık olmalı: Prices rose by 10%. This led to protests. ("This" fiyat artışını gösterir.)
+
+this + isim, daha açık bir gönderimdir: This increase / This problem / This approach. Akademik yazıda yalnız "This" yerine tercih edilir.
+
+such: Such problems are common (Bu tür sorunlar yaygın).
+
+the former / the latter: iki öğeden ilkine ya da ikincisine gönderim.
+
+the above / the following: The following example shows... / As shown above, ...
+
+namely / i.e. / that is: bir şeyi adlandırıp açıklamak: The main problem, namely the cost, has not been solved.
+
+Gönderim, aynı kelimeyi tekrarlamaktan kaçınmanın da yoludur; ama belirsiz "it" ve "this" okuru kaybettirir.
+"""
+examples = [
+  { en = "Unemployment rose sharply. This increase worried the government.", tr = "İşsizlik keskin bir şekilde arttı. Bu artış hükümeti endişelendirdi." },
+  { en = "Such behaviour is not acceptable.", tr = "Bu tür davranış kabul edilemez." },
+  { en = "The following table shows the results.", tr = "Aşağıdaki tablo sonuçları gösteriyor." },
+  { en = "One factor, namely cost, was ignored.", tr = "Bir etken, yani maliyet, göz ardı edildi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Prices went up. ___ increase surprised everyone."
+options = ["This", "It", "Such"]
+answer = "This"
+tr = "Fiyatlar arttı. Bu artış herkesi şaşırttı."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ problems are very common in big cities."
+options = ["Such", "So", "This"]
+answer = "Such"
+tr = "Bu tür sorunlar büyük şehirlerde çok yaygın."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ example shows how it works."
+options = ["following", "next to", "after"]
+answer = "following"
+tr = "Aşağıdaki örnek nasıl çalıştığını gösteriyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Two cities were chosen, ___ Paris and Rome."
+options = ["namely", "such as", "respectively"]
+answer = "namely"
+tr = "İki şehir seçildi, yani Paris ve Roma."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm calling ___ the job advertisement."
+options = ["regarding", "regard", "regarded"]
+answer = "regarding"
+tr = "İş ilanıyla ilgili arıyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "Akademik yazıda hangisi daha açık bir gönderimdir?"
+options = ["This approach has two problems.", "This has two problems.", "It has two problems, this."]
+answer = "This approach has two problems."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"notion\" ne demek?"
+options = ["kavram, düşünce", "not, not almak", "ulus"]
+answer = "kavram, düşünce"
+
+[[exercises]]
+kind = "order"
+answer = "Read the passage and answer the questions."
+tr = "Parçayı oku ve soruları cevapla."
+
+[[exercises]]
+kind = "translate"
+tr = "Siparişinizle ilgili yazıyorum."
+answers = ["I'm writing regarding your order", "I am writing regarding your order", "I'm writing about your order", "I am writing concerning your order"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ana fikir ilk paragrafta."
+answers = ["The main idea is in the first paragraph"]

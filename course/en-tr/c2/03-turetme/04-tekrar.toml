@@ -1,0 +1,67 @@
+id = "c2.turetme.tekrar"
+title = "Tekrar: Kelime türetme"
+topics = ["Tekrar"]
+fox = "Bu tekrar zaman alıcı değil, ama çok anlamlı! Hadi kelime ailelerini birleştirelim."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's ___ (possible) to finish today."
+options = ["impossible", "unpossible", "dispossible"]
+answer = "impossible"
+tr = "Bugün bitirmek imkânsız."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ (decide) was not easy."
+options = ["decision", "decisive", "deciding"]
+answer = "decision"
+tr = "Karar kolay değildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "She was ___ (pay) for her hard work."
+options = ["underpaid", "mispaid", "outpaid"]
+answer = "underpaid"
+tr = "Sıkı çalışmasına göre az maaş alıyordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was a three-___ journey."
+options = ["hour", "hours", "hour's"]
+answer = "hour"
+tr = "Üç saatlik bir yolculuktu."
+
+[[exercises]]
+kind = "gap"
+sentence = "This tool is completely ___ (use) without batteries."
+options = ["useless", "useful", "user"]
+answer = "useless"
+tr = "Bu alet pilsiz tamamen işe yaramaz."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"illogical\" kelimesindeki önek ne anlatır?"
+options = ["olumsuzluk", "tekrar", "fazlalık"]
+answer = "olumsuzluk"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"widespread\" ne demek?"
+options = ["yaygın", "geniş omuzlu", "dağınık"]
+answer = "yaygın"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi fiil yapar?"
+options = ["-en (strengthen)", "-ness (weakness)", "-less (homeless)"]
+answer = "-en (strengthen)"
+
+[[exercises]]
+kind = "order"
+answer = "The benefits outweigh the risks."
+tr = "Faydalar risklerden ağır basıyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen beni yanlış anlama."
+answers = ["Please don't misunderstand me", "Please do not misunderstand me", "Don't misunderstand me, please"]

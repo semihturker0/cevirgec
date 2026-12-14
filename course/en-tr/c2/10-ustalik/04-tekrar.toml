@@ -1,0 +1,67 @@
+id = "c2.ustalik.tekrar"
+title = "Büyük final"
+topics = ["Tekrar"]
+fox = "İşte son tekrar! A1'den C2'ye kadar seninle yürüdüğüm için çok mutluyum. Bu soruları bitirdiğinde kursun tamamını bitirmiş olacaksın. Seninle gurur duyuyorum!"
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ a doctor. She works at the hospital."
+options = ["is", "are", "be"]
+answer = "is"
+tr = "O bir doktor. Hastanede çalışıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've ___ to Paris three times."
+options = ["been", "gone", "went"]
+answer = "been"
+tr = "Paris'e üç kez gittim."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I had known, I ___ have told you."
+options = ["would", "will", "had"]
+answer = "would"
+tr = "Bilseydim sana söylerdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Hardly had I arrived ___ the phone rang."
+options = ["when", "than", "then"]
+answer = "when"
+tr = "Daha yeni gelmiştim ki telefon çaldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's high time we ___ a decision."
+options = ["made", "make", "will make"]
+answer = "made"
+tr = "Bir karar vermenin vakti çoktan geldi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["What I need is a rest.", "What I need it is a rest.", "That I need is a rest."]
+answer = "What I need is a rest."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"once in a blue moon\" ne demek?"
+options = ["kırk yılda bir", "her gece", "dolunayda"]
+answer = "kırk yılda bir"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi en resmî?"
+options = ["Should you require assistance, please contact us.", "If you need help, call us.", "Need help? Call!"]
+answer = "Should you require assistance, please contact us."
+
+[[exercises]]
+kind = "order"
+answer = "Never have I learned so much in one year."
+tr = "Bir yılda hiç bu kadar çok şey öğrenmemiştim."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu yolculuğun sonu değil."
+answers = ["This is not the end of the journey", "This isn't the end of the journey", "It's not the end of the journey"]

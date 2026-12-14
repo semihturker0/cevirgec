@@ -1,0 +1,164 @@
+id = "c2.baglilik.paragraf"
+title = "Paragraf ve metin yapısı"
+topics = ["Paragraf yapısı", "Yazma ve düzeltme"]
+fox = "İyi bir yazı, iyi bir yuva gibi sağlam bir yapıya sahiptir! Bu derste paragrafları kurmayı, geçişleri ve yazıyı düzeltmeyi öğreneceksin."
+
+[[words]]
+en = "structure"
+tr = "yapı; yapılandırmak"
+example = "The essay has a clear structure."
+example_tr = "Kompozisyonun net bir yapısı var."
+
+[[words]]
+en = "introduction"
+tr = "giriş"
+example = "The introduction should be short."
+example_tr = "Giriş kısa olmalı."
+
+[[words]]
+en = "transition"
+tr = "geçiş"
+example = "The transition between paragraphs is weak."
+example_tr = "Paragraflar arasındaki geçiş zayıf."
+
+[[words]]
+en = "sequence"
+tr = "sıra, dizi"
+example = "Put the events in the right sequence."
+example_tr = "Olayları doğru sıraya koy."
+
+[[words]]
+en = "elaborate"
+tr = "ayrıntılandırmak; ayrıntılı"
+example = "Could you elaborate on that point?"
+example_tr = "O noktayı biraz açar mısın?"
+
+[[words]]
+en = "revise"
+tr = "gözden geçirmek, düzeltmek"
+example = "I need to revise my essay."
+example_tr = "Kompozisyonumu gözden geçirmem gerek."
+
+[[words]]
+en = "edit"
+tr = "düzenlemek, kurgulamak"
+example = "Who will edit the text?"
+example_tr = "Metni kim düzenleyecek?"
+
+[[words]]
+en = "consistent"
+tr = "tutarlı"
+example = "Your style should be consistent."
+example_tr = "Üslubun tutarlı olmalı."
+
+[[words]]
+en = "length"
+tr = "uzunluk"
+example = "The essay should be 500 words in length."
+example_tr = "Kompozisyon 500 kelime uzunluğunda olmalı."
+
+[[words]]
+en = "format"
+tr = "biçim, format"
+example = "Use the same format for every page."
+example_tr = "Her sayfa için aynı biçimi kullan."
+
+[[words]]
+en = "layout"
+tr = "sayfa düzeni, yerleşim"
+example = "I like the layout of this website."
+example_tr = "Bu web sitesinin düzenini beğeniyorum."
+
+[[words]]
+en = "heading"
+tr = "başlık"
+example = "Each section needs a heading."
+example_tr = "Her bölümün bir başlığa ihtiyacı var."
+
+[grammar]
+title = "Paragrafın anatomisi"
+text = """
+İngilizce akademik ve resmî yazıda paragraf belli bir yapıya sahiptir:
+
+Topic sentence (konu cümlesi): paragrafın ana fikrini verir, genelde ilk cümledir.
+
+Supporting sentences (destek cümleleri): açıklama, örnek, kanıt.
+
+Concluding sentence (sonuç cümlesi): fikri toparlar ya da bir sonraki paragrafa köprü kurar.
+
+Bir paragraf = bir ana fikir. Yeni bir fikir yeni bir paragraf ister.
+
+Geçişler (transitions) paragrafları bağlar: Building on this... / In contrast to the above... / Turning now to...
+
+Düzeltme (revising) ile son okuma (proofreading) farklıdır: revise içerik ve yapıyı, proofread yazım ve noktalamayı düzeltir.
+
+Tutarlılık (consistency): aynı terimi, zamanı ve üslubu metin boyunca koru. Bir yerde "students", başka yerde "pupils" demek okuru şaşırtabilir.
+"""
+examples = [
+  { en = "Each paragraph should begin with a clear topic sentence.", tr = "Her paragraf net bir konu cümlesiyle başlamalı." },
+  { en = "Turning now to the costs, ...", tr = "Şimdi maliyetlere geçersek, ..." },
+  { en = "Building on this idea, the second section explores...", tr = "Bu fikirden yola çıkarak ikinci bölüm şunu inceliyor..." },
+  { en = "Could you elaborate on your answer?", tr = "Cevabını biraz açabilir misin?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Each paragraph should start with a clear topic ___."
+options = ["sentence", "heading", "layout"]
+answer = "sentence"
+tr = "Her paragraf net bir konu cümlesiyle başlamalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Could you ___ on that idea?"
+options = ["elaborate", "edit", "revise"]
+answer = "elaborate"
+tr = "O fikri biraz açabilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Put the steps in the correct ___."
+options = ["sequence", "structure", "length"]
+answer = "sequence"
+tr = "Adımları doğru sıraya koy."
+
+[[exercises]]
+kind = "gap"
+sentence = "Use the same terms throughout to be ___."
+options = ["consistent", "constant", "consisted"]
+answer = "consistent"
+tr = "Tutarlı olmak için baştan sona aynı terimleri kullan."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ now to the second point, ..."
+options = ["Turning", "Turn", "Turned"]
+answer = "Turning"
+tr = "Şimdi ikinci noktaya geçersek, ..."
+
+[[exercises]]
+kind = "choice"
+prompt = "Paragrafın ana fikrini veren cümle hangisi?"
+options = ["Topic sentence", "Supporting sentence", "Heading"]
+answer = "Topic sentence"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"revise\" ile \"proofread\" farkı nedir?"
+options = ["revise içerik ve yapıyı, proofread yazım hatalarını düzeltir.", "İkisi aynı.", "proofread içeriği, revise yazımı düzeltir."]
+answer = "revise içerik ve yapıyı, proofread yazım hatalarını düzeltir."
+
+[[exercises]]
+kind = "order"
+answer = "The essay has a clear structure."
+tr = "Kompozisyonun net bir yapısı var."
+
+[[exercises]]
+kind = "translate"
+tr = "Giriş kısa olmalı."
+answers = ["The introduction should be short"]
+
+[[exercises]]
+kind = "translate"
+tr = "Her bölümün bir başlığa ihtiyacı var."
+answers = ["Each section needs a heading", "Every section needs a heading"]

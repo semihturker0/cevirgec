@@ -15,7 +15,9 @@ Turkish meanings) are written for cevirgec.
   levels for Turkish speakers, and given Turkish meanings and example
   sentences. A few words a lesson needs are not on the list (names of
   countries and languages, and a handful such as goodbye, zero, birthday,
-  grandfather, on the contrary).
+  grandfather, on the contrary). At C2, the lessons on word formation also
+  teach words derived from or compounded of list words (misunderstand,
+  well-known, arguably, workforce).
 
 The course is shared under the same license, CC BY-SA 4.0. The rest of
 cevirgec is under AGPL-3.0-or-later (see LICENSE); the course is a separate

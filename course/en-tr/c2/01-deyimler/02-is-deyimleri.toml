@@ -1,0 +1,162 @@
+id = "c2.deyimler.is"
+title = "Topu yuvarlamak: İş dünyası deyimleri"
+topics = ["Deyimler", "İş dünyası"]
+fox = "Toplantıda müdür \"Let's get the ball rolling\" dedi, ben de top aradım! Bu derste iş hayatının en sık deyimlerini öğreneceksin."
+
+[[words]]
+en = "think outside the box"
+tr = "kalıpların dışında düşünmek"
+example = "We need to think outside the box."
+example_tr = "Kalıpların dışında düşünmemiz gerek."
+
+[[words]]
+en = "get the ball rolling"
+tr = "işi başlatmak, harekete geçirmek"
+example = "Let's get the ball rolling."
+example_tr = "Hadi işi başlatalım."
+
+[[words]]
+en = "back to square one"
+tr = "başa dönmek, sıfırdan başlamak"
+example = "The plan failed, so we're back to square one."
+example_tr = "Plan başarısız oldu, başa döndük."
+
+[[words]]
+en = "cut corners"
+tr = "işi baştan savma yapmak"
+example = "Don't cut corners on safety."
+example_tr = "Güvenlikten taviz verme."
+
+[[words]]
+en = "the bottom line"
+tr = "işin özü; net kâr"
+example = "The bottom line is that we need more money."
+example_tr = "İşin özü daha çok paraya ihtiyacımız var."
+
+[[words]]
+en = "a long shot"
+tr = "zayıf bir ihtimal"
+example = "It's a long shot, but it might work."
+example_tr = "Zayıf bir ihtimal ama işe yarayabilir."
+
+[[words]]
+en = "in the long run"
+tr = "uzun vadede"
+example = "In the long run, it will save money."
+example_tr = "Uzun vadede para kazandıracak."
+
+[[words]]
+en = "play it by ear"
+tr = "duruma göre hareket etmek"
+example = "Let's not plan; we'll play it by ear."
+example_tr = "Plan yapmayalım; duruma göre hareket ederiz."
+
+[[words]]
+en = "down to earth"
+tr = "ayakları yere basan, gerçekçi"
+example = "She's very down to earth."
+example_tr = "Ayakları çok yere basan biri."
+
+[[words]]
+en = "learn the ropes"
+tr = "işin inceliklerini öğrenmek"
+example = "It took me a month to learn the ropes."
+example_tr = "İşin inceliklerini öğrenmem bir ay sürdü."
+
+[[words]]
+en = "touch base"
+tr = "kısaca görüşmek, haberleşmek"
+example = "Let's touch base next week."
+example_tr = "Gelecek hafta kısaca görüşelim."
+
+[[words]]
+en = "ahead of the curve"
+tr = "trendin önünde, zamanının ötesinde"
+example = "The company is always ahead of the curve."
+example_tr = "Şirket her zaman trendin önünde."
+
+[grammar]
+title = "İş dilinde deyimler"
+text = """
+İş dünyasında (özellikle sözlü iletişimde ve e-postalarda) deyimler çok yaygındır. Toplantıları canlı ve samimi kılar.
+
+Başlamak: get the ball rolling, kick off (a meeting).
+
+Başarısızlık: back to square one, go back to the drawing board (yeniden tasarlamak).
+
+Kalite: cut corners (baştan savma yapmak), go the extra mile (fazlasını yapmak).
+
+Belirsizlik: a long shot, play it by ear.
+
+Özet: the bottom line is..., at the end of the day... (sonuçta).
+
+Dikkat: bazı deyimler aşırı kullanılınca klişe olur ve "jargon" gibi algılanabilir (think outside the box, touch base). Yabancı bir dinleyiciyle konuşurken sade dil çoğu zaman daha anlaşılırdır.
+"""
+examples = [
+  { en = "We're back to square one.", tr = "Başa döndük." },
+  { en = "The bottom line is that sales are falling.", tr = "İşin özü, satışlar düşüyor." },
+  { en = "She always goes the extra mile for her clients.", tr = "Müşterileri için her zaman fazlasını yapar." },
+  { en = "At the end of the day, it's your decision.", tr = "Sonuçta bu senin kararın." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Let's get the ___ rolling."
+options = ["ball", "wheel", "stone"]
+answer = "ball"
+tr = "Hadi işi başlatalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "The deal fell through, so we're back to square ___."
+options = ["one", "zero", "first"]
+answer = "one"
+tr = "Anlaşma suya düştü, başa döndük."
+
+[[exercises]]
+kind = "gap"
+sentence = "We should never cut ___ on quality."
+options = ["corners", "edges", "costs"]
+answer = "corners"
+tr = "Kaliteden asla taviz vermemeliyiz."
+
+[[exercises]]
+kind = "gap"
+sentence = "In the long ___, it will be cheaper."
+options = ["run", "term", "way"]
+answer = "run"
+tr = "Uzun vadede daha ucuz olacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's a long ___, but let's try."
+options = ["shot", "way", "run"]
+answer = "shot"
+tr = "Zayıf bir ihtimal ama deneyelim."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She's very down to earth\" ne demek?"
+options = ["Ayakları yere basan biri.", "Çok üzgün.", "Yere düştü."]
+answer = "Ayakları yere basan biri."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"We'll play it by ear\" ne demek?"
+options = ["Duruma göre hareket ederiz.", "Müzik çalacağız.", "Kulak vereceğiz."]
+answer = "Duruma göre hareket ederiz."
+
+[[exercises]]
+kind = "order"
+answer = "We need to think outside the box."
+tr = "Kalıpların dışında düşünmemiz gerek."
+
+[[exercises]]
+kind = "translate"
+tr = "Gelecek hafta kısaca görüşelim."
+answers = ["Let's touch base next week", "Let us touch base next week"]
+
+[[exercises]]
+kind = "translate"
+tr = "Uzun vadede para kazandıracak."
+answers = ["In the long run, it will save money", "In the long run it will save money", "It will save money in the long run"]

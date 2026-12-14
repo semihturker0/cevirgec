@@ -1,0 +1,170 @@
+id = "c2.turetme.birlesik"
+title = "Uzun vadeli, tanınmış: Birleşik sıfatlar"
+topics = ["Birleşik sıfatlar", "Tireli yapılar"]
+fox = "İki kelime tireyle birleşince tek bir sıfat olur: long-term, well-known! Bu derste yoğun ve akıcı anlatımın bu araçlarını öğreneceksin."
+
+[[words]]
+en = "long-term"
+tr = "uzun vadeli"
+example = "We need a long-term solution."
+example_tr = "Uzun vadeli bir çözüme ihtiyacımız var."
+
+[[words]]
+en = "short-term"
+tr = "kısa vadeli"
+example = "It's only a short-term contract."
+example_tr = "Sadece kısa vadeli bir sözleşme."
+
+[[words]]
+en = "well-known"
+tr = "tanınmış, iyi bilinen"
+example = "She is a well-known writer."
+example_tr = "Tanınmış bir yazar."
+
+[[words]]
+en = "widespread"
+tr = "yaygın"
+example = "The problem is widespread."
+example_tr = "Sorun yaygın."
+
+[[words]]
+en = "worldwide"
+tr = "dünya çapında"
+example = "The book sold millions of copies worldwide."
+example_tr = "Kitap dünya çapında milyonlarca sattı."
+
+[[words]]
+en = "full-time"
+tr = "tam zamanlı"
+example = "She has a full-time job."
+example_tr = "Tam zamanlı bir işi var."
+
+[[words]]
+en = "so-called"
+tr = "sözde, sözüm ona"
+example = "The so-called expert knew nothing."
+example_tr = "Sözde uzman hiçbir şey bilmiyordu."
+
+[[words]]
+en = "self-employed"
+tr = "serbest çalışan"
+example = "My father is self-employed."
+example_tr = "Babam serbest çalışıyor."
+
+[[words]]
+en = "open-minded"
+tr = "açık fikirli"
+example = "She's very open-minded."
+example_tr = "Çok açık fikirli."
+
+[[words]]
+en = "easy-going"
+tr = "uysal, rahat"
+example = "My brother is very easy-going."
+example_tr = "Ağabeyim çok rahat biri."
+
+[[words]]
+en = "well-paid"
+tr = "iyi maaşlı"
+example = "It's a well-paid job."
+example_tr = "İyi maaşlı bir iş."
+
+[[words]]
+en = "time-consuming"
+tr = "zaman alıcı"
+example = "Writing reports is time-consuming."
+example_tr = "Rapor yazmak zaman alıcı."
+
+[[words]]
+en = "up-to-date"
+tr = "güncel"
+example = "Is this information up-to-date?"
+example_tr = "Bu bilgi güncel mi?"
+
+[grammar]
+title = "Birleşik sıfatlar"
+text = """
+İki ya da daha fazla kelime tireyle birleşip tek bir sıfat gibi çalışabilir. Bu, uzun bir ilgi cümlesi yerine kısa ve yoğun bir ifade sağlar: a job that pays well → a well-paid job.
+
+Sık kalıplar:
+
+well / badly + üçüncü hal: well-known, well-paid, badly-written.
+
+sayı + isim (tekil!): a two-hour meeting, a five-year-old child, a ten-minute walk. Çoğul -s gelmez: "a two-hours meeting" yanlıştır.
+
+sıfat + isim-ed: open-minded, kind-hearted, left-handed.
+
+isim + -ing: time-consuming, record-breaking, English-speaking.
+
+self- + üçüncü hal / sıfat: self-employed, self-confident.
+
+Tire genelde sıfat ismin önündeyken kullanılır: a well-known writer. Yüklem konumunda tire düşebilir: The writer is well known.
+"""
+examples = [
+  { en = "It was a two-hour meeting.", tr = "İki saatlik bir toplantıydı." },
+  { en = "We need a long-term plan.", tr = "Uzun vadeli bir plana ihtiyacımız var." },
+  { en = "She's a well-known scientist.", tr = "Tanınmış bir bilim insanı." },
+  { en = "It's a ten-minute walk from here.", tr = "Buradan on dakikalık bir yürüyüş." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It's a ten-___ walk to the station."
+options = ["minute", "minutes", "minute's"]
+answer = "minute"
+tr = "İstasyona on dakikalık bir yürüyüş."
+
+[[exercises]]
+kind = "gap"
+sentence = "She has a ___-paid job in a bank."
+options = ["well", "good", "high"]
+answer = "well"
+tr = "Bir bankada iyi maaşlı bir işi var."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need a long-___ solution."
+options = ["term", "time", "run"]
+answer = "term"
+tr = "Uzun vadeli bir çözüme ihtiyacımız var."
+
+[[exercises]]
+kind = "gap"
+sentence = "My boss is very easy-___."
+options = ["going", "gone", "go"]
+answer = "going"
+tr = "Patronum çok rahat biri."
+
+[[exercises]]
+kind = "gap"
+sentence = "Is your passport up-to-___?"
+options = ["date", "day", "time"]
+answer = "date"
+tr = "Pasaportun güncel mi?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["a five-year-old boy", "a five-years-old boy", "a five-year-olds boy"]
+answer = "a five-year-old boy"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"self-employed\" ne demek?"
+options = ["serbest çalışan", "işsiz", "kendini seven"]
+answer = "serbest çalışan"
+
+[[exercises]]
+kind = "order"
+answer = "She is a well-known writer."
+tr = "Tanınmış bir yazar."
+
+[[exercises]]
+kind = "translate"
+tr = "Tam zamanlı bir işi var."
+answers = ["She has a full-time job", "He has a full-time job", "She's got a full-time job", "He's got a full-time job"]
+
+[[exercises]]
+kind = "translate"
+tr = "Çok açık fikirli."
+answers = ["She's very open-minded", "He's very open-minded", "She is very open-minded", "He is very open-minded"]

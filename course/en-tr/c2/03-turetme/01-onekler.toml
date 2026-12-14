@@ -1,0 +1,164 @@
+id = "c2.turetme.onekler"
+title = "Yanlış anlamak, abartmak: Önekler"
+topics = ["Önekler (prefixes)", "Kelime türetme"]
+fox = "Bir kelimenin önüne küçük bir ek gelince anlamı değişir: understand → misunderstand! Bu derste İngilizcenin en verimli öneklerini öğreneceksin."
+
+[[words]]
+en = "misunderstand"
+tr = "yanlış anlamak"
+example = "Please don't misunderstand me."
+example_tr = "Lütfen beni yanlış anlama."
+
+[[words]]
+en = "misuse"
+tr = "kötüye kullanmak; kötüye kullanım"
+example = "Don't misuse your power."
+example_tr = "Gücünü kötüye kullanma."
+
+[[words]]
+en = "underestimate"
+tr = "hafife almak, olduğundan az tahmin etmek"
+example = "Never underestimate your opponent."
+example_tr = "Rakibini asla hafife alma."
+
+[[words]]
+en = "overestimate"
+tr = "abartmak, olduğundan fazla tahmin etmek"
+example = "We tend to overestimate our abilities."
+example_tr = "Yeteneklerimizi abartma eğilimindeyiz."
+
+[[words]]
+en = "overlook"
+tr = "gözden kaçırmak; tepeden bakmak"
+example = "It's easy to overlook small details."
+example_tr = "Küçük ayrıntıları gözden kaçırmak kolay."
+
+[[words]]
+en = "outweigh"
+tr = "ağır basmak"
+example = "The benefits outweigh the risks."
+example_tr = "Faydalar risklerden ağır basıyor."
+
+[[words]]
+en = "counterpart"
+tr = "muadil, karşılık"
+example = "The minister met his French counterpart."
+example_tr = "Bakan Fransız mevkidaşıyla görüştü."
+
+[[words]]
+en = "undo"
+tr = "geri almak, çözmek"
+example = "You can't undo the past."
+example_tr = "Geçmişi geri alamazsın."
+
+[[words]]
+en = "inappropriate"
+tr = "uygunsuz"
+example = "His comment was completely inappropriate."
+example_tr = "Yorumu tamamen uygunsuzdu."
+
+[[words]]
+en = "disagreement"
+tr = "anlaşmazlık"
+example = "There was a disagreement about money."
+example_tr = "Para konusunda bir anlaşmazlık vardı."
+
+[[words]]
+en = "uncomfortable"
+tr = "rahatsız, rahatsız edici"
+example = "This chair is really uncomfortable."
+example_tr = "Bu sandalye gerçekten rahatsız."
+
+[[words]]
+en = "irrelevant"
+tr = "ilgisiz, konu dışı"
+example = "That's irrelevant to our discussion."
+example_tr = "Bunun tartışmamızla ilgisi yok."
+
+[grammar]
+title = "Önekler ve anlamları"
+text = """
+Önek (prefix), kelimenin başına gelir ve anlamını değiştirir; kelime türü genelde değişmez.
+
+Olumsuzluk: un- (unhappy, uncomfortable), in- / im- / il- / ir- (incorrect, impossible, illegal, irrelevant), dis- (disagree, dishonest), non- (non-smoker).
+
+im- p, b, m'den önce; il- l'den önce; ir- r'den önce gelir: impolite, illogical, irregular.
+
+Yanlış / kötü: mis- (misunderstand, misuse, mislead).
+
+Fazla / az: over- (overestimate, overwork, overcrowded), under- (underestimate, underpaid).
+
+Karşı: counter- (counterpart, counterattack), anti- (anti-war).
+
+Tekrar: re- (rewrite, rebuild). Geri alma: un- fiillerle (undo, unlock, unpack).
+
+Diğer: out- (geçmek, aşmak: outweigh, outnumber), co- (birlikte: co-worker), pre- (önce: preview), post- (sonra: post-war).
+"""
+examples = [
+  { en = "I think you misunderstood me.", tr = "Sanırım beni yanlış anladın." },
+  { en = "The advantages clearly outweigh the disadvantages.", tr = "Avantajlar açıkça dezavantajlardan ağır basıyor." },
+  { en = "It's illegal to park here.", tr = "Buraya park etmek yasa dışı." },
+  { en = "She felt underpaid and overworked.", tr = "Az maaş aldığını ve fazla çalıştığını hissediyordu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't ___ me; I didn't mean that."
+options = ["misunderstand", "understand", "disunderstand"]
+answer = "misunderstand"
+tr = "Beni yanlış anlama; onu kastetmedim."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's ___ to drive without a licence."
+options = ["illegal", "unlegal", "dislegal"]
+answer = "illegal"
+tr = "Ehliyetsiz araba kullanmak yasa dışı."
+
+[[exercises]]
+kind = "gap"
+sentence = "His answer was ___ to the question."
+options = ["irrelevant", "unrelevant", "inrelevant"]
+answer = "irrelevant"
+tr = "Cevabı soruyla ilgisizdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't ___ how difficult this will be."
+options = ["underestimate", "misestimate", "outestimate"]
+answer = "underestimate"
+tr = "Bunun ne kadar zor olacağını hafife alma."
+
+[[exercises]]
+kind = "gap"
+sentence = "The benefits ___ the costs."
+options = ["outweigh", "overweigh", "underweigh"]
+answer = "outweigh"
+tr = "Faydalar maliyetlerden ağır basıyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"possible\" kelimesinin olumsuzu hangisi?"
+options = ["impossible", "unpossible", "inpossible"]
+answer = "impossible"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"undo\" ne demek?"
+options = ["geri almak", "fazla yapmak", "yapmamak"]
+answer = "geri almak"
+
+[[exercises]]
+kind = "order"
+answer = "Never underestimate your opponent."
+tr = "Rakibini asla hafife alma."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu sandalye gerçekten rahatsız."
+answers = ["This chair is really uncomfortable", "This chair is very uncomfortable"]
+
+[[exercises]]
+kind = "translate"
+tr = "Geçmişi geri alamazsın."
+answers = ["You can't undo the past", "You cannot undo the past", "You can't change the past"]

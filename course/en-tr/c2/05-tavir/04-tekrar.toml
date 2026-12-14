@@ -1,0 +1,67 @@
+id = "c2.tavir.tekrar"
+title = "Tekrar: Tavır zarfları"
+topics = ["Tekrar"]
+fox = "Şüphesiz bu ünitenin en eğlenceli kısmı tekrar! Neyse ki çok uzun değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "___, the museum is free on Sundays."
+options = ["Interestingly", "Arguably", "Regrettably"]
+answer = "Interestingly"
+tr = "İlginçtir ki müze pazar günleri ücretsiz."
+
+[[exercises]]
+kind = "gap"
+sentence = "This is ___ the most beautiful city in Europe."
+options = ["arguably", "regrettably", "occasionally"]
+answer = "arguably"
+tr = "Belki de Avrupa'nın en güzel şehri."
+
+[[exercises]]
+kind = "gap"
+sentence = "My neighbour is ___ playing loud music!"
+options = ["forever", "typically", "occasionally"]
+answer = "forever"
+tr = "Komşum durmadan yüksek sesle müzik çalıyor!"
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm fed up ___ waiting for the bus."
+options = ["with", "of", "on"]
+answer = "with"
+tr = "Otobüs beklemekten bıktım."
+
+[[exercises]]
+kind = "gap"
+sentence = "While the food was good, the service was ___ weaker."
+options = ["somewhat", "forever", "constantly"]
+answer = "somewhat"
+tr = "Yemek iyi olsa da servis biraz daha zayıftı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"supposedly\" ne anlatır?"
+options = ["Konuşan pek emin değil, şüpheli.", "Kesin bilgi.", "Gelecek plan."]
+answer = "Konuşan pek emin değil, şüpheli."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi şikâyet bildirir?"
+options = ["You're always forgetting my birthday!", "You always forget my birthday.", "You forgot my birthday."]
+answer = "You're always forgetting my birthday!"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Regrettably\" hangi tür metne daha uygun?"
+options = ["Resmî mektup", "Arkadaşa mesaj", "Fıkra"]
+answer = "Resmî mektup"
+
+[[exercises]]
+kind = "order"
+answer = "All things considered, it was a good year."
+tr = "Her şey göz önüne alındığında iyi bir yıldı."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu konudaki tutumun ne?"
+answers = ["What is your stance on this issue", "What's your stance on this issue", "What is your position on this issue"]

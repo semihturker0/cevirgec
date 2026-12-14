@@ -1,0 +1,67 @@
+id = "c2.sanat.tekrar"
+title = "Tekrar: Sanat ve eleştiri"
+topics = ["Tekrar"]
+fox = "Perde kapanmadan son bir gösteri: sanat ünitesinin tekrarı! Seyirciler hazır."
+
+[[exercises]]
+kind = "gap"
+sentence = "The film ___ the city as a dangerous place."
+options = ["portrays", "portray", "portraying"]
+answer = "portrays"
+tr = "Film şehri tehlikeli bir yer olarak tasvir ediyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "In the ___, there is a small boat."
+options = ["foreground", "forehead", "front ground"]
+answer = "foreground"
+tr = "Ön planda küçük bir tekne var."
+
+[[exercises]]
+kind = "gap"
+sentence = "The concert sold ___ immediately."
+options = ["out", "up", "off"]
+answer = "out"
+tr = "Konserin biletleri hemen tükendi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Water is a recurring ___ in the film."
+options = ["motif", "cast", "stage"]
+answer = "motif"
+tr = "Su, filmde tekrar eden bir motif."
+
+[[exercises]]
+kind = "gap"
+sentence = "They want to ___ the old palace."
+options = ["restore", "rehearse", "depict"]
+answer = "restore"
+tr = "Eski sarayı restore etmek istiyorlar."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The ending is deliberately ambiguous\" ne demek?"
+options = ["Son bilerek belirsiz bırakılmış.", "Son kazara mutlu.", "Son açıkça belli."]
+answer = "Son bilerek belirsiz bırakılmış."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"setting\" bir romanda neyi anlatır?"
+options = ["Hikâyenin geçtiği yer ve zamanı", "Yazarın adını", "Kitabın fiyatını"]
+answer = "Hikâyenin geçtiği yer ve zamanı"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"aesthetic\" ne demek?"
+options = ["estetik", "sanatçı", "mimari"]
+answer = "estetik"
+
+[[exercises]]
+kind = "order"
+answer = "The novel explores the theme of identity."
+tr = "Roman kimlik temasını işliyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Seyirciler gösteriye bayıldı."
+answers = ["The audience loved the show", "The audience loved the performance"]

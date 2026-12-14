@@ -1,0 +1,158 @@
+id = "c2.bilim.yasam"
+title = "Hücreden genlere: Yaşam bilimleri"
+topics = ["Bilimsel anlatım", "Karmaşık edilgen", "Biyoloji"]
+fox = "Bir tilkinin kuyruğunun rengi bile genlerinde yazılıdır! Bu derste yaşam bilimlerinin dilini ve bilimsel metinlerin karmaşık edilgen yapılarını öğreneceksin."
+
+[[words]]
+en = "cell"
+tr = "hücre; hücre (hapishane)"
+example = "Each cell has a nucleus."
+example_tr = "Her hücrenin bir çekirdeği vardır."
+
+[[words]]
+en = "gene"
+tr = "gen"
+example = "This gene controls eye colour."
+example_tr = "Bu gen göz rengini kontrol eder."
+
+[[words]]
+en = "genetic"
+tr = "genetik"
+example = "The disease has a genetic cause."
+example_tr = "Hastalığın genetik bir nedeni var."
+
+[[words]]
+en = "molecule"
+tr = "molekül"
+example = "A water molecule has three atoms."
+example_tr = "Bir su molekülünde üç atom vardır."
+
+[[words]]
+en = "organism"
+tr = "organizma, canlı"
+example = "A virus is not a living organism."
+example_tr = "Virüs canlı bir organizma değildir."
+
+[[words]]
+en = "mutation"
+tr = "mutasyon"
+example = "A single mutation can cause disease."
+example_tr = "Tek bir mutasyon hastalığa yol açabilir."
+
+[[words]]
+en = "enzyme"
+tr = "enzim"
+example = "This enzyme breaks down sugar."
+example_tr = "Bu enzim şekeri parçalar."
+
+[[words]]
+en = "protein"
+tr = "protein"
+example = "Eggs are a good source of protein."
+example_tr = "Yumurta iyi bir protein kaynağıdır."
+
+[[words]]
+en = "chromosome"
+tr = "kromozom"
+example = "Each chromosome carries many genes."
+example_tr = "Her kromozom birçok gen taşır."
+
+[[words]]
+en = "tissue"
+tr = "doku; kâğıt mendil"
+example = "The damaged tissue will heal slowly."
+example_tr = "Hasarlı doku yavaş iyileşecek."
+
+[[words]]
+en = "neuron"
+tr = "nöron, sinir hücresi"
+example = "A neuron sends signals to the brain."
+example_tr = "Bir nöron beyne sinyal gönderir."
+
+[grammar]
+title = "Bilimsel metinlerde karmaşık edilgen"
+text = """
+Bilimsel yazıda yapan kişi genelde önemsizdir; süreç ve bulgu öne çıkar. Bu yüzden karmaşık edilgen yapılar yaygındır.
+
+Süren işlem: The samples are being analysed (Örnekler analiz ediliyor).
+
+Tamamlanmış: Over 300 species have been identified (300'den fazla tür tespit edildi).
+
+Kipli: The results can be explained by... / The data must be checked.
+
+Aktarmalı: The gene is thought to play a key role. The virus is believed to have originated in bats.
+
+Aracı ve araç: by (kim / ne tarafından), with (hangi araçla): The cells were examined with a microscope.
+
+Edilgen + to + fiil: The cells were found to be damaged (Hücrelerin hasarlı olduğu bulundu).
+
+Bilimsel tanım kalıbı: X is a type of Y that... / X is responsible for...
+"""
+examples = [
+  { en = "The gene is thought to play a key role in memory.", tr = "Genin hafızada kilit bir rol oynadığı düşünülüyor." },
+  { en = "The samples are being tested in the laboratory.", tr = "Örnekler laboratuvarda test ediliyor." },
+  { en = "The cells were found to be resistant to the drug.", tr = "Hücrelerin ilaca dirençli olduğu bulundu." },
+  { en = "Over 100 new species have been discovered this year.", tr = "Bu yıl 100'den fazla yeni tür keşfedildi." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The samples are ___ analysed at the moment."
+options = ["being", "been", "be"]
+answer = "being"
+tr = "Örnekler şu anda analiz ediliyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The virus is believed to ___ originated in animals."
+options = ["have", "has", "be"]
+answer = "have"
+tr = "Virüsün hayvanlardan kaynaklandığına inanılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The cells were examined ___ a microscope."
+options = ["with", "by", "from"]
+answer = "with"
+tr = "Hücreler mikroskopla incelendi."
+
+[[exercises]]
+kind = "gap"
+sentence = "This ___ controls the colour of the eyes."
+options = ["gene", "tissue", "enzyme"]
+answer = "gene"
+tr = "Bu gen gözlerin rengini kontrol eder."
+
+[[exercises]]
+kind = "gap"
+sentence = "Eggs are rich in ___."
+options = ["protein", "neuron", "mutation"]
+answer = "protein"
+tr = "Yumurta proteince zengindir."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The cells were found to be damaged\" ne demek?"
+options = ["Hücrelerin hasarlı olduğu bulundu.", "Hücreler hasar bulmak için kullanıldı.", "Hasarlı hücreler kayboldu."]
+answer = "Hücrelerin hasarlı olduğu bulundu."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"organism\" ne demek?"
+options = ["organizma, canlı", "organ", "düzen"]
+answer = "organizma, canlı"
+
+[[exercises]]
+kind = "order"
+answer = "The gene is thought to play a key role."
+tr = "Genin kilit bir rol oynadığı düşünülüyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Hastalığın genetik bir nedeni var."
+answers = ["The disease has a genetic cause", "The illness has a genetic cause"]
+
+[[exercises]]
+kind = "translate"
+tr = "Binlerce tür tehlike altında."
+answers = ["Thousands of species are in danger", "Thousands of species are endangered"]

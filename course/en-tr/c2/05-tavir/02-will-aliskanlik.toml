@@ -1,0 +1,158 @@
+id = "c2.tavir.will-aliskanlik"
+title = "Hep böyle yapar: will, would ve can sıkan alışkanlıklar"
+topics = ["will / would (alışkanlık)", "always + -ing", "Şikâyet"]
+fox = "Sincap hep benim fındıklarımı alıp duruyor! Bu derste insanların can sıkan alışkanlıklarını ve bunlara tepkini anlatmayı öğreneceksin."
+
+[[words]]
+en = "constantly"
+tr = "sürekli, durmadan"
+example = "He's constantly checking his phone."
+example_tr = "Sürekli telefonuna bakıp duruyor."
+
+[[words]]
+en = "forever"
+tr = "sonsuza dek; hep, durmadan"
+example = "She's forever losing her keys."
+example_tr = "Durmadan anahtarlarını kaybediyor."
+
+[[words]]
+en = "typically"
+tr = "tipik olarak, genellikle"
+example = "Typically, he arrives late."
+example_tr = "Genellikle geç gelir."
+
+[[words]]
+en = "occasionally"
+tr = "ara sıra"
+example = "I occasionally eat meat."
+example_tr = "Ara sıra et yerim."
+
+[[words]]
+en = "bore"
+tr = "sıkmak; sıkıcı kişi"
+example = "I don't want to bore you with details."
+example_tr = "Seni ayrıntılarla sıkmak istemem."
+
+[[words]]
+en = "nerve"
+tr = "sinir; cüret"
+example = "You have a lot of nerve!"
+example_tr = "Ne yüzsüzsün!"
+
+[[words]]
+en = "put up with"
+tr = "katlanmak, tahammül etmek"
+example = "I can't put up with the noise anymore."
+example_tr = "Gürültüye artık katlanamıyorum."
+
+[[words]]
+en = "fed up"
+tr = "bıkmış, usanmış"
+example = "I'm fed up with this weather."
+example_tr = "Bu havadan bıktım."
+
+[[words]]
+en = "bother"
+tr = "rahatsız etmek; zahmet"
+example = "Does the noise bother you?"
+example_tr = "Gürültü seni rahatsız ediyor mu?"
+
+[[words]]
+en = "disturb"
+tr = "rahatsız etmek"
+example = "Please don't disturb me while I'm working."
+example_tr = "Lütfen çalışırken beni rahatsız etme."
+
+[[words]]
+en = "pattern"
+tr = "örüntü, kalıp"
+example = "I see a pattern in his behaviour."
+example_tr = "Davranışında bir örüntü görüyorum."
+
+[[words]]
+en = "go crazy"
+tr = "çıldırmak"
+example = "If this noise continues, I'll go crazy."
+example_tr = "Bu gürültü devam ederse çıldıracağım."
+
+[grammar]
+title = "Alışkanlıklar ve şikâyet"
+text = """
+Bir kişinin tipik, tekrarlanan davranışını anlatmak için will (şimdi) ve would (geçmiş) kullanılabilir: He'll sit for hours without saying a word (Saatlerce tek kelime etmeden oturur). When I was young, my father would read to me every night.
+
+will ve would vurguyla söylenirse can sıkıntısı bildirir: She will leave the door open! (Kapıyı açık bırakıp duruyor!) He would say that, wouldn't he? (O tabii ki böyle der!)
+
+always / constantly / forever + present continuous da şikâyet bildirir: You're always interrupting me! (Sürekli sözümü kesiyorsun!) She's forever complaining.
+
+Bu yapı geniş zamandan farklıdır: You always interrupt me (nötr) / You're always interrupting me (şikâyet).
+
+Şikâyet kalıpları: I can't put up with..., I'm fed up with..., It really gets on my nerves when..., What annoys me is...
+"""
+examples = [
+  { en = "He's always borrowing my things without asking!", tr = "Sürekli sormadan eşyalarımı alıp duruyor!" },
+  { en = "She will keep calling me at midnight.", tr = "Gece yarısı beni arayıp duruyor." },
+  { en = "When I was a child, we would play in the street for hours.", tr = "Çocukken sokakta saatlerce oynardık." },
+  { en = "I'm fed up with waiting.", tr = "Beklemekten bıktım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "You're always ___ my sentences!"
+options = ["finishing", "finish", "finished"]
+answer = "finishing"
+tr = "Sürekli cümlelerimi tamamlıyorsun!"
+
+[[exercises]]
+kind = "gap"
+sentence = "I can't put up ___ his rudeness anymore."
+options = ["with", "on", "for"]
+answer = "with"
+tr = "Kabalığına artık katlanamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm fed ___ with this job."
+options = ["up", "on", "off"]
+answer = "up"
+tr = "Bu işten bıktım."
+
+[[exercises]]
+kind = "gap"
+sentence = "It really gets on my ___ when people are late."
+options = ["nerves", "nerve", "nervous"]
+answer = "nerves"
+tr = "İnsanların geç kalması gerçekten sinirime dokunuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Does the music ___ you?"
+options = ["bother", "pattern", "typically"]
+answer = "bother"
+tr = "Müzik seni rahatsız ediyor mu?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi can sıkıntısı bildirir?"
+options = ["She's always losing her phone!", "She always loses her phone.", "She lost her phone."]
+answer = "She's always losing her phone!"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"When I was young, we would swim every day\" ne anlatır?"
+options = ["Geçmişteki alışkanlık", "Gelecek plan", "Bir koşul"]
+answer = "Geçmişteki alışkanlık"
+
+[[exercises]]
+kind = "order"
+answer = "I can't put up with the noise anymore."
+tr = "Gürültüye artık katlanamıyorum."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu havadan bıktım."
+answers = ["I'm fed up with this weather", "I am fed up with this weather", "I'm sick of this weather"]
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen beni rahatsız etme."
+answers = ["Please don't disturb me", "Please do not disturb me", "Don't disturb me, please"]

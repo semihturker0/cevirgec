@@ -1,0 +1,154 @@
+id = "c2.isim.uslup"
+title = "Raporun dili: İsim ağırlıklı üslup"
+topics = ["İsim ağırlıklı üslup", "Rapor yazımı"]
+fox = "Raporlarda fiiller çoğu zaman isimleşir: \"we improved\" yerine \"an improvement was made\"! Bu derste resmî raporların yoğun dilini öğreneceksin."
+
+[[words]]
+en = "implementation"
+tr = "uygulama, hayata geçirme"
+example = "The implementation of the plan took two years."
+example_tr = "Planın hayata geçirilmesi iki yıl sürdü."
+
+[[words]]
+en = "evaluation"
+tr = "değerlendirme"
+example = "An evaluation of the project is needed."
+example_tr = "Projenin değerlendirilmesi gerekiyor."
+
+[[words]]
+en = "reduction"
+tr = "azalma, indirim"
+example = "There has been a reduction in crime."
+example_tr = "Suçta bir azalma oldu."
+
+[[words]]
+en = "expansion"
+tr = "genişleme, büyüme"
+example = "The company is planning an expansion into Asia."
+example_tr = "Şirket Asya'ya doğru genişlemeyi planlıyor."
+
+[[words]]
+en = "improvement"
+tr = "iyileşme, gelişme"
+example = "There's been a big improvement in your work."
+example_tr = "Çalışmanda büyük bir gelişme var."
+
+[[words]]
+en = "development"
+tr = "gelişme, kalkınma"
+example = "The development of the area will take years."
+example_tr = "Bölgenin kalkınması yıllar sürecek."
+
+[[words]]
+en = "management"
+tr = "yönetim"
+example = "The management has decided to close the branch."
+example_tr = "Yönetim şubeyi kapatmaya karar verdi."
+
+[[words]]
+en = "provision"
+tr = "sağlama, karşılık; hüküm"
+example = "The provision of clean water is a priority."
+example_tr = "Temiz su sağlanması bir öncelik."
+
+[[words]]
+en = "allocation"
+tr = "tahsis, ayırma"
+example = "The allocation of funds was unfair."
+example_tr = "Fonların tahsisi adil değildi."
+
+[[words]]
+en = "distribution"
+tr = "dağıtım, dağılım"
+example = "The distribution of wealth is unequal."
+example_tr = "Servet dağılımı eşitsiz."
+
+[[words]]
+en = "establishment"
+tr = "kuruluş, kurma; düzen"
+example = "The establishment of the school was in 1923."
+example_tr = "Okulun kuruluşu 1923'teydi."
+
+[grammar]
+title = "İsim ağırlıklı üslup"
+text = """
+Resmî rapor ve politika metinlerinde bilgi çoğunlukla isimlerle taşınır. Bu, metni kişisizleştirir ve yoğunlaştırır.
+
+Fiilli: The council decided to build a new school, and this improved education.
+
+İsimli: The council's decision to build a new school led to an improvement in education.
+
+Sık isimleştirmeler: implement → implementation, evaluate → evaluation, reduce → reduction, expand → expansion, improve → improvement, manage → management, provide → provision, allocate → allocation, distribute → distribution.
+
+İsimli yapılarda edat seçimi önemlidir: a reduction in costs, an improvement in quality, an increase in demand, the provision of services, the allocation of resources.
+
+Çok yoğun isim kullanımı okumayı zorlaştırır. İyi bir C2 yazarı gerektiğinde fiili de kullanır; amaç açıklıktır.
+"""
+examples = [
+  { en = "The implementation of the new law will begin in January.", tr = "Yeni yasanın uygulanması ocakta başlayacak." },
+  { en = "There has been a significant reduction in costs.", tr = "Maliyetlerde önemli bir azalma oldu." },
+  { en = "The provision of free meals improved attendance.", tr = "Ücretsiz yemek sağlanması devamlılığı artırdı." },
+  { en = "An improvement in quality is expected.", tr = "Kalitede bir iyileşme bekleniyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "There has been a reduction ___ unemployment."
+options = ["in", "of", "at"]
+answer = "in"
+tr = "İşsizlikte bir azalma oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ of the new system will take months."
+options = ["implementation", "implement", "implemented"]
+answer = "implementation"
+tr = "Yeni sistemin uygulanması aylar sürecek."
+
+[[exercises]]
+kind = "gap"
+sentence = "We saw a clear improvement ___ quality."
+options = ["in", "of", "on"]
+answer = "in"
+tr = "Kalitede açık bir iyileşme gördük."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ of resources must be fair."
+options = ["allocation", "allocate", "allocated"]
+answer = "allocation"
+tr = "Kaynakların tahsisi adil olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ has decided to cut costs."
+options = ["management", "manage", "managed"]
+answer = "management"
+tr = "Yönetim maliyetleri azaltmaya karar verdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"We reduced costs\" cümlesinin isimli hali hangisi?"
+options = ["There was a reduction in costs.", "There was a reduce of costs.", "Costs reduction was there."]
+answer = "There was a reduction in costs."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"distribution\" ne demek?"
+options = ["dağıtım, dağılım", "rahatsızlık", "katkı"]
+answer = "dağıtım, dağılım"
+
+[[exercises]]
+kind = "order"
+answer = "There has been a significant reduction in costs."
+tr = "Maliyetlerde önemli bir azalma oldu."
+
+[[exercises]]
+kind = "translate"
+tr = "Suçta bir azalma oldu."
+answers = ["There has been a reduction in crime", "There was a reduction in crime", "There has been a decrease in crime"]
+
+[[exercises]]
+kind = "translate"
+tr = "Servet dağılımı eşitsiz."
+answers = ["The distribution of wealth is unequal", "Wealth distribution is unequal"]

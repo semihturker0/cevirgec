@@ -1,0 +1,144 @@
+id = "c2.sanat.gorsel"
+title = "Resim ve mimari"
+topics = ["Görsel sanatlar", "Mimari"]
+fox = "Bir tabloya bakarken renklere, ışığa, gölgeye dikkat et! Bu derste görsel sanatları ve mimariyi betimlemeyi öğreneceksin."
+
+[[words]]
+en = "aesthetic"
+tr = "estetik"
+example = "The building has a simple aesthetic."
+example_tr = "Binanın sade bir estetiği var."
+
+[[words]]
+en = "artistic"
+tr = "sanatsal"
+example = "She comes from an artistic family."
+example_tr = "Sanatçı bir aileden geliyor."
+
+[[words]]
+en = "exhibit"
+tr = "sergilemek; sergilenen eser"
+example = "The museum will exhibit her work."
+example_tr = "Müze onun eserlerini sergileyecek."
+
+[[words]]
+en = "architect"
+tr = "mimar"
+example = "Sinan was a famous Ottoman architect."
+example_tr = "Sinan ünlü bir Osmanlı mimarıydı."
+
+[[words]]
+en = "craft"
+tr = "zanaat, el sanatı"
+example = "Carpet weaving is a traditional craft."
+example_tr = "Halı dokumacılığı geleneksel bir zanaattır."
+
+[[words]]
+en = "contrast"
+tr = "karşıtlık, kontrast"
+example = "I love the contrast between light and dark."
+example_tr = "Işık ile karanlık arasındaki karşıtlığa bayılıyorum."
+
+[[words]]
+en = "composition"
+tr = "kompozisyon; beste"
+example = "The composition of the photo is perfect."
+example_tr = "Fotoğrafın kompozisyonu mükemmel."
+
+[[words]]
+en = "shade"
+tr = "gölge; ton"
+example = "Let's sit in the shade."
+example_tr = "Gölgeye oturalım."
+
+[[words]]
+en = "restore"
+tr = "restore etmek, onarmak"
+example = "They plan to restore the old church."
+example_tr = "Eski kiliseyi restore etmeyi planlıyorlar."
+
+[grammar]
+title = "Görsel sanatı betimlemek"
+text = """
+Bir tabloyu ya da yapıyı betimlerken mekânsal ve görsel dil kullanılır.
+
+Konum: In the foreground (ön planda), in the background (arka planda), in the centre, on the left / right, in the top corner.
+
+Işık ve renk: The painting is dominated by warm colours. The light falls on the woman's face. There is a strong contrast between...
+
+Teknik: It was painted in oils (yağlıboya). The building was designed by... It is made of stone and glass.
+
+Yorum: The artist seems to suggest that... / The use of colour creates a sense of calm. / It conveys a feeling of loneliness.
+
+Mimari: The mosque is famous for its dome and minarets. The building combines traditional and modern elements.
+
+Değerlendirme: striking (çarpıcı), subtle (ince, belli belirsiz), bold (cesur), harmonious (uyumlu).
+"""
+examples = [
+  { en = "In the foreground, a woman is reading a letter.", tr = "Ön planda bir kadın mektup okuyor." },
+  { en = "The painting is dominated by dark colours.", tr = "Tabloya koyu renkler hâkim." },
+  { en = "The use of light creates a sense of peace.", tr = "Işık kullanımı bir huzur hissi yaratıyor." },
+  { en = "The building combines old and new styles.", tr = "Bina eski ve yeni tarzları birleştiriyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "In the ___, you can see mountains."
+options = ["background", "back", "behind"]
+answer = "background"
+tr = "Arka planda dağları görebilirsin."
+
+[[exercises]]
+kind = "gap"
+sentence = "The painting is ___ by red and orange."
+options = ["dominated", "dominating", "dominate"]
+answer = "dominated"
+tr = "Tabloya kırmızı ve turuncu hâkim."
+
+[[exercises]]
+kind = "gap"
+sentence = "The mosque was designed by a famous ___."
+options = ["architect", "craft", "aesthetic"]
+answer = "architect"
+tr = "Cami ünlü bir mimar tarafından tasarlandı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The museum will ___ his paintings next month."
+options = ["exhibit", "restore", "contrast"]
+answer = "exhibit"
+tr = "Müze gelecek ay tablolarını sergileyecek."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's hot; let's sit in the ___."
+options = ["shade", "shadow", "contrast"]
+answer = "shade"
+tr = "Hava sıcak; gölgeye oturalım."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"in the foreground\" ne demek?"
+options = ["ön planda", "arka planda", "yerde"]
+answer = "ön planda"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"craft\" ne demek?"
+options = ["zanaat, el sanatı", "uçak", "kurnazlık"]
+answer = "zanaat, el sanatı"
+
+[[exercises]]
+kind = "order"
+answer = "The use of light creates a sense of peace."
+tr = "Işık kullanımı bir huzur hissi yaratıyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Sanatçı bir aileden geliyor."
+answers = ["She comes from an artistic family", "He comes from an artistic family"]
+
+[[exercises]]
+kind = "translate"
+tr = "Eski kiliseyi restore etmeyi planlıyorlar."
+answers = ["They plan to restore the old church", "They are planning to restore the old church", "They're planning to restore the old church"]

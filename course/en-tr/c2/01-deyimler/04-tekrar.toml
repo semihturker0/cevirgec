@@ -1,0 +1,67 @@
+id = "c2.deyimler.tekrar"
+title = "Tekrar: Deyimler ve mecaz"
+topics = ["Tekrar"]
+fox = "Bu tekrar senin için çocuk oyuncağı olacak! Hadi topu yuvarlayalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She called me out of the ___."
+options = ["blue", "sky", "red"]
+answer = "blue"
+tr = "Durup dururken beni aradı."
+
+[[exercises]]
+kind = "gap"
+sentence = "That watch must cost an arm and a ___."
+options = ["leg", "foot", "hand"]
+answer = "leg"
+tr = "O saat bir servet tutuyor olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The bottom ___ is that we need to cut costs."
+options = ["line", "point", "edge"]
+answer = "line"
+tr = "İşin özü, maliyetleri azaltmamız gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "It took a few weeks to learn the ___."
+options = ["ropes", "lines", "roots"]
+answer = "ropes"
+tr = "İşin inceliklerini öğrenmek birkaç hafta sürdü."
+
+[[exercises]]
+kind = "gap"
+sentence = "Children ___ new words like a sponge."
+options = ["absorb", "grasp", "trigger"]
+answer = "absorb"
+tr = "Çocuklar yeni kelimeleri sünger gibi emer."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"get cold feet\" ne demek?"
+options = ["son anda korkup vazgeçmek", "üşümek", "ayakları ağrımak"]
+answer = "son anda korkup vazgeçmek"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"once in a blue moon\" Türkçede hangi deyime karşılık gelir?"
+options = ["kırk yılda bir", "ayda bir", "her zaman"]
+answer = "kırk yılda bir"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi resmî bir akademik makaleye en az uygundur?"
+options = ["It was a piece of cake.", "The task was straightforward.", "The procedure was simple."]
+answer = "It was a piece of cake."
+
+[[exercises]]
+kind = "order"
+answer = "He told a joke to break the ice."
+tr = "Buzları kırmak için bir fıkra anlattı."
+
+[[exercises]]
+kind = "translate"
+tr = "Bugünlük paydos edelim."
+answers = ["Let's call it a day", "Let us call it a day"]

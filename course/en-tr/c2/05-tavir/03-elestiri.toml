@@ -1,0 +1,156 @@
+id = "c2.tavir.elestiri"
+title = "Değerlendirme ve eleştiri"
+topics = ["Eleştirel değerlendirme", "Görüş ve bakış açısı"]
+fox = "İyi bir eleştirmen hem güçlü yanları hem zayıf yanları görür ve dengeli konuşur! Bu derste bir eseri ya da fikri değerlendirmeyi öğreneceksin."
+
+[[words]]
+en = "commentary"
+tr = "yorum, değerlendirme; spiker anlatımı"
+example = "He wrote a commentary on the novel."
+example_tr = "Roman üzerine bir yorum yazdı."
+
+[[words]]
+en = "assessment"
+tr = "değerlendirme"
+example = "What's your assessment of the situation?"
+example_tr = "Duruma ilişkin değerlendirmen ne?"
+
+[[words]]
+en = "subjective"
+tr = "öznel"
+example = "Beauty is subjective."
+example_tr = "Güzellik özneldir."
+
+[[words]]
+en = "stance"
+tr = "tutum, duruş"
+example = "What is your stance on this issue?"
+example_tr = "Bu konudaki tutumun ne?"
+
+[[words]]
+en = "insight"
+tr = "kavrayış, derin anlayış"
+example = "The book gives an insight into life in the 1920s."
+example_tr = "Kitap 1920'lerdeki hayata dair derin bir bakış sunuyor."
+
+[[words]]
+en = "perception"
+tr = "algı"
+example = "Our perception of time changes with age."
+example_tr = "Zaman algımız yaşla değişir."
+
+[[words]]
+en = "interpretation"
+tr = "yorum"
+example = "There is more than one interpretation of the poem."
+example_tr = "Şiirin birden fazla yorumu var."
+
+[[words]]
+en = "balanced"
+tr = "dengeli"
+example = "The report gives a balanced view."
+example_tr = "Rapor dengeli bir bakış sunuyor."
+
+[[words]]
+en = "positive"
+tr = "olumlu"
+example = "The reviews were mostly positive."
+example_tr = "Eleştiriler çoğunlukla olumluydu."
+
+[[words]]
+en = "negative"
+tr = "olumsuz"
+example = "Don't be so negative."
+example_tr = "Bu kadar olumsuz olma."
+
+[[words]]
+en = "depth"
+tr = "derinlik"
+example = "The characters lack depth."
+example_tr = "Karakterlerde derinlik eksik."
+
+[grammar]
+title = "Dengeli değerlendirme"
+text = """
+C2 düzeyinde bir değerlendirme, güçlü ve zayıf yanları tartar ve görüşü temkinli biçimde bildirir.
+
+Güçlü yan: One of the main strengths of... is... / ...is particularly successful in... / What makes it stand out is...
+
+Zayıf yan: ...is somewhat weaker / One drawback is that... / ...fails to... / ...could have been more...
+
+Dengeleme: While the plot is engaging, the characters lack depth. / Despite its flaws, the film is well worth seeing.
+
+Görüş: In my view / From my perspective / As I see it. Temkinli: It could be argued that..., To some extent...
+
+Öznellik: Of course, this is a subjective judgement. Opinions may differ.
+
+Bir eleştiri özetle biter: Overall, ... / All things considered, ... (Her şey göz önüne alındığında, ...)
+"""
+examples = [
+  { en = "One of the main strengths of the book is its humour.", tr = "Kitabın en güçlü yanlarından biri mizahı." },
+  { en = "While the plot is exciting, the ending is disappointing.", tr = "Olay örgüsü heyecanlı olsa da sonu hayal kırıklığı." },
+  { en = "All things considered, it's a very good film.", tr = "Her şey göz önüne alındığında çok iyi bir film." },
+  { en = "It could be argued that the report is too optimistic.", tr = "Raporun fazla iyimser olduğu öne sürülebilir." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "One of the main ___ of the film is its music."
+options = ["strengths", "strength", "strong"]
+answer = "strengths"
+tr = "Filmin en güçlü yanlarından biri müziği."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the acting is good, the story is weak."
+options = ["While", "Despite", "However"]
+answer = "While"
+tr = "Oyunculuk iyi olsa da hikâye zayıf."
+
+[[exercises]]
+kind = "gap"
+sentence = "All things ___, it was a success."
+options = ["considered", "considering", "consider"]
+answer = "considered"
+tr = "Her şey göz önüne alındığında başarılıydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Art is very ___; everyone sees it differently."
+options = ["subjective", "balanced", "positive"]
+answer = "subjective"
+tr = "Sanat çok özneldir; herkes farklı görür."
+
+[[exercises]]
+kind = "gap"
+sentence = "What is the government's ___ on immigration?"
+options = ["stance", "insight", "strength"]
+answer = "stance"
+tr = "Hükümetin göç konusundaki tutumu ne?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi dengeli bir değerlendirmedir?"
+options = ["Despite some flaws, the book is worth reading.", "This book is the worst thing ever.", "This book is perfect in every way."]
+answer = "Despite some flaws, the book is worth reading."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"insight\" ne demek?"
+options = ["derin anlayış, kavrayış", "iç kısım", "görüş alanı"]
+answer = "derin anlayış, kavrayış"
+
+[[exercises]]
+kind = "order"
+answer = "The report gives a balanced view."
+tr = "Rapor dengeli bir bakış sunuyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Güzellik özneldir."
+answers = ["Beauty is subjective"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu kadar olumsuz olma."
+answers = ["Don't be so negative", "Do not be so negative"]

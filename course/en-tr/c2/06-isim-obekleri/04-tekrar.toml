@@ -1,0 +1,67 @@
+id = "c2.isim.tekrar"
+title = "Tekrar: İsim öbekleri"
+topics = ["Tekrar"]
+fox = "Bu tekrarda istikrarlı bir ilerleme bekleniyor; hedef: zirve!"
+
+[[exercises]]
+kind = "gap"
+sentence = "There was a dramatic ___ in sales."
+options = ["fall", "fell", "fallen"]
+answer = "fall"
+tr = "Satışlarda çarpıcı bir düşüş oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "Profits rose ___ 5% to 20%."
+options = ["by", "to", "with"]
+answer = "by"
+tr = "Kârlar 5 puan artarak %20'ye çıktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need a ten-___ plan."
+options = ["year", "years", "year's"]
+answer = "year"
+tr = "On yıllık bir plana ihtiyacımız var."
+
+[[exercises]]
+kind = "gap"
+sentence = "There was an improvement ___ the service."
+options = ["in", "of", "at"]
+answer = "in"
+tr = "Hizmette bir iyileşme oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ of food to the villages began today."
+options = ["distribution", "distribute", "distributed"]
+answer = "distribution"
+tr = "Köylere gıda dağıtımı bugün başladı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"turnover\" ne demek?"
+options = ["ciro; personel devri", "devrilme", "geri dönüş"]
+answer = "ciro; personel devri"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["a car factory", "a cars factory", "a car's factory of"]
+answer = "a car factory"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"a gradual increase\" ne demek?"
+options = ["kademeli bir artış", "ani bir artış", "küçük bir azalış"]
+answer = "kademeli bir artış"
+
+[[exercises]]
+kind = "order"
+answer = "The economic downturn led to job losses."
+tr = "Ekonomik durgunluk iş kayıplarına yol açtı."
+
+[[exercises]]
+kind = "translate"
+tr = "Yönetim şubeyi kapatmaya karar verdi."
+answers = ["The management has decided to close the branch", "The management decided to close the branch", "Management has decided to close the branch"]

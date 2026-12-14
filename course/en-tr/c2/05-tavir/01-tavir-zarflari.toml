@@ -1,0 +1,162 @@
+id = "c2.tavir.zarflar"
+title = "Tartışmasız, sözde, ne yazık ki: Tavır zarfları"
+topics = ["Tavır zarfları (stance adverbs)", "Yorum katmak"]
+fox = "Söylendiğine göre ormanın en hızlısı tavşanmış... Tartışmaya açık ama! Bu derste tek bir zarfla cümleye kendi yorumunu katmayı öğreneceksin."
+
+[[words]]
+en = "arguably"
+tr = "tartışmaya açık olmakla birlikte, belki de"
+example = "She is arguably the best player in the world."
+example_tr = "Belki de dünyanın en iyi oyuncusu."
+
+[[words]]
+en = "supposedly"
+tr = "sözde, güya"
+example = "The film is supposedly based on a true story."
+example_tr = "Film güya gerçek bir hikâyeye dayanıyor."
+
+[[words]]
+en = "undoubtedly"
+tr = "şüphesiz"
+example = "It was undoubtedly the best day of my life."
+example_tr = "Şüphesiz hayatımın en güzel günüydü."
+
+[[words]]
+en = "seemingly"
+tr = "görünüşte"
+example = "The problem was seemingly simple."
+example_tr = "Sorun görünüşte basitti."
+
+[[words]]
+en = "surprisingly"
+tr = "şaşırtıcı biçimde"
+example = "Surprisingly, nobody complained."
+example_tr = "Şaşırtıcı biçimde kimse şikâyet etmedi."
+
+[[words]]
+en = "interestingly"
+tr = "ilginç olan şu ki"
+example = "Interestingly, women live longer than men."
+example_tr = "İlginçtir ki kadınlar erkeklerden daha uzun yaşıyor."
+
+[[words]]
+en = "fortunately"
+tr = "neyse ki, bereket versin"
+example = "Fortunately, no one was hurt."
+example_tr = "Neyse ki kimse yaralanmadı."
+
+[[words]]
+en = "understandably"
+tr = "anlaşılır biçimde"
+example = "She was understandably upset."
+example_tr = "Anlaşılır biçimde üzgündü."
+
+[[words]]
+en = "remarkably"
+tr = "dikkat çekici biçimde"
+example = "The old car runs remarkably well."
+example_tr = "Eski araba dikkat çekici biçimde iyi çalışıyor."
+
+[[words]]
+en = "regrettably"
+tr = "ne yazık ki (resmî)"
+example = "Regrettably, we cannot accept your offer."
+example_tr = "Ne yazık ki teklifinizi kabul edemiyoruz."
+
+[[words]]
+en = "importantly"
+tr = "önemli olarak"
+example = "More importantly, it's cheap."
+example_tr = "Daha da önemlisi, ucuz."
+
+[[words]]
+en = "frequently"
+tr = "sık sık"
+example = "This word is frequently misused."
+example_tr = "Bu kelime sık sık yanlış kullanılır."
+
+[grammar]
+title = "Tavır zarfları"
+text = """
+Tavır zarfı (stance adverb), cümlenin içeriğine konuşanın yorumunu ekler. Genelde cümle başında, virgülle gelir; bazen fiilin önünde.
+
+Kesinlik: undoubtedly, clearly, obviously (şüphesiz) / apparently, seemingly, supposedly (görünüşe göre, güya) / arguably (tartışmaya açık ama).
+
+Duygu ve değerlendirme: fortunately / unfortunately, regrettably, surprisingly, interestingly, understandably, remarkably.
+
+Önem: importantly, more importantly, most importantly.
+
+supposedly ve allegedly şüphe taşır: The drug is supposedly safe (güya güvenli; ben pek emin değilim).
+
+arguably bir iddiayı yumuşatır ama güçlü tutar: This is arguably his best novel (Belki de en iyi romanı; tartışılabilir ama ben öyle düşünüyorum).
+
+Konum anlamı etkileyebilir: Naturally, she answered (tabii ki cevap verdi) / She answered naturally (doğal bir şekilde cevap verdi).
+"""
+examples = [
+  { en = "Arguably, this is the most important invention of the century.", tr = "Tartışmaya açık olsa da bu yüzyılın en önemli icadı." },
+  { en = "The hotel was supposedly five-star, but it was dirty.", tr = "Otel güya beş yıldızlıydı ama kirliydi." },
+  { en = "Regrettably, the event has been cancelled.", tr = "Ne yazık ki etkinlik iptal edildi." },
+  { en = "She answered the question surprisingly well.", tr = "Soruyu şaşırtıcı derecede iyi cevapladı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___, no one was injured in the crash."
+options = ["Fortunately", "Supposedly", "Arguably"]
+answer = "Fortunately"
+tr = "Neyse ki kazada kimse yaralanmadı."
+
+[[exercises]]
+kind = "gap"
+sentence = "He is ___ the greatest footballer of all time."
+options = ["arguably", "regrettably", "understandably"]
+answer = "arguably"
+tr = "Belki de tüm zamanların en büyük futbolcusu."
+
+[[exercises]]
+kind = "gap"
+sentence = "The diet is ___ healthy, but I doubt it."
+options = ["supposedly", "fortunately", "remarkably"]
+answer = "supposedly"
+tr = "Diyet güya sağlıklı ama şüpheliyim."
+
+[[exercises]]
+kind = "gap"
+sentence = "___, we are unable to offer you the position."
+options = ["Regrettably", "Interestingly", "Undoubtedly"]
+answer = "Regrettably"
+tr = "Ne yazık ki size bu pozisyonu sunamıyoruz."
+
+[[exercises]]
+kind = "gap"
+sentence = "More ___, the plan is affordable."
+options = ["importantly", "important", "importance"]
+answer = "importantly"
+tr = "Daha da önemlisi, plan uygun fiyatlı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangi zarf şüphe taşır?"
+options = ["supposedly", "undoubtedly", "fortunately"]
+answer = "supposedly"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She was understandably angry\" ne demek?"
+options = ["Kızgın olması anlaşılırdı.", "Anlayarak kızdı.", "Kızgınlığını anlamadı."]
+answer = "Kızgın olması anlaşılırdı."
+
+[[exercises]]
+kind = "order"
+answer = "It was undoubtedly the best day of my life."
+tr = "Şüphesiz hayatımın en güzel günüydü."
+
+[[exercises]]
+kind = "translate"
+tr = "Neyse ki kimse yaralanmadı."
+answers = ["Fortunately, no one was hurt", "Fortunately, nobody was hurt", "Fortunately no one was hurt", "Luckily, no one was hurt", "Fortunately, no one was injured"]
+
+[[exercises]]
+kind = "translate"
+tr = "Daha da önemlisi, ucuz."
+answers = ["More importantly, it's cheap", "More importantly, it is cheap", "More importantly it's cheap"]

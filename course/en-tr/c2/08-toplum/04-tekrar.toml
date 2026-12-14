@@ -1,0 +1,67 @@
+id = "c2.toplum.tekrar"
+title = "Tekrar: Toplum ve siyaset"
+topics = ["Tekrar"]
+fox = "Her şey tartıldığında bu ünite epey yoğundu! Bir ölçüde zor ama tekrarla pekişecek."
+
+[[exercises]]
+kind = "gap"
+sentence = "Concerns have been ___ about the cost."
+options = ["raised", "rose", "risen"]
+answer = "raised"
+tr = "Maliyet konusunda endişeler dile getirildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "The bill was ___ by parliament."
+options = ["passed", "past", "passing"]
+answer = "passed"
+tr = "Tasarı meclis tarafından kabul edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "On ___, it was the right decision."
+options = ["balance", "extent", "whole"]
+answer = "balance"
+tr = "Her şey tartıldığında doğru bir karardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "There's no simple answer; the issue is very ___."
+options = ["complex", "complexity", "simple"]
+answer = "complex"
+tr = "Basit bir cevap yok; konu çok karmaşık."
+
+[[exercises]]
+kind = "gap"
+sentence = "We must fight ___ against minorities."
+options = ["discrimination", "integration", "migration"]
+answer = "discrimination"
+tr = "Azınlıklara karşı ayrımcılıkla mücadele etmeliyiz."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"come under fire\" ne demek?"
+options = ["eleştirilerin hedefi olmak", "ateş açmak", "yangına girmek"]
+answer = "eleştirilerin hedefi olmak"
+
+[[exercises]]
+kind = "choice"
+prompt = "Kalıp yargıdan kaçınan cümle hangisi?"
+options = ["Some young people prefer online news.", "All young people are addicted to phones.", "Young people never read."]
+answer = "Some young people prefer online news."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"trade-off\" ne demek?"
+options = ["ödünleşim", "ticaret anlaşması", "değiş tokuş dükkânı"]
+answer = "ödünleşim"
+
+[[exercises]]
+kind = "order"
+answer = "On balance, the benefits outweigh the costs."
+tr = "Her şey tartıldığında faydalar maliyetlerden ağır basıyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Gelir eşitsizliği artıyor."
+answers = ["Income inequality is growing", "Income inequality is increasing", "Income inequality is rising"]

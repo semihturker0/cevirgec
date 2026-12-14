@@ -1,0 +1,160 @@
+id = "c2.ince.sahte-dostlar"
+title = "Sahte dostlar"
+topics = ["Sahte dostlar (false friends)", "Türkçeyle karışanlar"]
+fox = "\"Magazine\" mağaza değil, \"fabric\" fabrika değil! Türkçeye benzeyen ama başka anlama gelen kelimeler en tehlikeli tuzaklardır."
+
+[[words]]
+en = "fabric"
+tr = "kumaş"
+example = "This dress is made of soft fabric."
+example_tr = "Bu elbise yumuşak bir kumaştan yapılmış."
+
+[[words]]
+en = "magazine"
+tr = "dergi"
+example = "I read a fashion magazine."
+example_tr = "Bir moda dergisi okurum."
+
+[[words]]
+en = "prime"
+tr = "başlıca, birinci; asal"
+example = "Safety is our prime concern."
+example_tr = "Güvenlik bizim başlıca kaygımız."
+
+[[words]]
+en = "terminal"
+tr = "ölümcül (hastalık); terminal"
+example = "He has a terminal illness."
+example_tr = "Ölümcül bir hastalığı var."
+
+[[words]]
+en = "sensation"
+tr = "his, duyu; heyecan uyandıran şey"
+example = "I had a strange sensation in my arm."
+example_tr = "Kolumda tuhaf bir his vardı."
+
+[[words]]
+en = "mission"
+tr = "görev, misyon"
+example = "Their mission was to find the ship."
+example_tr = "Görevleri gemiyi bulmaktı."
+
+[[words]]
+en = "license"
+tr = "ruhsat, izin belgesi"
+example = "Do you have a driving license?"
+example_tr = "Ehliyetin var mı?"
+
+[[words]]
+en = "formation"
+tr = "oluşum"
+example = "The formation of the new government took weeks."
+example_tr = "Yeni hükümetin kurulması haftalar sürdü."
+
+[[words]]
+en = "regime"
+tr = "rejim (yönetim); düzen"
+example = "The old regime fell in 1990."
+example_tr = "Eski rejim 1990'da çöktü."
+
+[[words]]
+en = "interval"
+tr = "ara, aralık"
+example = "There will be a short interval."
+example_tr = "Kısa bir ara olacak."
+
+[[words]]
+en = "phenomenon"
+tr = "olgu, fenomen"
+example = "It's a natural phenomenon."
+example_tr = "Doğal bir olgu."
+
+[[words]]
+en = "motor"
+tr = "motor; motorlu"
+example = "The motor industry is growing."
+example_tr = "Otomotiv sektörü büyüyor."
+
+[grammar]
+title = "Sahte dostlar: Türkçeye benzeyen tuzaklar"
+text = """
+Bazı İngilizce kelimeler Türkçedeki bir kelimeye benzer ama anlamı farklıdır. Bunlara sahte dostlar (false friends) denir.
+
+magazine = dergi (mağaza: shop / store). fabric = kumaş (fabrika: factory). sensation = his, duyu (sansasyon anlamı da var ama daha seyrek).
+
+regime = yönetim düzeni (diyet anlamında rejim: diet). interval = ara (tiyatroda perde arası). pension = emekli maaşı (pansiyon: guesthouse).
+
+agenda = gündem (ajanda: diary / planner). actually = aslında (aktüel: current). eventually = sonunda (eventüel: possible).
+
+sympathetic = anlayışlı, şefkatli (sempatik: nice, likeable). sensible = mantıklı (hassas: sensitive). control = kontrol etmek ama aynı zamanda "yönetmek, hâkim olmak" (check = denetlemek).
+
+Bu tuzaklar ileri düzeyde bile kalıcı hatalara yol açar; okurken dikkat et.
+"""
+examples = [
+  { en = "I bought some fabric to make a dress.", tr = "Elbise dikmek için biraz kumaş aldım." },
+  { en = "She works for a fashion magazine.", tr = "Bir moda dergisinde çalışıyor." },
+  { en = "I'm on a diet, not a new regime!", tr = "Diyetteyim, yeni bir yönetimde değil!" },
+  { en = "He's a very sensible person.", tr = "Çok mantıklı biri." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I bought a ___ to read on the train."
+options = ["magazine", "shop", "fabric"]
+answer = "magazine"
+tr = "Trende okumak için bir dergi aldım."
+
+[[exercises]]
+kind = "gap"
+sentence = "This shirt is made of a light ___."
+options = ["fabric", "factory", "formation"]
+answer = "fabric"
+tr = "Bu gömlek hafif bir kumaştan yapılmış."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm trying to lose weight; I'm on a ___."
+options = ["diet", "regime", "mission"]
+answer = "diet"
+tr = "Kilo vermeye çalışıyorum; diyetteyim."
+
+[[exercises]]
+kind = "gap"
+sentence = "We had coffee during the ___."
+options = ["interval", "terminal", "formation"]
+answer = "interval"
+tr = "Arada kahve içtik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Do you have a valid driving ___?"
+options = ["license", "mission", "regime"]
+answer = "license"
+tr = "Geçerli bir ehliyetin var mı?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"He's very sympathetic\" ne demek?"
+options = ["Çok anlayışlı biri.", "Çok sempatik biri.", "Çok sinirli biri."]
+answer = "Çok anlayışlı biri."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"eventually\" ne demek?"
+options = ["sonunda", "belki", "aslında"]
+answer = "sonunda"
+
+[[exercises]]
+kind = "order"
+answer = "It's a natural phenomenon."
+tr = "Doğal bir olgu."
+
+[[exercises]]
+kind = "translate"
+tr = "Bir moda dergisi okurum."
+answers = ["I read a fashion magazine"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kolumda tuhaf bir his vardı."
+answers = ["I had a strange sensation in my arm", "There was a strange sensation in my arm", "I had a strange feeling in my arm"]

@@ -1,0 +1,142 @@
+id = "c2.ustalik.ironi"
+title = "Fena değil: İroni ve hafife alma"
+topics = ["İroni", "Hafife alma (understatement)", "Mizah"]
+fox = "Fırtınadan sonra ıslak bir sincaba \"Hava biraz nemli, değil mi?\" dedim. Güldü! İşte ironi. Bu derste söylenenle kastedilenin farklı olduğu dili öğreneceksin."
+
+[[words]]
+en = "subtle"
+tr = "ince, belli belirsiz"
+example = "There's a subtle difference between the two."
+example_tr = "İkisi arasında ince bir fark var."
+
+[[words]]
+en = "humour"
+tr = "mizah"
+example = "She has a great sense of humour."
+example_tr = "Harika bir mizah anlayışı var."
+
+[[words]]
+en = "ridiculous"
+tr = "gülünç, saçma"
+example = "That's a ridiculous idea."
+example_tr = "Bu saçma bir fikir."
+
+[[words]]
+en = "sense"
+tr = "his, duyu; anlam"
+example = "It doesn't make sense."
+example_tr = "Bunun bir anlamı yok."
+
+[[words]]
+en = "grin"
+tr = "sırıtmak; geniş gülümseme"
+example = "He couldn't stop himself; he had to grin."
+example_tr = "Kendini tutamadı; sırıtmak zorunda kaldı."
+
+[[words]]
+en = "amazing"
+tr = "harika, şaşırtıcı"
+example = "Oh, amazing, another meeting!"
+example_tr = "Ah, harika, bir toplantı daha!"
+
+[[words]]
+en = "wisdom"
+tr = "bilgelik"
+example = "With age comes wisdom."
+example_tr = "Yaşla birlikte bilgelik gelir."
+
+[[words]]
+en = "silly"
+tr = "aptalca, saçma"
+example = "Don't be silly!"
+example_tr = "Saçmalama!"
+
+[[words]]
+en = "fool"
+tr = "aptal; kandırmak"
+example = "You can't fool me."
+example_tr = "Beni kandıramazsın."
+
+[grammar]
+title = "İroni, hafife alma ve abartı"
+text = """
+Ana dili İngilizce olanlar, özellikle İngilizler, sık sık söylediklerinin tersini ya da azını kastederler. Bu, C2 düzeyinde anlaşılması gereken en ince becerilerden biridir.
+
+İroni (irony): söylenenin tersinin kastedilmesi, genelde tonla anlaşılır. Oh, great! (berbat bir şey olduğunda). That's just what I needed! (hiç de gerekmiyordu).
+
+Hafife alma (understatement): büyük bir şeyi küçük göstermek. It's a bit chilly (dışarısı buz gibiyken). He's not the most patient person (çok sabırsız). The film wasn't bad (aslında çok iyi).
+
+Abartı (hyperbole): I've told you a million times! I'm starving! (Çok acıktım.)
+
+Kibarlık için yumuşatma: not exactly, not very, not the best: It's not exactly cheap (pahalı).
+
+Bunları doğru anlamak için ton, bağlam ve yüz ifadesi önemlidir. Yazıda yanlış anlaşılabilir; resmî metinde dikkatli kullan.
+"""
+examples = [
+  { en = "Oh, great. It's raining again.", tr = "Ah, harika. Yine yağmur yağıyor." },
+  { en = "It was a bit of a disaster, to be honest.", tr = "Açıkçası küçük bir felaketti (büyük bir felaketti)." },
+  { en = "He's not exactly the most organised person.", tr = "Pek de düzenli biri sayılmaz." },
+  { en = "I've told you a thousand times!", tr = "Sana bin kere söyledim!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"How was the exam?\" \"Not ___ bad.\" (Aslında iyiydi.)"
+options = ["too", "much", "so much"]
+answer = "too"
+tr = "\"Sınav nasıldı?\" \"Fena değildi.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "She has a wonderful sense of ___."
+options = ["humour", "joke", "grin"]
+answer = "humour"
+tr = "Harika bir mizah anlayışı var."
+
+[[exercises]]
+kind = "gap"
+sentence = "It doesn't make ___ to me."
+options = ["sense", "tone", "wisdom"]
+answer = "sense"
+tr = "Bu bana mantıklı gelmiyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "There's a ___ difference in meaning."
+options = ["subtle", "ridiculous", "amazing"]
+answer = "subtle"
+tr = "Anlamda ince bir fark var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't ___ to be asleep!"
+options = ["pretend", "imply", "grin"]
+answer = "pretend"
+tr = "Uyuyormuş gibi yapma!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Her şey ters giderken \"Oh, perfect!\" demek neye örnektir?"
+options = ["İroni", "Abartı", "Övgü"]
+answer = "İroni"
+
+[[exercises]]
+kind = "choice"
+prompt = "Dışarıda kar fırtınası varken \"It's a bit chilly\" demek neye örnektir?"
+options = ["Hafife alma (understatement)", "Abartı", "Kibarlık"]
+answer = "Hafife alma (understatement)"
+
+[[exercises]]
+kind = "order"
+answer = "It's not exactly cheap."
+tr = "Pek ucuz sayılmaz."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu saçma bir fikir."
+answers = ["That's a ridiculous idea", "That is a ridiculous idea", "It's a ridiculous idea"]
+
+[[exercises]]
+kind = "translate"
+tr = "Şaka mıydı o?"
+answers = ["Was that a joke", "Was it a joke"]

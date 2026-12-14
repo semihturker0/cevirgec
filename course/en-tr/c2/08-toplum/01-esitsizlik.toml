@@ -1,0 +1,156 @@
+id = "c2.toplum.esitsizlik"
+title = "Eşitsizlik ve göç"
+topics = ["Toplumsal sorunlar", "Göç ve eşitlik"]
+fox = "Orman herkesin evi: tilkinin de, göçmen kuşların da! Bu derste toplumsal konuları hassas ve doğru bir dille konuşmayı öğreneceksin."
+
+[[words]]
+en = "inequality"
+tr = "eşitsizlik"
+example = "Income inequality is growing."
+example_tr = "Gelir eşitsizliği artıyor."
+
+[[words]]
+en = "migration"
+tr = "göç"
+example = "Migration has shaped European history."
+example_tr = "Göç Avrupa tarihini şekillendirdi."
+
+[[words]]
+en = "immigration"
+tr = "göç (ülkeye gelen)"
+example = "Immigration is a hot political topic."
+example_tr = "Göç sıcak bir siyasi konu."
+
+[[words]]
+en = "discrimination"
+tr = "ayrımcılık"
+example = "Discrimination at work is illegal."
+example_tr = "İş yerinde ayrımcılık yasa dışıdır."
+
+[[words]]
+en = "racial"
+tr = "ırksal, ırka dayalı"
+example = "The law bans racial discrimination."
+example_tr = "Yasa ırk ayrımcılığını yasaklıyor."
+
+[[words]]
+en = "ethnic"
+tr = "etnik"
+example = "The city has many ethnic groups."
+example_tr = "Şehirde birçok etnik grup var."
+
+[[words]]
+en = "refugee"
+tr = "mülteci"
+example = "Every refugee has a story."
+example_tr = "Her mültecinin bir hikâyesi var."
+
+[[words]]
+en = "equality"
+tr = "eşitlik"
+example = "They fought for equality."
+example_tr = "Eşitlik için mücadele ettiler."
+
+[[words]]
+en = "integration"
+tr = "uyum, entegrasyon"
+example = "Language is key to integration."
+example_tr = "Dil, uyumun anahtarıdır."
+
+[[words]]
+en = "stereotype"
+tr = "kalıp yargı, basmakalıp düşünce"
+example = "That's just a stereotype."
+example_tr = "Bu sadece bir kalıp yargı."
+
+[[words]]
+en = "prejudice"
+tr = "önyargı"
+example = "We must fight prejudice."
+example_tr = "Önyargıyla mücadele etmeliyiz."
+
+[grammar]
+title = "Hassas konularda dil"
+text = """
+Toplumsal konular konuşulurken kelime seçimi hem doğruluk hem saygı açısından önemlidir.
+
+Genellemeden kaçınmak: "All immigrants..." yerine Some / Many immigrants..., or Immigrants are often... Stereotype'a (kalıp yargıya) dayanan cümleler C2 düzeyinde ciddi bir üslup hatası sayılır.
+
+Kişiyi öne almak (people-first language): people with disabilities (engelli insanlar), people experiencing poverty.
+
+Nesnel ifade: Studies indicate that..., According to official figures..., There is evidence that...
+
+Görüşü belirtmek: In my view, governments should do more to... / It could be argued that...
+
+Neden ve sonuç: Inequality can lead to social tension. Discrimination results in fewer opportunities.
+
+Tarafsızlık için edilgen ve kişisiz yapılar: Concerns have been raised about... / It is widely accepted that...
+"""
+examples = [
+  { en = "Studies indicate that inequality affects health.", tr = "Araştırmalar eşitsizliğin sağlığı etkilediğini gösteriyor." },
+  { en = "Concerns have been raised about discrimination.", tr = "Ayrımcılık konusunda endişeler dile getirildi." },
+  { en = "Language plays a key role in integration.", tr = "Dil uyumda kilit bir rol oynar." },
+  { en = "It is widely accepted that education reduces poverty.", tr = "Eğitimin yoksulluğu azalttığı geniş çapta kabul görüyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ at work is against the law."
+options = ["Discrimination", "Integration", "Equality"]
+answer = "Discrimination"
+tr = "İş yerinde ayrımcılık yasaya aykırıdır."
+
+[[exercises]]
+kind = "gap"
+sentence = "Concerns have been ___ about the new policy."
+options = ["raised", "risen", "rose"]
+answer = "raised"
+tr = "Yeni politika hakkında endişeler dile getirildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "It is widely ___ that education matters."
+options = ["accepted", "accepting", "accept"]
+answer = "accepted"
+tr = "Eğitimin önemli olduğu geniş çapta kabul görüyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "That's just a ___; not all teenagers are lazy."
+options = ["stereotype", "refugee", "migration"]
+answer = "stereotype"
+tr = "Bu sadece bir kalıp yargı; bütün gençler tembel değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "Income ___ is a serious problem."
+options = ["inequality", "equality", "integration"]
+answer = "inequality"
+tr = "Gelir eşitsizliği ciddi bir sorun."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi kalıp yargı içeren bir cümledir?"
+options = ["All politicians are liars.", "Some politicians have lied.", "Studies show trust in politicians is low."]
+answer = "All politicians are liars."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"prejudice\" ne demek?"
+options = ["önyargı", "öncelik", "ön koşul"]
+answer = "önyargı"
+
+[[exercises]]
+kind = "order"
+answer = "Language plays a key role in integration."
+tr = "Dil uyumda kilit bir rol oynar."
+
+[[exercises]]
+kind = "translate"
+tr = "Eşitlik için mücadele ettiler."
+answers = ["They fought for equality"]
+
+[[exercises]]
+kind = "translate"
+tr = "Şehirde birçok etnik grup var."
+answers = ["The city has many ethnic groups", "There are many ethnic groups in the city"]

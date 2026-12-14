@@ -1,0 +1,158 @@
+id = "c2.toplum.nuans"
+title = "Her şey göz önüne alındığında: Nüanslı görüş"
+topics = ["Nüanslı görüş", "Karmaşıklığı ifade etmek"]
+fox = "Hayat siyah beyaz değil, tıpkı benim kürküm gibi: turuncu, beyaz ve biraz da kahve! Bu derste karmaşık konularda nüanslı görüş bildirmeyi öğreneceksin."
+
+[[words]]
+en = "complexity"
+tr = "karmaşıklık"
+example = "We shouldn't underestimate the complexity of the issue."
+example_tr = "Konunun karmaşıklığını hafife almamalıyız."
+
+[[words]]
+en = "dimension"
+tr = "boyut"
+example = "There is also a moral dimension to the problem."
+example_tr = "Sorunun ahlaki bir boyutu da var."
+
+[[words]]
+en = "implication"
+tr = "sonuç, olası etki; ima"
+example = "Have you considered every implication of this decision?"
+example_tr = "Bu kararın her olası sonucunu düşündün mü?"
+
+[[words]]
+en = "collective"
+tr = "ortak, toplu"
+example = "It was a collective decision."
+example_tr = "Ortak bir karardı."
+
+[[words]]
+en = "individual"
+tr = "birey; bireysel"
+example = "Every individual has rights."
+example_tr = "Her bireyin hakları vardır."
+
+[[words]]
+en = "rational"
+tr = "akılcı, mantıklı"
+example = "Let's try to be rational about this."
+example_tr = "Bu konuda akılcı olmaya çalışalım."
+
+[[words]]
+en = "extent"
+tr = "ölçü, derece"
+example = "To what extent do you agree?"
+example_tr = "Ne ölçüde katılıyorsun?"
+
+[[words]]
+en = "on balance"
+tr = "her şey tartıldığında"
+example = "On balance, I think the plan is a good one."
+example_tr = "Her şey tartıldığında planın iyi olduğunu düşünüyorum."
+
+[[words]]
+en = "underlie"
+tr = "temelinde yatmak"
+example = "Poverty may underlie many of these problems."
+example_tr = "Bu sorunların çoğunun temelinde yoksulluk yatıyor olabilir."
+
+[[words]]
+en = "trade-off"
+tr = "ödünleşim, bir şeyden vazgeçip diğerini almak"
+example = "There's always a trade-off between cost and quality."
+example_tr = "Maliyet ile kalite arasında her zaman bir ödünleşim vardır."
+
+[[words]]
+en = "contradiction"
+tr = "çelişki"
+example = "There is a contradiction in his argument."
+example_tr = "Argümanında bir çelişki var."
+
+[grammar]
+title = "Nüanslı görüş bildirmek"
+text = """
+C2 düzeyindeki bir tartışma, konunun karmaşıklığını kabul eder ve aşırı genellemelerden kaçınır.
+
+Derece: to some extent (bir ölçüde), to a large extent (büyük ölçüde), to a certain degree, up to a point.
+
+Tartma: On balance, ... (her şey tartıldığında), All things considered, ..., Weighing up the pros and cons, ...
+
+Karmaşıklık: The issue is more complex than it seems. There is no simple answer. It is not a question of either/or.
+
+Ödünleşim: There is a trade-off between X and Y. Gaining one may mean losing the other.
+
+Bireysel / toplu: This is not only an individual responsibility but also a collective one.
+
+Kabul ve sınır: That may be true in some cases, but it does not apply to all.
+
+Bu ifadeler, düşünceli ve ikna edici bir konuşmacı izlenimi verir.
+"""
+examples = [
+  { en = "To some extent, I agree with you.", tr = "Bir ölçüde sana katılıyorum." },
+  { en = "On balance, the benefits outweigh the costs.", tr = "Her şey tartıldığında faydalar maliyetlerden ağır basıyor." },
+  { en = "There's a trade-off between freedom and security.", tr = "Özgürlük ile güvenlik arasında bir ödünleşim var." },
+  { en = "The issue is more complex than it first appears.", tr = "Konu ilk göründüğünden daha karmaşık." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "To what ___ do you agree with this?"
+options = ["extent", "dimension", "complexity"]
+answer = "extent"
+tr = "Buna ne ölçüde katılıyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "On ___, I support the proposal."
+options = ["balance", "whole", "extent"]
+answer = "balance"
+tr = "Her şey tartıldığında öneriyi destekliyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is a ___ between speed and accuracy."
+options = ["trade-off", "nuance", "dimension"]
+answer = "trade-off"
+tr = "Hız ile doğruluk arasında bir ödünleşim var."
+
+[[exercises]]
+kind = "gap"
+sentence = "What are the long-term ___ of this policy?"
+options = ["implications", "implication", "implicate"]
+answer = "implications"
+tr = "Bu politikanın uzun vadeli olası sonuçları neler?"
+
+[[exercises]]
+kind = "gap"
+sentence = "It's not only an individual problem but a ___ one."
+options = ["collective", "rational", "radical"]
+answer = "collective"
+tr = "Bu sadece bireysel değil, ortak bir sorun."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi nüanslı bir görüştür?"
+options = ["To some extent, social media helps people connect.", "Social media destroys everything.", "Social media is perfect."]
+answer = "To some extent, social media helps people connect."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"underlie\" ne demek?"
+options = ["temelinde yatmak", "altına uzanmak", "yalan söylemek"]
+answer = "temelinde yatmak"
+
+[[exercises]]
+kind = "order"
+answer = "The issue is more complex than it seems."
+tr = "Konu göründüğünden daha karmaşık."
+
+[[exercises]]
+kind = "translate"
+tr = "Bir ölçüde sana katılıyorum."
+answers = ["To some extent, I agree with you", "To some extent I agree with you", "To a certain extent, I agree with you", "Up to a point, I agree with you"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ortak bir karardı."
+answers = ["It was a collective decision", "It was a joint decision"]

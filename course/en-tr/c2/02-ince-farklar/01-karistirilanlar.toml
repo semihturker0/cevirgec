@@ -1,0 +1,160 @@
+id = "c2.ince.karistirilanlar"
+title = "Tarihî mi, tarihsel mi? Sık karıştırılanlar"
+topics = ["Sık karıştırılan kelimeler"]
+fox = "\"Historic\" ile \"historical\" ikiz gibi görünür ama karakterleri farklıdır! Bu derste ileri düzeyde bile sık karıştırılan kelimeleri ayırt edeceksin."
+
+[[words]]
+en = "historic"
+tr = "tarihî, tarihe geçen"
+example = "It was a historic victory."
+example_tr = "Tarihe geçen bir zaferdi."
+
+[[words]]
+en = "historical"
+tr = "tarihsel, tarihle ilgili"
+example = "She writes historical novels."
+example_tr = "Tarihsel romanlar yazıyor."
+
+[[words]]
+en = "classic"
+tr = "klasik, örnek gösterilen"
+example = "That's a classic mistake."
+example_tr = "Bu klasik bir hata."
+
+[[words]]
+en = "continuous"
+tr = "sürekli, kesintisiz"
+example = "We heard a continuous noise all night."
+example_tr = "Bütün gece kesintisiz bir ses duyduk."
+
+[[words]]
+en = "lay"
+tr = "koymak, yatırmak; (yumurta) yumurtlamak"
+example = "Please lay the baby on the bed."
+example_tr = "Lütfen bebeği yatağa yatır."
+
+[[words]]
+en = "complement"
+tr = "tamamlamak; tamamlayıcı"
+example = "The wine will complement the fish."
+example_tr = "Şarap balığı tamamlayacak."
+
+[[words]]
+en = "beside"
+tr = "yanında"
+example = "Come and sit beside me."
+example_tr = "Gel yanıma otur."
+
+[[words]]
+en = "respectively"
+tr = "sırasıyla"
+example = "Ali and Ece are 20 and 25, respectively."
+example_tr = "Ali ve Ece sırasıyla 20 ve 25 yaşında."
+
+[[words]]
+en = "latter"
+tr = "ikincisi, sonraki"
+example = "Of the two options, I prefer the latter."
+example_tr = "İki seçenekten ikincisini tercih ederim."
+
+[[words]]
+en = "tremendous"
+tr = "muazzam, müthiş"
+example = "It was a tremendous success."
+example_tr = "Muazzam bir başarıydı."
+
+[[words]]
+en = "former"
+tr = "önceki, eski; birincisi"
+example = "Of the two, the former is cheaper."
+example_tr = "İkisinden ilki daha ucuz."
+
+[grammar]
+title = "İnce ama önemli farklar"
+text = """
+C2'de doğruluk kadar kesinlik de önemlidir. Sık karıştırılan çiftler:
+
+historic (tarihe geçen, çok önemli: a historic moment) / historical (tarihle ilgili: historical documents).
+
+classic (türünün en iyi örneği, tipik: a classic film, a classic mistake) / classical (klasik dönem, klasik müzik: classical music).
+
+continuous (hiç kesilmeyen: a continuous line) / continual (tekrar tekrar olan, aralıklı: continual interruptions).
+
+lie (uzanmak; lay, lain; nesne almaz) / lay (bir şeyi koymak; laid, laid; nesne alır): I lay down. She laid the book on the table.
+
+beside (yanında) / besides (ayrıca, -den başka).
+
+principal (başlıca, okul müdürü) / principle (ilke).
+
+the former (ilki) / the latter (ikincisi): iki şeyden söz ederken tekrar etmemek için.
+
+respectively (sırasıyla): iki listenin eşleşmesini gösterir.
+"""
+examples = [
+  { en = "The fall of the Berlin Wall was a historic event.", tr = "Berlin Duvarı'nın yıkılışı tarihe geçen bir olaydı." },
+  { en = "I like both tea and coffee, but I prefer the former.", tr = "Hem çayı hem kahveyi severim ama ilkini tercih ederim." },
+  { en = "She laid the baby gently on the bed.", tr = "Bebeği yavaşça yatağa yatırdı." },
+  { en = "Besides English, she speaks French.", tr = "İngilizceden başka Fransızca da konuşuyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The moon landing was a ___ moment."
+options = ["historic", "historical", "history"]
+answer = "historic"
+tr = "Ay'a iniş tarihe geçen bir andı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The museum has many ___ documents."
+options = ["historical", "historic", "history"]
+answer = "historical"
+tr = "Müzede birçok tarihsel belge var."
+
+[[exercises]]
+kind = "gap"
+sentence = "I love ___ music, especially Mozart."
+options = ["classical", "classic", "class"]
+answer = "classical"
+tr = "Klasik müziğe, özellikle Mozart'a bayılırım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ the papers on the desk."
+options = ["laid", "lay", "lied"]
+answer = "laid"
+tr = "Kâğıtları masaya koydu."
+
+[[exercises]]
+kind = "gap"
+sentence = "Tea or coffee? I'll have the ___, please. Coffee."
+options = ["latter", "later", "former"]
+answer = "latter"
+tr = "Çay mı kahve mi? İkincisini alayım, lütfen. Kahve."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Besides English, he speaks Arabic.", "Beside English, he speaks Arabic.", "Besides of English, he speaks Arabic."]
+answer = "Besides English, he speaks Arabic."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's a matter of ___\" (bu bir ilke meselesi)"
+options = ["principle", "principal", "principally"]
+answer = "principle"
+
+[[exercises]]
+kind = "order"
+answer = "It was a tremendous success."
+tr = "Muazzam bir başarıydı."
+
+[[exercises]]
+kind = "translate"
+tr = "Gel yanıma otur."
+answers = ["Come and sit beside me", "Come and sit next to me", "Come sit beside me"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu klasik bir hata."
+answers = ["That's a classic mistake", "This is a classic mistake", "That is a classic mistake", "It's a classic mistake"]

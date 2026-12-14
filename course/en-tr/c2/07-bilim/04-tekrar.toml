@@ -1,0 +1,67 @@
+id = "c2.bilim.tekrar"
+title = "Tekrar: Bilim ve teknoloji"
+topics = ["Tekrar"]
+fox = "Bu tekrarın kolay olacağı düşünülüyor; ama bunun doğrulanması için senin yapman gerekiyor!"
+
+[[exercises]]
+kind = "gap"
+sentence = "The samples have ___ sent to the laboratory."
+options = ["been", "being", "be"]
+answer = "been"
+tr = "Örnekler laboratuvara gönderildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "The species is thought to ___ died out 1,000 years ago."
+options = ["have", "has", "had"]
+answer = "have"
+tr = "Türün 1.000 yıl önce yok olduğu düşünülüyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "When metal is heated, it ___."
+options = ["expands", "will expand", "expanded"]
+answer = "expands"
+tr = "Metal ısıtıldığında genleşir."
+
+[[exercises]]
+kind = "gap"
+sentence = "It remains to ___ seen whether it will work."
+options = ["be", "been", "being"]
+answer = "be"
+tr = "İşe yarayıp yaramayacağı henüz belli değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "Too much ___ can damage your cells."
+options = ["radiation", "gravity", "velocity"]
+answer = "radiation"
+tr = "Fazla radyasyon hücrelerine zarar verebilir."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"mutation\" ne demek?"
+options = ["mutasyon, genetik değişim", "hareket", "molekül"]
+answer = "mutasyon, genetik değişim"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"give rise to\" kelimesine en yakın olan hangisi?"
+options = ["cause", "raise up", "rise up"]
+answer = "cause"
+
+[[exercises]]
+kind = "choice"
+prompt = "Bilimsel bir metinde en temkinli ifade hangisi?"
+options = ["This may be explained by genetic factors.", "This is definitely genetic.", "Everybody knows it's genetic."]
+answer = "This may be explained by genetic factors."
+
+[[exercises]]
+kind = "order"
+answer = "Further research is needed to confirm this."
+tr = "Bunu doğrulamak için daha fazla araştırma gerekiyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Yapay zekâ dünyayı değiştiriyor."
+answers = ["Artificial intelligence is changing the world", "AI is changing the world"]

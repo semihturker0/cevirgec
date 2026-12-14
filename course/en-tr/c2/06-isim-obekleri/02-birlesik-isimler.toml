@@ -1,0 +1,152 @@
+id = "c2.isim.birlesik"
+title = "İş gücü, durgunluk: Birleşik isimler"
+topics = ["Birleşik isimler", "Ekonomi ve iş"]
+fox = "İki kelime yan yana gelince yeni bir isim doğar: work + force = workforce! Bu derste haber ve rapor dilinin birleşik isimlerini öğreneceksin."
+
+[[words]]
+en = "household"
+tr = "hane, ev halkı"
+example = "The average household has two cars."
+example_tr = "Ortalama bir hanenin iki arabası var."
+
+[[words]]
+en = "output"
+tr = "çıktı, üretim"
+example = "The factory's output has doubled."
+example_tr = "Fabrikanın üretimi iki katına çıktı."
+
+[[words]]
+en = "database"
+tr = "veritabanı"
+example = "Your details are stored in our database."
+example_tr = "Bilgileriniz veritabanımızda saklanıyor."
+
+[[words]]
+en = "network"
+tr = "ağ"
+example = "She has a large network of contacts."
+example_tr = "Geniş bir tanıdık ağı var."
+
+[[words]]
+en = "outbreak"
+tr = "salgın, patlak verme"
+example = "There was an outbreak of flu in the school."
+example_tr = "Okulda bir grip salgını çıktı."
+
+[[words]]
+en = "downturn"
+tr = "durgunluk, düşüş"
+example = "Many firms closed during the economic downturn."
+example_tr = "Ekonomik durgunluk sırasında birçok firma kapandı."
+
+[[words]]
+en = "setback"
+tr = "aksilik, gerileme"
+example = "The injury was a serious setback."
+example_tr = "Sakatlık ciddi bir aksilikti."
+
+[[words]]
+en = "turnover"
+tr = "ciro; personel devri"
+example = "The company has an annual turnover of a million pounds."
+example_tr = "Şirketin yıllık cirosu bir milyon sterlin."
+
+[[words]]
+en = "workplace"
+tr = "iş yeri"
+example = "Safety in the workplace is essential."
+example_tr = "İş yerinde güvenlik şarttır."
+
+[[words]]
+en = "workforce"
+tr = "iş gücü"
+example = "Women make up half of the workforce."
+example_tr = "İş gücünün yarısını kadınlar oluşturuyor."
+
+[[words]]
+en = "healthcare"
+tr = "sağlık hizmetleri"
+example = "Everyone should have access to healthcare."
+example_tr = "Herkesin sağlık hizmetine erişimi olmalı."
+
+[grammar]
+title = "Birleşik isimler ve isim öbekleri"
+text = """
+İngilizce isimleri yan yana koyarak yeni anlamlar kurar. İlk isim ikincisini niteler: a car factory (araba fabrikası), a price increase (fiyat artışı).
+
+Bazıları tek kelime olarak yazılır (workforce, household, database), bazıları ayrı (health insurance), bazıları tireli (decision-making). Sözlüğe bakmak en güvenlisidir.
+
+Niteleyen isim genelde tekildir: a shoe shop (ayakkabı dükkânı; "shoes shop" değil), a ten-year plan.
+
+Uzun isim öbekleri haber ve rapor dilinde yaygındır: a government job creation scheme (hükümetin iş yaratma programı). Bu tür öbekleri sondan başa doğru oku: scheme (program) → job creation (iş yaratma) → government (hükümet).
+
+Phrasal verb'lerden türeyen isimler: break out → outbreak, set back → setback, turn over → turnover, take over → takeover.
+"""
+examples = [
+  { en = "The economic downturn led to job losses.", tr = "Ekonomik durgunluk iş kayıplarına yol açtı." },
+  { en = "There was an outbreak of fire in the factory.", tr = "Fabrikada yangın çıktı." },
+  { en = "The government launched a road safety campaign.", tr = "Hükümet bir yol güvenliği kampanyası başlattı." },
+  { en = "The team suffered a major setback.", tr = "Takım büyük bir aksilik yaşadı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "We went into a ___ shop to buy new trainers."
+options = ["shoe", "shoes", "shoe's"]
+answer = "shoe"
+tr = "Yeni spor ayakkabısı almak için bir ayakkabı dükkânına girdik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Many people lost their jobs during the economic ___."
+options = ["downturn", "turnover", "output"]
+answer = "downturn"
+tr = "Ekonomik durgunluk sırasında birçok kişi işini kaybetti."
+
+[[exercises]]
+kind = "gap"
+sentence = "There was an ___ of disease in the village."
+options = ["outbreak", "output", "outcome"]
+answer = "outbreak"
+tr = "Köyde bir hastalık salgını çıktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Bullying in the ___ must be stopped."
+options = ["workplace", "workforce", "household"]
+answer = "workplace"
+tr = "İş yerinde zorbalık durdurulmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The injury was a big ___ for the team."
+options = ["setback", "downturn", "network"]
+answer = "setback"
+tr = "Sakatlık takım için büyük bir aksilikti."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"a government job creation scheme\" ne demek?"
+options = ["hükümetin iş yaratma programı", "hükümet işinin yaratıcı planı", "iş hükümeti programı"]
+answer = "hükümetin iş yaratma programı"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"break out\" fiilinden türeyen isim hangisi?"
+options = ["outbreak", "breakout", "breaking"]
+answer = "outbreak"
+
+[[exercises]]
+kind = "order"
+answer = "Everyone should have access to healthcare."
+tr = "Herkesin sağlık hizmetine erişimi olmalı."
+
+[[exercises]]
+kind = "translate"
+tr = "Geniş bir tanıdık ağı var."
+answers = ["She has a large network of contacts", "He has a large network of contacts", "She has a wide network of contacts", "He has a wide network of contacts"]
+
+[[exercises]]
+kind = "translate"
+tr = "Fabrikanın üretimi iki katına çıktı."
+answers = ["The factory's output has doubled", "The output of the factory has doubled", "The factory's output doubled"]

@@ -1,0 +1,162 @@
+id = "c2.bilim.teknoloji"
+title = "Algoritmalar ve yapay zekâ"
+topics = ["Teknoloji", "Yapay zekâ ve veri"]
+fox = "Bu kurs da bir yazılımın içinde yaşıyor! Bu derste algoritmalar, veriler ve yapay zekâ üzerine incelikli konuşmayı öğreneceksin."
+
+[[words]]
+en = "algorithm"
+tr = "algoritma"
+example = "The algorithm decides what you see online."
+example_tr = "Algoritma internette ne gördüğüne karar veriyor."
+
+[[words]]
+en = "simulation"
+tr = "simülasyon, benzetim"
+example = "Pilots train using a flight simulation."
+example_tr = "Pilotlar uçuş simülasyonuyla eğitim alıyor."
+
+[[words]]
+en = "software"
+tr = "yazılım"
+example = "You need to update the software."
+example_tr = "Yazılımı güncellemen gerek."
+
+[[words]]
+en = "interface"
+tr = "arayüz"
+example = "The app has a simple interface."
+example_tr = "Uygulamanın basit bir arayüzü var."
+
+[[words]]
+en = "encode"
+tr = "kodlamak, şifrelemek"
+example = "The program can encode any message."
+example_tr = "Program her mesajı şifreleyebiliyor."
+
+[[words]]
+en = "computation"
+tr = "hesaplama"
+example = "The computation takes only a second."
+example_tr = "Hesaplama sadece bir saniye sürüyor."
+
+[[words]]
+en = "artificial"
+tr = "yapay"
+example = "Artificial intelligence is changing the world."
+example_tr = "Yapay zekâ dünyayı değiştiriyor."
+
+[[words]]
+en = "innovation"
+tr = "yenilik, inovasyon"
+example = "The company is known for innovation."
+example_tr = "Şirket yenilikleriyle tanınıyor."
+
+[[words]]
+en = "robot"
+tr = "robot"
+example = "A robot can do this job."
+example_tr = "Bu işi bir robot yapabilir."
+
+[[words]]
+en = "automatically"
+tr = "otomatik olarak"
+example = "The lights turn off automatically."
+example_tr = "Işıklar otomatik olarak kapanıyor."
+
+[[words]]
+en = "user"
+tr = "kullanıcı"
+example = "Every user can change the settings."
+example_tr = "Her kullanıcı ayarları değiştirebilir."
+
+[[words]]
+en = "private"
+tr = "özel, kişisel"
+example = "Keep your password private."
+example_tr = "Şifreni gizli tut."
+
+[grammar]
+title = "Teknoloji hakkında incelikli tartışma"
+text = """
+Teknoloji tartışmaları genelde fırsatları ve riskleri birlikte ele alır. C2 düzeyinde bunu dengeli ve temkinli bir dille yapmak beklenir.
+
+Olasılık ve gelecek: is likely to transform, could potentially replace, is bound to affect, may well lead to.
+
+Kabul ve itiraz: While AI undoubtedly offers huge benefits, it also raises serious ethical questions.
+
+Sebep-sonuç: Automation has led to / given rise to / resulted in job losses in some sectors.
+
+Edilgen ve isimleştirme: The data is collected and processed automatically. The automation of routine tasks...
+
+Ölçülü genelleme: to a large extent, in many cases, it remains to be seen whether... (... olup olmayacağı henüz belli değil).
+
+Özellikle "it remains to be seen" yapısı, belirsiz gelecek hakkında akademik bir temkin bildirir: It remains to be seen whether these changes will improve our lives.
+"""
+examples = [
+  { en = "Artificial intelligence is likely to transform many industries.", tr = "Yapay zekâ birçok sektörü dönüştürecek gibi görünüyor." },
+  { en = "While technology offers benefits, it also raises ethical questions.", tr = "Teknoloji faydalar sunsa da etik soruları da gündeme getiriyor." },
+  { en = "It remains to be seen whether robots will replace teachers.", tr = "Robotların öğretmenlerin yerini alıp almayacağı henüz belli değil." },
+  { en = "Your data is encoded automatically.", tr = "Verileriniz otomatik olarak kodlanıyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It remains to be ___ whether the plan will work."
+options = ["seen", "see", "saw"]
+answer = "seen"
+tr = "Planın işe yarayıp yaramayacağı henüz belli değil."
+
+[[exercises]]
+kind = "gap"
+sentence = "AI is ___ to change the way we work."
+options = ["likely", "bound", "potential"]
+answer = "likely"
+tr = "Yapay zekâ çalışma biçimimizi değiştirecek gibi görünüyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The doors open ___."
+options = ["automatically", "automatic", "automate"]
+answer = "automatically"
+tr = "Kapılar otomatik olarak açılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The app has a very clear user ___."
+options = ["interface", "algorithm", "computation"]
+answer = "interface"
+tr = "Uygulamanın çok net bir kullanıcı arayüzü var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Keep your personal details ___."
+options = ["private", "artificial", "automatic"]
+answer = "private"
+tr = "Kişisel bilgilerini gizli tut."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"artificial intelligence\" ne demek?"
+options = ["yapay zekâ", "sanatsal zekâ", "yapay organ"]
+answer = "yapay zekâ"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi dengeli bir yorum?"
+options = ["While AI is useful, it raises ethical concerns.", "AI will solve every problem.", "AI is completely useless."]
+answer = "While AI is useful, it raises ethical concerns."
+
+[[exercises]]
+kind = "order"
+answer = "The algorithm decides what you see online."
+tr = "Algoritma internette ne gördüğüne karar veriyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Yazılımı güncellemen gerek."
+answers = ["You need to update the software", "You have to update the software", "You should update the software"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu işi bir robot yapabilir."
+answers = ["A robot can do this job", "A robot could do this job"]

@@ -1,0 +1,144 @@
+id = "c2.ustalik.kendi-yolun"
+title = "Kendi yolun"
+topics = ["Kursun sonu", "Hedefler ve gelecek"]
+fox = "A1'de \"Hello\" diyerek başladık; şimdi C2'nin son dersindeyiz! Bu derste geriye bakacak, öğrendiklerini kullanarak kendi yolunu çizeceksin."
+
+[[words]]
+en = "challenge"
+tr = "meydan okuma, zorluk"
+example = "Learning a language is a real challenge."
+example_tr = "Bir dil öğrenmek gerçek bir meydan okuma."
+
+[[words]]
+en = "determination"
+tr = "kararlılık, azim"
+example = "Your determination is impressive."
+example_tr = "Azmin etkileyici."
+
+[[words]]
+en = "reflect"
+tr = "yansıtmak; düşünmek"
+example = "Take a moment to reflect on your progress."
+example_tr = "İlerlemen üzerine düşünmek için bir an ayır."
+
+[[words]]
+en = "reflection"
+tr = "yansıma; düşünme"
+example = "After some reflection, I changed my mind."
+example_tr = "Biraz düşündükten sonra fikrimi değiştirdim."
+
+[[words]]
+en = "accomplish"
+tr = "başarmak, gerçekleştirmek"
+example = "You can accomplish anything with practice."
+example_tr = "Pratikle her şeyi başarabilirsin."
+
+[[words]]
+en = "horizon"
+tr = "ufuk"
+example = "Learning a language broadens your horizon."
+example_tr = "Dil öğrenmek ufkunu genişletir."
+
+[[words]]
+en = "fulfil"
+tr = "yerine getirmek, gerçekleştirmek"
+example = "She finally managed to fulfil her dream."
+example_tr = "Sonunda hayalini gerçekleştirmeyi başardı."
+
+[[words]]
+en = "mentor"
+tr = "akıl hocası, rehber"
+example = "Every learner needs a good mentor."
+example_tr = "Her öğrencinin iyi bir rehbere ihtiyacı var."
+
+[[words]]
+en = "commit"
+tr = "kendini adamak; işlemek (suç)"
+example = "If you commit to it, you will succeed."
+example_tr = "Kendini buna adarsan başarırsın."
+
+[grammar]
+title = "Geriye ve ileriye bakmak"
+text = """
+Bu son ders, kursta öğrendiğin yapıları bir arada kullanmak için bir fırsat.
+
+Geçmişi anlatmak (A1–B1): When I started, I could barely say hello. I used to be afraid of speaking.
+
+Süreç (B1–B2): I've been learning English for years. By the end of this course, I will have learned over 2,000 words.
+
+Pişmanlık ve hayal (B2): If I had started earlier, I would be even more fluent now. I wish I had practised speaking more.
+
+Vurgu (C1): What helped me most was reading every day. Never have I felt so confident.
+
+Nüans ve üslup (C2): Admittedly, there is still a lot to learn. Having said that, I'm proud of how far I've come.
+
+Dil öğrenimi bir varış noktası değil, bir yolculuktur: The more you use English, the better it gets.
+"""
+examples = [
+  { en = "When I started, I could barely introduce myself.", tr = "Başladığımda kendimi zar zor tanıtabiliyordum." },
+  { en = "What helped me most was practising every day.", tr = "Bana en çok yardım eden şey her gün pratik yapmaktı." },
+  { en = "If I hadn't kept going, I wouldn't be here now.", tr = "Devam etmeseydim şimdi burada olmazdım." },
+  { en = "The more you use English, the better it gets.", tr = "İngilizceyi ne kadar çok kullanırsan o kadar iyileşir." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "When I started, I could ___ say hello."
+options = ["barely", "merely", "subtly"]
+answer = "barely"
+tr = "Başladığımda zar zor merhaba diyebiliyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "What helped me most ___ reading every day."
+options = ["was", "were", "did"]
+answer = "was"
+tr = "Bana en çok yardım eden şey her gün okumaktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "By the end of the course, I will ___ learned 2,000 words."
+options = ["have", "had", "be"]
+answer = "have"
+tr = "Kursun sonunda 2.000 kelime öğrenmiş olacağım."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I ___ practised more, I would be more fluent now."
+options = ["had", "have", "would"]
+answer = "had"
+tr = "Daha çok pratik yapsaydım şimdi daha akıcı olurdum."
+
+[[exercises]]
+kind = "gap"
+sentence = "The more you practise, the ___ you become."
+options = ["better", "good", "best"]
+answer = "better"
+tr = "Ne kadar çok pratik yaparsan o kadar iyi olursun."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi C1–C2 düzeyinde bir vurgu yapısıdır?"
+options = ["Never have I felt so proud.", "I feel proud.", "I am proud very."]
+answer = "Never have I felt so proud."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"broaden your horizons\" ne demek?"
+options = ["ufkunu genişletmek", "ufka bakmak", "yolculuğa çıkmak"]
+answer = "ufkunu genişletmek"
+
+[[exercises]]
+kind = "order"
+answer = "This is not the end of the journey."
+tr = "Bu yolculuğun sonu değil."
+
+[[exercises]]
+kind = "translate"
+tr = "Neler başardığına bir bak!"
+answers = ["Look at what you have accomplished", "Look at what you've accomplished", "Look at what you have achieved", "Look at what you've achieved"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bir dil öğrenmek gerçek bir meydan okuma."
+answers = ["Learning a language is a real challenge"]

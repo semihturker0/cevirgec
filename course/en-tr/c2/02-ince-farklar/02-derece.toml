@@ -1,0 +1,162 @@
+id = "c2.ince.derece"
+title = "Büyük, büyükçe, devasa: Derece bildiren sıfatlar"
+topics = ["Yakın anlamlılar", "Derece ve ölçü"]
+fox = "Kocaman bir orman, kayda değer bir ağaç, küçük bir pürüz... Doğru sıfat, cümlenin hem anlamını hem üslubunu belirler!"
+
+[[words]]
+en = "vast"
+tr = "uçsuz bucaksız, çok geniş"
+example = "Russia is a vast country."
+example_tr = "Rusya uçsuz bucaksız bir ülke."
+
+[[words]]
+en = "considerable"
+tr = "hatırı sayılır, kayda değer"
+example = "It took a considerable amount of time."
+example_tr = "Hatırı sayılır bir zaman aldı."
+
+[[words]]
+en = "substantial"
+tr = "önemli miktarda, esaslı"
+example = "There has been a substantial increase in prices."
+example_tr = "Fiyatlarda önemli bir artış oldu."
+
+[[words]]
+en = "extensive"
+tr = "kapsamlı, geniş"
+example = "The house needs extensive repairs."
+example_tr = "Evin kapsamlı bir onarıma ihtiyacı var."
+
+[[words]]
+en = "minor"
+tr = "küçük, önemsiz"
+example = "It was only a minor problem."
+example_tr = "Sadece küçük bir sorundu."
+
+[[words]]
+en = "slight"
+tr = "hafif, küçük"
+example = "There's a slight difference."
+example_tr = "Hafif bir fark var."
+
+[[words]]
+en = "minimal"
+tr = "asgari, çok az"
+example = "The damage was minimal."
+example_tr = "Hasar çok azdı."
+
+[[words]]
+en = "marginal"
+tr = "küçük, sınırda, marjinal"
+example = "The change had only a marginal effect."
+example_tr = "Değişikliğin yalnız küçük bir etkisi oldu."
+
+[[words]]
+en = "moderate"
+tr = "ılımlı, orta düzeyde"
+example = "Moderate exercise is good for you."
+example_tr = "Orta düzeyde egzersiz sana iyi gelir."
+
+[[words]]
+en = "trivial"
+tr = "önemsiz, sıradan"
+example = "Don't worry about such trivial things."
+example_tr = "Böyle önemsiz şeyleri dert etme."
+
+[[words]]
+en = "excess"
+tr = "fazlalık, aşırı miktar"
+example = "Avoid excess sugar."
+example_tr = "Aşırı şekerden kaçının."
+
+[[words]]
+en = "severe"
+tr = "şiddetli, ağır"
+example = "The storm caused severe damage."
+example_tr = "Fırtına ağır hasara yol açtı."
+
+[grammar]
+title = "Doğru dereceyi seçmek"
+text = """
+Aynı anlam alanındaki sıfatlar dereceye, üsluba ve birlikte kullanıldıkları kelimelere göre ayrılır.
+
+Büyüklük: big / large (nötr) → considerable, substantial (resmî, miktar için) → vast, huge, enormous, tremendous (çok büyük).
+
+a considerable / substantial amount, sum, number, increase. a vast area, country, majority (vast çoğunlukla alan ve miktar için).
+
+Küçüklük: small (nötr) → minor (önemsiz: a minor injury), slight (çok küçük: a slight change), minimal (asgari), marginal (sınırda, çok küçük etki), trivial (önemsiz, küçümseyici).
+
+Olumsuz yoğunluk: severe (ağır: severe weather, a severe injury), excessive (aşırı, gereğinden fazla), extreme.
+
+Orta: moderate (ılımlı: moderate exercise, moderate views).
+
+Collocation'a dikkat: heavy rain (strong rain değil), severe pain, a slight chance, a vast majority, a marginal difference.
+"""
+examples = [
+  { en = "The vast majority of people agreed.", tr = "İnsanların büyük çoğunluğu kabul etti." },
+  { en = "There's a slight chance of rain.", tr = "Hafif bir yağmur ihtimali var." },
+  { en = "He suffered a minor injury.", tr = "Hafif bir yaralanma geçirdi." },
+  { en = "The project cost a substantial sum of money.", tr = "Proje önemli miktarda paraya mal oldu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ majority voted yes."
+options = ["vast", "slight", "minor"]
+answer = "vast"
+tr = "Büyük çoğunluk evet oyu verdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "There's only a ___ chance of success."
+options = ["slight", "vast", "severe"]
+answer = "slight"
+tr = "Sadece hafif bir başarı şansı var."
+
+[[exercises]]
+kind = "gap"
+sentence = "The storm caused ___ damage to the town."
+options = ["severe", "trivial", "moderate"]
+answer = "severe"
+tr = "Fırtına kasabada ağır hasara yol açtı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't waste time on ___ details."
+options = ["trivial", "vast", "substantial"]
+answer = "trivial"
+tr = "Önemsiz ayrıntılarla vakit kaybetme."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need a ___ amount of money to start."
+options = ["considerable", "marginal", "minor"]
+answer = "considerable"
+tr = "Başlamak için hatırı sayılır miktarda paraya ihtiyacımız var."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğal bir collocation?"
+options = ["heavy rain", "strong rain", "big rain"]
+answer = "heavy rain"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"excess\" ne demek?"
+options = ["fazlalık", "yeterlilik", "kapsam"]
+answer = "fazlalık"
+
+[[exercises]]
+kind = "order"
+answer = "The house needs extensive repairs."
+tr = "Evin kapsamlı bir onarıma ihtiyacı var."
+
+[[exercises]]
+kind = "translate"
+tr = "Hafif bir fark var."
+answers = ["There's a slight difference", "There is a slight difference"]
+
+[[exercises]]
+kind = "translate"
+tr = "Hasar çok azdı."
+answers = ["The damage was minimal", "The damage was very small", "There was minimal damage"]

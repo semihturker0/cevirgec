@@ -1,0 +1,67 @@
+id = "c2.ince.tekrar"
+title = "Tekrar: İnce farklar"
+topics = ["Tekrar"]
+fox = "İnce farkları ayırt etmek, ustalığın ta kendisidir! Hafif bir dikkatle hepsini yaparsın."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was a ___ day for the country."
+options = ["historic", "historical", "history"]
+answer = "historic"
+tr = "Ülke için tarihe geçen bir gündü."
+
+[[exercises]]
+kind = "gap"
+sentence = "I prefer ___ music to pop."
+options = ["classical", "classic", "classy"]
+answer = "classical"
+tr = "Klasik müziği popa tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ the table for dinner."
+options = ["laid", "lay", "lied"]
+answer = "laid"
+tr = "Akşam yemeği için sofrayı kurdu."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is a ___ chance it will snow."
+options = ["slight", "vast", "severe"]
+answer = "slight"
+tr = "Kar yağması için hafif bir ihtimal var."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ majority of students passed."
+options = ["vast", "minor", "marginal"]
+answer = "vast"
+tr = "Öğrencilerin büyük çoğunluğu geçti."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"magazine\" ne demek?"
+options = ["dergi", "mağaza", "depo"]
+answer = "dergi"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Besides tennis, I play football.", "Beside tennis, I play football.", "Besides of tennis, I play football."]
+answer = "Besides tennis, I play football."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"the latter\" ne demek?"
+options = ["ikincisi", "sonra", "ilki"]
+answer = "ikincisi"
+
+[[exercises]]
+kind = "order"
+answer = "It was only a minor problem."
+tr = "Sadece küçük bir sorundu."
+
+[[exercises]]
+kind = "translate"
+tr = "Ehliyetin var mı?"
+answers = ["Do you have a driving license", "Have you got a driving license", "Do you have a driving licence", "Have you got a driving licence"]
