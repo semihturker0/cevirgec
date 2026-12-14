@@ -1,0 +1,144 @@
+id = "b1.fikirler.gorus"
+title = "Bence... Görüş bildirmek"
+topics = ["Görüş bildirme", "Katılma ve itiraz"]
+fox = "Bence ormanın en güzel mevsimi sonbahar. Baykuş katılmıyor, ona göre kış! Bu derste fikrini söylemeyi ve tartışmayı öğreneceksin."
+
+[[words]]
+en = "opinion"
+tr = "görüş, fikir"
+example = "What's your opinion?"
+example_tr = "Senin görüşün ne?"
+
+[[words]]
+en = "point"
+tr = "nokta; mesele, görüş"
+example = "That's a good point."
+example_tr = "Haklı bir nokta."
+
+[[words]]
+en = "argue"
+tr = "tartışmak, kavga etmek; savunmak"
+example = "Please don't argue."
+example_tr = "Lütfen tartışmayın."
+
+[[words]]
+en = "argument"
+tr = "tartışma, kavga; argüman"
+example = "They had an argument about money."
+example_tr = "Para yüzünden tartıştılar."
+
+[[words]]
+en = "convince"
+tr = "ikna etmek"
+example = "You can't convince me."
+example_tr = "Beni ikna edemezsin."
+
+[[words]]
+en = "support"
+tr = "desteklemek; destek"
+example = "Thank you for your support."
+example_tr = "Desteğin için teşekkürler."
+
+[[words]]
+en = "against"
+tr = "karşı"
+example = "Are you for or against the idea?"
+example_tr = "Fikrin lehinde misin, aleyhinde mi?"
+
+[[words]]
+en = "debate"
+tr = "tartışma, münazara"
+example = "There was a debate on TV."
+example_tr = "Televizyonda bir tartışma programı vardı."
+
+[[words]]
+en = "true"
+tr = "doğru, gerçek"
+example = "Is it true?"
+example_tr = "Doğru mu?"
+
+[[words]]
+en = "false"
+tr = "yanlış, sahte"
+example = "True or false?"
+example_tr = "Doğru mu, yanlış mı?"
+
+[grammar]
+title = "Görüş bildirmek"
+text = """
+Görüşünü başlatmak için: I think... / I don't think... In my opinion,... (Bence...) Personally,... (Şahsen...) As far as I'm concerned,... (Bana kalırsa...) I believe...
+
+Türkçedeki "Bence şöyle değil" için "I think it isn't" yerine I don't think it is daha doğaldır: I don't think it's a good idea.
+
+Katılmak: I agree (with you). You're right. That's true. Exactly! That's a good point.
+
+Kısmen katılmak: I agree up to a point, but... (Bir yere kadar katılıyorum ama...) You may be right, but...
+
+Kibarca itiraz: I'm not sure about that. I see what you mean, but... (Ne demek istediğini anlıyorum ama...) I'm afraid I disagree.
+
+Dikkat: "I am agree" yanlıştır, agree bir fiildir: I agree. I don't agree.
+
+Görüş sormak: What do you think about...? What's your opinion of...? How do you feel about...?
+"""
+examples = [
+  { en = "In my opinion, the city needs more parks.", tr = "Bence şehrin daha çok parka ihtiyacı var." },
+  { en = "I don't think social media is good for children.", tr = "Sosyal medyanın çocuklar için iyi olduğunu düşünmüyorum." },
+  { en = "I see what you mean, but I'm not sure about that.", tr = "Ne demek istediğini anlıyorum ama bundan emin değilim." },
+  { en = "What do you think about working from home?", tr = "Evden çalışma hakkında ne düşünüyorsun?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ with you."
+options = ["agree", "am agree", "agreed am"]
+answer = "agree"
+tr = "Sana katılıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ my opinion, it's too expensive."
+options = ["In", "For", "On"]
+answer = "In"
+tr = "Bence çok pahalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ think it's a good idea."
+options = ["don't", "am not", "no"]
+answer = "don't"
+tr = "Bunun iyi bir fikir olduğunu düşünmüyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "What do you think ___ the new rules?"
+options = ["about", "to", "for"]
+answer = "about"
+tr = "Yeni kurallar hakkında ne düşünüyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I see what you ___, but I disagree."
+options = ["mean", "say", "think"]
+answer = "mean"
+tr = "Ne demek istediğini anlıyorum ama katılmıyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "Kibarca katılmadığını söylemek için hangisi?"
+options = ["I'm not sure about that.", "You're wrong, stop.", "No. Bad idea."]
+answer = "I'm not sure about that."
+
+[[exercises]]
+kind = "order"
+answer = "What is your opinion about this?"
+tr = "Bu konuda görüşün ne?"
+
+[[exercises]]
+kind = "translate"
+tr = "Haklı bir nokta."
+answers = ["That's a good point", "That is a good point", "Good point"]
+
+[[exercises]]
+kind = "translate"
+tr = "Beni ikna edemezsin."
+answers = ["You can't convince me", "You cannot convince me"]

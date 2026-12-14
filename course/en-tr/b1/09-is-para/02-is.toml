@@ -1,0 +1,152 @@
+id = "b1.is-para.is"
+title = "İş başvurusu"
+topics = ["İş", "Başvuru", "make / do"]
+fox = "Ormanın yeni bekçisi aranıyor! Ben de başvurdum, yarın görüşmem var. Bu derste iş dünyasının kelimelerini ve make ile do farkını öğreneceksin."
+
+[[words]]
+en = "apply"
+tr = "başvurmak"
+example = "Why don't you apply for the job?"
+example_tr = "Neden işe başvurmuyorsun?"
+
+[[words]]
+en = "application"
+tr = "başvuru; uygulama"
+example = "Please send your application by Friday."
+example_tr = "Lütfen başvurunuzu cumaya kadar gönderin."
+
+[[words]]
+en = "candidate"
+tr = "aday"
+example = "She is the best candidate for the job."
+example_tr = "O, iş için en iyi aday."
+
+[[words]]
+en = "employee"
+tr = "çalışan, işçi"
+example = "She is our newest employee."
+example_tr = "O bizim en yeni çalışanımız."
+
+[[words]]
+en = "employer"
+tr = "işveren"
+example = "My employer is very fair."
+example_tr = "İşverenim çok adil."
+
+[[words]]
+en = "manager"
+tr = "müdür, yönetici"
+example = "I'd like to speak to the manager."
+example_tr = "Müdürle konuşmak istiyorum."
+
+[[words]]
+en = "boss"
+tr = "patron"
+example = "My boss is on holiday."
+example_tr = "Patronum tatilde."
+
+[[words]]
+en = "earn"
+tr = "kazanmak (para)"
+example = "How much do you earn?"
+example_tr = "Ne kadar kazanıyorsun?"
+
+[[words]]
+en = "retire"
+tr = "emekli olmak"
+example = "My father wants to retire next year."
+example_tr = "Babam gelecek yıl emekli olmak istiyor."
+
+[[words]]
+en = "contract"
+tr = "sözleşme, kontrat"
+example = "Read the contract carefully."
+example_tr = "Sözleşmeyi dikkatlice oku."
+
+[[words]]
+en = "responsible"
+tr = "sorumlu"
+example = "Who is responsible for this?"
+example_tr = "Bundan kim sorumlu?"
+
+[[words]]
+en = "qualification"
+tr = "nitelik, diploma, yeterlilik"
+example = "What qualification do you need for this job?"
+example_tr = "Bu iş için hangi niteliğe ihtiyacın var?"
+
+[grammar]
+title = "make mi, do mu?"
+text = """
+İkisi de "yapmak" demektir ama farklı kelimelerle kullanılır; ezberlemek gerekir.
+
+make: bir şey üretmek, ortaya çıkarmak: make a cake, make a mistake (hata yapmak), make a decision (karar vermek), make money (para kazanmak), make a phone call, make friends, make an appointment, make a complaint, make progress, make an effort.
+
+do: işler, görevler, genel etkinlikler: do your homework, do the housework, do the shopping, do a job, do business, do exercise, do your best (elinden geleni yapmak), do someone a favour (iyilik yapmak).
+
+Genel bir "ne yapıyorsun" sorusu hep do: What are you doing? What do you do? (Ne iş yaparsın?)
+
+İş dünyasında sık kalıplar: apply for a job (işe başvurmak), work for a company, be responsible for (-den sorumlu olmak), earn a salary, get a promotion (terfi almak).
+"""
+examples = [
+  { en = "I made a mistake in my application.", tr = "Başvurumda bir hata yaptım." },
+  { en = "Can you do me a favour?", tr = "Bana bir iyilik yapabilir misin?" },
+  { en = "She applied for a job at a bank.", tr = "Bir bankadaki işe başvurdu." },
+  { en = "He's responsible for twenty employees.", tr = "Yirmi çalışandan sorumlu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ a mistake."
+options = ["made", "did", "had"]
+answer = "made"
+tr = "Bir hata yaptım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Have you ___ your homework?"
+options = ["done", "made", "had"]
+answer = "done"
+tr = "Ödevini yaptın mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We need to ___ a decision today."
+options = ["make", "do", "have"]
+answer = "make"
+tr = "Bugün bir karar vermemiz gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "She applied ___ a job in London."
+options = ["for", "to", "at"]
+answer = "for"
+tr = "Londra'da bir işe başvurdu."
+
+[[exercises]]
+kind = "gap"
+sentence = "Who is responsible ___ the project?"
+options = ["for", "of", "about"]
+answer = "for"
+tr = "Projeden kim sorumlu?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Can you do me a favour?", "Can you make me a favour?", "Can you have me a favour?"]
+answer = "Can you do me a favour?"
+
+[[exercises]]
+kind = "order"
+answer = "Why don't you apply for the job?"
+tr = "Neden işe başvurmuyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Müdürle konuşmak istiyorum."
+answers = ["I'd like to speak to the manager", "I would like to speak to the manager", "I want to speak to the manager", "I'd like to talk to the manager"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ne kadar kazanıyorsun?"
+answers = ["How much do you earn", "How much money do you earn", "How much do you make"]

@@ -1,0 +1,148 @@
+id = "b1.is-para.para"
+title = "Paranı nasıl yönetirsin?"
+topics = ["Para", "Bütçe"]
+fox = "Kış için fındık biriktiriyorum: bu benim bütçem! Bu derste para, harcama ve tasarruf kelimelerini öğreneceksin."
+
+[[words]]
+en = "budget"
+tr = "bütçe"
+example = "We need to make a budget."
+example_tr = "Bir bütçe yapmamız gerek."
+
+[[words]]
+en = "tax"
+tr = "vergi"
+example = "Is tax included in the price?"
+example_tr = "Vergi fiyata dahil mi?"
+
+[[words]]
+en = "rent"
+tr = "kira; kiralamak"
+example = "The rent is too high."
+example_tr = "Kira çok yüksek."
+
+[[words]]
+en = "account"
+tr = "hesap"
+example = "I'd like to open a bank account."
+example_tr = "Bir banka hesabı açmak istiyorum."
+
+[[words]]
+en = "profit"
+tr = "kâr"
+example = "The company made a big profit."
+example_tr = "Şirket büyük kâr etti."
+
+[[words]]
+en = "income"
+tr = "gelir"
+example = "What is your monthly income?"
+example_tr = "Aylık gelirin ne kadar?"
+
+[[words]]
+en = "invest"
+tr = "yatırım yapmak"
+example = "Is it a good idea to invest in gold?"
+example_tr = "Altına yatırım yapmak iyi bir fikir mi?"
+
+[[words]]
+en = "owe"
+tr = "borçlu olmak"
+example = "How much do I owe you?"
+example_tr = "Sana ne kadar borçluyum?"
+
+[[words]]
+en = "debt"
+tr = "borç"
+example = "He has a lot of debt."
+example_tr = "Çok borcu var."
+
+[[words]]
+en = "worth"
+tr = "değer; değerinde"
+example = "It's worth the money."
+example_tr = "Parasına değer."
+
+[grammar]
+title = "Para konuşmaları"
+text = """
+Para fiilleri ve edatları:
+
+spend money on something (bir şeye para harcamak): I spend a lot on clothes.
+
+save money for something (bir şey için para biriktirmek): I'm saving for a car.
+
+pay for something (bir şeyin parasını ödemek): Who paid for dinner?
+
+borrow from / lend to: I borrowed money from my brother. He lent it to me.
+
+owe someone money (birine borçlu olmak): I owe you ten pounds.
+
+be worth + isim ya da -ing: It's worth the money (Parasına değer). The film is worth seeing (Film görülmeye değer).
+
+can't afford (parası yetmemek): We can't afford a holiday this year.
+
+Bu ünitenin phrasal verb'lerini para konusunda da kullanabilirsin: We've run out of money. I'm putting off buying a new phone.
+"""
+examples = [
+  { en = "I spend too much money on coffee.", tr = "Kahveye çok fazla para harcıyorum." },
+  { en = "We're saving for a new house.", tr = "Yeni bir ev için para biriktiriyoruz." },
+  { en = "I owe my sister fifty pounds.", tr = "Kız kardeşime elli sterlin borçluyum." },
+  { en = "This museum is worth visiting.", tr = "Bu müze ziyaret edilmeye değer." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I spend a lot of money ___ books."
+options = ["on", "for", "in"]
+answer = "on"
+tr = "Kitaplara çok para harcıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Who paid ___ the tickets?"
+options = ["for", "on", "to"]
+answer = "for"
+tr = "Biletlerin parasını kim ödedi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I borrowed some money ___ my father."
+options = ["from", "to", "of"]
+answer = "from"
+tr = "Babamdan biraz borç aldım."
+
+[[exercises]]
+kind = "gap"
+sentence = "This film is worth ___."
+options = ["seeing", "to see", "see"]
+answer = "seeing"
+tr = "Bu film görülmeye değer."
+
+[[exercises]]
+kind = "gap"
+sentence = "How much do I ___ you?"
+options = ["owe", "lend", "pay for"]
+answer = "owe"
+tr = "Sana ne kadar borçluyum?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"We can't afford it\" ne demek?"
+options = ["Paramız yetmez.", "İstemiyoruz.", "Satın aldık."]
+answer = "Paramız yetmez."
+
+[[exercises]]
+kind = "order"
+answer = "I'd like to open a bank account."
+tr = "Bir banka hesabı açmak istiyorum."
+
+[[exercises]]
+kind = "translate"
+tr = "Kira çok yüksek."
+answers = ["The rent is too high", "The rent is very high"]
+
+[[exercises]]
+kind = "translate"
+tr = "Parasına değer."
+answers = ["It's worth the money", "It is worth the money", "It's worth it"]

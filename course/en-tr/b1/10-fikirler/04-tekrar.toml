@@ -1,0 +1,67 @@
+id = "b1.fikirler.tekrar"
+title = "Tekrar: Fikirler"
+topics = ["Tekrar"]
+fox = "Bence bu, B1'in en güzel tekrarı! Zor olmasına rağmen sonuna kadar geldin. O kadar çok şey öğrendin ki... Hadi son tur!"
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ think we should go. It's too late."
+options = ["don't", "am not", "not"]
+answer = "don't"
+tr = "Bence gitmemeliyiz. Çok geç."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ she was tired, she finished the report."
+options = ["Although", "Despite", "However"]
+answer = "Although"
+tr = "Yorgun olmasına rağmen raporu bitirdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the noise, I fell asleep."
+options = ["Despite", "Although", "Even though"]
+answer = "Despite"
+tr = "Gürültüye rağmen uyuyakaldım."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was ___ an easy test that everyone passed."
+options = ["such", "so", "too"]
+answer = "such"
+tr = "O kadar kolay bir sınavdı ki herkes geçti."
+
+[[exercises]]
+kind = "gap"
+sentence = "Stress has a bad ___ on your health."
+options = ["effect", "affect", "affects"]
+answer = "effect"
+tr = "Stresin sağlığın üzerinde kötü bir etkisi var."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I agree with you.", "I am agree with you.", "I agreeing with you."]
+answer = "I agree with you."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"On the other hand\" ne demek?"
+options = ["Öte yandan", "Diğer elde", "Sonunda"]
+answer = "Öte yandan"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The match was cancelled because of the rain.", "The match was cancelled because the rain.", "The match was cancelled because of it rained."]
+answer = "The match was cancelled because of the rain."
+
+[[exercises]]
+kind = "order"
+answer = "In my opinion, we need more public transport."
+tr = "Bence daha çok toplu taşımaya ihtiyacımız var."
+
+[[exercises]]
+kind = "translate"
+tr = "Senin görüşün ne?"
+answers = ["What's your opinion", "What is your opinion", "What do you think"]

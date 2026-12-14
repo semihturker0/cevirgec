@@ -1,0 +1,142 @@
+id = "b1.ne-zamandir.simple-mi"
+title = "Bitti mi, sürüyor mu? Simple ve continuous"
+topics = ["Present perfect simple / continuous", "Sonuç ve süreç"]
+fox = "Bütün sabah fındık topluyordum. Kaç tane topladım? Tam elli! Biri süreci, öbürü sonucu anlatır."
+
+[[words]]
+en = "paint"
+tr = "boyamak; boya"
+example = "We want to paint the kitchen."
+example_tr = "Mutfağı boyamak istiyoruz."
+
+[[words]]
+en = "collect"
+tr = "toplamak, biriktirmek"
+example = "Do you collect anything?"
+example_tr = "Bir şey biriktirir misin?"
+
+[[words]]
+en = "improve"
+tr = "geliştirmek, iyileşmek"
+example = "I want to improve my English."
+example_tr = "İngilizcemi geliştirmek istiyorum."
+
+[[words]]
+en = "skill"
+tr = "beceri, yetenek"
+example = "Cooking is a useful skill."
+example_tr = "Yemek yapmak faydalı bir beceri."
+
+[[words]]
+en = "progress"
+tr = "ilerleme"
+example = "You're making good progress."
+example_tr = "İyi ilerliyorsun."
+
+[[words]]
+en = "achieve"
+tr = "başarmak, elde etmek"
+example = "What do you want to achieve?"
+example_tr = "Neyi başarmak istiyorsun?"
+
+[[words]]
+en = "project"
+tr = "proje"
+example = "We're working on a new project."
+example_tr = "Yeni bir proje üzerinde çalışıyoruz."
+
+[[words]]
+en = "result"
+tr = "sonuç"
+example = "When will we get the result?"
+example_tr = "Sonucu ne zaman alacağız?"
+
+[[words]]
+en = "effort"
+tr = "çaba, emek"
+example = "It takes a lot of effort."
+example_tr = "Çok çaba gerektiriyor."
+
+[[words]]
+en = "useful"
+tr = "faydalı, işe yarar"
+example = "This app is very useful."
+example_tr = "Bu uygulama çok faydalı."
+
+[grammar]
+title = "Sonuç mu, süreç mi?"
+text = """
+Present perfect simple ve continuous'un ikisi de geçmişten şimdiye uzanır, ama vurgu farklıdır.
+
+Simple sonucu, kaç tane / ne kadar yapıldığını anlatır: I've painted three rooms (Üç oda boyadım; iş bitti, sonuç ortada). I've written five emails today.
+
+Continuous süreci, ne kadar zamandır sürdüğünü anlatır: I've been painting all day (Bütün gün boya yapıyorum; bitti mi bilinmez, yorgunum). I've been writing emails since nine.
+
+Sayı ya da miktar varsa simple: How many pages have you read? Süre varsa genelde continuous: How long have you been reading?
+
+Bazen ikisi de doğrudur, anlam hemen hemen aynıdır: I've lived / I've been living here for five years. Continuous biraz daha "geçici" ya da "süregelen" bir his verir.
+
+Hatırlatma: durum fiilleri (know, have, like, believe) continuous olmaz.
+"""
+examples = [
+  { en = "I've read three books this month.", tr = "Bu ay üç kitap okudum." },
+  { en = "I've been reading this book for weeks.", tr = "Haftalardır bu kitabı okuyorum." },
+  { en = "She has collected over 200 stamps.", tr = "200'den fazla pul biriktirdi." },
+  { en = "Your English has improved a lot!", tr = "İngilizcen çok gelişti!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I've ___ three emails this morning."
+options = ["written", "been writing"]
+answer = "written"
+tr = "Bu sabah üç e-posta yazdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm tired. I've ___ all afternoon."
+options = ["been cleaning", "cleaned"]
+answer = "been cleaning"
+tr = "Yorgunum. Bütün öğleden sonra temizlik yapıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "How many cups of coffee ___ you had today?"
+options = ["have", "have been", "are"]
+answer = "have"
+tr = "Bugün kaç fincan kahve içtin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Your English has ___ a lot."
+options = ["improved", "been improve", "improving"]
+answer = "improved"
+tr = "İngilizcen çok gelişti."
+
+[[exercises]]
+kind = "gap"
+sentence = "We've been ___ on this project since January."
+options = ["working", "worked", "work"]
+answer = "working"
+tr = "Ocaktan beri bu proje üzerinde çalışıyoruz."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi bitmiş bir sonucu anlatır?"
+options = ["I've painted the bedroom.", "I've been painting the bedroom.", "I'm painting the bedroom."]
+answer = "I've painted the bedroom."
+
+[[exercises]]
+kind = "order"
+answer = "You are making good progress."
+tr = "İyi ilerliyorsun."
+
+[[exercises]]
+kind = "translate"
+tr = "İngilizcemi geliştirmek istiyorum."
+answers = ["I want to improve my English", "I would like to improve my English", "I'd like to improve my English"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu ay iki kitap okudum."
+answers = ["I've read two books this month", "I have read two books this month"]

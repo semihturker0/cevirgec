@@ -1,0 +1,67 @@
+id = "b1.edilgen.tekrar"
+title = "Tekrar: Yapılır, yapıldı"
+topics = ["Tekrar"]
+fox = "Bu tekrar senin için hazırlandı ve sen tarafından bitirilecek! Hadi bakalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Rice ___ grown in many Asian countries."
+options = ["is", "are", "does"]
+answer = "is"
+tr = "Pek çok Asya ülkesinde pirinç yetiştirilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "This church was ___ in the 15th century."
+options = ["built", "build", "builded"]
+answer = "built"
+tr = "Bu kilise 15. yüzyılda inşa edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "The letters ___ delivered this morning."
+options = ["were", "was", "did"]
+answer = "were"
+tr = "Mektuplar bu sabah teslim edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "This shirt is made ___ cotton."
+options = ["of", "by", "in"]
+answer = "of"
+tr = "Bu gömlek pamuktan yapılmış."
+
+[[exercises]]
+kind = "gap"
+sentence = "The road has been ___ because of the snow."
+options = ["closed", "close", "closing"]
+answer = "closed"
+tr = "Yol kar yüzünden kapatıldı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Leonardo painted the Mona Lisa\" cümlesinin edilgen hali hangisi?"
+options = ["The Mona Lisa was painted by Leonardo.", "The Mona Lisa painted by Leonardo.", "The Mona Lisa is painting by Leonardo."]
+answer = "The Mona Lisa was painted by Leonardo."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I was born in Izmir.", "I born in Izmir.", "I am born in Izmir."]
+answer = "I was born in Izmir."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Made in Turkey\" ne demek?"
+options = ["Türkiye'de üretilmiştir.", "Türkiye'ye gönderilmiştir.", "Türkiye'den alınmıştır."]
+answer = "Türkiye'de üretilmiştir."
+
+[[exercises]]
+kind = "order"
+answer = "Was anyone injured in the accident?"
+tr = "Kazada yaralanan oldu mu?"
+
+[[exercises]]
+kind = "translate"
+tr = "Telefonum otobüste çalındı."
+answers = ["My phone was stolen on the bus", "My phone has been stolen on the bus"]

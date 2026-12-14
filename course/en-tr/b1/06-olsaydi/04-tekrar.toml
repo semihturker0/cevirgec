@@ -1,0 +1,67 @@
+id = "b1.olsaydi.tekrar"
+title = "Tekrar: Olsaydı"
+topics = ["Tekrar"]
+fox = "Keşke her ders bu kadar eğlenceli olsa! Senin yerinde olsam bu tekrarı hemen yapardım."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I ___ more money, I'd buy a house."
+options = ["had", "have", "would have"]
+answer = "had"
+tr = "Daha çok param olsaydı bir ev alırdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "If it rains tomorrow, we ___ stay at home."
+options = ["will", "would", "did"]
+answer = "will"
+tr = "Yarın yağmur yağarsa evde kalacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I were you, I ___ tell her the truth."
+options = ["would", "will", "am"]
+answer = "would"
+tr = "Senin yerinde olsam ona gerçeği söylerdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ fly."
+options = ["could", "can", "would"]
+answer = "could"
+tr = "Keşke uçabilsem."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'd rather ___ by train."
+options = ["go", "to go", "going"]
+answer = "go"
+tr = "Trenle gitmeyi tercih ederim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["If I won the lottery, I would travel.", "If I would win the lottery, I would travel.", "If I win the lottery, I would traveled."]
+answer = "If I won the lottery, I would travel."
+
+[[exercises]]
+kind = "choice"
+prompt = "Mümkün olan bir gelecek dileği için hangisi?"
+options = ["I hope you get the job.", "I wish you get the job.", "I wish you would got the job."]
+answer = "I hope you get the job."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I wish I had a dog\" ne anlatır?"
+options = ["Köpeğim yok, olmasını istiyorum.", "Eskiden köpeğim vardı.", "Yarın köpek alacağım."]
+answer = "Köpeğim yok, olmasını istiyorum."
+
+[[exercises]]
+kind = "order"
+answer = "What would you do if you were me?"
+tr = "Benim yerimde olsan ne yapardın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Senin yerinde olsam teklifi kabul ederdim."
+answers = ["If I were you, I would accept the offer", "If I were you, I'd accept the offer", "If I was you, I would accept the offer", "If I were you, I would take the offer", "If I were you, I'd take the offer"]

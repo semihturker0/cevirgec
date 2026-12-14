@@ -1,0 +1,67 @@
+id = "b1.dedi-ki.tekrar"
+title = "Tekrar: Dedi ki"
+topics = ["Tekrar"]
+fox = "Tilki sana bu tekrarı çok kolay bulacağını söyledi! Bakalım haklı mıymış."
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ me he was a teacher."
+options = ["told", "said", "asked"]
+answer = "told"
+tr = "Bana öğretmen olduğunu söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I'm going to London.\" → She said she ___ going to London."
+options = ["was", "is being", "had"]
+answer = "was"
+tr = "Londra'ya gideceğini söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Can you drive?\" → He asked me if I ___ drive."
+options = ["could", "can", "did"]
+answer = "could"
+tr = "Araba kullanıp kullanamadığımı sordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"What's your name?\" → She asked me what my name ___."
+options = ["was", "is it", "did"]
+answer = "was"
+tr = "Adımın ne olduğunu sordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "The police warned us ___ go near the river."
+options = ["not to", "don't", "to not to"]
+answer = "not to"
+tr = "Polis bizi nehrin yanına gitmememiz konusunda uyardı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She said she would call me.", "She said she will called me.", "She told she would call me."]
+answer = "She said she would call me."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"tomorrow\" dolaylı anlatımda genelde neye dönüşür?"
+options = ["the next day", "the day before", "that tomorrow"]
+answer = "the next day"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I asked her where she lived.", "I asked her where did she live.", "I asked her where does she live."]
+answer = "I asked her where she lived."
+
+[[exercises]]
+kind = "order"
+answer = "My mother told me not to be late."
+tr = "Annem bana geç kalmamamı söyledi."
+
+[[exercises]]
+kind = "translate"
+tr = "Bana yalan söyleme."
+answers = ["Don't lie to me", "Do not lie to me"]

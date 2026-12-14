@@ -1,0 +1,142 @@
+id = "b1.edilgen.yapilir"
+title = "Türkiye'de yetiştirilir: Present passive"
+topics = ["Edilgen yapı", "Present passive", "Üretim"]
+fox = "Fındık Türkiye'de yetiştirilir ve bütün dünyaya satılır! Bu derste işi kimin yaptığı değil, işin kendisi önemli olduğunda ne diyeceğini öğreneceksin."
+
+[[words]]
+en = "produce"
+tr = "üretmek"
+example = "This factory can produce 500 cars a day."
+example_tr = "Bu fabrika günde 500 araba üretebiliyor."
+
+[[words]]
+en = "product"
+tr = "ürün"
+example = "This is our new product."
+example_tr = "Bu bizim yeni ürünümüz."
+
+[[words]]
+en = "grow"
+tr = "yetiştirmek; büyümek"
+example = "My grandfather likes to grow tomatoes."
+example_tr = "Dedem domates yetiştirmeyi sever."
+
+[[words]]
+en = "export"
+tr = "ihraç etmek; ihracat"
+example = "Many farmers export their fruit to Europe."
+example_tr = "Birçok çiftçi meyvesini Avrupa'ya ihraç ediyor."
+
+[[words]]
+en = "import"
+tr = "ithal etmek; ithalat"
+example = "Do we import coffee?"
+example_tr = "Kahve ithal ediyor muyuz?"
+
+[[words]]
+en = "leather"
+tr = "deri"
+example = "I want a leather jacket."
+example_tr = "Deri bir ceket istiyorum."
+
+[[words]]
+en = "design"
+tr = "tasarlamak; tasarım"
+example = "She wants to design clothes."
+example_tr = "Giysi tasarlamak istiyor."
+
+[[words]]
+en = "manufacture"
+tr = "(fabrikada) üretmek, imal etmek"
+example = "They manufacture phones in this factory."
+example_tr = "Bu fabrikada telefon üretiyorlar."
+
+[[words]]
+en = "deliver"
+tr = "teslim etmek, getirmek"
+example = "Do you deliver on Sunday?"
+example_tr = "Pazar günü teslimat yapıyor musunuz?"
+
+[[words]]
+en = "ship"
+tr = "gemi; göndermek (kargo)"
+example = "We travelled by ship."
+example_tr = "Gemiyle seyahat ettik."
+
+[grammar]
+title = "Present passive: is made, are sold"
+text = """
+Edilgen yapıda (passive) işi yapan değil, işin kendisi öne çıkar. Türkçedeki "-ılır, -ilir" çoğu zaman buna karşılık gelir: Fındık Türkiye'de yetiştirilir → Hazelnuts are grown in Turkey.
+
+Kuruluş: am/is/are + üçüncü hal. Coffee is grown in Brazil. These shoes are made in Italy. English is spoken here.
+
+Etken ile karşılaştır: Farmers grow coffee in Brazil (etken, özne çiftçiler). Coffee is grown in Brazil (edilgen, özne kahve; çiftçiler önemli değil).
+
+İşi yapanı söylemek istersen by: This software is used by millions of people.
+
+Olumsuz ve soru be ile kurulur: Is this cheese made from goat's milk? Credit cards aren't accepted here.
+
+made of: malzeme görünür (This table is made of wood). made from: malzeme dönüşmüş, artık görünmez (Paper is made from wood). made in: üretildiği yer (made in China).
+"""
+examples = [
+  { en = "Tea is grown in the north of Turkey.", tr = "Türkiye'nin kuzeyinde çay yetiştirilir." },
+  { en = "These bags are made of leather.", tr = "Bu çantalar deriden yapılır." },
+  { en = "Is English spoken in your office?", tr = "Ofisinizde İngilizce konuşuluyor mu?" },
+  { en = "Cheese is made from milk.", tr = "Peynir sütten yapılır." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Coffee ___ grown in Brazil."
+options = ["is", "are", "has"]
+answer = "is"
+tr = "Brezilya'da kahve yetiştirilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "These phones are ___ in China."
+options = ["made", "make", "making"]
+answer = "made"
+tr = "Bu telefonlar Çin'de üretiliyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Paper is made ___ wood."
+options = ["from", "of", "in"]
+answer = "from"
+tr = "Kâğıt odundan yapılır."
+
+[[exercises]]
+kind = "gap"
+sentence = "This app is used ___ millions of people."
+options = ["by", "from", "with"]
+answer = "by"
+tr = "Bu uygulama milyonlarca insan tarafından kullanılıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Credit cards ___ accepted here."
+options = ["aren't", "don't", "isn't"]
+answer = "aren't"
+tr = "Burada kredi kartı kabul edilmiyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Burada İngilizce konuşulur\" nasıl söylenir?"
+options = ["English is spoken here.", "English speaks here.", "English is speak here."]
+answer = "English is spoken here."
+
+[[exercises]]
+kind = "order"
+answer = "Where are these shoes made?"
+tr = "Bu ayakkabılar nerede üretiliyor?"
+
+[[exercises]]
+kind = "translate"
+tr = "Peynir sütten yapılır."
+answers = ["Cheese is made from milk"]
+
+[[exercises]]
+kind = "translate"
+tr = "Pazar günü teslimat yapıyor musunuz?"
+answers = ["Do you deliver on Sunday", "Do you deliver on Sundays"]

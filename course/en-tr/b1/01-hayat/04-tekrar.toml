@@ -1,0 +1,67 @@
+id = "b1.hayat.tekrar"
+title = "Tekrar: Hayat hikâyeleri"
+topics = ["Tekrar"]
+fox = "Eskiden geçmiş zamanlar seni korkuturdu, artık korkutmuyor! Hadi bir tur atalım."
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ to go camping every summer."
+options = ["used", "use", "were used"]
+answer = "used"
+tr = "Eskiden her yaz kampa giderdik."
+
+[[exercises]]
+kind = "gap"
+sentence = "Did she use to ___ glasses?"
+options = ["wear", "wore", "wearing"]
+answer = "wear"
+tr = "Eskiden gözlük takar mıydı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "When I got to the party, Ali ___ home."
+options = ["had already gone", "has already gone", "already goes"]
+answer = "had already gone"
+tr = "Partiye vardığımda Ali çoktan eve gitmişti."
+
+[[exercises]]
+kind = "gap"
+sentence = "I was walking in the park when I ___ an old friend."
+options = ["saw", "was seeing", "had see"]
+answer = "saw"
+tr = "Parkta yürürken eski bir arkadaşımı gördüm."
+
+[[exercises]]
+kind = "gap"
+sentence = "She was nervous because she ___ on a plane before."
+options = ["had never been", "has never been", "never was"]
+answer = "had never been"
+tr = "Gergindi çünkü daha önce hiç uçağa binmemişti."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I didn't use to like fish.", "I didn't used to like fish.", "I used not like fish."]
+answer = "I didn't use to like fish."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"There used to be a cinema here\" ne demek?"
+options = ["Eskiden burada bir sinema vardı.", "Burada bir sinema kullanılıyor.", "Burada bir sinemaya alışkınım."]
+answer = "Eskiden burada bir sinema vardı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Uzun bir süreçten sonra \"sonunda\" demek için hangisi?"
+options = ["In the end", "At the end", "At first"]
+answer = "In the end"
+
+[[exercises]]
+kind = "order"
+answer = "I didn't realize that it was so late."
+tr = "Bu kadar geç olduğunu fark etmemiştim."
+
+[[exercises]]
+kind = "translate"
+tr = "Nerede büyüdün?"
+answers = ["Where did you grow up"]

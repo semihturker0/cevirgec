@@ -1,0 +1,162 @@
+id = "b1.olsaydi.if-i-had"
+title = "Zengin olsaydım: Second conditional"
+topics = ["Second conditional", "Hayaller"]
+fox = "Kanatlarım olsaydı ormanın üstünde uçardım! Bu derste gerçek olmayan, hayali durumları anlatmayı öğreneceksin."
+
+[[words]]
+en = "rich"
+tr = "zengin"
+example = "What would you do if you were rich?"
+example_tr = "Zengin olsaydın ne yapardın?"
+
+[[words]]
+en = "poor"
+tr = "fakir, yoksul; zavallı"
+example = "They were very poor when they were young."
+example_tr = "Gençken çok fakirlerdi."
+
+[[words]]
+en = "million"
+tr = "milyon"
+example = "The city has two million people."
+example_tr = "Şehrin iki milyon nüfusu var."
+
+[[words]]
+en = "imagine"
+tr = "hayal etmek, düşünmek"
+example = "Imagine you could fly."
+example_tr = "Uçabildiğini hayal et."
+
+[[words]]
+en = "perfect"
+tr = "mükemmel, kusursuz"
+example = "Nobody is perfect."
+example_tr = "Kimse mükemmel değildir."
+
+[[words]]
+en = "power"
+tr = "güç; elektrik"
+example = "Knowledge is power."
+example_tr = "Bilgi güçtür."
+
+[[words]]
+en = "choose"
+tr = "seçmek"
+example = "You can choose one."
+example_tr = "Birini seçebilirsin."
+
+[[words]]
+en = "spend"
+tr = "harcamak; (zaman) geçirmek"
+example = "How much did you spend?"
+example_tr = "Ne kadar harcadın?"
+
+[[words]]
+en = "salary"
+tr = "maaş"
+example = "Is the salary good?"
+example_tr = "Maaş iyi mi?"
+
+[[words]]
+en = "lucky"
+tr = "şanslı"
+example = "You're very lucky."
+example_tr = "Çok şanslısın."
+
+[[words]]
+en = "afford"
+tr = "(parası) yetmek, karşılayabilmek"
+example = "I can't afford a new car."
+example_tr = "Yeni bir arabaya param yetmez."
+
+[[words]]
+en = "wonderful"
+tr = "harika, muhteşem"
+example = "What a wonderful day!"
+example_tr = "Ne harika bir gün!"
+
+[grammar]
+title = "If + past simple, would + fiil"
+text = """
+Gerçek olmayan, hayali ya da olasılığı çok düşük bir durumu anlatmak için:
+
+If + past simple, would + yalın fiil: If I had a lot of money, I would travel the world (Çok param olsaydı dünyayı gezerdim).
+
+Burada geçmiş zaman geçmişi anlatmaz; gerçek dışılığı anlatır. Şu an çok param yok, bu bir hayal.
+
+Kısaltma: I'd, you'd, she'd. Olumsuz: wouldn't. If I lived in Paris, I wouldn't need a car.
+
+be fiili bu yapıda her kişide were olabilir: If I were rich... If he were taller... (Günlük dilde "If I was" da duyulur.)
+
+First ile karşılaştır:
+
+If I win the match, I'll be happy (gerçek bir olasılık, maç yarın).
+
+If I won the lottery, I'd buy a house (hayal, olasılığı çok düşük).
+
+would yerine could (yapabilirdim) ya da might (belki yapardım) de gelebilir: If I had more time, I could learn Japanese.
+
+Soru: What would you do if you found a wallet in the street?
+"""
+examples = [
+  { en = "If I had more time, I would read more books.", tr = "Daha çok vaktim olsaydı daha çok kitap okurdum." },
+  { en = "If I were rich, I wouldn't work.", tr = "Zengin olsaydım çalışmazdım." },
+  { en = "What would you do if you saw a ghost?", tr = "Bir hayalet görsen ne yapardın?" },
+  { en = "If we lived near the sea, we could swim every day.", tr = "Denize yakın yaşasaydık her gün yüzebilirdik." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "If I ___ a car, I would drive to work."
+options = ["had", "have", "would have"]
+answer = "had"
+tr = "Arabam olsaydı işe arabayla giderdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "If she studied more, she ___ pass the exam."
+options = ["would", "will", "is"]
+answer = "would"
+tr = "Daha çok çalışsaydı sınavı geçerdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I ___ you, I'd take the job."
+options = ["were", "am", "would be"]
+answer = "were"
+tr = "Senin yerinde olsaydım işi kabul ederdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ you do if you won a million pounds?"
+options = ["would", "will", "did"]
+answer = "would"
+tr = "Bir milyon sterlin kazansan ne yapardın?"
+
+[[exercises]]
+kind = "gap"
+sentence = "If I had a garden, I ___ grow vegetables."
+options = ["could", "can", "will"]
+answer = "could"
+tr = "Bahçem olsaydı sebze yetiştirebilirdim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi hayali (gerçek olmayan) bir durumu anlatır?"
+options = ["If I were a bird, I would fly.", "If it rains, I'll stay home.", "If you heat ice, it melts."]
+answer = "If I were a bird, I would fly."
+
+[[exercises]]
+kind = "order"
+answer = "What would you do if you were rich?"
+tr = "Zengin olsaydın ne yapardın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yeni bir arabaya param yetmez."
+answers = ["I can't afford a new car", "I cannot afford a new car", "I can't afford to buy a new car"]
+
+[[exercises]]
+kind = "translate"
+tr = "Çok vaktim olsaydı İspanyolca öğrenirdim."
+answers = ["If I had a lot of time, I would learn Spanish", "If I had a lot of time, I'd learn Spanish", "If I had lots of time, I would learn Spanish", "If I had more time, I would learn Spanish", "If I had more time, I'd learn Spanish"]

@@ -1,0 +1,140 @@
+id = "b1.edilgen.haberlerde"
+title = "Bisikletim çalındı! Haberlerde edilgen"
+topics = ["Edilgen yapı", "Haberler", "Olaylar"]
+fox = "Dün gece ormanda bir yangın çıktı ama neyse ki kimse yaralanmadı! Haberlerde edilgen yapı her yerde."
+
+[[words]]
+en = "arrest"
+tr = "tutuklamak"
+example = "The police can arrest you for that."
+example_tr = "Polis seni bunun için tutuklayabilir."
+
+[[words]]
+en = "damage"
+tr = "hasar; zarar vermek"
+example = "Was there any damage to the car?"
+example_tr = "Arabada hasar var mıydı?"
+
+[[words]]
+en = "injure"
+tr = "yaralamak"
+example = "Be careful, you could injure yourself."
+example_tr = "Dikkat et, kendini yaralayabilirsin."
+
+[[words]]
+en = "repair"
+tr = "tamir etmek; tamir"
+example = "Can you repair my bike?"
+example_tr = "Bisikletimi tamir edebilir misin?"
+
+[[words]]
+en = "rescue"
+tr = "kurtarmak; kurtarma"
+example = "The firefighters came to rescue the cat."
+example_tr = "İtfaiyeciler kediyi kurtarmaya geldi."
+
+[[words]]
+en = "fire"
+tr = "yangın, ateş"
+example = "There was a fire in the factory."
+example_tr = "Fabrikada bir yangın çıktı."
+
+[[words]]
+en = "prison"
+tr = "hapishane, cezaevi"
+example = "He spent two years in prison."
+example_tr = "İki yıl hapiste kaldı."
+
+[[words]]
+en = "cancel"
+tr = "iptal etmek"
+example = "We had to cancel our holiday."
+example_tr = "Tatilimizi iptal etmek zorunda kaldık."
+
+[[words]]
+en = "delay"
+tr = "geciktirmek; gecikme"
+example = "There is a delay of two hours."
+example_tr = "İki saatlik bir gecikme var."
+
+[grammar]
+title = "Gündelik hayatta ve haberlerde edilgen"
+text = """
+İşi kimin yaptığı bilinmiyorsa, önemli değilse ya da belliyse edilgen kullanılır. Haberler ve duyurular bu yüzden edilgenle doludur:
+
+My bike was stolen last night (Bisikletim dün gece çalındı; kim çaldı, bilmiyorum).
+
+Two men were arrested (İki adam tutuklandı; polis tarafından olduğu belli).
+
+Nobody was injured in the accident (Kazada kimse yaralanmadı).
+
+The flight has been cancelled (Uçuş iptal edildi).
+
+Present perfect passive: has/have been + üçüncü hal. Yeni haberlerde çok kullanılır: The road has been closed. My car has been repaired.
+
+Kipli edilgen: can/must/should + be + üçüncü hal: This must be done today. Phones can't be used in the exam.
+
+Duyurularda kısaltılmış biçimler de görürsün: Train delayed (= The train is delayed). Concert cancelled.
+"""
+examples = [
+  { en = "My phone was stolen on the bus.", tr = "Telefonum otobüste çalındı." },
+  { en = "Three people were injured in the fire.", tr = "Yangında üç kişi yaralandı." },
+  { en = "The match has been cancelled because of the rain.", tr = "Maç yağmur yüzünden iptal edildi." },
+  { en = "This form must be signed by your parents.", tr = "Bu form ailen tarafından imzalanmalı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "My wallet ___ stolen yesterday."
+options = ["was", "is", "has"]
+answer = "was"
+tr = "Cüzdanım dün çalındı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Nobody was ___ in the accident."
+options = ["injured", "injure", "injuring"]
+answer = "injured"
+tr = "Kazada kimse yaralanmadı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The concert has ___ cancelled."
+options = ["been", "be", "being"]
+answer = "been"
+tr = "Konser iptal edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Phones can't ___ used in the exam."
+options = ["be", "been", "to be"]
+answer = "be"
+tr = "Sınavda telefon kullanılamaz."
+
+[[exercises]]
+kind = "gap"
+sentence = "Two men ___ arrested last night."
+options = ["were", "was", "have"]
+answer = "were"
+tr = "Dün gece iki adam tutuklandı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Havalimanında \"Flight TK1 delayed\" yazıyor. Ne demek?"
+options = ["TK1 uçuşu rötarlı.", "TK1 uçuşu iptal.", "TK1 uçuşu kalktı."]
+answer = "TK1 uçuşu rötarlı."
+
+[[exercises]]
+kind = "order"
+answer = "My car has been repaired."
+tr = "Arabam tamir edildi."
+
+[[exercises]]
+kind = "translate"
+tr = "Bisikletim çalındı."
+answers = ["My bike was stolen", "My bike has been stolen", "My bicycle was stolen", "My bicycle has been stolen"]
+
+[[exercises]]
+kind = "translate"
+tr = "Tatilimizi iptal etmek zorunda kaldık."
+answers = ["We had to cancel our holiday", "We had to cancel our vacation"]

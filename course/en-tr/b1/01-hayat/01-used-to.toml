@@ -1,0 +1,144 @@
+id = "b1.hayat.used-to"
+title = "Eskiden: used to"
+topics = ["used to", "Çocukluk", "Değişim"]
+fox = "B1'e hoş geldin! Ben eskiden karanlıktan korkardım, artık korkmuyorum. Bu derste eskiden olan ama artık olmayan şeyleri anlatacaksın."
+
+[[words]]
+en = "used to"
+tr = "eskiden -ardı, -erdi"
+example = "I used to live in a small village."
+example_tr = "Eskiden küçük bir köyde yaşardım."
+
+[[words]]
+en = "childhood"
+tr = "çocukluk"
+example = "I had a happy childhood."
+example_tr = "Mutlu bir çocukluğum oldu."
+
+[[words]]
+en = "memory"
+tr = "anı; hafıza"
+example = "That's my best memory of school."
+example_tr = "Bu benim okulla ilgili en güzel anım."
+
+[[words]]
+en = "grow up"
+tr = "büyümek (çocukken)"
+example = "Where did you grow up?"
+example_tr = "Nerede büyüdün?"
+
+[[words]]
+en = "kid"
+tr = "çocuk (günlük dil)"
+example = "When I was a kid, I loved cartoons."
+example_tr = "Çocukken çizgi filmlere bayılırdım."
+
+[[words]]
+en = "toy"
+tr = "oyuncak"
+example = "This was my favourite toy."
+example_tr = "Bu benim en sevdiğim oyuncaktı."
+
+[[words]]
+en = "anymore"
+tr = "artık (olumsuz)"
+example = "I don't play football anymore."
+example_tr = "Artık futbol oynamıyorum."
+
+[[words]]
+en = "nowadays"
+tr = "günümüzde, bugünlerde"
+example = "Nowadays, everyone has a phone."
+example_tr = "Günümüzde herkesin telefonu var."
+
+[[words]]
+en = "believe"
+tr = "inanmak"
+example = "Do you believe in ghosts?"
+example_tr = "Hayaletlere inanır mısın?"
+
+[[words]]
+en = "scared"
+tr = "korkmuş"
+example = "Are you scared of dogs?"
+example_tr = "Köpeklerden korkar mısın?"
+
+[grammar]
+title = "used to: eskiden olan alışkanlıklar"
+text = """
+Geçmişte düzenli olarak yapılan ama artık yapılmayan şeyler için used to + yalın fiil: I used to play the piano (Eskiden piyano çalardım; artık çalmıyorum).
+
+used to her kişide aynıdır: She used to live here. They used to be friends.
+
+Olumsuz ve soruda did kullanılır ve used'ın d'si düşer: I didn't use to like coffee. Did you use to have long hair? ("Did you used to" sık yapılan bir yazım hatasıdır.)
+
+Durumlar için de kullanılır: There used to be a cinema here (Eskiden burada bir sinema vardı). I used to be shy.
+
+Şimdiki durumla karşılaştırmak için anymore / any longer (artık değil) ve nowadays (günümüzde): I used to smoke, but I don't anymore.
+
+Tek bir geçmiş olay için used to kullanılmaz: "I used to go to Paris in 2015" yanlış, I went to Paris in 2015.
+
+Dikkat: be used to + -ing (bir şeye alışkın olmak) bambaşka bir yapıdır: I'm used to getting up early. Onu B2'de göreceğiz.
+"""
+examples = [
+  { en = "I used to walk to school when I was a kid.", tr = "Çocukken okula yürüyerek giderdim." },
+  { en = "There used to be a big tree in our garden.", tr = "Eskiden bahçemizde büyük bir ağaç vardı." },
+  { en = "Did you use to play with toys?", tr = "Eskiden oyuncaklarla oynar mıydın?" },
+  { en = "She didn't use to like vegetables, but she loves them now.", tr = "Eskiden sebze sevmezdi ama şimdi bayılıyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ to live in Ankara."
+options = ["used", "use", "was used"]
+answer = "used"
+tr = "Eskiden Ankara'da yaşardım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Did you ___ to have long hair?"
+options = ["use", "used", "using"]
+answer = "use"
+tr = "Eskiden saçların uzun muydu?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She didn't use to ___ coffee."
+options = ["drink", "drinking", "drank"]
+answer = "drink"
+tr = "Eskiden kahve içmezdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "There used to ___ a park here."
+options = ["be", "is", "have"]
+answer = "be"
+tr = "Eskiden burada bir park vardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I used to smoke, but I don't ___."
+options = ["anymore", "nowadays", "already"]
+answer = "anymore"
+tr = "Eskiden sigara içerdim ama artık içmiyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I went to Rome in 2019.", "I used to go to Rome in 2019.", "I use to go to Rome in 2019."]
+answer = "I went to Rome in 2019."
+
+[[exercises]]
+kind = "order"
+answer = "Where did you grow up?"
+tr = "Nerede büyüdün?"
+
+[[exercises]]
+kind = "translate"
+tr = "Eskiden piyano çalardım."
+answers = ["I used to play the piano", "I used to play piano"]
+
+[[exercises]]
+kind = "translate"
+tr = "Artık futbol oynamıyorum."
+answers = ["I don't play football anymore", "I do not play football anymore", "I don't play football any more", "I no longer play football"]

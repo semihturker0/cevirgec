@@ -1,0 +1,67 @@
+id = "b1.ne-zamandir.tekrar"
+title = "Tekrar: Ne zamandır?"
+topics = ["Tekrar"]
+fox = "Ne zamandır bu kursu çalışıyorsun? Epeydir! Ve çok ilerleme kaydettin. Hadi tekrar!"
+
+[[exercises]]
+kind = "gap"
+sentence = "We've been ___ for the bus for twenty minutes."
+options = ["waiting", "waited", "wait"]
+answer = "waiting"
+tr = "Yirmi dakikadır otobüs bekliyoruz."
+
+[[exercises]]
+kind = "gap"
+sentence = "She's ___ two cakes this morning."
+options = ["made", "been making"]
+answer = "made"
+tr = "Bu sabah iki pasta yaptı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Your hands are dirty. What have you been ___?"
+options = ["doing", "done", "do"]
+answer = "doing"
+tr = "Ellerin kirli. Ne yapıyordun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ known him since we were kids."
+options = ["have", "have been", "am"]
+answer = "have"
+tr = "Onu çocukluğumuzdan beri tanıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "They go ___ in the mountains every winter."
+options = ["skiing", "ski", "to ski"]
+answer = "skiing"
+tr = "Her kış dağlarda kayağa giderler."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I've been learning Spanish since May.", "I'm learning Spanish since May.", "I learn Spanish for May."]
+answer = "I've been learning Spanish since May."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She does karate.", "She plays karate.", "She goes karate."]
+answer = "She does karate."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"How many pages have you read?\" sorusu neyi soruyor?"
+options = ["Sonucu (kaç sayfa)", "Süreyi (ne kadar zamandır)", "Kitabın adını"]
+answer = "Sonucu (kaç sayfa)"
+
+[[exercises]]
+kind = "order"
+answer = "I have been working on this project all week."
+tr = "Bütün hafta bu proje üzerinde çalışıyorum."
+
+[[exercises]]
+kind = "translate"
+tr = "Ne zamandır bekliyorsun?"
+answers = ["How long have you been waiting"]

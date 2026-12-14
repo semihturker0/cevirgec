@@ -1,0 +1,144 @@
+id = "b1.hayat.anlati"
+title = "Bir hikâye anlat: Anlatı zamanları"
+topics = ["Anlatı zamanları", "Hikâye anlatma"]
+fox = "Bir gece ormanda yürüyordum. Ay doğmuştu. Birden garip bir ses duydum... Hikâye anlatmanın sırrı, üç geçmiş zamanı birlikte kullanmak!"
+
+[[words]]
+en = "event"
+tr = "olay, etkinlik"
+example = "It was the most important event of the year."
+example_tr = "Yılın en önemli olayıydı."
+
+[[words]]
+en = "strange"
+tr = "garip, tuhaf"
+example = "I heard a strange noise."
+example_tr = "Garip bir ses duydum."
+
+[[words]]
+en = "afraid"
+tr = "korkmuş; korkarım ki"
+example = "Don't be afraid."
+example_tr = "Korkma."
+
+[[words]]
+en = "eventually"
+tr = "sonunda, en sonunda"
+example = "Eventually, we found the hotel."
+example_tr = "Sonunda oteli bulduk."
+
+[[words]]
+en = "at first"
+tr = "ilk başta, önce"
+example = "At first, I didn't like him."
+example_tr = "İlk başta ondan hoşlanmadım."
+
+[[words]]
+en = "shock"
+tr = "şok; şok etmek"
+example = "The news was a shock to everyone."
+example_tr = "Haber herkes için bir şoktu."
+
+[[words]]
+en = "scream"
+tr = "çığlık atmak; çığlık"
+example = "Did you hear someone scream?"
+example_tr = "Birinin çığlık attığını duydun mu?"
+
+[[words]]
+en = "escape"
+tr = "kaçmak, kurtulmak"
+example = "The bird tried to escape."
+example_tr = "Kuş kaçmaya çalıştı."
+
+[[words]]
+en = "unfortunately"
+tr = "maalesef, ne yazık ki"
+example = "Unfortunately, the shop was closed."
+example_tr = "Maalesef dükkân kapalıydı."
+
+[[words]]
+en = "luck"
+tr = "şans"
+example = "Good luck with your exam!"
+example_tr = "Sınavında bol şans!"
+
+[grammar]
+title = "Üç geçmiş zaman bir arada"
+text = """
+İyi bir hikâyede üç geçmiş zaman birlikte çalışır:
+
+Past continuous: sahneyi kurar, arka planı anlatır. It was raining. I was walking home.
+
+Past simple: ana olayları sırayla anlatır. Suddenly, I heard a noise. I turned round.
+
+Past perfect: hikâyeden önce olmuş şeyleri anlatır. I had left my phone at home. Nobody had seen me.
+
+Örnek: It was a cold night and I was walking home. I had worked late. Suddenly, I heard a scream. I turned round, but there was nobody there.
+
+Hikâyeyi bağlayan kelimeler: At first (ilk başta), Then / After that (sonra), Suddenly (birden), Eventually / In the end (sonunda), Luckily (neyse ki), Unfortunately (ne yazık ki).
+
+in the end (sonunda, uzun bir süreçten sonra) ile at the end of (bir şeyin sonunda) farklıdır: In the end, we went home. At the end of the film, everyone cried.
+"""
+examples = [
+  { en = "The sun was shining and the birds were singing.", tr = "Güneş parlıyordu ve kuşlar ötüyordu." },
+  { en = "When I opened the door, I saw that someone had broken the window.", tr = "Kapıyı açtığımda birinin camı kırdığını gördüm." },
+  { en = "At first we were scared, but eventually we laughed.", tr = "İlk başta korktuk ama sonunda güldük." },
+  { en = "Unfortunately, the last bus had already left.", tr = "Ne yazık ki son otobüs çoktan gitmişti." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It ___ when I left the house."
+options = ["was raining", "rains", "is raining"]
+answer = "was raining"
+tr = "Evden çıktığımda yağmur yağıyordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "I was reading when I suddenly ___ a scream."
+options = ["heard", "was hearing", "had heard"]
+answer = "heard"
+tr = "Kitap okuyordum ki birden bir çığlık duydum."
+
+[[exercises]]
+kind = "gap"
+sentence = "She couldn't pay because she ___ her wallet."
+options = ["had lost", "was losing", "loses"]
+answer = "had lost"
+tr = "Ödeyemedi çünkü cüzdanını kaybetmişti."
+
+[[exercises]]
+kind = "gap"
+sentence = "We looked for hours and ___ we found the key."
+options = ["eventually", "at first", "suddenly before"]
+answer = "eventually"
+tr = "Saatlerce aradık ve sonunda anahtarı bulduk."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the end of the film, everyone was crying."
+options = ["At", "In", "On"]
+answer = "At"
+tr = "Filmin sonunda herkes ağlıyordu."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hikâyenin sahnesini (arka planını) anlatan cümle hangisi?"
+options = ["The wind was blowing.", "Suddenly, the door opened.", "Then I ran away."]
+answer = "The wind was blowing."
+
+[[exercises]]
+kind = "order"
+answer = "I realized that I had forgotten my phone."
+tr = "Telefonumu unuttuğumu fark ettim."
+
+[[exercises]]
+kind = "translate"
+tr = "Garip bir ses duydum."
+answers = ["I heard a strange noise", "I heard a strange sound"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ne yazık ki dükkân kapalıydı."
+answers = ["Unfortunately, the shop was closed", "Unfortunately the shop was closed", "Unfortunately, the store was closed"]

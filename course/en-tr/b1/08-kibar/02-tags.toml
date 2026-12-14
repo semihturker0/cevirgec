@@ -1,0 +1,132 @@
+id = "b1.kibar.tags"
+title = "Güzel bir gün, değil mi? Question tags"
+topics = ["Question tags", "Sohbet"]
+fox = "Bugün hava çok güzel, değil mi? İngilizler sohbeti hep böyle küçük sorularla sürdürür!"
+
+[[words]]
+en = "lovely"
+tr = "çok güzel, hoş"
+example = "What a lovely day!"
+example_tr = "Ne güzel bir gün!"
+
+[[words]]
+en = "terrible"
+tr = "berbat, korkunç"
+example = "The weather was terrible."
+example_tr = "Hava berbattı."
+
+[[words]]
+en = "awful"
+tr = "berbat, çok kötü"
+example = "This coffee tastes awful."
+example_tr = "Bu kahvenin tadı berbat."
+
+[[words]]
+en = "actually"
+tr = "aslında"
+example = "Actually, I'm not hungry."
+example_tr = "Aslında aç değilim."
+
+[[words]]
+en = "anyway"
+tr = "neyse, her neyse; yine de"
+example = "Anyway, let's go."
+example_tr = "Neyse, hadi gidelim."
+
+[[words]]
+en = "fairly"
+tr = "oldukça; adil bir şekilde"
+example = "The test was fairly easy."
+example_tr = "Sınav oldukça kolaydı."
+
+[[words]]
+en = "quite"
+tr = "oldukça, epey"
+example = "It's quite cold today."
+example_tr = "Bugün hava epey soğuk."
+
+[[words]]
+en = "pretty"
+tr = "oldukça (günlük dil); güzel"
+example = "The film was pretty good."
+example_tr = "Film oldukça iyiydi."
+
+[grammar]
+title = "Question tags: ..., değil mi?"
+text = """
+Cümlenin sonuna eklenen kısa soru (question tag), Türkçedeki "değil mi?"ye karşılık gelir. Onay almak ya da sohbeti sürdürmek için kullanılır.
+
+Kural: olumlu cümle → olumsuz tag, olumsuz cümle → olumlu tag. Tag, cümledeki yardımcı fiili (be, have, can, will...) ve zamiri kullanır:
+
+It's cold, isn't it? You aren't tired, are you? She can swim, can't she? They'll come, won't they?
+
+Yardımcı fiil yoksa do/does/did: You like coffee, don't you? He works here, doesn't he? You saw it, didn't you?
+
+Özel durumlar: I'm late, aren't I? ("amn't I" denmez). Let's go, shall we?
+
+Tonlama: Ses düşerse onay beklersin (eminsin), yükselirse gerçekten soruyorsun.
+
+Sohbet kelimeleri: actually (aslında; birini nazikçe düzeltirken), anyway (neyse; konuyu değiştirirken), quite / fairly / pretty (oldukça).
+"""
+examples = [
+  { en = "It's a lovely day, isn't it?", tr = "Çok güzel bir gün, değil mi?" },
+  { en = "You don't eat meat, do you?", tr = "Et yemiyorsun, değil mi?" },
+  { en = "She lives in Izmir, doesn't she?", tr = "İzmir'de yaşıyor, değil mi?" },
+  { en = "You've been to London, haven't you?", tr = "Londra'ya gittin, değil mi?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It's hot today, ___ it?"
+options = ["isn't", "is", "doesn't"]
+answer = "isn't"
+tr = "Bugün hava sıcak, değil mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "You like football, ___ you?"
+options = ["don't", "aren't", "do"]
+answer = "don't"
+tr = "Futbolu seversin, değil mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She can't drive, ___ she?"
+options = ["can", "can't", "does"]
+answer = "can"
+tr = "Araba kullanamıyor, değil mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "They went to Spain, ___ they?"
+options = ["didn't", "weren't", "don't"]
+answer = "didn't"
+tr = "İspanya'ya gittiler, değil mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm right, ___ I?"
+options = ["aren't", "am not", "don't"]
+answer = "aren't"
+tr = "Haklıyım, değil mi?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["You've finished, haven't you?", "You've finished, don't you?", "You've finished, aren't you?"]
+answer = "You've finished, haven't you?"
+
+[[exercises]]
+kind = "order"
+answer = "It was a great film, wasn't it?"
+tr = "Harika bir filmdi, değil mi?"
+
+[[exercises]]
+kind = "translate"
+tr = "Aslında aç değilim."
+answers = ["Actually, I'm not hungry", "Actually I'm not hungry", "Actually, I am not hungry", "Actually I am not hungry"]
+
+[[exercises]]
+kind = "translate"
+tr = "Hava berbattı."
+answers = ["The weather was terrible", "The weather was awful"]

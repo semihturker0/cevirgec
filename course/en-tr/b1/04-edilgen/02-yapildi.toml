@@ -1,0 +1,130 @@
+id = "b1.edilgen.yapildi"
+title = "1889'da yapıldı: Past passive"
+topics = ["Edilgen yapı", "Past passive", "Tarih ve icatlar"]
+fox = "Bu köprü yüz yıl önce yapıldı ve hâlâ ayakta! Bu derste tarihi ve icatları edilgen yapıyla anlatmayı öğreneceksin."
+
+[[words]]
+en = "invent"
+tr = "icat etmek"
+example = "I want to invent something useful."
+example_tr = "Faydalı bir şey icat etmek istiyorum."
+
+[[words]]
+en = "build"
+tr = "inşa etmek, yapmak"
+example = "They're going to build a new school."
+example_tr = "Yeni bir okul yapacaklar."
+
+[[words]]
+en = "century"
+tr = "yüzyıl"
+example = "This house is more than a century old."
+example_tr = "Bu ev yüz yıldan daha eski."
+
+[[words]]
+en = "ancient"
+tr = "antik, çok eski"
+example = "We visited an ancient city."
+example_tr = "Antik bir şehri ziyaret ettik."
+
+[[words]]
+en = "scientist"
+tr = "bilim insanı"
+example = "She wants to be a scientist."
+example_tr = "Bilim insanı olmak istiyor."
+
+[[words]]
+en = "destroy"
+tr = "yok etmek, yıkmak"
+example = "Fire can destroy a forest very quickly."
+example_tr = "Yangın bir ormanı çok çabuk yok edebilir."
+
+[[words]]
+en = "wheel"
+tr = "tekerlek"
+example = "The front wheel of my bike is broken."
+example_tr = "Bisikletimin ön tekerleği kırık."
+
+[[words]]
+en = "paper"
+tr = "kâğıt; gazete"
+example = "Can I have a piece of paper?"
+example_tr = "Bir kâğıt alabilir miyim?"
+
+[grammar]
+title = "Past passive: was built, were invented"
+text = """
+Geçmişte yapılmış bir işi edilgen anlatmak için was/were + üçüncü hal: The bridge was built in 1889 (Köprü 1889'da yapıldı). The pyramids were built thousands of years ago.
+
+Tarih, icatlar ve sanat eserleri anlatılırken çok kullanılır, çünkü önemli olan eserin kendisidir: The telephone was invented by Bell. Romeo and Juliet was written by Shakespeare. This photo was taken in 1950.
+
+Etkenle karşılaştır: Shakespeare wrote Romeo and Juliet (etken) → Romeo and Juliet was written by Shakespeare (edilgen).
+
+Soru: When was the bridge built? Who was the telephone invented by? (Günlük dilde daha çok: Who invented the telephone?)
+
+Olumsuz: The museum wasn't damaged in the fire.
+
+be born de aslında edilgen bir yapıdır: I was born in 2005. Bu yüzden "I born" denmez.
+"""
+examples = [
+  { en = "This castle was built in the 12th century.", tr = "Bu kale 12. yüzyılda inşa edildi." },
+  { en = "Paper was invented in China.", tr = "Kâğıt Çin'de icat edildi." },
+  { en = "The city was destroyed by an earthquake.", tr = "Şehir bir depremle yıkıldı." },
+  { en = "When was this photo taken?", tr = "Bu fotoğraf ne zaman çekildi?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The bridge ___ built in 1973."
+options = ["was", "were", "is been"]
+answer = "was"
+tr = "Köprü 1973'te inşa edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "These houses ___ built a century ago."
+options = ["were", "was", "are"]
+answer = "were"
+tr = "Bu evler bir yüzyıl önce yapıldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The telephone was ___ by Bell."
+options = ["invented", "invent", "inventing"]
+answer = "invented"
+tr = "Telefon Bell tarafından icat edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "When ___ this photo taken?"
+options = ["was", "did", "is"]
+answer = "was"
+tr = "Bu fotoğraf ne zaman çekildi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "The museum ___ damaged in the fire."
+options = ["wasn't", "didn't", "weren't"]
+answer = "wasn't"
+tr = "Müze yangında hasar görmedi."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Shakespeare wrote Hamlet\" cümlesinin edilgen hali hangisi?"
+options = ["Hamlet was written by Shakespeare.", "Hamlet wrote by Shakespeare.", "Hamlet was write by Shakespeare."]
+answer = "Hamlet was written by Shakespeare."
+
+[[exercises]]
+kind = "order"
+answer = "When was this castle built?"
+tr = "Bu kale ne zaman inşa edildi?"
+
+[[exercises]]
+kind = "translate"
+tr = "Kâğıt Çin'de icat edildi."
+answers = ["Paper was invented in China"]
+
+[[exercises]]
+kind = "translate"
+tr = "Antik bir şehri ziyaret ettik."
+answers = ["We visited an ancient city"]

@@ -1,0 +1,144 @@
+id = "b1.olmali.might"
+title = "Belki gelir: might, may, could"
+topics = ["Olasılık", "might / may / could"]
+fox = "Bugün belki yağmur yağabilir, belki de yağmaz... Bu derste emin olmadığın olasılıkları anlatmayı öğreneceksin."
+
+[[words]]
+en = "likely"
+tr = "muhtemel, olası"
+example = "It's likely to rain."
+example_tr = "Yağmur yağması muhtemel."
+
+[[words]]
+en = "depend"
+tr = "bağlı olmak"
+example = "It can depend on the weather."
+example_tr = "Havaya bağlı olabilir."
+
+[[words]]
+en = "expect"
+tr = "beklemek (olacağını düşünmek)"
+example = "I didn't expect to see you here!"
+example_tr = "Seni burada görmeyi beklemiyordum!"
+
+[[words]]
+en = "appear"
+tr = "görünmek; ortaya çıkmak"
+example = "Things aren't always what they appear to be."
+example_tr = "Her şey her zaman göründüğü gibi değildir."
+
+[[words]]
+en = "doubt"
+tr = "şüphe; şüphe etmek"
+example = "I doubt it."
+example_tr = "Pek sanmıyorum."
+
+[[words]]
+en = "suppose"
+tr = "sanmak, varsaymak"
+example = "I suppose you're right."
+example_tr = "Sanırım haklısın."
+
+[[words]]
+en = "possibility"
+tr = "olasılık, ihtimal"
+example = "There's a possibility of snow."
+example_tr = "Kar ihtimali var."
+
+[[words]]
+en = "disappear"
+tr = "kaybolmak, ortadan kaybolmak"
+example = "Where did my keys disappear to?"
+example_tr = "Anahtarlarım nereye kayboldu?"
+
+[[words]]
+en = "missing"
+tr = "kayıp, eksik"
+example = "One of the pieces is missing."
+example_tr = "Parçalardan biri eksik."
+
+[[words]]
+en = "wonder"
+tr = "merak etmek"
+example = "I wonder where he is."
+example_tr = "Nerede olduğunu merak ediyorum."
+
+[grammar]
+title = "might, may, could: belki"
+text = """
+Emin olmadığın bir olasılık için might, may ya da could + yalın fiil. Hepsi "belki ...ebilir" demektir:
+
+She might be at the library (Kütüphanede olabilir). It may rain tomorrow (Yarın yağmur yağabilir). That could be the answer.
+
+Olumsuz: might not / may not (belki ...mayabilir): He might not come. Burada could not farklı anlam taşır (yapamadı / olamaz), olumsuz olasılık için might not kullan.
+
+Kesinlik derecesi: must (neredeyse kesin) > probably / likely > might / may / could (belki) > probably not > can't (neredeyse imkânsız).
+
+Gelecek için de kullanılırlar: I might go to the party, but I'm not sure.
+
+Sık kalıplar: It depends (Duruma bağlı). It depends on the price. I wonder if... (... mi acaba): I wonder if she's angry.
+
+be likely to (muhtemel olmak): Prices are likely to rise.
+"""
+examples = [
+  { en = "Take an umbrella. It might rain later.", tr = "Şemsiye al. Sonra yağmur yağabilir." },
+  { en = "I'm not sure, but she may be at the gym.", tr = "Emin değilim ama spor salonunda olabilir." },
+  { en = "He might not come to the meeting.", tr = "Toplantıya gelmeyebilir." },
+  { en = "I wonder if the shop is still open.", tr = "Dükkân hâlâ açık mı acaba." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Take a coat. It ___ be cold tonight."
+options = ["might", "must", "can't"]
+answer = "might"
+tr = "Mont al. Bu gece soğuk olabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm not sure. He ___ not know the answer."
+options = ["may", "can", "must"]
+answer = "may"
+tr = "Emin değilim. Cevabı bilmeyebilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "Are you coming tomorrow? I don't know. It ___ on the weather."
+options = ["depends", "depend", "is depend"]
+answer = "depends"
+tr = "Yarın geliyor musun? Bilmiyorum. Havaya bağlı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ if she remembers me."
+options = ["wonder", "doubt that", "expect if"]
+answer = "wonder"
+tr = "Beni hatırlıyor mu acaba."
+
+[[exercises]]
+kind = "gap"
+sentence = "One of my socks is ___."
+options = ["missing", "disappear", "lost it"]
+answer = "missing"
+tr = "Çoraplarımdan biri kayıp."
+
+[[exercises]]
+kind = "choice"
+prompt = "En emin olunan cümle hangisi?"
+options = ["She must be at home.", "She might be at home.", "She could be at home."]
+answer = "She must be at home."
+
+[[exercises]]
+kind = "order"
+answer = "I might go to the party tonight."
+tr = "Bu akşam partiye gidebilirim."
+
+[[exercises]]
+kind = "translate"
+tr = "Havaya bağlı."
+answers = ["It depends on the weather"]
+
+[[exercises]]
+kind = "translate"
+tr = "Seni burada görmeyi beklemiyordum!"
+answers = ["I didn't expect to see you here", "I did not expect to see you here", "I wasn't expecting to see you here"]

@@ -1,0 +1,152 @@
+id = "b1.olsaydi.yerinde-olsam"
+title = "Senin yerinde olsam: Tavsiye ve kararlar"
+topics = ["If I were you", "Kararlar", "Tavsiye"]
+fox = "Senin yerinde olsam bu dersi şimdi yapardım! Bu derste zor kararlar hakkında konuşmayı ve tavsiye vermeyi öğreneceksin."
+
+[[words]]
+en = "situation"
+tr = "durum"
+example = "It's a difficult situation."
+example_tr = "Zor bir durum."
+
+[[words]]
+en = "decision"
+tr = "karar"
+example = "It was a hard decision."
+example_tr = "Zor bir karardı."
+
+[[words]]
+en = "option"
+tr = "seçenek"
+example = "What is the best option?"
+example_tr = "En iyi seçenek hangisi?"
+
+[[words]]
+en = "choice"
+tr = "seçim, tercih"
+example = "You have no choice."
+example_tr = "Başka seçeneğin yok."
+
+[[words]]
+en = "risk"
+tr = "risk; riske atmak"
+example = "Is it worth the risk?"
+example_tr = "Riske değer mi?"
+
+[[words]]
+en = "chance"
+tr = "şans, fırsat, ihtimal"
+example = "Give me a chance."
+example_tr = "Bana bir şans ver."
+
+[[words]]
+en = "opportunity"
+tr = "fırsat"
+example = "This is a great opportunity."
+example_tr = "Bu harika bir fırsat."
+
+[[words]]
+en = "consider"
+tr = "düşünmek, göz önünde bulundurmak"
+example = "Would you consider moving abroad?"
+example_tr = "Yurt dışına taşınmayı düşünür müydün?"
+
+[[words]]
+en = "solve"
+tr = "çözmek"
+example = "Can you solve this problem?"
+example_tr = "Bu sorunu çözebilir misin?"
+
+[[words]]
+en = "solution"
+tr = "çözüm"
+example = "There is always a solution."
+example_tr = "Her zaman bir çözüm vardır."
+
+[[words]]
+en = "prefer"
+tr = "tercih etmek"
+example = "I prefer tea to coffee."
+example_tr = "Çayı kahveye tercih ederim."
+
+[grammar]
+title = "If I were you, would rather, I'd prefer"
+text = """
+Tavsiye vermenin kibar bir yolu: If I were you, I'd... (Senin yerinde olsam ...rdım). If I were you, I'd talk to her. If I were you, I wouldn't buy that car. Burada was değil were kullanılır.
+
+Hayali bir seçimi sormak: What would you do? Would you take the job? Which option would you choose?
+
+Tercih bildirmek:
+
+prefer + isim/ -ing + to: I prefer tea to coffee. I prefer walking to driving.
+
+would prefer + to: I'd prefer to stay at home tonight.
+
+would rather + yalın fiil: I'd rather stay at home (Evde kalmayı tercih ederim). I'd rather not go (Gitmesem daha iyi).
+
+would rather'dan sonra to gelmez: "I'd rather to stay" yanlıştır.
+
+Karar konuşmalarında sık ifadeler: On the one hand... on the other hand... (Bir yandan... öte yandan...), It's worth the risk (Riske değer), I can't make up my mind (Karar veremiyorum).
+"""
+examples = [
+  { en = "If I were you, I would accept the offer.", tr = "Senin yerinde olsam teklifi kabul ederdim." },
+  { en = "I'd rather walk than take the bus.", tr = "Otobüse binmektense yürümeyi tercih ederim." },
+  { en = "I prefer working at home to working in an office.", tr = "Evde çalışmayı ofiste çalışmaya tercih ederim." },
+  { en = "It's a difficult decision. I can't make up my mind.", tr = "Zor bir karar. Karar veremiyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "If I ___ you, I'd see a doctor."
+options = ["were", "am", "be"]
+answer = "were"
+tr = "Senin yerinde olsam doktora giderdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'd rather ___ at home tonight."
+options = ["stay", "to stay", "staying"]
+answer = "stay"
+tr = "Bu akşam evde kalmayı tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I prefer tea ___ coffee."
+options = ["to", "than", "from"]
+answer = "to"
+tr = "Çayı kahveye tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "If I were you, I ___ buy that phone. It's too expensive."
+options = ["wouldn't", "won't", "don't"]
+answer = "wouldn't"
+tr = "Senin yerinde olsam o telefonu almazdım. Çok pahalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "This is a great ___. You shouldn't miss it."
+options = ["opportunity", "solution", "risk"]
+answer = "opportunity"
+tr = "Bu harika bir fırsat. Kaçırmamalısın."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I can't make up my mind\" ne demek?"
+options = ["Karar veremiyorum.", "Aklım almıyor.", "Fikrimi değiştirdim."]
+answer = "Karar veremiyorum."
+
+[[exercises]]
+kind = "order"
+answer = "If I were you, I would talk to her."
+tr = "Senin yerinde olsam onunla konuşurdum."
+
+[[exercises]]
+kind = "translate"
+tr = "Başka seçeneğin yok."
+answers = ["You have no choice", "You don't have a choice", "You have no other choice", "You don't have any choice"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu sorunu çözebilir misin?"
+answers = ["Can you solve this problem", "Could you solve this problem"]

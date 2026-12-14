@@ -1,0 +1,142 @@
+id = "b1.is-para.phrasal"
+title = "Vazgeçme! Phrasal verbs"
+topics = ["Phrasal verbs", "Deyimsel fiiller"]
+fox = "Fındığımı arıyorum, bulursan haber ver! Vazgeçmek yok! İngilizcede fiil + küçük bir kelime bambaşka bir anlam taşıyabilir."
+
+[[words]]
+en = "look for"
+tr = "aramak"
+example = "I always have to look for my glasses."
+example_tr = "Hep gözlüğümü aramak zorunda kalıyorum."
+
+[[words]]
+en = "look after"
+tr = "bakmak, ilgilenmek"
+example = "Can you look after my cat?"
+example_tr = "Kedime bakabilir misin?"
+
+[[words]]
+en = "find out"
+tr = "öğrenmek, ortaya çıkarmak"
+example = "How did you find out?"
+example_tr = "Nasıl öğrendin?"
+
+[[words]]
+en = "give up"
+tr = "vazgeçmek, bırakmak"
+example = "Don't give up!"
+example_tr = "Vazgeçme!"
+
+[[words]]
+en = "pick up"
+tr = "almak (yerden, birini arabayla)"
+example = "I'll pick up the children from school."
+example_tr = "Çocukları okuldan ben alırım."
+
+[[words]]
+en = "put off"
+tr = "ertelemek"
+example = "Don't put off your homework."
+example_tr = "Ödevini erteleme."
+
+[[words]]
+en = "run out of"
+tr = "-si bitmek, tükenmek"
+example = "We often run out of milk."
+example_tr = "Sütümüz sık sık bitiyor."
+
+[[words]]
+en = "turn down"
+tr = "reddetmek; sesini kısmak"
+example = "Please turn down the music."
+example_tr = "Lütfen müziğin sesini kıs."
+
+[[words]]
+en = "set up"
+tr = "kurmak (şirket, düzen)"
+example = "She wants to set up her own business."
+example_tr = "Kendi işini kurmak istiyor."
+
+[[words]]
+en = "carry on"
+tr = "devam etmek"
+example = "Carry on, I'm listening."
+example_tr = "Devam et, dinliyorum."
+
+[grammar]
+title = "Phrasal verbs"
+text = """
+Phrasal verb, bir fiil ile küçük bir kelimenin (up, out, off, down, after, for...) birleşmesidir ve çoğu zaman yeni bir anlam taşır: give (vermek) → give up (vazgeçmek), look (bakmak) → look after (bakımını üstlenmek).
+
+Bunları tek kelime gibi öğrenmek en iyisidir. Türkçe karşılıkları genelde tek fiildir: find out = öğrenmek, put off = ertelemek.
+
+Bazıları nesne alır. Nesne isimse iki yere de gelebilir: Turn down the music / Turn the music down. Nesne zamirse (it, him, me) mutlaka araya girer: Turn it down ("Turn down it" yanlış). Pick me up at six.
+
+Bazıları ayrılmaz: look for, look after: I'm looking for my keys ("looking my keys for" yanlış).
+
+Sonra fiil gelirse -ing: give up smoking, carry on working.
+
+Günlük dilde phrasal verb'ler tek kelimeli karşılıklarından çok daha sık kullanılır: find out (discover), put off (postpone), carry on (continue).
+"""
+examples = [
+  { en = "I'm looking for a new job.", tr = "Yeni bir iş arıyorum." },
+  { en = "She gave up smoking last year.", tr = "Geçen yıl sigarayı bıraktı." },
+  { en = "The music is too loud. Can you turn it down?", tr = "Müzik çok yüksek. Sesini kısabilir misin?" },
+  { en = "We've run out of coffee.", tr = "Kahvemiz bitti." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm looking ___ my phone. Have you seen it?"
+options = ["for", "after", "up"]
+answer = "for"
+tr = "Telefonumu arıyorum. Gördün mü?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Who looks ___ your children when you're at work?"
+options = ["after", "for", "out"]
+answer = "after"
+tr = "Sen işteyken çocuklarına kim bakıyor?"
+
+[[exercises]]
+kind = "gap"
+sentence = "The music is loud. Please turn ___."
+options = ["it down", "down it", "down"]
+answer = "it down"
+tr = "Müzik yüksek. Lütfen sesini kıs."
+
+[[exercises]]
+kind = "gap"
+sentence = "He gave up ___ last year."
+options = ["smoking", "to smoke", "smoke"]
+answer = "smoking"
+tr = "Geçen yıl sigarayı bıraktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We've run ___ of sugar."
+options = ["out", "off", "down"]
+answer = "out"
+tr = "Şekerimiz bitti."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"find out\" ne demek?"
+options = ["öğrenmek", "dışarıda bulmak", "kaybetmek"]
+answer = "öğrenmek"
+
+[[exercises]]
+kind = "order"
+answer = "Can you pick me up at the station?"
+tr = "Beni istasyondan alabilir misin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Vazgeçme!"
+answers = ["Don't give up", "Do not give up"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kedime bakabilir misin?"
+answers = ["Can you look after my cat", "Could you look after my cat"]

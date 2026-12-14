@@ -1,0 +1,132 @@
+id = "b1.kibar.ben-de"
+title = "Ben de! So do I, neither do I"
+topics = ["So / Neither", "Katılmak ve katılmamak"]
+fox = "\"Fındık severim!\" \"Ben de!\" Bu derste birine katıldığını ya da katılmadığını kısa ve doğal yollarla söylemeyi öğreneceksin."
+
+[[words]]
+en = "both"
+tr = "her ikisi, ikisi de"
+example = "We both like music."
+example_tr = "İkimiz de müzik severiz."
+
+[[words]]
+en = "either"
+tr = "ikisinden biri; (olumsuz) de, da"
+example = "I don't like it either."
+example_tr = "Ben de sevmiyorum."
+
+[[words]]
+en = "neither"
+tr = "hiçbiri; ben de ...mıyorum"
+example = "Neither of them came."
+example_tr = "İkisi de gelmedi."
+
+[[words]]
+en = "share"
+tr = "paylaşmak"
+example = "Can we share a pizza?"
+example_tr = "Bir pizzayı paylaşabilir miyiz?"
+
+[[words]]
+en = "common"
+tr = "ortak; yaygın"
+example = "It's a common mistake."
+example_tr = "Yaygın bir hata."
+
+[[words]]
+en = "interest"
+tr = "ilgi, ilgi alanı"
+example = "We have the same interest in art."
+example_tr = "Sanata aynı ilgiyi duyuyoruz."
+
+[[words]]
+en = "disagree"
+tr = "katılmamak, aynı fikirde olmamak"
+example = "I'm sorry, but I disagree."
+example_tr = "Kusura bakma ama katılmıyorum."
+
+[[words]]
+en = "exactly"
+tr = "tam olarak; aynen"
+example = "That's exactly what I wanted."
+example_tr = "Tam olarak istediğim buydu."
+
+[grammar]
+title = "So do I, Neither do I"
+text = """
+Birinin söylediği şeyin senin için de geçerli olduğunu kısaca söylemek için:
+
+Olumlu cümleye: So + yardımcı fiil + özne. "I love chocolate." → So do I (Ben de). "I'm tired." → So am I. "I've been to Rome." → So have I. "I can swim." → So can I.
+
+Olumsuz cümleye: Neither + yardımcı fiil + özne. "I don't like fish." → Neither do I (Ben de sevmem). "I can't drive." → Neither can I. Günlük dilde: Me neither.
+
+Yardımcı fiil cümleye uyar: present simple → do/does, past simple → did, be → am/is/are/was, have → have.
+
+Katılmıyorsan: "I love winter." → Oh, I don't. "I don't like coffee." → I do!
+
+Kısa yollar: Me too (= So do I), Me neither (= Neither do I).
+
+both, either, neither: both of us (ikimiz de), either of them (ikisinden biri), neither of them (hiçbiri). I don't like it either (Ben de sevmiyorum; olumsuzda too yerine either).
+"""
+examples = [
+  { en = "I love travelling. So do I!", tr = "Seyahat etmeye bayılırım. Ben de!" },
+  { en = "I didn't sleep well. Neither did I.", tr = "İyi uyuyamadım. Ben de." },
+  { en = "I'm from Ankara. Really? So is my wife.", tr = "Ankaralıyım. Gerçekten mi? Eşim de." },
+  { en = "We have a lot in common.", tr = "Çok ortak noktamız var." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I like jazz.\" \"So ___ I.\""
+options = ["do", "am", "like"]
+answer = "do"
+tr = "\"Caz severim.\" \"Ben de.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I'm hungry.\" \"So ___ I.\""
+options = ["am", "do", "have"]
+answer = "am"
+tr = "\"Açım.\" \"Ben de.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I can't swim.\" \"___ can I.\""
+options = ["Neither", "So", "Either"]
+answer = "Neither"
+tr = "\"Yüzemem.\" \"Ben de.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I went to the concert.\" \"So ___ I.\""
+options = ["did", "was", "went"]
+answer = "did"
+tr = "\"Konsere gittim.\" \"Ben de.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "I don't like it ___."
+options = ["either", "too", "neither"]
+answer = "either"
+tr = "Ben de sevmiyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I haven't seen that film.\" Sen de görmedin. Ne dersin?"
+options = ["Neither have I.", "So have I.", "Neither did I."]
+answer = "Neither have I."
+
+[[exercises]]
+kind = "order"
+answer = "We have a lot in common."
+tr = "Çok ortak noktamız var."
+
+[[exercises]]
+kind = "translate"
+tr = "Kusura bakma ama katılmıyorum."
+answers = ["I'm sorry, but I disagree", "Sorry, but I disagree", "I'm sorry but I disagree", "Sorry but I don't agree"]
+
+[[exercises]]
+kind = "translate"
+tr = "İkimiz de müzik severiz."
+answers = ["We both like music", "Both of us like music", "We both love music"]

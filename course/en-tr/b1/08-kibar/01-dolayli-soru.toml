@@ -1,0 +1,146 @@
+id = "b1.kibar.dolayli-soru"
+title = "Söyleyebilir misiniz? Dolaylı sorular"
+topics = ["Dolaylı sorular", "Resmî durumlar"]
+fox = "Bir otel resepsiyonundayız. \"Where is the lift?\" demek kaba kaçabilir. \"Could you tell me where the lift is?\" çok daha kibar!"
+
+[[words]]
+en = "available"
+tr = "müsait, mevcut, boş"
+example = "Is this room available?"
+example_tr = "Bu oda boş mu?"
+
+[[words]]
+en = "direction"
+tr = "yön; (çoğul) yol tarifi"
+example = "Which direction is the station?"
+example_tr = "İstasyon hangi yönde?"
+
+[[words]]
+en = "office"
+tr = "ofis, büro"
+example = "Is the office open on Saturday?"
+example_tr = "Ofis cumartesi açık mı?"
+
+[[words]]
+en = "staff"
+tr = "personel, çalışanlar"
+example = "The staff were very helpful."
+example_tr = "Personel çok yardımseverdi."
+
+[[words]]
+en = "appointment"
+tr = "randevu"
+example = "I have an appointment with the doctor."
+example_tr = "Doktordan randevum var."
+
+[[words]]
+en = "booking"
+tr = "rezervasyon"
+example = "I'd like to make a booking."
+example_tr = "Rezervasyon yaptırmak istiyorum."
+
+[[words]]
+en = "confirm"
+tr = "onaylamak, teyit etmek"
+example = "Can you confirm the time?"
+example_tr = "Saati teyit edebilir misiniz?"
+
+[[words]]
+en = "form"
+tr = "form; biçim"
+example = "Please fill in this form."
+example_tr = "Lütfen bu formu doldurun."
+
+[[words]]
+en = "complaint"
+tr = "şikâyet"
+example = "I'd like to make a complaint."
+example_tr = "Şikâyette bulunmak istiyorum."
+
+[[words]]
+en = "excuse"
+tr = "bahane; affetmek (Excuse me)"
+example = "That's not a good excuse."
+example_tr = "Bu iyi bir bahane değil."
+
+[grammar]
+title = "Dolaylı sorular"
+text = """
+Resmî durumlarda, yabancılarla konuşurken ya da bir şey isterken soruyu doğrudan sormak yerine bir girişle başlatmak daha kibardır:
+
+Could you tell me...? (Söyleyebilir misiniz?) Do you know...? (Biliyor musunuz?) I was wondering... (Acaba...) Can you tell me...?
+
+Girişten sonra soru düzeni bozulur, normal cümle düzeni gelir (özne + fiil), do/does/did kullanılmaz:
+
+Where is the station? → Could you tell me where the station is?
+
+What time does the shop open? → Do you know what time the shop opens?
+
+Evet/hayır sorularında if ya da whether: Is there a bank near here? → Do you know if there's a bank near here?
+
+Soru işareti girişe göre konur: Could you tell me where it is? (soru) ama I was wondering if you could help me. (cümle)
+
+Kibarlık kalıpları: Would you mind + -ing? (...r mısınız?), I'd like to..., Sorry to bother you, but... (Rahatsız ettiğim için özür dilerim ama...)
+"""
+examples = [
+  { en = "Could you tell me where the toilets are?", tr = "Tuvaletlerin nerede olduğunu söyleyebilir misiniz?" },
+  { en = "Do you know what time the museum closes?", tr = "Müzenin saat kaçta kapandığını biliyor musunuz?" },
+  { en = "I was wondering if you had any rooms available.", tr = "Acaba boş odanız var mı diye soracaktım." },
+  { en = "Sorry to bother you, but could you help me?", tr = "Rahatsız ettiğim için özür dilerim ama bana yardım edebilir misiniz?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Could you tell me where the station ___?"
+options = ["is", "does", "is it"]
+answer = "is"
+tr = "İstasyonun nerede olduğunu söyleyebilir misiniz?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Do you know what time the bank ___?"
+options = ["opens", "does open", "open"]
+answer = "opens"
+tr = "Bankanın saat kaçta açıldığını biliyor musunuz?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Do you know ___ there's a pharmacy near here?"
+options = ["if", "that", "where is"]
+answer = "if"
+tr = "Yakınlarda eczane olup olmadığını biliyor musunuz?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Would you mind ___ the window?"
+options = ["closing", "to close", "close"]
+answer = "closing"
+tr = "Pencereyi kapatır mısınız?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Please fill ___ this form."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "Lütfen bu formu doldurun."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Can you tell me how much it costs?", "Can you tell me how much does it cost?", "Can you tell me how much it does cost?"]
+answer = "Can you tell me how much it costs?"
+
+[[exercises]]
+kind = "order"
+answer = "Could you tell me where the lift is?"
+tr = "Asansörün nerede olduğunu söyleyebilir misiniz?"
+
+[[exercises]]
+kind = "translate"
+tr = "Doktordan randevum var."
+answers = ["I have an appointment with the doctor", "I've got an appointment with the doctor", "I have a doctor's appointment"]
+
+[[exercises]]
+kind = "translate"
+tr = "Rezervasyon yaptırmak istiyorum."
+answers = ["I'd like to make a booking", "I would like to make a booking", "I'd like to make a reservation", "I would like to make a reservation"]

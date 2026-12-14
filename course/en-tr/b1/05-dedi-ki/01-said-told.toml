@@ -1,0 +1,134 @@
+id = "b1.dedi-ki.said-told"
+title = "Yorgun olduğunu söyledi: said, told"
+topics = ["Dolaylı anlatım", "say / tell"]
+fox = "Baykuş bana ormanda yeni bir dere olduğunu söyledi! Bu derste başkasının sözlerini aktarmayı öğreneceksin."
+
+[[words]]
+en = "mention"
+tr = "bahsetmek, sözünü etmek"
+example = "Did she mention her new job?"
+example_tr = "Yeni işinden bahsetti mi?"
+
+[[words]]
+en = "admit"
+tr = "itiraf etmek, kabul etmek"
+example = "I admit it was my fault."
+example_tr = "Benim hatam olduğunu kabul ediyorum."
+
+[[words]]
+en = "claim"
+tr = "iddia etmek; iddia"
+example = "Some people claim they have seen ghosts."
+example_tr = "Bazı insanlar hayalet gördüklerini iddia ediyor."
+
+[[words]]
+en = "announce"
+tr = "duyurmak, ilan etmek"
+example = "They will announce the results tomorrow."
+example_tr = "Sonuçları yarın açıklayacaklar."
+
+[[words]]
+en = "whisper"
+tr = "fısıldamak"
+example = "Why do you whisper?"
+example_tr = "Neden fısıldıyorsun?"
+
+[[words]]
+en = "shout"
+tr = "bağırmak"
+example = "Please don't shout at me."
+example_tr = "Lütfen bana bağırma."
+
+[[words]]
+en = "deny"
+tr = "inkâr etmek, reddetmek"
+example = "He didn't deny it."
+example_tr = "Bunu inkâr etmedi."
+
+[[words]]
+en = "apologize"
+tr = "özür dilemek"
+example = "You should apologize to her."
+example_tr = "Ondan özür dilemelisin."
+
+[grammar]
+title = "Dolaylı anlatım: said ve told"
+text = """
+Birinin söylediğini aktarmanın iki yolu var. Doğrudan: Ali said, "I'm tired." Dolaylı: Ali said (that) he was tired (Ali yorgun olduğunu söyledi).
+
+Dolaylı anlatımda, aktaran fiil geçmişteyse (said, told) asıl cümlenin zamanı genelde bir adım geriye kayar: "I'm tired" → he said he was tired. "I live in Ankara" → she said she lived in Ankara. Zamirler de değişir: I → he/she, my → his/her.
+
+say ile tell farkı: tell'den sonra kime söylendiği gelir, say'den sonra gelmez.
+
+She told me (that) she was busy. ("She told that" yanlış.)
+
+She said (that) she was busy. ("She said me" yanlış.)
+
+say'den sonra kişi gerekiyorsa to: She said to me...
+
+that günlük dilde çoğu zaman atılır: He said he was hungry.
+
+Konuşma fiilleri sözün nasıl söylendiğini de anlatır: whisper (fısıldamak), shout (bağırmak), admit (itiraf etmek), explain (açıklamak), announce (duyurmak).
+"""
+examples = [
+  { en = "Ece said she was tired.", tr = "Ece yorgun olduğunu söyledi." },
+  { en = "He told me he lived in London.", tr = "Bana Londra'da yaşadığını söyledi." },
+  { en = "She admitted that she had made a mistake.", tr = "Hata yaptığını itiraf etti." },
+  { en = "They announced that the train was late.", tr = "Trenin geç kaldığını duyurdular." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ me that she was busy."
+options = ["told", "said", "spoke"]
+answer = "told"
+tr = "Bana meşgul olduğunu söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ that he was hungry."
+options = ["said", "told", "talked"]
+answer = "said"
+tr = "Aç olduğunu söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I'm cold.\" → She said she ___ cold."
+options = ["was", "is", "has"]
+answer = "was"
+tr = "Üşüdüğünü söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I work in a bank.\" → He told me he ___ in a bank."
+options = ["worked", "works", "is working"]
+answer = "worked"
+tr = "Bana bankada çalıştığını söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I love my job.\" → Ali said he loved ___ job."
+options = ["his", "my", "your"]
+answer = "his"
+tr = "Ali işini çok sevdiğini söyledi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She told me she was tired.", "She said me she was tired.", "She told that she was tired."]
+answer = "She told me she was tired."
+
+[[exercises]]
+kind = "order"
+answer = "He told me that he was a doctor."
+tr = "Bana doktor olduğunu söyledi."
+
+[[exercises]]
+kind = "translate"
+tr = "Ondan özür dilemelisin."
+answers = ["You should apologize to her", "You should apologise to her", "You should apologize to him", "You should apologise to him"]
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen bana bağırma."
+answers = ["Please don't shout at me", "Don't shout at me, please", "Please do not shout at me"]

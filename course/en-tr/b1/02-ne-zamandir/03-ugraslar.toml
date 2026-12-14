@@ -1,0 +1,150 @@
+id = "b1.ne-zamandir.ugraslar"
+title = "Boş zaman uğraşları"
+topics = ["Boş zaman", "Spor ve kulüpler"]
+fox = "Ben geçen ay ormanın koşu kulübüne katıldım! Antrenörümüz bir baykuş. Sen boş zamanlarında neler yapıyorsun?"
+
+[[words]]
+en = "join"
+tr = "katılmak, üye olmak"
+example = "Why don't you join us?"
+example_tr = "Neden bize katılmıyorsun?"
+
+[[words]]
+en = "member"
+tr = "üye"
+example = "Are you a member of a club?"
+example_tr = "Bir kulübün üyesi misin?"
+
+[[words]]
+en = "club"
+tr = "kulüp"
+example = "My brother plays in a tennis club."
+example_tr = "Ağabeyim bir tenis kulübünde oynuyor."
+
+[[words]]
+en = "coach"
+tr = "antrenör, koç"
+example = "Our coach is very strict."
+example_tr = "Antrenörümüz çok katı."
+
+[[words]]
+en = "team"
+tr = "takım, ekip"
+example = "Which team do you support?"
+example_tr = "Hangi takımı tutuyorsun?"
+
+[[words]]
+en = "match"
+tr = "maç; eşleşmek"
+example = "Did you watch the match last night?"
+example_tr = "Dün akşam maçı izledin mi?"
+
+[[words]]
+en = "score"
+tr = "skor; gol/sayı atmak"
+example = "What's the score?"
+example_tr = "Skor kaç?"
+
+[[words]]
+en = "camera"
+tr = "fotoğraf makinesi, kamera"
+example = "I bought a new camera."
+example_tr = "Yeni bir fotoğraf makinesi aldım."
+
+[[words]]
+en = "instrument"
+tr = "çalgı, enstrüman; alet"
+example = "Can you play an instrument?"
+example_tr = "Bir enstrüman çalabilir misin?"
+
+[[words]]
+en = "volunteer"
+tr = "gönüllü; gönüllü olmak"
+example = "She works as a volunteer at the hospital."
+example_tr = "Hastanede gönüllü olarak çalışıyor."
+
+[[words]]
+en = "professional"
+tr = "profesyonel"
+example = "He wants to become a professional player."
+example_tr = "Profesyonel oyuncu olmak istiyor."
+
+[grammar]
+title = "play, go, do ve be into"
+text = """
+Spor ve uğraşlarda üç fiil kullanılır:
+
+play: top ve rakiple oynanan oyunlar: play football, play tennis, play chess.
+
+go: -ing ile biten etkinlikler: go swimming, go running, go cycling, go fishing.
+
+do: diğerleri, özellikle bireysel sporlar: do yoga, do karate, do exercise.
+
+Bir şeyle ilgilendiğini söylemenin yolları: I'm interested in photography. I'm into music (günlük dil). I'm keen on painting (İngiliz İngilizcesi). Bunlardan sonra isim ya da -ing gelir: I'm interested in learning Japanese.
+
+Ne kadar zamandır yaptığını sorarken present perfect continuous: How long have you been doing yoga? I've been playing the guitar since I was ten.
+
+Kulüp ve ekip: join a club (kulübe katılmak), be a member of (-in üyesi olmak), support a team (bir takımı tutmak).
+"""
+examples = [
+  { en = "I go running three times a week.", tr = "Haftada üç kez koşuya giderim." },
+  { en = "She does yoga every morning.", tr = "Her sabah yoga yapar." },
+  { en = "I'm really into photography.", tr = "Fotoğrafçılığa çok merakım var." },
+  { en = "He joined a football club when he was twelve.", tr = "On iki yaşındayken bir futbol kulübüne katıldı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "We ___ swimming every Sunday."
+options = ["go", "play", "do"]
+answer = "go"
+tr = "Her pazar yüzmeye gideriz."
+
+[[exercises]]
+kind = "gap"
+sentence = "Do you ___ chess?"
+options = ["play", "go", "do"]
+answer = "play"
+tr = "Satranç oynar mısın?"
+
+[[exercises]]
+kind = "gap"
+sentence = "My mother ___ yoga twice a week."
+options = ["does", "plays", "goes"]
+answer = "does"
+tr = "Annem haftada iki kez yoga yapar."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm interested ___ photography."
+options = ["in", "on", "at"]
+answer = "in"
+tr = "Fotoğrafçılıkla ilgileniyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "He's a ___ of the chess club."
+options = ["member", "coach", "match"]
+answer = "member"
+tr = "Satranç kulübünün üyesi."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Hangi takımı tutuyorsun?\" nasıl sorulur?"
+options = ["Which team do you support?", "Which team do you hold?", "Which team are you keeping?"]
+answer = "Which team do you support?"
+
+[[exercises]]
+kind = "order"
+answer = "How long have you been playing the guitar?"
+tr = "Ne zamandır gitar çalıyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Neden bize katılmıyorsun?"
+answers = ["Why don't you join us", "Why do you not join us"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bir enstrüman çalabilir misin?"
+answers = ["Can you play an instrument", "Can you play a musical instrument", "Could you play an instrument"]

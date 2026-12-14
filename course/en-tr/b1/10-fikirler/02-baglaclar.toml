@@ -1,0 +1,138 @@
+id = "b1.fikirler.baglaclar"
+title = "Ama, yine de: although, however, despite"
+topics = ["Bağlaçlar", "Zıtlık", "Artı ve eksiler"]
+fox = "Hava soğuk olmasına rağmen dışarıda oynadım. Yine de üşümedim! Bu derste zıt fikirleri birbirine bağlamayı öğreneceksin."
+
+[[words]]
+en = "although"
+tr = "-e rağmen, -dığı halde"
+example = "Although it was raining, we went out."
+example_tr = "Yağmur yağmasına rağmen dışarı çıktık."
+
+[[words]]
+en = "however"
+tr = "ancak, bununla birlikte"
+example = "However, there is one problem."
+example_tr = "Ancak bir sorun var."
+
+[[words]]
+en = "despite"
+tr = "-e rağmen"
+example = "Despite the rain, we had fun."
+example_tr = "Yağmura rağmen eğlendik."
+
+[[words]]
+en = "even though"
+tr = "-dığı halde, -sa bile"
+example = "He came to work even though he was ill."
+example_tr = "Hasta olduğu halde işe geldi."
+
+[[words]]
+en = "advantage"
+tr = "avantaj, üstünlük"
+example = "What's the main advantage?"
+example_tr = "Ana avantajı ne?"
+
+[[words]]
+en = "benefit"
+tr = "fayda, yarar"
+example = "What is the benefit of this?"
+example_tr = "Bunun faydası ne?"
+
+[[words]]
+en = "compare"
+tr = "karşılaştırmak"
+example = "Let's compare the prices."
+example_tr = "Fiyatları karşılaştıralım."
+
+[[words]]
+en = "instead"
+tr = "yerine, onun yerine"
+example = "Let's walk instead."
+example_tr = "Onun yerine yürüyelim."
+
+[[words]]
+en = "on the other hand"
+tr = "öte yandan"
+example = "On the other hand, it's very expensive."
+example_tr = "Öte yandan çok pahalı."
+
+[grammar]
+title = "Zıtlık bağlaçları"
+text = """
+but en basit zıtlık bağlacıdır. Daha zengin anlatım için:
+
+although / even though + cümle (özne + fiil): Although it was cold, we swam (Soğuk olmasına rağmen yüzdük). even though daha güçlüdür.
+
+despite / in spite of + isim ya da -ing (cümle değil!): Despite the cold, we swam. Despite being tired, she finished the work. "Despite it was cold" yanlıştır.
+
+however: iki cümleyi ayırır, genelde yeni cümlenin başında ve ardından virgülle: The hotel was nice. However, the food was terrible.
+
+on the other hand (öte yandan): artı ve eksileri karşılaştırırken: Living in a city is exciting. On the other hand, it's expensive.
+
+instead (yerine): I didn't go out. I stayed at home instead. instead of + isim/-ing: Let's walk instead of taking the bus.
+
+Artı ve eksileri anlatmak: One advantage of... is that... The main benefit is... One disadvantage is...
+"""
+examples = [
+  { en = "Although he's rich, he isn't happy.", tr = "Zengin olmasına rağmen mutlu değil." },
+  { en = "Despite the traffic, we arrived on time.", tr = "Trafiğe rağmen zamanında vardık." },
+  { en = "The flat is small. However, it's in a great location.", tr = "Daire küçük. Ancak harika bir konumda." },
+  { en = "Let's cook at home instead of eating out.", tr = "Dışarıda yemek yerine evde yemek yapalım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ it was late, we didn't go home."
+options = ["Although", "Despite", "However"]
+answer = "Although"
+tr = "Geç olmasına rağmen eve gitmedik."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the rain, the match continued."
+options = ["Despite", "Although", "Even though"]
+answer = "Despite"
+tr = "Yağmura rağmen maç devam etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "The film was long. ___, it was very good."
+options = ["However", "Although", "Despite"]
+answer = "However"
+tr = "Film uzundu. Ancak çok iyiydi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Despite ___ tired, she went to the gym."
+options = ["being", "she was", "be"]
+answer = "being"
+tr = "Yorgun olmasına rağmen spor salonuna gitti."
+
+[[exercises]]
+kind = "gap"
+sentence = "Let's take the train instead ___ driving."
+options = ["of", "to", "for"]
+answer = "of"
+tr = "Araba kullanmak yerine trene binelim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Despite the cold, we went out.", "Despite it was cold, we went out.", "Although the cold, we went out."]
+answer = "Despite the cold, we went out."
+
+[[exercises]]
+kind = "order"
+answer = "Although it was raining, we went for a walk."
+tr = "Yağmur yağmasına rağmen yürüyüşe çıktık."
+
+[[exercises]]
+kind = "translate"
+tr = "Fiyatları karşılaştıralım."
+answers = ["Let's compare the prices", "Let us compare the prices"]
+
+[[exercises]]
+kind = "translate"
+tr = "Öte yandan çok pahalı."
+answers = ["On the other hand, it's very expensive", "On the other hand it's very expensive", "On the other hand, it is very expensive", "On the other hand, it's too expensive"]

@@ -1,0 +1,67 @@
+id = "b1.ilgi.tekrar"
+title = "Tekrar: Kim, hangi, nerede"
+topics = ["Tekrar"]
+fox = "Bu, ilgi cümlelerini öğrendiğin ünite! Ve sen, her soruyu doğru yapacak olan öğrencisin. Hadi!"
+
+[[exercises]]
+kind = "gap"
+sentence = "A pilot is someone ___ flies planes."
+options = ["who", "which", "where"]
+answer = "who"
+tr = "Pilot, uçak uçuran kişidir."
+
+[[exercises]]
+kind = "gap"
+sentence = "Where are the keys ___ were on the table?"
+options = ["that", "who", "where"]
+answer = "that"
+tr = "Masanın üstündeki anahtarlar nerede?"
+
+[[exercises]]
+kind = "gap"
+sentence = "That's the hotel ___ we stayed last summer."
+options = ["where", "which", "whose"]
+answer = "where"
+tr = "Geçen yaz kaldığımız otel bu."
+
+[[exercises]]
+kind = "gap"
+sentence = "I met a woman ___ son plays for Galatasaray."
+options = ["whose", "who", "who's"]
+answer = "whose"
+tr = "Oğlu Galatasaray'da oynayan bir kadınla tanıştım."
+
+[[exercises]]
+kind = "gap"
+sentence = "The film ___ last night was great."
+options = ["we watched", "who we watched", "we watched it"]
+answer = "we watched"
+tr = "Dün gece izlediğimiz film harikaydı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The people who work here are very kind.", "The people who works here are very kind.", "The people which work here are very kind."]
+answer = "The people who work here are very kind."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's a thing you use to open bottles\" neyi tarif ediyor olabilir?"
+options = ["Şişe açacağı", "Çatal", "Makas"]
+answer = "Şişe açacağı"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["It's made of glass.", "It's made by glass.", "It's made with a glass of."]
+answer = "It's made of glass."
+
+[[exercises]]
+kind = "order"
+answer = "I have a friend whose father is a pilot."
+tr = "Babası pilot olan bir arkadaşım var."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu, doğduğum şehir."
+answers = ["This is the city where I was born", "This is the city I was born in", "This is the town where I was born", "This is the town I was born in"]

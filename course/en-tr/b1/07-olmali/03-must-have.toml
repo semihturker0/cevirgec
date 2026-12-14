@@ -1,0 +1,134 @@
+id = "b1.olmali.must-have"
+title = "Unutmuş olmalı: must have, can't have"
+topics = ["Geçmiş için tahmin", "must have / might have / can't have"]
+fox = "Fındıklarım yok olmuş! Sincap almış olmalı... Ama dün şehirdeydi, o almış olamaz! Bu derste geçmişle ilgili tahmin yürütmeyi öğreneceksin."
+
+[[words]]
+en = "suspect"
+tr = "şüphelenmek; şüpheli"
+example = "The police suspect him."
+example_tr = "Polis ondan şüpheleniyor."
+
+[[words]]
+en = "crime"
+tr = "suç"
+example = "Crime is a big problem in some cities."
+example_tr = "Bazı şehirlerde suç büyük bir sorun."
+
+[[words]]
+en = "witness"
+tr = "tanık; tanık olmak"
+example = "Was there a witness?"
+example_tr = "Bir tanık var mıydı?"
+
+[[words]]
+en = "investigate"
+tr = "soruşturmak, araştırmak"
+example = "The police are going to investigate."
+example_tr = "Polis soruşturacak."
+
+[[words]]
+en = "hide"
+tr = "saklamak, saklanmak"
+example = "Where did you hide the money?"
+example_tr = "Parayı nereye sakladın?"
+
+[[words]]
+en = "reason"
+tr = "sebep, neden"
+example = "What's the reason?"
+example_tr = "Sebebi ne?"
+
+[[words]]
+en = "enter"
+tr = "girmek"
+example = "Please knock before you enter."
+example_tr = "Lütfen girmeden önce kapıyı çal."
+
+[[words]]
+en = "alarm"
+tr = "alarm"
+example = "Did you set the alarm?"
+example_tr = "Alarmı kurdun mu?"
+
+[grammar]
+title = "Geçmiş hakkında tahmin"
+text = """
+Geçmişte olmuş bir şey hakkında tahmin yürütmek için kip + have + üçüncü hal:
+
+must have: neredeyse eminsin. The ground is wet. It must have rained (Yer ıslak. Yağmur yağmış olmalı). She's not answering. She must have gone out.
+
+can't have / couldn't have: neredeyse eminsin ki olmadı. He can't have seen me. It was too dark (Beni görmüş olamaz).
+
+might have / may have / could have: belki oldu. I might have left my phone in the taxi (Telefonumu takside unutmuş olabilirim).
+
+Konuşmada have kısalır ve "must've, might've" diye söylenir; ama yazarken "must of" yanlıştır.
+
+Şimdiki zamanla karşılaştır:
+
+She must be at home (şu an, evde olmalı).
+
+She must have been at home (o zaman, evdeymiş olmalı).
+"""
+examples = [
+  { en = "The window is broken. Someone must have entered the house.", tr = "Pencere kırık. Biri eve girmiş olmalı." },
+  { en = "I can't find my wallet. I might have dropped it.", tr = "Cüzdanımı bulamıyorum. Düşürmüş olabilirim." },
+  { en = "He can't have taken the money. He was with me all day.", tr = "Parayı o almış olamaz. Bütün gün benimleydi." },
+  { en = "You must have been very worried.", tr = "Çok endişelenmiş olmalısın." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The street is wet. It must ___ rained."
+options = ["have", "has", "be"]
+answer = "have"
+tr = "Sokak ıslak. Yağmur yağmış olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "She can't have ___ the email. She hasn't got internet."
+options = ["read", "reading", "to read"]
+answer = "read"
+tr = "E-postayı okumuş olamaz. İnterneti yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ have left my keys at work. I'm not sure."
+options = ["might", "must", "can't"]
+answer = "might"
+tr = "Anahtarlarımı işte unutmuş olabilirim. Emin değilim."
+
+[[exercises]]
+kind = "gap"
+sentence = "He passed the exam easily. He ___ have studied a lot."
+options = ["must", "can't", "mustn't"]
+answer = "must"
+tr = "Sınavı kolayca geçti. Çok çalışmış olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "You ___ have seen Ali yesterday. He was in Paris!"
+options = ["can't", "must", "might"]
+answer = "can't"
+tr = "Dün Ali'yi görmüş olamazsın. Paris'teydi!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru yazılmış?"
+options = ["She must have forgotten.", "She must of forgotten.", "She must has forgotten."]
+answer = "She must have forgotten."
+
+[[exercises]]
+kind = "order"
+answer = "I might have left my phone in the taxi."
+tr = "Telefonumu takside unutmuş olabilirim."
+
+[[exercises]]
+kind = "translate"
+tr = "Sebebi ne?"
+answers = ["What's the reason", "What is the reason"]
+
+[[exercises]]
+kind = "translate"
+tr = "Parayı nereye sakladın?"
+answers = ["Where did you hide the money", "Where have you hidden the money"]

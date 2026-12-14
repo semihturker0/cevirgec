@@ -1,0 +1,67 @@
+id = "b1.kibar.tekrar"
+title = "Tekrar: Kibar konuşma"
+topics = ["Tekrar"]
+fox = "Bu ünite oldukça kolaydı, değil mi? Acaba tekrarı da hızlıca bitirebilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Excuse me, do you know where the post office ___?"
+options = ["is", "is it", "does"]
+answer = "is"
+tr = "Affedersiniz, postanenin nerede olduğunu biliyor musunuz?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Could you tell me what time the train ___?"
+options = ["leaves", "does leave", "leave"]
+answer = "leaves"
+tr = "Trenin saat kaçta kalktığını söyleyebilir misiniz?"
+
+[[exercises]]
+kind = "gap"
+sentence = "You're a teacher, ___ you?"
+options = ["aren't", "don't", "isn't"]
+answer = "aren't"
+tr = "Öğretmensin, değil mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "He didn't call, ___ he?"
+options = ["did", "didn't", "does"]
+answer = "did"
+tr = "Aramadı, değil mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I've never been to Japan.\" \"Neither ___ I.\""
+options = ["have", "do", "am"]
+answer = "have"
+tr = "\"Hiç Japonya'ya gitmedim.\" \"Ben de.\""
+
+[[exercises]]
+kind = "choice"
+prompt = "En kibar olan hangisi?"
+options = ["I was wondering if you could help me.", "Help me.", "You help me now?"]
+answer = "I was wondering if you could help me."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I love this song!\" Sen de seviyorsun. Ne dersin?"
+options = ["So do I!", "Neither do I!", "So am I!"]
+answer = "So do I!"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Let's go, ___?\""
+options = ["shall we", "don't we", "aren't we"]
+answer = "shall we"
+
+[[exercises]]
+kind = "order"
+answer = "Do you know if there is a bank near here?"
+tr = "Yakınlarda banka olup olmadığını biliyor musunuz?"
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen bu formu doldurun."
+answers = ["Please fill in this form", "Please fill out this form", "Fill in this form, please"]

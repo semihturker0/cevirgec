@@ -1,0 +1,144 @@
+id = "b1.olsaydi.keske"
+title = "Keşke: I wish"
+topics = ["I wish", "If only", "Pişmanlık ve dilekler"]
+fox = "Keşke biraz daha uzun boylu olsaydım, o zaman en yüksek daldaki elmaya uzanabilirdim! Bu derste dileklerini anlatmayı öğreneceksin."
+
+[[words]]
+en = "wish"
+tr = "dilemek; dilek; keşke"
+example = "Make a wish!"
+example_tr = "Bir dilek tut!"
+
+[[words]]
+en = "regret"
+tr = "pişman olmak; pişmanlık"
+example = "Do you regret it?"
+example_tr = "Pişman mısın?"
+
+[[words]]
+en = "pretend"
+tr = "-mış gibi yapmak"
+example = "Don't pretend you didn't see me."
+example_tr = "Beni görmemiş gibi yapma."
+
+[[words]]
+en = "able"
+tr = "yapabilen (be able to: -ebilmek)"
+example = "Will you be able to come?"
+example_tr = "Gelebilecek misin?"
+
+[[words]]
+en = "ability"
+tr = "yetenek, beceri"
+example = "She has the ability to learn fast."
+example_tr = "Hızlı öğrenme yeteneği var."
+
+[[words]]
+en = "talent"
+tr = "yetenek"
+example = "He has a talent for music."
+example_tr = "Müziğe yeteneği var."
+
+[[words]]
+en = "proud"
+tr = "gururlu; gurur duyan"
+example = "I'm proud of you."
+example_tr = "Seninle gurur duyuyorum."
+
+[[words]]
+en = "confident"
+tr = "kendinden emin"
+example = "I want to feel more confident."
+example_tr = "Kendimden daha emin hissetmek istiyorum."
+
+[[words]]
+en = "calm"
+tr = "sakin"
+example = "Stay calm."
+example_tr = "Sakin ol."
+
+[[words]]
+en = "patient"
+tr = "sabırlı; hasta (hastanede)"
+example = "I wish I were more patient."
+example_tr = "Keşke daha sabırlı olsam."
+
+[grammar]
+title = "I wish + geçmiş zaman"
+text = """
+Şu anki bir durumun farklı olmasını istediğinde I wish + past simple: I wish I had a car (Keşke bir arabam olsa; şu an yok). I wish I lived near the sea.
+
+Second conditional'daki gibi geçmiş zaman burada gerçek dışılığı anlatır. be için yine were: I wish I were taller (Keşke daha uzun boylu olsam).
+
+Bir şeyi yapabilmeyi dilerken could: I wish I could speak French (Keşke Fransızca konuşabilsem).
+
+If only daha güçlü bir "keşke"dir: If only I had more time!
+
+Gelecek için umut ise hope ile: I hope it doesn't rain tomorrow (wish değil). wish gerçek dışı, hope mümkün olan şey içindir.
+
+Geçmişteki bir şeye pişmanlık (Keşke yapmasaydım) için I wish + past perfect kullanılır: I wish I hadn't said that. Bunu B2'de ayrıntılı göreceğiz.
+
+be able to, can'in yapamadığı yerlerde kullanılır: will be able to (yapabileceğim), have been able to: I'll be able to help you tomorrow.
+"""
+examples = [
+  { en = "I wish I had more free time.", tr = "Keşke daha çok boş vaktim olsa." },
+  { en = "I wish I could play the piano.", tr = "Keşke piyano çalabilsem." },
+  { en = "She wishes she lived in a bigger flat.", tr = "Keşke daha büyük bir dairede yaşasa diye düşünüyor." },
+  { en = "If only it were the weekend!", tr = "Keşke hafta sonu olsa!" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ a bigger house."
+options = ["had", "have", "will have"]
+answer = "had"
+tr = "Keşke daha büyük bir evim olsa."
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ speak Spanish."
+options = ["could", "can", "will"]
+answer = "could"
+tr = "Keşke İspanyolca konuşabilsem."
+
+[[exercises]]
+kind = "gap"
+sentence = "I wish I ___ taller."
+options = ["were", "am", "be"]
+answer = "were"
+tr = "Keşke daha uzun boylu olsam."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ you have a good holiday!"
+options = ["hope", "wish", "would"]
+answer = "hope"
+tr = "Umarım iyi bir tatil geçirirsin!"
+
+[[exercises]]
+kind = "gap"
+sentence = "Will you be ___ to help me tomorrow?"
+options = ["able", "can", "could"]
+answer = "able"
+tr = "Yarın bana yardım edebilecek misin?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Keşke burada olsan\" nasıl söylenir?"
+options = ["I wish you were here.", "I wish you are here.", "I hope you were here."]
+answer = "I wish you were here."
+
+[[exercises]]
+kind = "order"
+answer = "I wish I lived near the sea."
+tr = "Keşke denize yakın yaşasam."
+
+[[exercises]]
+kind = "translate"
+tr = "Keşke piyano çalabilsem."
+answers = ["I wish I could play the piano", "I wish I could play piano", "If only I could play the piano"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bir dilek tut!"
+answers = ["Make a wish"]

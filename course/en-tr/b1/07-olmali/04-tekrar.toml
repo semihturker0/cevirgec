@@ -1,0 +1,67 @@
+id = "b1.olmali.tekrar"
+title = "Tekrar: Olmalı, olabilir"
+topics = ["Tekrar"]
+fox = "Bu üniteyi bitirdiysen çok çalışmış olmalısın! Belki tekrar biraz zor olabilir, ama imkânsız olamaz."
+
+[[exercises]]
+kind = "gap"
+sentence = "You've been travelling all day. You ___ be exhausted."
+options = ["must", "can't", "might not"]
+answer = "must"
+tr = "Bütün gün yolculuk ettin. Bitkin olmalısın."
+
+[[exercises]]
+kind = "gap"
+sentence = "That ___ be Tom. Tom has long hair."
+options = ["can't", "must", "mustn't"]
+answer = "can't"
+tr = "O Tom olamaz. Tom'un saçları uzun."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'm not sure where she is. She ___ be in the garden."
+options = ["might", "must", "can't"]
+answer = "might"
+tr = "Nerede olduğundan emin değilim. Bahçede olabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The door is open. Someone must have ___ it."
+options = ["opened", "open", "opening"]
+answer = "opened"
+tr = "Kapı açık. Biri açmış olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Your idea ___ great!"
+options = ["sounds", "hears", "is sound"]
+answer = "sounds"
+tr = "Fikrin kulağa harika geliyor!"
+
+[[exercises]]
+kind = "choice"
+prompt = "Belki gelmeyecek. Hangisi?"
+options = ["He might not come.", "He can't come must.", "He mustn't come."]
+answer = "He might not come."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"She must have been at home\" ne anlatır?"
+options = ["Evde olmuş olmalı (geçmiş).", "Şu an evde olmalı.", "Evde olmak zorundaydı."]
+answer = "Evde olmuş olmalı (geçmiş)."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I doubt it\" ne demek?"
+options = ["Pek sanmıyorum.", "Kesinlikle eminim.", "Unuttum."]
+answer = "Pek sanmıyorum."
+
+[[exercises]]
+kind = "order"
+answer = "I wonder where my keys are."
+tr = "Anahtarlarım nerede acaba."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu doğru olamaz!"
+answers = ["That can't be true", "That cannot be true", "This can't be true", "It can't be true"]

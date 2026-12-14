@@ -1,0 +1,150 @@
+id = "b1.ilgi.nesneler"
+title = "Adını unuttum: Nesneleri tarif etmek"
+topics = ["İlgi cümleleri", "Zamirsiz ilgi cümlesi", "Tarif etme"]
+fox = "Şu şeyin adı neydi? Hani yemek yediğin, metal, dişli bir şey... Çatal! Bu derste adını bilmediğin şeyleri tarif etmeyi öğreneceksin."
+
+[[words]]
+en = "describe"
+tr = "tarif etmek, betimlemek"
+example = "Can you describe the man?"
+example_tr = "Adamı tarif edebilir misin?"
+
+[[words]]
+en = "object"
+tr = "nesne, eşya"
+example = "What is this object?"
+example_tr = "Bu nesne ne?"
+
+[[words]]
+en = "tool"
+tr = "alet"
+example = "A hammer is a useful tool."
+example_tr = "Çekiç faydalı bir alettir."
+
+[[words]]
+en = "device"
+tr = "cihaz, aygıt"
+example = "This small device can measure your heart rate."
+example_tr = "Bu küçük cihaz nabzını ölçebiliyor."
+
+[[words]]
+en = "material"
+tr = "malzeme, madde, kumaş"
+example = "What material is it?"
+example_tr = "Ne malzemeden?"
+
+[[words]]
+en = "metal"
+tr = "metal, maden"
+example = "The box is made of metal."
+example_tr = "Kutu metalden yapılmış."
+
+[[words]]
+en = "wood"
+tr = "tahta, odun"
+example = "This table is made of wood."
+example_tr = "Bu masa tahtadan yapılmış."
+
+[[words]]
+en = "shape"
+tr = "şekil, biçim"
+example = "What shape is it?"
+example_tr = "Ne şekilde?"
+
+[[words]]
+en = "smell"
+tr = "koku; kokmak"
+example = "I love the smell of fresh bread."
+example_tr = "Taze ekmeğin kokusuna bayılırım."
+
+[[words]]
+en = "soft"
+tr = "yumuşak"
+example = "This pillow is very soft."
+example_tr = "Bu yastık çok yumuşak."
+
+[grammar]
+title = "Zamirsiz ilgi cümlesi ve tarif kalıpları"
+text = """
+İlgi cümlesindeki who/which/that, kendisinden sonra yeni bir özne geliyorsa atılabilir: The book (that) I'm reading is great (Okuduğum kitap harika). The man (who) we met was French.
+
+Ama who/which/that ilgi cümlesinin öznesiyse atılamaz: The man who lives here ("The man lives here" bambaşka bir cümle olur).
+
+Kısa bir test: who/which/that'ten hemen sonra bir isim ya da zamir (I, you, we...) geliyorsa atabilirsin.
+
+Adını bilmediğin bir şeyi tarif ederken bu kalıplar çok işe yarar:
+
+It's a thing (that) you use to open bottles.
+
+It's a kind of tool for cutting wood.
+
+It's made of metal / wood / plastic (...den yapılmış).
+
+It looks like a small box (Küçük bir kutuya benziyor).
+
+It's round / square / long and thin.
+
+for + -ing amaç bildirir: It's for cleaning windows (Cam silmek için).
+"""
+examples = [
+  { en = "The film we saw last night was boring.", tr = "Dün gece izlediğimiz film sıkıcıydı." },
+  { en = "It's a thing you use to open tins.", tr = "Konserve açmak için kullandığın bir şey." },
+  { en = "It's made of plastic and it looks like a ball.", tr = "Plastikten yapılmış ve bir topa benziyor." },
+  { en = "Is this the bag you were looking for?", tr = "Aradığın çanta bu mu?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The book ___ reading is very interesting."
+options = ["I'm", "who I'm", "where I'm"]
+answer = "I'm"
+tr = "Okuduğum kitap çok ilginç."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's a tool you use ___ cut paper."
+options = ["to", "for", "that"]
+answer = "to"
+tr = "Kâğıt kesmek için kullandığın bir alet."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's made ___ wood."
+options = ["of", "by", "with"]
+answer = "of"
+tr = "Tahtadan yapılmış."
+
+[[exercises]]
+kind = "gap"
+sentence = "It looks ___ a small ball."
+options = ["like", "as", "similar"]
+answer = "like"
+tr = "Küçük bir topa benziyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "This machine is ___ washing dishes."
+options = ["for", "to", "by"]
+answer = "for"
+tr = "Bu makine bulaşık yıkamak için."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangi cümlede that atılamaz?"
+options = ["The man that lives next door is a pilot.", "The cake that you made was delicious.", "The film that we watched was long."]
+answer = "The man that lives next door is a pilot."
+
+[[exercises]]
+kind = "order"
+answer = "Is this the bag you were looking for?"
+tr = "Aradığın çanta bu mu?"
+
+[[exercises]]
+kind = "translate"
+tr = "Adamı tarif edebilir misin?"
+answers = ["Can you describe the man", "Could you describe the man"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu masa tahtadan yapılmış."
+answers = ["This table is made of wood", "This table is wooden"]

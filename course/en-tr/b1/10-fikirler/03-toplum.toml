@@ -1,0 +1,150 @@
+id = "b1.fikirler.toplum"
+title = "O kadar ... ki: so, such ve toplum"
+topics = ["so / such ... that", "Neden ve sonuç", "Toplum"]
+fox = "Orman o kadar kalabalıklaştı ki artık sessiz bir köşe bulamıyorum! Bu derste neden ve sonucu anlatmayı, toplum hakkında konuşmayı öğreneceksin."
+
+[[words]]
+en = "society"
+tr = "toplum"
+example = "Technology has changed our society."
+example_tr = "Teknoloji toplumumuzu değiştirdi."
+
+[[words]]
+en = "social"
+tr = "sosyal, toplumsal"
+example = "She's a very social person."
+example_tr = "Çok sosyal biri."
+
+[[words]]
+en = "influence"
+tr = "etki; etkilemek"
+example = "Parents have a big influence on children."
+example_tr = "Ebeveynlerin çocuklar üzerinde büyük etkisi var."
+
+[[words]]
+en = "affect"
+tr = "etkilemek"
+example = "Does the weather affect your mood?"
+example_tr = "Hava ruh halini etkiler mi?"
+
+[[words]]
+en = "effect"
+tr = "etki, sonuç"
+example = "What is the effect of stress on the body?"
+example_tr = "Stresin vücut üzerindeki etkisi nedir?"
+
+[[words]]
+en = "cause"
+tr = "neden olmak; neden"
+example = "Smoking can cause many problems."
+example_tr = "Sigara birçok soruna neden olabilir."
+
+[[words]]
+en = "increase"
+tr = "artmak, artırmak; artış"
+example = "Prices increase every year."
+example_tr = "Fiyatlar her yıl artıyor."
+
+[[words]]
+en = "decrease"
+tr = "azalmak, azaltmak; azalma"
+example = "We need to decrease the number of cars."
+example_tr = "Araba sayısını azaltmamız gerek."
+
+[[words]]
+en = "public"
+tr = "halka açık, kamu; halk"
+example = "This is a public park."
+example_tr = "Burası halka açık bir park."
+
+[[words]]
+en = "government"
+tr = "hükümet"
+example = "The government should do more."
+example_tr = "Hükümet daha fazlasını yapmalı."
+
+[[words]]
+en = "issue"
+tr = "konu, mesele, sorun"
+example = "It's an important issue."
+example_tr = "Önemli bir mesele."
+
+[grammar]
+title = "so ... that, such ... that; neden ve sonuç"
+text = """
+"O kadar ... ki" demek için:
+
+so + sıfat/zarf + that: It was so cold that we stayed at home (O kadar soğuktu ki evde kaldık). She spoke so fast that I couldn't understand.
+
+such + (a/an) + sıfat + isim + that: It was such a cold day that we stayed at home. They're such nice people.
+
+Kısa kural: isim varsa such, yoksa so. that günlük dilde atılabilir: It was so hot (that) I couldn't sleep.
+
+Neden ve sonuç bağlantıları: because (çünkü) + cümle, because of (yüzünden) + isim: We stayed home because of the rain. so (bu yüzden): It was raining, so we stayed home. That's why... (İşte bu yüzden...)
+
+affect ile effect: affect fiildir (etkilemek), effect isimdir (etki). Stress affects your health. Stress has an effect on your health.
+
+cause (neden olmak): Traffic causes pollution. increase / decrease (artmak / azalmak): The number of cars has increased.
+"""
+examples = [
+  { en = "The film was so boring that I fell asleep.", tr = "Film o kadar sıkıcıydı ki uyuyakaldım." },
+  { en = "It was such a beautiful day that we went to the beach.", tr = "O kadar güzel bir gündü ki plaja gittik." },
+  { en = "The flight was cancelled because of the storm.", tr = "Uçuş fırtına yüzünden iptal edildi." },
+  { en = "Social media has a big effect on young people.", tr = "Sosyal medyanın gençler üzerinde büyük etkisi var." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It was ___ hot that I couldn't sleep."
+options = ["so", "such", "too"]
+answer = "so"
+tr = "O kadar sıcaktı ki uyuyamadım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She is ___ a kind person that everyone loves her."
+options = ["such", "so", "very"]
+answer = "such"
+tr = "O kadar iyi kalpli biri ki herkes onu seviyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "We stayed at home because ___ the snow."
+options = ["of", "for", "to"]
+answer = "of"
+tr = "Kar yüzünden evde kaldık."
+
+[[exercises]]
+kind = "gap"
+sentence = "Noise can ___ your sleep."
+options = ["affect", "effect", "effects"]
+answer = "affect"
+tr = "Gürültü uykunu etkileyebilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The number of tourists has ___ this year."
+options = ["increased", "increase", "increasing"]
+answer = "increased"
+tr = "Bu yıl turist sayısı arttı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["It was such a good film.", "It was so a good film.", "It was such good film."]
+answer = "It was such a good film."
+
+[[exercises]]
+kind = "order"
+answer = "The test was so difficult that nobody passed."
+tr = "Sınav o kadar zordu ki kimse geçemedi."
+
+[[exercises]]
+kind = "translate"
+tr = "Önemli bir mesele."
+answers = ["It's an important issue", "It is an important issue", "That's an important issue"]
+
+[[exercises]]
+kind = "translate"
+tr = "Fiyatlar her yıl artıyor."
+answers = ["Prices increase every year", "Prices are increasing every year", "Prices go up every year", "Prices rise every year"]

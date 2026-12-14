@@ -1,0 +1,138 @@
+id = "b1.ilgi.who-which"
+title = "... olan kişi: who, which, that"
+topics = ["İlgi cümleleri", "who / which / that", "Meslekler"]
+fox = "Benim en iyi arkadaşım, ormanın en hızlı koşan tavşanı! Bu derste \"...olan, ...en\" diye insanları ve şeyleri tanımlamayı öğreneceksin."
+
+[[words]]
+en = "colleague"
+tr = "iş arkadaşı, meslektaş"
+example = "This is my colleague, Ece."
+example_tr = "Bu iş arkadaşım Ece."
+
+[[words]]
+en = "customer"
+tr = "müşteri"
+example = "The customer is always right."
+example_tr = "Müşteri her zaman haklıdır."
+
+[[words]]
+en = "owner"
+tr = "sahip"
+example = "Who is the owner of this car?"
+example_tr = "Bu arabanın sahibi kim?"
+
+[[words]]
+en = "character"
+tr = "karakter, kişilik"
+example = "Who is your favourite character in the book?"
+example_tr = "Kitaptaki en sevdiğin karakter kim?"
+
+[[words]]
+en = "author"
+tr = "yazar"
+example = "She is a famous author."
+example_tr = "O ünlü bir yazar."
+
+[[words]]
+en = "actor"
+tr = "oyuncu, aktör"
+example = "He's a very good actor."
+example_tr = "Çok iyi bir oyuncu."
+
+[[words]]
+en = "engineer"
+tr = "mühendis"
+example = "My uncle is an engineer."
+example_tr = "Amcam mühendis."
+
+[[words]]
+en = "nurse"
+tr = "hemşire"
+example = "The nurse gave me some medicine."
+example_tr = "Hemşire bana ilaç verdi."
+
+[[words]]
+en = "recognize"
+tr = "tanımak (görünce), fark etmek"
+example = "I didn't recognize you!"
+example_tr = "Seni tanıyamadım!"
+
+[grammar]
+title = "who, which, that"
+text = """
+Türkçede "...an, ...en, ...dığı" ile yaptığımız tanımlamaları İngilizcede ilgi cümlesiyle yaparız. İlgi cümlesi tanımladığı ismin hemen arkasına gelir.
+
+who: insanlar için. A nurse is a person who looks after sick people (Hemşire hasta insanlara bakan kişidir).
+
+which: şeyler ve hayvanlar için. This is the book which changed my life (Bu, hayatımı değiştiren kitap).
+
+that: hem insanlar hem şeyler için, günlük dilde çok yaygın: the man that lives next door, the phone that I bought.
+
+Türkçede tanımlama isimden önce gelir (hayatımı değiştiren kitap), İngilizcede sonra: the book which changed my life.
+
+İlgi cümlesinde özneyi tekrar etme: "the man who he lives next door" yanlış, the man who lives next door.
+
+Fiil, tanımlanan isme göre çekimlenir: a person who works (tekil), people who work (çoğul).
+"""
+examples = [
+  { en = "An engineer is a person who designs machines and buildings.", tr = "Mühendis, makine ve bina tasarlayan kişidir." },
+  { en = "I've lost the key which opens the garage.", tr = "Garajı açan anahtarı kaybettim." },
+  { en = "The woman that sold me the car was very friendly.", tr = "Bana arabayı satan kadın çok cana yakındı." },
+  { en = "Do you know anyone who speaks Japanese?", tr = "Japonca konuşan birini tanıyor musun?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "A teacher is a person ___ helps people learn."
+options = ["who", "which", "where"]
+answer = "who"
+tr = "Öğretmen insanların öğrenmesine yardım eden kişidir."
+
+[[exercises]]
+kind = "gap"
+sentence = "This is the phone ___ I bought yesterday."
+options = ["which", "who", "where"]
+answer = "which"
+tr = "Bu dün aldığım telefon."
+
+[[exercises]]
+kind = "gap"
+sentence = "The man who ___ next door is a doctor."
+options = ["lives", "he lives", "live"]
+answer = "lives"
+tr = "Yan evde yaşayan adam doktor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I like films ___ make me laugh."
+options = ["that", "who", "what"]
+answer = "that"
+tr = "Beni güldüren filmleri severim."
+
+[[exercises]]
+kind = "gap"
+sentence = "People who ___ in hospitals work very hard."
+options = ["work", "works", "working"]
+answer = "work"
+tr = "Hastanelerde çalışan insanlar çok çalışır."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["The girl who won the prize is my sister.", "The girl which won the prize is my sister.", "The girl who she won the prize is my sister."]
+answer = "The girl who won the prize is my sister."
+
+[[exercises]]
+kind = "order"
+answer = "Do you know anyone who speaks Japanese?"
+tr = "Japonca konuşan birini tanıyor musun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Seni tanıyamadım!"
+answers = ["I didn't recognize you", "I didn't recognise you", "I did not recognize you"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu arabanın sahibi kim?"
+answers = ["Who is the owner of this car", "Who's the owner of this car", "Whose car is this"]

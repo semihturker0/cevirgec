@@ -1,0 +1,67 @@
+id = "b1.is-para.tekrar"
+title = "Tekrar: İş ve para"
+topics = ["Tekrar"]
+fox = "Tekrarı erteleme, vazgeçme ve sonuna kadar devam et! Emeğine değecek."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've been looking ___ a flat for months."
+options = ["for", "after", "up"]
+answer = "for"
+tr = "Aylardır bir daire arıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you turn ___ the TV? It's too loud."
+options = ["down", "out", "after"]
+answer = "down"
+tr = "Televizyonun sesini kısabilir misin? Çok yüksek."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't worry. Everybody ___ mistakes."
+options = ["makes", "does", "has"]
+answer = "makes"
+tr = "Merak etme. Herkes hata yapar."
+
+[[exercises]]
+kind = "gap"
+sentence = "I usually ___ the shopping on Saturday."
+options = ["do", "make", "take"]
+answer = "do"
+tr = "Alışverişi genelde cumartesi yaparım."
+
+[[exercises]]
+kind = "gap"
+sentence = "She's saving ___ a new car."
+options = ["for", "on", "to"]
+answer = "for"
+tr = "Yeni bir araba için para biriktiriyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Pick me up at six.", "Pick up me at six.", "Pick at six me up."]
+answer = "Pick me up at six."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"put off\" ne demek?"
+options = ["ertelemek", "giymek", "kapatmak"]
+answer = "ertelemek"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She applied for the job.", "She applied to the job for.", "She applied the job."]
+answer = "She applied for the job."
+
+[[exercises]]
+kind = "order"
+answer = "We have run out of coffee."
+tr = "Kahvemiz bitti."
+
+[[exercises]]
+kind = "translate"
+tr = "Sana ne kadar borçluyum?"
+answers = ["How much do I owe you"]

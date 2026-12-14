@@ -1,0 +1,132 @@
+id = "b1.dedi-ki.zaman-kaymasi"
+title = "Geleceğini söyledi: Zaman kayması"
+topics = ["Dolaylı anlatım", "Zaman kayması"]
+fox = "Sincap bana yarın geleceğini söylemişti... ama gelmedi! Bu derste will, can ve diğer zamanların aktarılırken nasıl değiştiğini öğreneceksin."
+
+[[words]]
+en = "conversation"
+tr = "konuşma, sohbet"
+example = "We had a long conversation."
+example_tr = "Uzun bir sohbet ettik."
+
+[[words]]
+en = "secret"
+tr = "sır; gizli"
+example = "Can you keep a secret?"
+example_tr = "Sır tutabilir misin?"
+
+[[words]]
+en = "truth"
+tr = "gerçek, doğru"
+example = "Tell me the truth."
+example_tr = "Bana gerçeği söyle."
+
+[[words]]
+en = "lie"
+tr = "yalan; yalan söylemek"
+example = "Don't lie to me."
+example_tr = "Bana yalan söyleme."
+
+[[words]]
+en = "trust"
+tr = "güvenmek; güven"
+example = "I trust you."
+example_tr = "Sana güveniyorum."
+
+[[words]]
+en = "joke"
+tr = "şaka; şaka yapmak"
+example = "It was just a joke."
+example_tr = "Sadece bir şakaydı."
+
+[[words]]
+en = "whether"
+tr = "-ıp -madığını, ...mı (dolaylı soru)"
+example = "I don't know whether he's coming."
+example_tr = "Gelip gelmediğini bilmiyorum."
+
+[grammar]
+title = "Zamanlar nasıl kayar?"
+text = """
+Aktaran fiil geçmişteyse (said, told) zamanlar bir adım geriye kayar:
+
+present simple → past simple: "I like it" → She said she liked it.
+
+present continuous → past continuous: "I'm working" → He said he was working.
+
+present perfect → past perfect: "I've finished" → She said she had finished.
+
+past simple → past perfect (ya da aynı kalır): "I saw him" → He said he had seen him.
+
+will → would: "I'll call you" → She said she would call me.
+
+can → could: "I can swim" → He said he could swim.
+
+Zaman ve yer kelimeleri de değişir: today → that day, tomorrow → the next day, yesterday → the day before, here → there, now → then.
+
+Söylenen şey hâlâ doğruysa kayma zorunlu değildir: He said he lives in Ankara (hâlâ orada yaşıyor).
+
+Aktaran fiil şimdiki zamandaysa (says, has said) kayma olmaz: She says she's tired.
+"""
+examples = [
+  { en = "He said he would call me the next day.", tr = "Ertesi gün beni arayacağını söyledi." },
+  { en = "She told me she had already seen the film.", tr = "Bana filmi çoktan gördüğünü söyledi." },
+  { en = "They said they couldn't come.", tr = "Gelemeyeceklerini söylediler." },
+  { en = "Ali says he's busy today.", tr = "Ali bugün meşgul olduğunu söylüyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I'll help you.\" → He said he ___ help me."
+options = ["would", "will", "can"]
+answer = "would"
+tr = "Bana yardım edeceğini söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I can't swim.\" → She said she ___ swim."
+options = ["couldn't", "can't", "doesn't"]
+answer = "couldn't"
+tr = "Yüzemediğini söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I'm reading.\" → He said he ___ reading."
+options = ["was", "is", "has been"]
+answer = "was"
+tr = "Kitap okuduğunu söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I've lost my key.\" → She said she ___ her key."
+options = ["had lost", "has lost", "lost was"]
+answer = "had lost"
+tr = "Anahtarını kaybettiğini söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"I'll see you tomorrow.\" → He said he would see me ___."
+options = ["the next day", "tomorrow ago", "yesterday"]
+answer = "the next day"
+tr = "Ertesi gün beni göreceğini söyledi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She says she is tired.", "She says she were tired.", "She says she had tired."]
+answer = "She says she is tired."
+
+[[exercises]]
+kind = "order"
+answer = "He told me he would call me later."
+tr = "Beni sonra arayacağını söyledi."
+
+[[exercises]]
+kind = "translate"
+tr = "Sır tutabilir misin?"
+answers = ["Can you keep a secret", "Could you keep a secret"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bana gerçeği söyle."
+answers = ["Tell me the truth"]

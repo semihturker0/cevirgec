@@ -1,0 +1,124 @@
+id = "b1.dedi-ki.sordu"
+title = "Gelip gelmeyeceğimi sordu: Dolaylı soru ve rica"
+topics = ["Dolaylı anlatım", "asked if", "told me to"]
+fox = "Annem bana nereye gittiğimi sordu ve geç kalmamamı söyledi. Tanıdık geldi mi? Bu derste soruları ve ricaları aktarmayı öğreneceksin."
+
+[[words]]
+en = "request"
+tr = "rica, istek; rica etmek"
+example = "I have a small request."
+example_tr = "Küçük bir ricam var."
+
+[[words]]
+en = "advise"
+tr = "tavsiye etmek, öğüt vermek"
+example = "What do you advise me to do?"
+example_tr = "Ne yapmamı tavsiye edersin?"
+
+[[words]]
+en = "warn"
+tr = "uyarmak"
+example = "I warn you, it's very hot."
+example_tr = "Uyarıyorum, çok sıcak."
+
+[[words]]
+en = "remind"
+tr = "hatırlatmak"
+example = "Can you remind me tomorrow?"
+example_tr = "Yarın bana hatırlatır mısın?"
+
+[[words]]
+en = "suggest"
+tr = "önermek"
+example = "What do you suggest?"
+example_tr = "Ne önerirsin?"
+
+[[words]]
+en = "interview"
+tr = "görüşme, mülakat, röportaj"
+example = "I have a job interview tomorrow."
+example_tr = "Yarın bir iş görüşmem var."
+
+[[words]]
+en = "permission"
+tr = "izin"
+example = "Did you ask for permission?"
+example_tr = "İzin istedin mi?"
+
+[grammar]
+title = "Soruları ve ricaları aktarmak"
+text = """
+Soruları aktarırken soru düzeni bozulur ve normal cümle düzeni gelir (özne + fiil). Do/does/did kullanılmaz, soru işareti konmaz.
+
+Soru kelimeli sorular: "Where do you live?" → She asked me where I lived ("where did I live" değil). "What time is it?" → He asked what time it was.
+
+Evet/hayır soruları: if ya da whether eklenir: "Are you coming?" → He asked if I was coming. "Do you like coffee?" → She asked whether I liked coffee.
+
+Rica ve emirler: ask/tell + kişi + to + fiil: "Please wait." → She asked me to wait. "Close the door." → He told me to close the door.
+
+Olumsuz rica ve emir: not to: "Don't be late." → My mother told me not to be late.
+
+Aynı kalıpla: advise someone to (tavsiye etmek), warn someone not to (uyarmak), remind someone to (hatırlatmak): The doctor advised me to rest. She reminded me to buy bread.
+"""
+examples = [
+  { en = "He asked me where I worked.", tr = "Bana nerede çalıştığımı sordu." },
+  { en = "She asked if I could help her.", tr = "Ona yardım edip edemeyeceğimi sordu." },
+  { en = "The teacher told us not to use our phones.", tr = "Öğretmen bize telefonlarımızı kullanmamamızı söyledi." },
+  { en = "The doctor advised me to drink more water.", tr = "Doktor bana daha çok su içmemi tavsiye etti." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Where do you live?\" → She asked me where I ___."
+options = ["lived", "did live", "do live"]
+answer = "lived"
+tr = "Bana nerede yaşadığımı sordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Are you hungry?\" → He asked ___ I was hungry."
+options = ["if", "that", "what"]
+answer = "if"
+tr = "Aç olup olmadığımı sordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Please sit down.\" → She asked me ___ down."
+options = ["to sit", "sit", "sitting"]
+answer = "to sit"
+tr = "Oturmamı rica etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Don't touch it!\" → He told me ___ it."
+options = ["not to touch", "don't touch", "to not touching"]
+answer = "not to touch"
+tr = "Ona dokunmamamı söyledi."
+
+[[exercises]]
+kind = "gap"
+sentence = "She reminded me ___ the tickets."
+options = ["to buy", "buy", "buying"]
+answer = "to buy"
+tr = "Biletleri almamı hatırlattı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["He asked me what time it was.", "He asked me what time was it.", "He asked me what time is it?"]
+answer = "He asked me what time it was."
+
+[[exercises]]
+kind = "order"
+answer = "She asked me if I was coming to the party."
+tr = "Partiye gelip gelmediğimi sordu."
+
+[[exercises]]
+kind = "translate"
+tr = "Yarın bir iş görüşmem var."
+answers = ["I have a job interview tomorrow", "I've got a job interview tomorrow", "Tomorrow I have a job interview"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ne önerirsin?"
+answers = ["What do you suggest", "What would you suggest"]

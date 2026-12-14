@@ -1,0 +1,130 @@
+id = "b1.hayat.past-perfect"
+title = "Çoktan gitmişti: Past perfect"
+topics = ["Past perfect", "Geçmişte sıra"]
+fox = "İstasyona vardığımda tren çoktan gitmişti! Geçmişte iki olay varsa, önce olanı past perfect ile anlatırız."
+
+[[words]]
+en = "realize"
+tr = "fark etmek, anlamak"
+example = "I didn't realize it was so late."
+example_tr = "Bu kadar geç olduğunu fark etmemiştim."
+
+[[words]]
+en = "notice"
+tr = "fark etmek, dikkatini çekmek"
+example = "Did you notice anything strange?"
+example_tr = "Garip bir şey fark ettin mi?"
+
+[[words]]
+en = "discover"
+tr = "keşfetmek, ortaya çıkarmak"
+example = "Scientists discover new animals every year."
+example_tr = "Bilim insanları her yıl yeni hayvanlar keşfediyor."
+
+[[words]]
+en = "surprise"
+tr = "sürpriz; şaşırtmak"
+example = "It was a big surprise."
+example_tr = "Büyük bir sürprizdi."
+
+[[words]]
+en = "mistake"
+tr = "hata, yanlışlık"
+example = "Everyone makes a mistake sometimes."
+example_tr = "Herkes bazen hata yapar."
+
+[[words]]
+en = "lock"
+tr = "kilitlemek; kilit"
+example = "Did you lock the door?"
+example_tr = "Kapıyı kilitledin mi?"
+
+[[words]]
+en = "earlier"
+tr = "daha önce, daha erken"
+example = "I saw her earlier today."
+example_tr = "Onu bugün daha önce gördüm."
+
+[[words]]
+en = "by the time"
+tr = "-dığında (çoktan), -ene kadar"
+example = "By the time we arrived, the film had started."
+example_tr = "Biz vardığımızda film çoktan başlamıştı."
+
+[grammar]
+title = "Past perfect: had + üçüncü hal"
+text = """
+Geçmişteki bir olaydan daha önce olmuş bir şeyi anlatmak için had + üçüncü hal: When I arrived at the station, the train had left (İstasyona vardığımda tren gitmişti).
+
+İki olayı sırala: önce tren gitti (had left), sonra ben vardım (arrived). Önce olan past perfect, sonra olan past simple.
+
+Karşılaştır: When I arrived, the train left (Ben varınca tren kalktı; neredeyse aynı anda). When I arrived, the train had left (Ben varmadan önce gitmişti).
+
+had her kişide aynıdır ve kısaltması 'd: I'd, she'd, they'd. Olumsuz: hadn't: I hadn't seen him before. Soru: Had you met her before?
+
+Sık birlikte gelenler: already (çoktan), never ... before (daha önce hiç), by the time (-dığında), because: She was tired because she hadn't slept.
+
+Türkçedeki "-mıştı, -mişti" çoğu zaman past perfect'e karşılık gelir.
+"""
+examples = [
+  { en = "When we got to the cinema, the film had already started.", tr = "Sinemaya vardığımızda film çoktan başlamıştı." },
+  { en = "I had never seen the sea before that day.", tr = "O günden önce denizi hiç görmemiştim." },
+  { en = "She was angry because he had forgotten her birthday.", tr = "Kızgındı çünkü o doğum gününü unutmuştu." },
+  { en = "I realized I had left my keys at home.", tr = "Anahtarlarımı evde unuttuğumu fark ettim." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "When I arrived, everyone ___ home."
+options = ["had gone", "has gone", "goes"]
+answer = "had gone"
+tr = "Vardığımda herkes eve gitmişti."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ never eaten sushi before that night."
+options = ["had", "have", "was"]
+answer = "had"
+tr = "O geceden önce hiç suşi yememiştim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She was hungry because she ___ breakfast."
+options = ["hadn't had", "didn't have had", "hasn't had"]
+answer = "hadn't had"
+tr = "Açtı çünkü kahvaltı yapmamıştı."
+
+[[exercises]]
+kind = "gap"
+sentence = "By the time the police came, the thief ___."
+options = ["had escaped", "escapes", "has escaped"]
+answer = "had escaped"
+tr = "Polis geldiğinde hırsız kaçmıştı."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ that I had made a mistake."
+options = ["realized", "had realize", "realize"]
+answer = "realized"
+tr = "Bir hata yaptığımı fark ettim."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"When I got home, my sister had cooked dinner.\" Hangisi önce oldu?"
+options = ["Kız kardeşim yemek yaptı.", "Ben eve vardım.", "İkisi aynı anda oldu."]
+answer = "Kız kardeşim yemek yaptı."
+
+[[exercises]]
+kind = "order"
+answer = "Had you met him before the party?"
+tr = "Onunla partiden önce tanışmış mıydın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Kapıyı kilitledin mi?"
+answers = ["Did you lock the door", "Have you locked the door"]
+
+[[exercises]]
+kind = "translate"
+tr = "Daha önce hiç uçağa binmemiştim."
+answers = ["I had never flown before", "I'd never flown before", "I had never been on a plane before", "I'd never been on a plane before"]

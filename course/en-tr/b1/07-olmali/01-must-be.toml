@@ -1,0 +1,142 @@
+id = "b1.olmali.must-be"
+title = "Evde olmalı: must, can't"
+topics = ["Tahmin kipleri", "must / can't"]
+fox = "Işıkları yanıyor, arabası kapıda... Evde olmalı! Bu derste ipuçlarından mantıklı sonuçlar çıkarmayı öğreneceksin."
+
+[[words]]
+en = "mystery"
+tr = "gizem, sır"
+example = "It's still a mystery."
+example_tr = "Hâlâ bir gizem."
+
+[[words]]
+en = "evidence"
+tr = "kanıt"
+example = "Is there any evidence?"
+example_tr = "Herhangi bir kanıt var mı?"
+
+[[words]]
+en = "guess"
+tr = "tahmin etmek; tahmin"
+example = "Can you guess my age?"
+example_tr = "Yaşımı tahmin edebilir misin?"
+
+[[words]]
+en = "obvious"
+tr = "açık, belli, bariz"
+example = "The answer is obvious."
+example_tr = "Cevap çok açık."
+
+[[words]]
+en = "certain"
+tr = "kesin, emin; belli"
+example = "Are you certain?"
+example_tr = "Emin misin?"
+
+[[words]]
+en = "possible"
+tr = "mümkün, olası"
+example = "Is it possible?"
+example_tr = "Mümkün mü?"
+
+[[words]]
+en = "impossible"
+tr = "imkânsız"
+example = "Nothing is impossible."
+example_tr = "Hiçbir şey imkânsız değildir."
+
+[[words]]
+en = "explanation"
+tr = "açıklama"
+example = "There must be an explanation."
+example_tr = "Bir açıklaması olmalı."
+
+[[words]]
+en = "seem"
+tr = "görünmek, gibi gelmek"
+example = "You seem tired."
+example_tr = "Yorgun görünüyorsun."
+
+[[words]]
+en = "sound"
+tr = "kulağa gelmek; ses"
+example = "Does it sound strange?"
+example_tr = "Kulağa garip mi geliyor?"
+
+[grammar]
+title = "must ve can't: kesine yakın tahmin"
+text = """
+must ve can't, zorunluluk dışında, ipuçlarına dayanan tahminler için de kullanılır.
+
+must + be / fiil: neredeyse eminsin ki doğru. The lights are on. She must be at home (Evde olmalı). You've been working all day. You must be tired.
+
+can't + be / fiil: neredeyse eminsin ki doğru değil. He can't be hungry. He's just eaten (Aç olamaz, az önce yedi). That can't be Ali. He's in London.
+
+Burada must'ın olumsuzu mustn't değil can't'tir: "She mustn't be at home" bu anlamda kullanılmaz.
+
+Süren bir eylem için must be + -ing: They must be sleeping (Uyuyor olmalılar).
+
+Çıkarım yaparken sık kullanılan fiiller: seem (görünmek), look (görünmek), sound (kulağa gelmek): You seem worried. That sounds like a good idea. It looks like rain (Yağmur yağacak gibi).
+"""
+examples = [
+  { en = "Her car isn't here. She must be at work.", tr = "Arabası burada değil. İşte olmalı." },
+  { en = "That can't be true!", tr = "Bu doğru olamaz!" },
+  { en = "You must be Ece's brother. You look just like her.", tr = "Sen Ece'nin kardeşi olmalısın. Tıpkı ona benziyorsun." },
+  { en = "They aren't answering. They must be sleeping.", tr = "Cevap vermiyorlar. Uyuyor olmalılar." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "He's been running for an hour. He ___ be tired."
+options = ["must", "can't", "mustn't"]
+answer = "must"
+tr = "Bir saattir koşuyor. Yorgun olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ be at home. I've just seen her in town."
+options = ["can't", "must", "mustn't"]
+answer = "can't"
+tr = "Evde olamaz. Onu az önce şehirde gördüm."
+
+[[exercises]]
+kind = "gap"
+sentence = "The phone is ringing. It ___ be my mother. She always calls at six."
+options = ["must", "can't", "doesn't"]
+answer = "must"
+tr = "Telefon çalıyor. Annem olmalı. Hep altıda arar."
+
+[[exercises]]
+kind = "gap"
+sentence = "The baby is quiet. She must ___ sleeping."
+options = ["be", "is", "being"]
+answer = "be"
+tr = "Bebek sessiz. Uyuyor olmalı."
+
+[[exercises]]
+kind = "gap"
+sentence = "A holiday in Spain? That ___ great!"
+options = ["sounds", "hears", "listens"]
+answer = "sounds"
+tr = "İspanya'da tatil mi? Kulağa harika geliyor!"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Bu doğru olamaz\" nasıl söylenir?"
+options = ["That can't be true.", "That mustn't be true.", "That isn't must true."]
+answer = "That can't be true."
+
+[[exercises]]
+kind = "order"
+answer = "There must be an explanation."
+tr = "Bir açıklaması olmalı."
+
+[[exercises]]
+kind = "translate"
+tr = "Yorgun olmalısın."
+answers = ["You must be tired"]
+
+[[exercises]]
+kind = "translate"
+tr = "Yaşımı tahmin edebilir misin?"
+answers = ["Can you guess my age", "Could you guess my age", "Can you guess how old I am"]

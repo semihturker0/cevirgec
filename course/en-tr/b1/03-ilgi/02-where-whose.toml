@@ -1,0 +1,128 @@
+id = "b1.ilgi.where-whose"
+title = "Doğduğum yer: where, whose"
+topics = ["İlgi cümleleri", "where / whose", "Yerler"]
+fox = "Bu, doğduğum ağaç kovuğu! Annesi ünlü bir avcı olan bir tilkiyim ben. Bu derste where ve whose ile tanımlamayı öğreneceksin."
+
+[[words]]
+en = "area"
+tr = "bölge, alan"
+example = "Do you live in this area?"
+example_tr = "Bu bölgede mi yaşıyorsun?"
+
+[[words]]
+en = "location"
+tr = "konum, yer"
+example = "The hotel is in a great location."
+example_tr = "Otel harika bir konumda."
+
+[[words]]
+en = "corner"
+tr = "köşe"
+example = "There's a café on the corner."
+example_tr = "Köşede bir kafe var."
+
+[[words]]
+en = "square"
+tr = "meydan; kare"
+example = "Let's meet in the main square."
+example_tr = "Ana meydanda buluşalım."
+
+[[words]]
+en = "neighbourhood"
+tr = "mahalle, semt"
+example = "It's a quiet neighbourhood."
+example_tr = "Sakin bir mahalle."
+
+[[words]]
+en = "factory"
+tr = "fabrika"
+example = "My father worked in a car factory."
+example_tr = "Babam bir araba fabrikasında çalıştı."
+
+[[words]]
+en = "site"
+tr = "alan, yer; web sitesi"
+example = "There is a building site near our house."
+example_tr = "Evimizin yakınında bir inşaat alanı var."
+
+[[words]]
+en = "similar"
+tr = "benzer"
+example = "Our phones are very similar."
+example_tr = "Telefonlarımız birbirine çok benziyor."
+
+[grammar]
+title = "where ve whose"
+text = """
+where: yerler için, "...dığı yer": This is the house where I was born (Bu, doğduğum ev). A library is a place where you can borrow books.
+
+where'den sonra tam bir cümle gelir (özne + fiil): the café where we met. where yerine which + edat da olur ama daha resmîdir: the house which I was born in.
+
+whose: sahiplik için, "...nin ...sı olan": That's the man whose dog bit me (Köpeği beni ısıran adam o). I have a friend whose father is a pilot (Babası pilot olan bir arkadaşım var).
+
+whose'dan sonra hep bir isim gelir: whose car, whose mother. Soru kelimesi whose (Whose bag is this?) ile aynı kelimedir.
+
+Özetle: who = kişi, which = şey, that = ikisi de, where = yer, whose = sahiplik.
+"""
+examples = [
+  { en = "This is the café where I met my wife.", tr = "Bu, eşimle tanıştığım kafe." },
+  { en = "I grew up in a neighbourhood where everyone knew each other.", tr = "Herkesin birbirini tanıdığı bir mahallede büyüdüm." },
+  { en = "She's the student whose essay won the prize.", tr = "Kompozisyonu ödül kazanan öğrenci o." },
+  { en = "Is there a shop near here where I can buy a phone card?", tr = "Yakınlarda telefon kartı alabileceğim bir dükkân var mı?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "This is the town ___ I grew up."
+options = ["where", "which", "who"]
+answer = "where"
+tr = "Burası büyüdüğüm kasaba."
+
+[[exercises]]
+kind = "gap"
+sentence = "I have a friend ___ mother is a famous actor."
+options = ["whose", "who", "who's"]
+answer = "whose"
+tr = "Annesi ünlü bir oyuncu olan bir arkadaşım var."
+
+[[exercises]]
+kind = "gap"
+sentence = "A factory is a place ___ people make things."
+options = ["where", "which", "whose"]
+answer = "where"
+tr = "Fabrika, insanların bir şeyler ürettiği yerdir."
+
+[[exercises]]
+kind = "gap"
+sentence = "That's the man ___ dog is very big."
+options = ["whose", "where", "which"]
+answer = "whose"
+tr = "Köpeği çok büyük olan adam o."
+
+[[exercises]]
+kind = "gap"
+sentence = "The restaurant ___ we had dinner was very expensive."
+options = ["where", "who", "whose"]
+answer = "where"
+tr = "Akşam yemeği yediğimiz restoran çok pahalıydı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Is there a place where I can park?", "Is there a place where can I park?", "Is there a place which I can park?"]
+answer = "Is there a place where I can park?"
+
+[[exercises]]
+kind = "order"
+answer = "This is the house where I was born."
+tr = "Bu, doğduğum ev."
+
+[[exercises]]
+kind = "translate"
+tr = "Köşede bir kafe var."
+answers = ["There's a café on the corner", "There is a café on the corner", "There's a cafe on the corner", "There is a cafe on the corner"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu bölgede mi yaşıyorsun?"
+answers = ["Do you live in this area", "Do you live around here"]

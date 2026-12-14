@@ -1,0 +1,130 @@
+id = "b1.ne-zamandir.been-doing"
+title = "Bir saattir bekliyorum: I've been waiting"
+topics = ["Present perfect continuous", "for / since"]
+fox = "Bir saattir bu deliğin başında bekliyorum, tavşan hâlâ çıkmadı! Bu derste süregelen eylemleri anlatmayı öğreneceksin."
+
+[[words]]
+en = "exhausted"
+tr = "bitkin, çok yorgun"
+example = "I'm exhausted."
+example_tr = "Bitkinim."
+
+[[words]]
+en = "complain"
+tr = "şikâyet etmek"
+example = "Why do you always complain?"
+example_tr = "Neden hep şikâyet ediyorsun?"
+
+[[words]]
+en = "explain"
+tr = "açıklamak, anlatmak"
+example = "Can you explain this word?"
+example_tr = "Bu kelimeyi açıklayabilir misin?"
+
+[[words]]
+en = "nervous"
+tr = "gergin, tedirgin"
+example = "I always get nervous before an exam."
+example_tr = "Sınavdan önce hep gerilirim."
+
+[[words]]
+en = "relax"
+tr = "dinlenmek, rahatlamak"
+example = "Sit down and relax."
+example_tr = "Otur ve rahatla."
+
+[[words]]
+en = "goal"
+tr = "hedef, amaç; gol"
+example = "What is your goal for this year?"
+example_tr = "Bu yılki hedefin ne?"
+
+[[words]]
+en = "regularly"
+tr = "düzenli olarak"
+example = "Do you exercise regularly?"
+example_tr = "Düzenli spor yapar mısın?"
+
+[[words]]
+en = "all day"
+tr = "bütün gün"
+example = "It rained all day."
+example_tr = "Bütün gün yağmur yağdı."
+
+[grammar]
+title = "Present perfect continuous"
+text = """
+Geçmişte başlayıp şu ana kadar süren (ve belki hâlâ devam eden) bir eylem için have/has been + -ing: I've been waiting for an hour (Bir saattir bekliyorum).
+
+Türkçede "bekliyorum" deriz ama İngilizcede şimdiki zaman yetmez: "I'm waiting for an hour" yanlıştır. Süre söylüyorsan present perfect continuous gerekir.
+
+Soru: How long have you been learning English? (Ne zamandır İngilizce öğreniyorsun?) Olumsuz: I haven't been sleeping well lately.
+
+for ve since A2'deki gibi: for two hours, since Monday.
+
+Yakın zamanda biten ve izi görülen bir eylem için de kullanılır: You look exhausted. Have you been running? (Bitkin görünüyorsun. Koşuyor muydun?) Her hands are dirty. She's been working in the garden.
+
+know, like, want, believe, have (sahip olmak) gibi durum fiilleri -ing almaz: I've known him for years ("I've been knowing" yanlış).
+"""
+examples = [
+  { en = "I've been learning English for three years.", tr = "Üç yıldır İngilizce öğreniyorum." },
+  { en = "It's been raining since this morning.", tr = "Sabahtan beri yağmur yağıyor." },
+  { en = "How long have you been waiting?", tr = "Ne zamandır bekliyorsun?" },
+  { en = "You're wet! Have you been swimming?", tr = "Islaksın! Yüzüyor muydun?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I've been ___ for you for an hour!"
+options = ["waiting", "wait", "waited"]
+answer = "waiting"
+tr = "Bir saattir seni bekliyorum!"
+
+[[exercises]]
+kind = "gap"
+sentence = "How long ___ you been living here?"
+options = ["have", "are", "do"]
+answer = "have"
+tr = "Ne zamandır burada yaşıyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ been working all day."
+options = ["has", "have", "is"]
+answer = "has"
+tr = "Bütün gün çalışıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's been snowing ___ Monday."
+options = ["since", "for", "from"]
+answer = "since"
+tr = "Pazartesiden beri kar yağıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've ___ her for ten years."
+options = ["known", "been knowing", "know"]
+answer = "known"
+tr = "Onu on yıldır tanıyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"İki saattir ders çalışıyorum\" nasıl söylenir?"
+options = ["I've been studying for two hours.", "I'm studying for two hours.", "I study since two hours."]
+answer = "I've been studying for two hours."
+
+[[exercises]]
+kind = "order"
+answer = "How long have you been learning English?"
+tr = "Ne zamandır İngilizce öğreniyorsun?"
+
+[[exercises]]
+kind = "translate"
+tr = "Sabahtan beri yağmur yağıyor."
+answers = ["It's been raining since this morning", "It has been raining since this morning", "It's been raining since the morning", "It has been raining since the morning"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu kelimeyi açıklayabilir misin?"
+answers = ["Can you explain this word", "Could you explain this word"]
