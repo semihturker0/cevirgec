@@ -1,0 +1,160 @@
+id = "c1.obekler.collocation"
+title = "Sorunu ele almak: Collocation'lar"
+topics = ["Collocation (eşdizimlilik)", "İş dünyası"]
+fox = "İngilizcede sorun \"yapılmaz\", \"tackle\" edilir; tehdit \"verilmez\", \"pose\" edilir! Bu derste birlikte kullanılan kelime çiftlerini öğreneceksin."
+
+[[words]]
+en = "pose"
+tr = "oluşturmak (tehdit, soru); poz vermek"
+example = "This could pose a serious problem."
+example_tr = "Bu ciddi bir sorun oluşturabilir."
+
+[[words]]
+en = "tackle"
+tr = "ele almak, üstesinden gelmek"
+example = "We need to tackle unemployment."
+example_tr = "İşsizliği ele almamız gerek."
+
+[[words]]
+en = "address"
+tr = "ele almak, hitap etmek; adres"
+example = "The report fails to address the main issue."
+example_tr = "Rapor asıl meseleyi ele almıyor."
+
+[[words]]
+en = "undertake"
+tr = "üstlenmek"
+example = "She agreed to undertake the project."
+example_tr = "Projeyi üstlenmeyi kabul etti."
+
+[[words]]
+en = "attention"
+tr = "dikkat, ilgi"
+example = "Can I have your attention, please?"
+example_tr = "Dikkatinizi rica edebilir miyim?"
+
+[[words]]
+en = "momentum"
+tr = "ivme, hız"
+example = "The campaign is gaining momentum."
+example_tr = "Kampanya ivme kazanıyor."
+
+[[words]]
+en = "emphasis"
+tr = "vurgu"
+example = "The emphasis is on quality, not quantity."
+example_tr = "Vurgu nicelikte değil, nitelikte."
+
+[[words]]
+en = "objective"
+tr = "amaç, hedef; nesnel"
+example = "What's the main objective?"
+example_tr = "Ana hedef ne?"
+
+[[words]]
+en = "strategy"
+tr = "strateji"
+example = "We need a new marketing strategy."
+example_tr = "Yeni bir pazarlama stratejisine ihtiyacımız var."
+
+[[words]]
+en = "boost"
+tr = "artırmak, desteklemek; destek"
+example = "The new road will boost tourism."
+example_tr = "Yeni yol turizmi canlandıracak."
+
+[[words]]
+en = "enhance"
+tr = "geliştirmek, artırmak"
+example = "These changes will enhance performance."
+example_tr = "Bu değişiklikler performansı artıracak."
+
+[[words]]
+en = "facilitate"
+tr = "kolaylaştırmak"
+example = "Technology can facilitate learning."
+example_tr = "Teknoloji öğrenmeyi kolaylaştırabilir."
+
+[grammar]
+title = "Collocation: hangi kelime hangisiyle?"
+text = """
+Collocation, doğal olarak birlikte kullanılan kelime çiftleridir. Dilbilgisi kuralı değil, alışkanlıktır; bu yüzden ezberlenir.
+
+Fiil + isim: make a decision (karar vermek; "do a decision" değil), take a risk, pose a threat, tackle a problem, address an issue, reach an agreement, meet a deadline, raise awareness, gain momentum.
+
+Sıfat + isim: heavy traffic (yoğun trafik; "strong traffic" değil), strong coffee, a high price, a serious problem, a key factor, a major role.
+
+Zarf + sıfat: deeply concerned, highly unlikely, fully aware, bitterly disappointed.
+
+Türkçeden kelime kelime çeviri çoğu zaman yanlış collocation üretir: "sorun çıkarmak" → cause a problem, "dikkat çekmek" → draw / attract attention.
+
+Bir kelimeyi öğrenirken birlikte kullanıldığı kelimeleri de not et.
+"""
+examples = [
+  { en = "The government must tackle the housing crisis.", tr = "Hükümet konut krizini ele almalı." },
+  { en = "Climate change poses a major threat.", tr = "İklim değişikliği büyük bir tehdit oluşturuyor." },
+  { en = "We managed to meet the deadline.", tr = "Son teslim tarihine yetiştirmeyi başardık." },
+  { en = "I'm fully aware of the risks.", tr = "Risklerin tamamen farkındayım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "We need to ___ a decision today."
+options = ["make", "do", "have"]
+answer = "make"
+tr = "Bugün bir karar vermemiz gerek."
+
+[[exercises]]
+kind = "gap"
+sentence = "There was heavy ___ on the motorway."
+options = ["traffic", "rain", "noise"]
+answer = "traffic"
+tr = "Otoyolda yoğun trafik vardı."
+
+[[exercises]]
+kind = "gap"
+sentence = "This could ___ a serious risk to health."
+options = ["pose", "make", "give"]
+answer = "pose"
+tr = "Bu sağlık için ciddi bir risk oluşturabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The campaign is gaining ___."
+options = ["momentum", "emphasis", "objective"]
+answer = "momentum"
+tr = "Kampanya ivme kazanıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's highly ___ that he'll come."
+options = ["unlikely", "unable", "impossible"]
+answer = "unlikely"
+tr = "Gelmesi çok düşük ihtimal."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğal bir collocation?"
+options = ["strong coffee", "powerful coffee", "heavy coffee"]
+answer = "strong coffee"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Dikkat çekmek\" nasıl söylenir?"
+options = ["draw attention", "pull attention", "make attention"]
+answer = "draw attention"
+
+[[exercises]]
+kind = "order"
+answer = "We need a new marketing strategy."
+tr = "Yeni bir pazarlama stratejisine ihtiyacımız var."
+
+[[exercises]]
+kind = "translate"
+tr = "Dikkatinizi rica edebilir miyim?"
+answers = ["Can I have your attention, please", "Can I have your attention please", "May I have your attention, please", "Could I have your attention, please"]
+
+[[exercises]]
+kind = "translate"
+tr = "Ana hedef ne?"
+answers = ["What's the main objective", "What is the main objective", "What's the main goal", "What is the main goal"]

@@ -1,0 +1,170 @@
+id = "c1.ters.hardly"
+title = "Daha yeni oturmuştum ki: Hardly, No sooner"
+topics = ["Hardly ... when", "No sooner ... than", "Anlatı"]
+fox = "Daha yeni gözlerimi kapatmıştım ki bir dal kırıldı ve sıçradım! Bu derste art arda hızlı olan iki olayı anlatmayı öğreneceksin."
+
+[[words]]
+en = "barely"
+tr = "ancak, zar zor"
+example = "I could barely see in the dark."
+example_tr = "Karanlıkta zar zor görebiliyordum."
+
+[[words]]
+en = "burst"
+tr = "patlamak; birden ... başlamak"
+example = "She burst into tears."
+example_tr = "Birden ağlamaya başladı."
+
+[[words]]
+en = "collapse"
+tr = "çökmek, yıkılmak"
+example = "The old bridge could collapse at any time."
+example_tr = "Eski köprü her an çökebilir."
+
+[[words]]
+en = "glance"
+tr = "göz atmak; bakış"
+example = "She gave him a quick glance."
+example_tr = "Ona hızlıca bir göz attı."
+
+[[words]]
+en = "stare"
+tr = "dik dik bakmak"
+example = "Don't stare at people."
+example_tr = "İnsanlara dik dik bakma."
+
+[[words]]
+en = "gaze"
+tr = "uzun uzun bakmak; bakış"
+example = "He likes to gaze at the stars."
+example_tr = "Yıldızlara uzun uzun bakmayı sever."
+
+[[words]]
+en = "freeze"
+tr = "donmak; dondurmak"
+example = "Water starts to freeze at zero degrees."
+example_tr = "Su sıfır derecede donmaya başlar."
+
+[[words]]
+en = "shake"
+tr = "sallamak, titremek"
+example = "Don't shake the bottle."
+example_tr = "Şişeyi sallama."
+
+[[words]]
+en = "grab"
+tr = "kapmak, tutmak"
+example = "Grab your coat, we're leaving."
+example_tr = "Montunu kap, çıkıyoruz."
+
+[[words]]
+en = "drag"
+tr = "sürüklemek"
+example = "Don't drag the chair across the floor."
+example_tr = "Sandalyeyi yerde sürükleme."
+
+[[words]]
+en = "slide"
+tr = "kaymak; kaydırak"
+example = "The children love the slide."
+example_tr = "Çocuklar kaydırağa bayılıyor."
+
+[[words]]
+en = "leap"
+tr = "sıçramak; sıçrayış"
+example = "The cat made a sudden leap."
+example_tr = "Kedi aniden sıçradı."
+
+[[words]]
+en = "wander"
+tr = "dolaşmak, gezinmek"
+example = "We like to wander around the old town."
+example_tr = "Eski şehirde dolaşmayı severiz."
+
+[grammar]
+title = "Hardly / Scarcely ... when, No sooner ... than"
+text = """
+Bir olayın hemen ardından başka bir olay olduğunu anlatmak için (Türkçedeki "daha yeni ...mıştım ki..."):
+
+Hardly / Scarcely + had + özne + üçüncü hal ... when + past simple:
+
+Hardly had I sat down when the phone rang (Daha yeni oturmuştum ki telefon çaldı).
+
+No sooner + had + özne + üçüncü hal ... than + past simple:
+
+No sooner had we arrived than it started to rain.
+
+Dikkat: Hardly ile when, No sooner ile than kullanılır; karıştırılmaz.
+
+Ters çevirmesiz normal düzen de mümkün ve daha az resmîdir: I had hardly sat down when the phone rang.
+
+Benzer bir yapı: Only after / Only when + cümle, ardından ters çevirme: Only when I got home did I realise I had lost my keys (Ancak eve varınca anahtarlarımı kaybettiğimi fark ettim).
+"""
+examples = [
+  { en = "Hardly had I closed my eyes when the alarm went off.", tr = "Daha yeni gözlerimi kapatmıştım ki alarm çaldı." },
+  { en = "No sooner had she left than he arrived.", tr = "O daha yeni çıkmıştı ki o geldi." },
+  { en = "Only when I saw her face did I understand.", tr = "Ancak yüzünü görünce anladım." },
+  { en = "I had barely started when the lights went out.", tr = "Daha yeni başlamıştım ki ışıklar söndü." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Hardly had I sat down ___ the phone rang."
+options = ["when", "than", "then"]
+answer = "when"
+tr = "Daha yeni oturmuştum ki telefon çaldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "No sooner had we left ___ it started to snow."
+options = ["than", "when", "that"]
+answer = "than"
+tr = "Daha yeni çıkmıştık ki kar yağmaya başladı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Hardly ___ she arrived when the meeting began."
+options = ["had", "has", "did"]
+answer = "had"
+tr = "O daha yeni gelmişti ki toplantı başladı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Only when I got home ___ I notice the mistake."
+options = ["did", "had", "was"]
+answer = "did"
+tr = "Hatayı ancak eve varınca fark ettim."
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ into tears when she heard the news."
+options = ["burst", "collapsed", "glanced"]
+answer = "burst"
+tr = "Haberi duyunca birden ağlamaya başladı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["No sooner had I paid than the price dropped.", "No sooner had I paid when the price dropped.", "No sooner I had paid than the price dropped."]
+answer = "No sooner had I paid than the price dropped."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"stare\" ile \"glance\" farkı nedir?"
+options = ["stare uzun ve dik bakmak, glance kısa bir bakış.", "İkisi aynı.", "glance uzun bakmak, stare kısa bakmak."]
+answer = "stare uzun ve dik bakmak, glance kısa bir bakış."
+
+[[exercises]]
+kind = "order"
+answer = "Hardly had I sat down when the phone rang."
+tr = "Daha yeni oturmuştum ki telefon çaldı."
+
+[[exercises]]
+kind = "translate"
+tr = "İnsanlara dik dik bakma."
+answers = ["Don't stare at people", "Do not stare at people"]
+
+[[exercises]]
+kind = "translate"
+tr = "Karanlıkta zar zor görebiliyordum."
+answers = ["I could barely see in the dark", "I could hardly see in the dark", "I could scarcely see in the dark"]

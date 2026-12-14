@@ -1,0 +1,67 @@
+id = "c1.vurgu.tekrar"
+title = "Tekrar: Vurgu"
+topics = ["Tekrar"]
+fox = "Şimdi ihtiyacın olan şey kısa bir tekrar! Ve bunu gerçekten yapacağına inanıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "What I love about this city ___ the people."
+options = ["is", "are", "it is"]
+answer = "is"
+tr = "Bu şehirde sevdiğim şey insanlar."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was my brother ___ told me the news."
+options = ["who", "which", "what"]
+answer = "who"
+tr = "Haberi bana söyleyen ağabeyimdi."
+
+[[exercises]]
+kind = "gap"
+sentence = "What you need to ___ is rest."
+options = ["do", "make", "be"]
+answer = "do"
+tr = "Yapman gereken şey dinlenmek."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"You didn't call me!\" \"I ___ call you! Twice!\""
+options = ["did", "do", "was"]
+answer = "did"
+tr = "\"Beni aramadın!\" \"Aradım! İki kez!\""
+
+[[exercises]]
+kind = "gap"
+sentence = "It was only last week ___ I found out."
+options = ["that", "who", "what"]
+answer = "that"
+tr = "Ancak geçen hafta öğrendim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["What surprised me was the price.", "What surprised me it was the price.", "That surprised me was the price."]
+answer = "What surprised me was the price."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi bir yanlışı düzeltir?"
+options = ["It wasn't Tom who called, it was Ali.", "What Tom called was Ali.", "Tom did call Ali."]
+answer = "It wasn't Tom who called, it was Ali."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"literally\" ne demek?"
+options = ["kelimenin tam anlamıyla", "edebi olarak", "belki"]
+answer = "kelimenin tam anlamıyla"
+
+[[exercises]]
+kind = "order"
+answer = "What you should do is talk to him."
+tr = "Yapman gereken şey onunla konuşmak."
+
+[[exercises]]
+kind = "translate"
+tr = "Bana yemek yapmayı öğreten annemdi."
+answers = ["It was my mother who taught me to cook", "It was my mum who taught me to cook", "It was my mother that taught me to cook"]

@@ -1,0 +1,170 @@
+id = "c1.vurgu.what-cleft"
+title = "Bana gereken şey...: What-cleft"
+topics = ["Cleft cümleler (What ...)", "Duygular"]
+fox = "C1'e hoş geldin! Şu an ihtiyacım olan şey bir fincan sıcak çay ve senin gibi azimli bir öğrenci. Bu derste cümlenin bir kısmını öne çıkarıp vurgulamayı öğreneceksin."
+
+[[words]]
+en = "anxiety"
+tr = "kaygı, endişe"
+example = "Exams cause a lot of anxiety."
+example_tr = "Sınavlar çok kaygıya yol açar."
+
+[[words]]
+en = "anxious"
+tr = "kaygılı, endişeli"
+example = "She was anxious about the interview."
+example_tr = "Görüşme konusunda kaygılıydı."
+
+[[words]]
+en = "frighten"
+tr = "korkutmak"
+example = "Loud noises frighten the dog."
+example_tr = "Yüksek sesler köpeği korkutur."
+
+[[words]]
+en = "excitement"
+tr = "heyecan"
+example = "The children couldn't hide their excitement."
+example_tr = "Çocuklar heyecanlarını gizleyemedi."
+
+[[words]]
+en = "delight"
+tr = "büyük sevinç; sevindirmek"
+example = "To my delight, she said yes."
+example_tr = "Beni çok sevindiren şey şu: evet dedi."
+
+[[words]]
+en = "panic"
+tr = "panik; paniğe kapılmak"
+example = "Don't panic!"
+example_tr = "Panik yapma!"
+
+[[words]]
+en = "pleasure"
+tr = "zevk, memnuniyet"
+example = "It's a pleasure to work with you."
+example_tr = "Sizinle çalışmak bir zevk."
+
+[[words]]
+en = "passion"
+tr = "tutku"
+example = "Music is her passion."
+example_tr = "Müzik onun tutkusu."
+
+[[words]]
+en = "joy"
+tr = "neşe, sevinç"
+example = "Their faces were full of joy."
+example_tr = "Yüzleri neşe doluydu."
+
+[[words]]
+en = "depression"
+tr = "depresyon; durgunluk"
+example = "He suffered from depression for years."
+example_tr = "Yıllarca depresyondan muzdarip oldu."
+
+[[words]]
+en = "sigh"
+tr = "iç çekmek; iç çekiş"
+example = "She gave a deep sigh."
+example_tr = "Derin bir iç çekti."
+
+[[words]]
+en = "laughter"
+tr = "kahkaha, gülüş"
+example = "The room was filled with laughter."
+example_tr = "Oda kahkahayla doldu."
+
+[[words]]
+en = "cheer"
+tr = "tezahürat yapmak; neşelendirmek"
+example = "The crowd began to cheer."
+example_tr = "Kalabalık tezahürat yapmaya başladı."
+
+[grammar]
+title = "What I need is...: What-cleft"
+text = """
+Cleft (bölünmüş) cümle, bir bilgiyi öne çıkarmak için cümleyi ikiye böler. Türkçedeki "Bana gereken şey...", "Asıl sevdiğim şey..." yapılarına karşılık gelir.
+
+Kuruluş: What + özne + fiil + is / was + vurgulanan kısım.
+
+I need a holiday → What I need is a holiday (Bana gereken şey bir tatil).
+
+I love her honesty → What I love about her is her honesty.
+
+The noise annoyed me → What annoyed me was the noise.
+
+Vurgulanan kısım bir eylemse do kullanılır: What you should do is talk to him (Yapman gereken şey onunla konuşmak). What happened was (that) the car broke down.
+
+The thing / The reason / The place ile benzer yapılar: The thing (that) I don't understand is why he left. The reason (why) I called is to apologise.
+
+Konuşmada bu yapı vurguyu ve tepkiyi taşır; yazıda bir fikri öne çıkarmak için kullanılır.
+"""
+examples = [
+  { en = "What I really need is a long holiday.", tr = "Gerçekten ihtiyacım olan şey uzun bir tatil." },
+  { en = "What surprised me was his calm reaction.", tr = "Beni şaşırtan şey onun sakin tepkisiydi." },
+  { en = "What you should do is apologise.", tr = "Yapman gereken şey özür dilemek." },
+  { en = "The thing I miss most is my mother's cooking.", tr = "En çok özlediğim şey annemin yemekleri." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "What I need ___ a cup of coffee."
+options = ["is", "are", "it"]
+answer = "is"
+tr = "Bana gereken şey bir fincan kahve."
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ me was his attitude."
+options = ["annoyed", "annoying", "annoys it"]
+answer = "annoyed"
+tr = "Beni kızdıran şey tavrıydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "What you should ___ is call her."
+options = ["do", "make", "be"]
+answer = "do"
+tr = "Yapman gereken şey onu aramak."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ I called is to say sorry."
+options = ["reason", "what", "thing why"]
+answer = "reason"
+tr = "Aramamın sebebi özür dilemek."
+
+[[exercises]]
+kind = "gap"
+sentence = "Don't ___! We have plenty of time."
+options = ["panic", "anxiety", "frighten"]
+answer = "panic"
+tr = "Panik yapma! Bol vaktimiz var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I love the view\" cümlesinin vurgulu hali hangisi?"
+options = ["What I love is the view.", "What I love it is the view.", "What do I love is the view."]
+answer = "What I love is the view."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's a pleasure\" ne demek?"
+options = ["Benim için bir zevk.", "Bu bir baskı.", "Bu bir tutku."]
+answer = "Benim için bir zevk."
+
+[[exercises]]
+kind = "order"
+answer = "What surprised me was his calm reaction."
+tr = "Beni şaşırtan şey onun sakin tepkisiydi."
+
+[[exercises]]
+kind = "translate"
+tr = "Bana gereken şey bir tatil."
+answers = ["What I need is a holiday", "What I need is a vacation"]
+
+[[exercises]]
+kind = "translate"
+tr = "Müzik onun tutkusu."
+answers = ["Music is her passion", "Music is his passion"]

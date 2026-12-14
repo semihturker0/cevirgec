@@ -1,0 +1,168 @@
+id = "c1.akademik.kavramlar"
+title = "Akademik kavramlar"
+topics = ["Akademik kelime", "Tanım yapma"]
+fox = "Bir kavramı tanımlamak, onu anlamanın yarısıdır! Bu derste akademik metinlerde en sık karşına çıkacak kavramları öğreneceksin."
+
+[[words]]
+en = "aspect"
+tr = "yön, boyut"
+example = "We need to consider every aspect of the problem."
+example_tr = "Sorunun her yönünü göz önünde bulundurmalıyız."
+
+[[words]]
+en = "impact"
+tr = "etki"
+example = "The impact of technology on society is huge."
+example_tr = "Teknolojinin toplum üzerindeki etkisi çok büyük."
+
+[[words]]
+en = "dynamic"
+tr = "dinamik"
+example = "It's a dynamic and changing field."
+example_tr = "Dinamik ve değişen bir alan."
+
+[[words]]
+en = "domain"
+tr = "alan, saha"
+example = "This is outside my domain."
+example_tr = "Bu benim alanımın dışında."
+
+[[words]]
+en = "cognitive"
+tr = "bilişsel"
+example = "Sleep improves cognitive function."
+example_tr = "Uyku bilişsel işlevi geliştirir."
+
+[[words]]
+en = "explicit"
+tr = "açık, net"
+example = "The instructions were very explicit."
+example_tr = "Talimatlar çok açıktı."
+
+[[words]]
+en = "implicit"
+tr = "örtük, dolaylı"
+example = "There was an implicit criticism in his words."
+example_tr = "Sözlerinde örtük bir eleştiri vardı."
+
+[[words]]
+en = "diverse"
+tr = "çeşitli, farklı"
+example = "London is a diverse city."
+example_tr = "Londra çeşitlilik dolu bir şehir."
+
+[[words]]
+en = "valid"
+tr = "geçerli"
+example = "Is your passport still valid?"
+example_tr = "Pasaportun hâlâ geçerli mi?"
+
+[[words]]
+en = "concept"
+tr = "kavram"
+example = "It's a difficult concept to understand."
+example_tr = "Anlaşılması zor bir kavram."
+
+[[words]]
+en = "context"
+tr = "bağlam"
+example = "You need to read the word in context."
+example_tr = "Kelimeyi bağlamı içinde okuman gerek."
+
+[[words]]
+en = "paradigm"
+tr = "paradigma, model"
+example = "This was a paradigm shift in science."
+example_tr = "Bu bilimde bir paradigma değişimiydi."
+
+[[words]]
+en = "consensus"
+tr = "fikir birliği"
+example = "There is no consensus on this issue."
+example_tr = "Bu konuda bir fikir birliği yok."
+
+[grammar]
+title = "Tanım ve sınıflandırma kalıpları"
+text = """
+Akademik yazıda kavramlar belli kalıplarla tanımlanır:
+
+X is defined as... / X can be defined as...: Democracy can be defined as a system in which people choose their leaders.
+
+X refers to...: Cognitive refers to mental processes such as thinking and memory.
+
+X is a type / form / kind of Y that...: A virus is a type of microorganism that...
+
+Sınıflandırma: X can be divided / classified into three categories. There are two main types of...
+
+Örnek vermek: for example, for instance, such as, e.g.: Some languages, such as Turkish and Finnish, add endings to words.
+
+Açıklama: that is (to say), in other words, i.e.: The results were valid, that is, they measured what they intended to measure.
+"""
+examples = [
+  { en = "Culture can be defined as the shared beliefs of a group.", tr = "Kültür, bir grubun ortak inançları olarak tanımlanabilir." },
+  { en = "The term refers to the way people learn.", tr = "Terim, insanların öğrenme biçimini ifade eder." },
+  { en = "Languages can be divided into several families.", tr = "Diller birkaç aileye ayrılabilir." },
+  { en = "Some cities, such as Tokyo, are very crowded.", tr = "Tokyo gibi bazı şehirler çok kalabalıktır." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Culture can be defined ___ the shared beliefs of a group."
+options = ["as", "like", "to"]
+answer = "as"
+tr = "Kültür, bir grubun ortak inançları olarak tanımlanabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The word 'cognitive' refers ___ thinking and memory."
+options = ["to", "at", "as"]
+answer = "to"
+tr = "'Cognitive' kelimesi düşünme ve hafızayı ifade eder."
+
+[[exercises]]
+kind = "gap"
+sentence = "Animals can be divided ___ several groups."
+options = ["into", "in", "to"]
+answer = "into"
+tr = "Hayvanlar birkaç gruba ayrılabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is no ___ among scientists on this issue."
+options = ["consensus", "context", "domain"]
+answer = "consensus"
+tr = "Bu konuda bilim insanları arasında fikir birliği yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "Is your ticket still ___?"
+options = ["valid", "explicit", "diverse"]
+answer = "valid"
+tr = "Biletin hâlâ geçerli mi?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"explicit\" kelimesinin zıttı hangisi?"
+options = ["implicit", "dynamic", "valid"]
+answer = "implicit"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"in other words\" ne demek?"
+options = ["başka bir deyişle", "diğer kelimelerde", "örneğin"]
+answer = "başka bir deyişle"
+
+[[exercises]]
+kind = "order"
+answer = "You need to read the word in context."
+tr = "Kelimeyi bağlamı içinde okuman gerek."
+
+[[exercises]]
+kind = "translate"
+tr = "Anlaşılması zor bir kavram."
+answers = ["It's a difficult concept to understand", "It is a difficult concept to understand", "It's a concept that is difficult to understand"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu benim alanımın dışında."
+answers = ["This is outside my domain", "That's outside my domain", "This is outside my field"]

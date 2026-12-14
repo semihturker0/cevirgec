@@ -1,0 +1,156 @@
+id = "c1.kisaltma.one-do-so"
+title = "Kırmızı olanı: one, ones, do so"
+topics = ["one / ones", "do so / do that", "Seçim yapmak"]
+fox = "\"Hangi fındığı istersin?\" \"Büyük olanı!\" Bu derste tekrardan kaçınmak için one, ones ve do so kullanmayı öğreneceksin."
+
+[[words]]
+en = "preference"
+tr = "tercih"
+example = "Do you have a preference?"
+example_tr = "Bir tercihin var mı?"
+
+[[words]]
+en = "selection"
+tr = "seçme; seçki"
+example = "The shop has a wide selection of books."
+example_tr = "Dükkânda geniş bir kitap seçkisi var."
+
+[[words]]
+en = "range"
+tr = "yelpaze, çeşit; aralık"
+example = "We offer a wide range of products."
+example_tr = "Geniş bir ürün yelpazesi sunuyoruz."
+
+[[words]]
+en = "variety"
+tr = "çeşitlilik, çeşit"
+example = "I like variety in my diet."
+example_tr = "Beslenmemde çeşitliliği severim."
+
+[[words]]
+en = "select"
+tr = "seçmek"
+example = "Please select a size."
+example_tr = "Lütfen bir beden seçin."
+
+[[words]]
+en = "identical"
+tr = "aynı, tıpatıp"
+example = "The two bags are identical."
+example_tr = "İki çanta tıpatıp aynı."
+
+[[words]]
+en = "equivalent"
+tr = "eşdeğer, karşılık"
+example = "What's the Turkish equivalent of this word?"
+example_tr = "Bu kelimenin Türkçe karşılığı ne?"
+
+[[words]]
+en = "model"
+tr = "model"
+example = "This is the latest model."
+example_tr = "Bu en son model."
+
+[[words]]
+en = "item"
+tr = "ürün, madde, kalem"
+example = "Each item costs five pounds."
+example_tr = "Her ürün beş sterlin."
+
+[[words]]
+en = "stock"
+tr = "stok; hisse senedi"
+example = "Is this item in stock?"
+example_tr = "Bu ürün stokta var mı?"
+
+[[words]]
+en = "sort"
+tr = "tür; sıralamak"
+example = "What sort of music do you like?"
+example_tr = "Ne tür müzik seversin?"
+
+[grammar]
+title = "one / ones, do so"
+text = """
+Aynı ismi tekrarlamamak için sayılabilen isimlerin yerine one (tekil) ve ones (çoğul) kullanılır.
+
+I don't like this shirt. Can I see the blue one? (mavi olanı)
+
+These shoes are too small. Do you have bigger ones?
+
+"Which bag is yours?" "The one on the left."
+
+Sayılamayan isimlerle one kullanılmaz: "I want some cold water, not hot one" yanlış; ...not hot water ya da not hot.
+
+Fiil öbeğinin yerine do so (resmî), do that / do it (günlük): He promised to call, but he didn't do so (Aramaya söz verdi ama aramadı). If you want to leave early, you can do that.
+
+Sahiplikte zamir yeter: This isn't my phone; mine is black.
+"""
+examples = [
+  { en = "I don't like this one. Can I try the red one?", tr = "Bunu beğenmedim. Kırmızı olanı deneyebilir miyim?" },
+  { en = "My old shoes were comfortable, but the new ones hurt.", tr = "Eski ayakkabılarım rahattı ama yenileri acıtıyor." },
+  { en = "She was asked to resign, and she did so the next day.", tr = "İstifa etmesi istendi ve ertesi gün istifa etti." },
+  { en = "Which one do you prefer?", tr = "Hangisini tercih edersin?" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I don't want the black shoes; I want the brown ___."
+options = ["ones", "one", "it"]
+answer = "ones"
+tr = "Siyah ayakkabıları istemiyorum; kahverengi olanları istiyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Which car is yours? The ___ next to the tree."
+options = ["one", "ones", "it"]
+answer = "one"
+tr = "Hangi araba senin? Ağacın yanındaki."
+
+[[exercises]]
+kind = "gap"
+sentence = "He promised to help, but he never did ___."
+options = ["so", "one", "it so"]
+answer = "so"
+tr = "Yardım edeceğine söz verdi ama hiç etmedi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Is this jacket in ___ in a smaller size?"
+options = ["stock", "range", "selection"]
+answer = "stock"
+tr = "Bu ceketin daha küçük bedeni stokta var mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "What ___ of films do you like?"
+options = ["sort", "range", "item"]
+answer = "sort"
+tr = "Ne tür filmlerden hoşlanırsın?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I'd like a coffee, a large one.", "I'd like a coffee, a large ones.", "I'd like a coffee, a large it."]
+answer = "I'd like a coffee, a large one."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"identical\" ne demek?"
+options = ["tıpatıp aynı", "eşsiz", "tanıdık"]
+answer = "tıpatıp aynı"
+
+[[exercises]]
+kind = "order"
+answer = "Can I try the red one?"
+tr = "Kırmızı olanı deneyebilir miyim?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bir tercihin var mı?"
+answers = ["Do you have a preference", "Have you got a preference"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu en son model."
+answers = ["This is the latest model", "It's the latest model", "It is the latest model"]

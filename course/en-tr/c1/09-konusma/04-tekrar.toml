@@ -1,0 +1,67 @@
+id = "c1.konusma.tekrar"
+title = "Tekrar: Konuşma dili"
+topics = ["Tekrar"]
+fox = "Bu arada, tekrar zamanı! Aşağı yukarı on soru var, en azından bitince rahatlarsın."
+
+[[exercises]]
+kind = "gap"
+sentence = "The food was cold. ___ said that, the service was great."
+options = ["Having", "Had", "Have"]
+answer = "Having"
+tr = "Yemek soğuktu. Bununla birlikte servis harikaydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We'll arrive at nine ___ so."
+options = ["or", "and", "give"]
+answer = "or"
+tr = "Dokuz civarında varırız."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ of coffee, shall we have a break?"
+options = ["Speaking", "Saying", "Telling"]
+answer = "Speaking"
+tr = "Kahve demişken, mola verelim mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll ___ up with an email tomorrow."
+options = ["follow", "wrap", "sum"]
+answer = "follow"
+tr = "Yarın bir e-postayla takip edeceğim."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's three hours, give ___ take."
+options = ["or", "and", "nor"]
+answer = "or"
+tr = "Artı eksi üç saat."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi bir toplantıyı bitirir?"
+options = ["Let's wrap up here.", "Shall we get started?", "Could I just come in here?"]
+answer = "Let's wrap up here."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Mind you\" ne işe yarar?"
+options = ["Önceki söze bir kısıt ekler.", "Konuyu değiştirir.", "Toplantıyı başlatır."]
+answer = "Önceki söze bir kısıt ekler."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"somewhat\" kelimesine en yakın olan hangisi?"
+options = ["a bit", "whatsoever", "exactly"]
+answer = "a bit"
+
+[[exercises]]
+kind = "order"
+answer = "Sorry to interrupt, but I have a question."
+tr = "Sözünü kestiğim için özür dilerim ama bir sorum var."
+
+[[exercises]]
+kind = "translate"
+tr = "Genel olarak sana katılıyorum."
+answers = ["On the whole, I agree with you", "On the whole I agree with you", "Overall, I agree with you", "Generally, I agree with you"]

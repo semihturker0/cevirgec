@@ -1,0 +1,164 @@
+id = "c1.kesinlik.could-have-been"
+title = "Olmuş olabilir: Geçmişle ilgili ince tahminler"
+topics = ["Geçmiş için olasılık", "Tarih ve arkeoloji"]
+fox = "Bu taş alet binlerce yıl önce bir avcıya ait olmuş olabilir! Bu derste geçmişle ilgili tahminleri incelikle ifade etmeyi öğreneceksin."
+
+[[words]]
+en = "archaeology"
+tr = "arkeoloji"
+example = "She studied archaeology at university."
+example_tr = "Üniversitede arkeoloji okudu."
+
+[[words]]
+en = "civilization"
+tr = "uygarlık"
+example = "Egypt was a great ancient civilization."
+example_tr = "Mısır büyük bir antik uygarlıktı."
+
+[[words]]
+en = "ancestor"
+tr = "ata"
+example = "Our ancestor came from Central Asia."
+example_tr = "Atamız Orta Asya'dan geldi."
+
+[[words]]
+en = "fossil"
+tr = "fosil"
+example = "They found a fossil in the rock."
+example_tr = "Kayada bir fosil buldular."
+
+[[words]]
+en = "evolve"
+tr = "evrimleşmek, gelişmek"
+example = "Languages evolve over time."
+example_tr = "Diller zamanla gelişir."
+
+[[words]]
+en = "evolution"
+tr = "evrim"
+example = "Darwin wrote about evolution."
+example_tr = "Darwin evrim hakkında yazdı."
+
+[[words]]
+en = "myth"
+tr = "mit, efsane"
+example = "It's just a myth."
+example_tr = "Bu sadece bir efsane."
+
+[[words]]
+en = "ritual"
+tr = "ritüel, tören"
+example = "It was part of a religious ritual."
+example_tr = "Dini bir ritüelin parçasıydı."
+
+[[words]]
+en = "primitive"
+tr = "ilkel"
+example = "They used primitive tools."
+example_tr = "İlkel aletler kullandılar."
+
+[[words]]
+en = "remains"
+tr = "kalıntılar"
+example = "They found the remains of a Roman house."
+example_tr = "Bir Roma evinin kalıntılarını buldular."
+
+[[words]]
+en = "trace"
+tr = "iz; izini sürmek"
+example = "There was no trace of the ship."
+example_tr = "Gemiden hiçbir iz yoktu."
+
+[[words]]
+en = "conserve"
+tr = "korumak, muhafaza etmek"
+example = "We must conserve these old buildings."
+example_tr = "Bu eski binaları korumalıyız."
+
+[grammar]
+title = "Geçmiş için olasılık: may have, could have been, must have"
+text = """
+B1'de must have ve can't have'i gördün. C1'de dereceleri ve süreç anlatımını genişletiyoruz.
+
+may / might / could have + üçüncü hal: belki oldu. The city may have been destroyed by an earthquake.
+
+may well have: büyük ihtimalle oldu. They may well have used this as a temple.
+
+must have / can't have / couldn't have: neredeyse kesin oldu / olmadı.
+
+Süreç için have been + -ing: They must have been living here for centuries (Yüzyıllardır burada yaşıyor olmalılar).
+
+Edilgen için have been + üçüncü hal: The tools could have been used for hunting (Aletler avcılık için kullanılmış olabilir).
+
+could have ile could farkı: could have + üçüncü hal geçmiş için olasılık ya da kaçırılmış fırsat; could + yalın fiil şimdi ya da gelecek için olasılık.
+
+Akademik dilde temkin: It is thought that..., There is some evidence that..., This suggests that...
+"""
+examples = [
+  { en = "The city may have been destroyed by a flood.", tr = "Şehir bir selle yıkılmış olabilir." },
+  { en = "These tools must have been used for hunting.", tr = "Bu aletler avcılık için kullanılmış olmalı." },
+  { en = "People could have been living here 10,000 years ago.", tr = "İnsanlar 10.000 yıl önce burada yaşıyor olabilir." },
+  { en = "The story can't have been true.", tr = "Hikâye doğru olmuş olamaz." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The temple may have ___ built by the Romans."
+options = ["been", "be", "being"]
+answer = "been"
+tr = "Tapınak Romalılar tarafından inşa edilmiş olabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "They must have been ___ here for centuries."
+options = ["living", "lived", "live"]
+answer = "living"
+tr = "Yüzyıllardır burada yaşıyor olmalılar."
+
+[[exercises]]
+kind = "gap"
+sentence = "The fire ___ have started in the kitchen; nobody was there."
+options = ["can't", "must", "may well"]
+answer = "can't"
+tr = "Yangın mutfakta başlamış olamaz; orada kimse yoktu."
+
+[[exercises]]
+kind = "gap"
+sentence = "There was no ___ of the missing ship."
+options = ["trace", "myth", "ritual"]
+answer = "trace"
+tr = "Kayıp gemiden hiçbir iz yoktu."
+
+[[exercises]]
+kind = "gap"
+sentence = "They found the ___ of an ancient city."
+options = ["remains", "remain", "remaining"]
+answer = "remains"
+tr = "Antik bir şehrin kalıntılarını buldular."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The vase could have been used for wine\" ne demek?"
+options = ["Vazo şarap için kullanılmış olabilir.", "Vazo şarap için kullanılmalı.", "Vazo şarap için kullanılamaz."]
+answer = "Vazo şarap için kullanılmış olabilir."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"primitive\" ne demek?"
+options = ["ilkel", "öncelikli", "özel"]
+answer = "ilkel"
+
+[[exercises]]
+kind = "order"
+answer = "The city may have been destroyed by a flood."
+tr = "Şehir bir selle yıkılmış olabilir."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu sadece bir efsane."
+answers = ["It's just a myth", "It is just a myth", "It's only a myth", "This is just a myth"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kayada bir fosil buldular."
+answers = ["They found a fossil in the rock"]

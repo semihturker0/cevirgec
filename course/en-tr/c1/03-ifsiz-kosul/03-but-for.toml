@@ -1,0 +1,162 @@
+id = "c1.ifsiz.but-for"
+title = "Sen olmasaydın: but for, supposing, otherwise"
+topics = ["but for / without / supposing / otherwise", "Sözleşmeler ve para"]
+fox = "Senin yardımın olmasaydı bu kışı atlatamazdım! Bu derste koşulu isimle ya da başka bağlaçlarla kurmayı öğreneceksin."
+
+[[words]]
+en = "liability"
+tr = "yükümlülük, sorumluluk"
+example = "The company accepts no liability for lost items."
+example_tr = "Şirket kaybolan eşyalar için sorumluluk kabul etmez."
+
+[[words]]
+en = "compensation"
+tr = "tazminat"
+example = "They received compensation for the damage."
+example_tr = "Hasar için tazminat aldılar."
+
+[[words]]
+en = "fee"
+tr = "ücret, harç"
+example = "Is there a fee for this service?"
+example_tr = "Bu hizmet için bir ücret var mı?"
+
+[[words]]
+en = "clause"
+tr = "madde (sözleşme); yan cümle"
+example = "Read this clause carefully."
+example_tr = "Bu maddeyi dikkatlice okuyun."
+
+[[words]]
+en = "entitle"
+tr = "hak vermek"
+example = "This ticket will entitle you to free entry."
+example_tr = "Bu bilet sana ücretsiz giriş hakkı verir."
+
+[[words]]
+en = "consent"
+tr = "rıza, izin"
+example = "They can't do it without your consent."
+example_tr = "Senin rızan olmadan bunu yapamazlar."
+
+[[words]]
+en = "deposit"
+tr = "depozito, kapora; yatırmak"
+example = "We paid a deposit for the flat."
+example_tr = "Daire için depozito ödedik."
+
+[[words]]
+en = "expenditure"
+tr = "harcama, gider"
+example = "Government expenditure has increased."
+example_tr = "Kamu harcaması arttı."
+
+[[words]]
+en = "deficit"
+tr = "açık (bütçe)"
+example = "The country has a large budget deficit."
+example_tr = "Ülkenin büyük bir bütçe açığı var."
+
+[[words]]
+en = "loss"
+tr = "kayıp, zarar"
+example = "The company made a loss this year."
+example_tr = "Şirket bu yıl zarar etti."
+
+[[words]]
+en = "procedure"
+tr = "işlem, prosedür"
+example = "What is the procedure for a refund?"
+example_tr = "Para iadesi için işlem nedir?"
+
+[[words]]
+en = "regulation"
+tr = "yönetmelik, düzenleme"
+example = "This regulation protects workers."
+example_tr = "Bu yönetmelik çalışanları koruyor."
+
+[grammar]
+title = "Koşulun başka yolları"
+text = """
+if dışında koşul bildiren yapılar:
+
+but for / without + isim (olmasaydı): But for your help, I would have failed (Senin yardımın olmasaydı başaramazdım). Without water, nothing could live.
+
+supposing / suppose / what if (... farz edelim, ya ... olursa): Supposing you lost your job, what would you do? What if it rains?
+
+otherwise (yoksa, aksi halde): We must leave now; otherwise, we'll miss the train.
+
+provided / as long as / on condition that (şartıyla): You can borrow it on condition that you return it tomorrow.
+
+even if (-se bile): I'll go even if it rains.
+
+if it weren't for / if it hadn't been for (...olmasaydı): If it weren't for my family, I would have moved abroad.
+"""
+examples = [
+  { en = "But for the rain, the match would have finished.", tr = "Yağmur olmasaydı maç bitecekti." },
+  { en = "Supposing you won a million pounds, what would you do?", tr = "Bir milyon sterlin kazandığını farz et, ne yapardın?" },
+  { en = "You can use the room on condition that you leave it clean.", tr = "Temiz bırakman şartıyla odayı kullanabilirsin." },
+  { en = "If it hadn't been for you, I would have given up.", tr = "Sen olmasaydın vazgeçerdim." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "But ___ your advice, I would have made a mistake."
+options = ["for", "of", "without"]
+answer = "for"
+tr = "Senin tavsiyen olmasaydı bir hata yapardım."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you lost your keys, what would you do?"
+options = ["Supposing", "Otherwise", "Unless"]
+answer = "Supposing"
+tr = "Anahtarlarını kaybettiğini farz et, ne yapardın?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Hurry up; ___, we'll be late."
+options = ["otherwise", "supposing", "but for"]
+answer = "otherwise"
+tr = "Acele et; yoksa geç kalacağız."
+
+[[exercises]]
+kind = "gap"
+sentence = "If it ___ for my parents, I couldn't have studied."
+options = ["hadn't been", "wasn't been", "weren't been"]
+answer = "hadn't been"
+tr = "Annemle babam olmasaydı okuyamazdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "They can't do it without your ___."
+options = ["consent", "deficit", "clause"]
+answer = "consent"
+tr = "Senin rızan olmadan bunu yapamazlar."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"But for the traffic, we'd have arrived on time\" ne demek?"
+options = ["Trafik olmasaydı zamanında varırdık.", "Trafiğe rağmen zamanında vardık.", "Trafik için zamanında vardık."]
+answer = "Trafik olmasaydı zamanında varırdık."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The company made a loss\" ne demek?"
+options = ["Şirket zarar etti.", "Şirket kayboldu.", "Şirket kâr etti."]
+answer = "Şirket zarar etti."
+
+[[exercises]]
+kind = "order"
+answer = "What if it rains tomorrow?"
+tr = "Ya yarın yağmur yağarsa?"
+
+[[exercises]]
+kind = "translate"
+tr = "Bu hizmet için bir ücret var mı?"
+answers = ["Is there a fee for this service", "Is there a charge for this service"]
+
+[[exercises]]
+kind = "translate"
+tr = "Daire için depozito ödedik."
+answers = ["We paid a deposit for the flat", "We paid a deposit for the apartment"]

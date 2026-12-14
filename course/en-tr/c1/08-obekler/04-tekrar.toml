@@ -1,0 +1,67 @@
+id = "c1.obekler.tekrar"
+title = "Tekrar: Sözcük öbekleri"
+topics = ["Tekrar"]
+fox = "Bu tekrar zor bir meydan okuma oluşturabilir, ama sen onu kolayca ele alırsın!"
+
+[[exercises]]
+kind = "gap"
+sentence = "We must ___ the problem immediately."
+options = ["tackle", "pose", "boost"]
+answer = "tackle"
+tr = "Sorunu hemen ele almalıyız."
+
+[[exercises]]
+kind = "gap"
+sentence = "Did you manage to ___ the deadline?"
+options = ["meet", "make", "reach to"]
+answer = "meet"
+tr = "Son teslim tarihine yetiştirebildin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ forward an interesting proposal."
+options = ["put", "brought", "came"]
+answer = "put"
+tr = "İlginç bir öneri öne sürdü."
+
+[[exercises]]
+kind = "gap"
+sentence = "It turned out ___ a mistake."
+options = ["to be", "being", "be"]
+answer = "to be"
+tr = "Bir hata olduğu ortaya çıktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The video went ___ overnight."
+options = ["viral", "virus", "spread"]
+answer = "viral"
+tr = "Video bir gecede internette yayıldı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğal bir collocation?"
+options = ["take a risk", "make a risk", "do a risk"]
+answer = "take a risk"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"rule out\" ne demek?"
+options = ["olasılık dışı bırakmak", "kural koymak", "yönetmek"]
+answer = "olasılık dışı bırakmak"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"come up with\" fiilinden sonra zamir nereye gelir?"
+options = ["Sona: come up with it", "Ortaya: come it up with", "Başa: it come up with"]
+answer = "Sona: come up with it"
+
+[[exercises]]
+kind = "order"
+answer = "The scientists carried out several experiments."
+tr = "Bilim insanları birkaç deney yürüttü."
+
+[[exercises]]
+kind = "translate"
+tr = "Maç canlı yayınlanacak."
+answers = ["The match will be broadcast live", "The game will be broadcast live", "The match will be shown live"]

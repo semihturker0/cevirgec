@@ -1,0 +1,162 @@
+id = "c1.ifsiz.resmi-yazisma"
+title = "Resmî yazışma"
+topics = ["Resmî e-posta", "Should you ...", "Kibar kalıplar"]
+fox = "Sayın okur, herhangi bir sorunuz olursa lütfen bizimle iletişime geçin! Bu derste resmî e-postaların kalıplarını öğreneceksin."
+
+[[words]]
+en = "assistance"
+tr = "yardım, destek"
+example = "Thank you for your assistance."
+example_tr = "Yardımınız için teşekkür ederim."
+
+[[words]]
+en = "inform"
+tr = "bilgilendirmek"
+example = "Please inform us of any changes."
+example_tr = "Lütfen değişiklikleri bize bildirin."
+
+[[words]]
+en = "regard"
+tr = "saygı; görmek, saymak"
+example = "I regard him as a friend."
+example_tr = "Onu bir arkadaş olarak görüyorum."
+
+[[words]]
+en = "attach"
+tr = "eklemek, iliştirmek"
+example = "I attach my CV to this email."
+example_tr = "Özgeçmişimi bu e-postaya ekliyorum."
+
+[[words]]
+en = "further"
+tr = "daha fazla, ek"
+example = "For further information, visit our website."
+example_tr = "Daha fazla bilgi için web sitemizi ziyaret edin."
+
+[[words]]
+en = "prompt"
+tr = "hızlı, dakik; teşvik etmek"
+example = "Thank you for your prompt reply."
+example_tr = "Hızlı cevabınız için teşekkürler."
+
+[[words]]
+en = "submit"
+tr = "sunmak, teslim etmek"
+example = "Please submit the form by Friday."
+example_tr = "Lütfen formu cumaya kadar teslim edin."
+
+[[words]]
+en = "approval"
+tr = "onay"
+example = "We are waiting for approval."
+example_tr = "Onay bekliyoruz."
+
+[[words]]
+en = "approve"
+tr = "onaylamak"
+example = "Did the manager approve the plan?"
+example_tr = "Müdür planı onayladı mı?"
+
+[[words]]
+en = "specify"
+tr = "belirtmek"
+example = "Please specify the date."
+example_tr = "Lütfen tarihi belirtin."
+
+[[words]]
+en = "accompany"
+tr = "eşlik etmek"
+example = "An adult must accompany each child."
+example_tr = "Her çocuğa bir yetişkin eşlik etmeli."
+
+[[words]]
+en = "draft"
+tr = "taslak; taslak yazmak"
+example = "Can you send me the first draft?"
+example_tr = "Bana ilk taslağı gönderebilir misin?"
+
+[grammar]
+title = "Resmî e-postanın kalıpları"
+text = """
+Resmî yazışmada kısaltma kullanılmaz, cümleler daha uzun ve kibardır.
+
+Başlangıç: Dear Mr Smith / Dear Ms Yılmaz (adı biliyorsan), Dear Sir or Madam (bilmiyorsan).
+
+Amaç: I am writing to enquire about... / I am writing with regard to...
+
+Ek: Please find attached... / I attach...
+
+Rica: I would be grateful if you could... / Could you possibly...?
+
+Koşul (bu ünitenin yapısı): Should you require any further information, please do not hesitate to contact me.
+
+Kapanış: I look forward to hearing from you (to'dan sonra -ing!). Yours sincerely (adı biliyorsan), Yours faithfully (bilmiyorsan), Kind regards / Best regards (yarı resmî).
+"""
+examples = [
+  { en = "I am writing with regard to your advertisement.", tr = "İlanınızla ilgili olarak yazıyorum." },
+  { en = "Please find attached my CV.", tr = "Özgeçmişim ektedir." },
+  { en = "I would be grateful if you could send me more information.", tr = "Bana daha fazla bilgi gönderebilirseniz minnettar olurum." },
+  { en = "I look forward to hearing from you.", tr = "Cevabınızı bekliyorum." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "I look forward to ___ from you."
+options = ["hearing", "hear", "heard"]
+answer = "hearing"
+tr = "Cevabınızı bekliyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Please find ___ my application."
+options = ["attached", "attach", "attaching"]
+answer = "attached"
+tr = "Başvurum ektedir."
+
+[[exercises]]
+kind = "gap"
+sentence = "I would be grateful ___ you could reply soon."
+options = ["if", "that", "should"]
+answer = "if"
+tr = "Yakında cevap verebilirseniz minnettar olurum."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you require further details, please contact me."
+options = ["Should", "Had", "Were"]
+answer = "Should"
+tr = "Daha fazla ayrıntıya ihtiyacınız olursa lütfen benimle iletişime geçin."
+
+[[exercises]]
+kind = "gap"
+sentence = "Thank you for your ___ reply."
+options = ["prompt", "further", "draft"]
+answer = "prompt"
+tr = "Hızlı cevabınız için teşekkürler."
+
+[[exercises]]
+kind = "choice"
+prompt = "Alıcının adını bilmiyorsan e-postayı nasıl bitirirsin?"
+options = ["Yours faithfully", "Yours sincerely", "See you soon"]
+answer = "Yours faithfully"
+
+[[exercises]]
+kind = "choice"
+prompt = "Resmî e-postaya hangisi uygun?"
+options = ["I am writing to enquire about the course.", "Hi! What's up with the course?", "Gimme info about the course."]
+answer = "I am writing to enquire about the course."
+
+[[exercises]]
+kind = "order"
+answer = "I look forward to hearing from you."
+tr = "Cevabınızı bekliyorum."
+
+[[exercises]]
+kind = "translate"
+tr = "Yardımınız için teşekkür ederim."
+answers = ["Thank you for your assistance", "Thank you for your help", "Thanks for your assistance"]
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen tarihi belirtin."
+answers = ["Please specify the date"]

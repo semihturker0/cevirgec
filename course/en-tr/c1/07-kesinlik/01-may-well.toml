@@ -1,0 +1,162 @@
+id = "c1.kesinlik.may-well"
+title = "Pekâlâ olabilir: may well, bound to"
+topics = ["Olasılık dereceleri", "Gelecek tahminleri"]
+fox = "Bu kış pekâlâ sert geçebilir, ama yine de fındık toplamaya devam etsem iyi olur! Bu derste olasılığın ince derecelerini öğreneceksin."
+
+[[words]]
+en = "likelihood"
+tr = "olasılık"
+example = "What's the likelihood of success?"
+example_tr = "Başarı olasılığı ne?"
+
+[[words]]
+en = "probability"
+tr = "olasılık, ihtimal"
+example = "The probability of rain is high."
+example_tr = "Yağmur ihtimali yüksek."
+
+[[words]]
+en = "uncertainty"
+tr = "belirsizlik"
+example = "There is a lot of uncertainty about the future."
+example_tr = "Gelecekle ilgili çok belirsizlik var."
+
+[[words]]
+en = "inevitably"
+tr = "kaçınılmaz olarak"
+example = "Inevitably, prices will rise."
+example_tr = "Fiyatlar kaçınılmaz olarak artacak."
+
+[[words]]
+en = "potential"
+tr = "potansiyel, olası"
+example = "She has great potential."
+example_tr = "Büyük bir potansiyeli var."
+
+[[words]]
+en = "potentially"
+tr = "potansiyel olarak"
+example = "This could potentially save lives."
+example_tr = "Bu potansiyel olarak hayat kurtarabilir."
+
+[[words]]
+en = "scenario"
+tr = "senaryo, olası durum"
+example = "In the worst scenario, we lose everything."
+example_tr = "En kötü senaryoda her şeyi kaybederiz."
+
+[[words]]
+en = "anticipate"
+tr = "öngörmek, beklemek"
+example = "We didn't anticipate any problems."
+example_tr = "Hiçbir sorun öngörmemiştik."
+
+[[words]]
+en = "virtually"
+tr = "neredeyse, hemen hemen"
+example = "It's virtually impossible."
+example_tr = "Neredeyse imkânsız."
+
+[[words]]
+en = "evident"
+tr = "açık, belli"
+example = "It was evident that she was tired."
+example_tr = "Yorgun olduğu belliydi."
+
+[[words]]
+en = "definite"
+tr = "kesin, belirli"
+example = "We need a definite answer."
+example_tr = "Kesin bir cevaba ihtiyacımız var."
+
+[[words]]
+en = "approximate"
+tr = "yaklaşık"
+example = "What's the approximate cost?"
+example_tr = "Yaklaşık maliyet ne?"
+
+[grammar]
+title = "may well, might as well, be bound to"
+text = """
+B1'de might, may, must ile olasılık anlattın. C1'de bunlara incelik katılır.
+
+may well / might well / could well: güçlü bir olasılık (büyük ihtimalle). It may well rain later (Sonra pekâlâ yağmur yağabilir). She could well be right.
+
+might as well / may as well: daha iyi bir seçenek olmadığı için. There's nothing on TV; we might as well go to bed (Televizyonda bir şey yok, yatsak iyi olur).
+
+be bound to / be sure to: neredeyse kesin. He's bound to be late; he always is (Kesin geç kalacak).
+
+be likely / unlikely to: muhtemel / muhtemel değil. Prices are likely to rise. It's unlikely to snow.
+
+There's a good / slim chance (that)...: There's a slim chance we'll win (Kazanma şansımız çok az).
+
+Zarflarla dereceler: definitely > almost certainly > probably > possibly > probably not > almost certainly not > definitely not.
+"""
+examples = [
+  { en = "Take an umbrella; it may well rain this afternoon.", tr = "Şemsiye al; bu öğleden sonra pekâlâ yağmur yağabilir." },
+  { en = "The shop's closed, so we might as well go home.", tr = "Dükkân kapalı, eve gitsek iyi olur." },
+  { en = "Don't worry, she's bound to call.", tr = "Merak etme, kesin arayacak." },
+  { en = "There's a slim chance that the plan will work.", tr = "Planın işe yarama ihtimali çok düşük." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "He may ___ be right about this."
+options = ["well", "good", "as well as"]
+answer = "well"
+tr = "Bu konuda pekâlâ haklı olabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "The bus isn't coming. We might ___ walk."
+options = ["as well", "well", "so well"]
+answer = "as well"
+tr = "Otobüs gelmiyor. Yürüsek iyi olur."
+
+[[exercises]]
+kind = "gap"
+sentence = "She's ___ to win; she's the best player."
+options = ["bound", "likelihood", "evident"]
+answer = "bound"
+tr = "Kesin kazanacak; en iyi oyuncu o."
+
+[[exercises]]
+kind = "gap"
+sentence = "There's only a ___ chance we'll finish today."
+options = ["slim", "thin of", "bound"]
+answer = "slim"
+tr = "Bugün bitirme şansımız çok az."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's ___ impossible to get tickets now."
+options = ["virtually", "definite", "potential"]
+answer = "virtually"
+tr = "Şu an bilet bulmak neredeyse imkânsız."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi en kesin?"
+options = ["He's bound to be late.", "He may be late.", "He might be late."]
+answer = "He's bound to be late."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"We might as well go home\" ne anlatır?"
+options = ["Başka seçenek olmadığı için eve gitsek iyi olur.", "Kesin eve gideceğiz.", "Eve gitmememiz gerek."]
+answer = "Başka seçenek olmadığı için eve gitsek iyi olur."
+
+[[exercises]]
+kind = "order"
+answer = "It may well rain later."
+tr = "Sonra pekâlâ yağmur yağabilir."
+
+[[exercises]]
+kind = "translate"
+tr = "Kesin bir cevaba ihtiyacımız var."
+answers = ["We need a definite answer", "We need a clear answer"]
+
+[[exercises]]
+kind = "translate"
+tr = "Büyük bir potansiyeli var."
+answers = ["She has great potential", "He has great potential", "She has a lot of potential", "He has a lot of potential"]

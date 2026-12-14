@@ -1,0 +1,67 @@
+id = "c1.kesinlik.tekrar"
+title = "Tekrar: Kesinlik dereceleri"
+topics = ["Tekrar"]
+fox = "Bu tekrarı pekâlâ kolayca geçebilirsin; hatta kesin geçeceksin!"
+
+[[exercises]]
+kind = "gap"
+sentence = "She may ___ be the best candidate."
+options = ["well", "as well", "good"]
+answer = "well"
+tr = "Pekâlâ en iyi aday o olabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's raining anyway, so we might ___ stay in."
+options = ["as well", "well", "so"]
+answer = "as well"
+tr = "Zaten yağmur yağıyor, evde kalsak iyi olur."
+
+[[exercises]]
+kind = "gap"
+sentence = "They ___ have been waiting for hours; they look exhausted."
+options = ["must", "can't", "might as well"]
+answer = "must"
+tr = "Saatlerdir bekliyor olmalılar; bitkin görünüyorlar."
+
+[[exercises]]
+kind = "gap"
+sentence = "The letter could have ___ written by a child."
+options = ["been", "be", "being"]
+answer = "been"
+tr = "Mektup bir çocuk tarafından yazılmış olabilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is a serious risk ___ flooding."
+options = ["of", "to", "for"]
+answer = "of"
+tr = "Ciddi bir sel riski var."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi \"neredeyse kesin\" anlamına gelir?"
+options = ["be bound to", "might", "may possibly"]
+answer = "be bound to"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"uncertainty\" ne demek?"
+options = ["belirsizlik", "kesinlik", "olasılık"]
+answer = "belirsizlik"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Pollution poses a threat to wildlife.", "Pollution makes a threat to wildlife.", "Pollution poses a threat for wildlife of."]
+answer = "Pollution poses a threat to wildlife."
+
+[[exercises]]
+kind = "order"
+answer = "There is a slim chance that we will win."
+tr = "Kazanma şansımız çok az."
+
+[[exercises]]
+kind = "translate"
+tr = "Neredeyse imkânsız."
+answers = ["It's virtually impossible", "It is virtually impossible", "It's almost impossible", "It is almost impossible"]

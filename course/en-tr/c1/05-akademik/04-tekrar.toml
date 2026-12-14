@@ -1,0 +1,67 @@
+id = "c1.akademik.tekrar"
+title = "Tekrar: Akademik dil"
+topics = ["Tekrar"]
+fox = "Bu ünitenin değerlendirmesi, yani tekrarı, şimdi başlıyor! Kaynak: tilki (2026)."
+
+[[exercises]]
+kind = "gap"
+sentence = "There was a significant ___ in sales last year."
+options = ["decline", "declined", "declining"]
+answer = "decline"
+tr = "Geçen yıl satışlarda kayda değer bir düşüş oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "The term refers ___ a specific type of memory."
+options = ["to", "at", "on"]
+answer = "to"
+tr = "Terim belirli bir hafıza türünü ifade eder."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ Jones (2018), the theory is incomplete."
+options = ["According to", "As to", "Refers to"]
+answer = "According to"
+tr = "Jones'a (2018) göre teori eksik."
+
+[[exercises]]
+kind = "gap"
+sentence = "The data were ___ using special software."
+options = ["analysed", "analysis", "analyse"]
+answer = "analysed"
+tr = "Veriler özel bir yazılımla analiz edildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is no ___ evidence for this claim."
+options = ["empirical", "cognitive", "diverse"]
+answer = "empirical"
+tr = "Bu iddia için gözleme dayalı bir kanıt yok."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"conclude\" fiilinin ismi hangisi?"
+options = ["conclusion", "concludement", "conclusive"]
+answer = "conclusion"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi kibar bir akademik eleştiridir?"
+options = ["The sample may not be large enough.", "This study is stupid.", "The authors are wrong about everything."]
+answer = "The sample may not be large enough."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"context\" ne demek?"
+options = ["bağlam", "içerik", "kavram"]
+answer = "bağlam"
+
+[[exercises]]
+kind = "order"
+answer = "Culture can be defined as the shared beliefs of a group."
+tr = "Kültür, bir grubun ortak inançları olarak tanımlanabilir."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu konuda bir fikir birliği yok."
+answers = ["There is no consensus on this issue", "There's no consensus on this issue", "There is no consensus on this matter"]

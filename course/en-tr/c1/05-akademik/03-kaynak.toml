@@ -1,0 +1,176 @@
+id = "c1.akademik.kaynak"
+title = "Kaynak göstermek ve eleştirmek"
+topics = ["Alıntı ve kaynak", "Akademik eleştiri"]
+fox = "Baykuş profesör der ki: \"Bir fikri kullanıyorsan sahibini göster!\" Bu derste kaynak göstermeyi ve bir çalışmayı eleştirmeyi öğreneceksin."
+
+[[words]]
+en = "cite"
+tr = "alıntı yapmak, kaynak göstermek"
+example = "You must cite your sources."
+example_tr = "Kaynaklarını göstermelisin."
+
+[[words]]
+en = "reference"
+tr = "kaynak, atıf; değinmek"
+example = "Add the reference at the end."
+example_tr = "Kaynağı sona ekle."
+
+[[words]]
+en = "publish"
+tr = "yayımlamak"
+example = "They want to publish the study next year."
+example_tr = "Çalışmayı gelecek yıl yayımlamak istiyorlar."
+
+[[words]]
+en = "journal"
+tr = "dergi (bilimsel); günlük"
+example = "The article appeared in a medical journal."
+example_tr = "Makale tıbbi bir dergide çıktı."
+
+[[words]]
+en = "thesis"
+tr = "tez"
+example = "She is writing her thesis on climate change."
+example_tr = "İklim değişikliği üzerine tezini yazıyor."
+
+[[words]]
+en = "abstract"
+tr = "özet (makale); soyut"
+example = "Read the abstract first."
+example_tr = "Önce özeti oku."
+
+[[words]]
+en = "conclude"
+tr = "sonuca varmak, bitirmek"
+example = "The authors conclude that more research is needed."
+example_tr = "Yazarlar daha fazla araştırma gerektiği sonucuna varıyor."
+
+[[words]]
+en = "illustrate"
+tr = "örneklemek, göstermek"
+example = "This example will illustrate the point."
+example_tr = "Bu örnek konuyu açıklayacak."
+
+[[words]]
+en = "demonstrate"
+tr = "göstermek, kanıtlamak"
+example = "The study aims to demonstrate a link."
+example_tr = "Çalışma bir bağlantıyı göstermeyi amaçlıyor."
+
+[[words]]
+en = "critique"
+tr = "eleştiri; eleştirmek"
+example = "She wrote a critique of the theory."
+example_tr = "Teori hakkında bir eleştiri yazdı."
+
+[[words]]
+en = "review"
+tr = "inceleme; gözden geçirmek"
+example = "Please review the document before Friday."
+example_tr = "Lütfen belgeyi cumadan önce gözden geçir."
+
+[[words]]
+en = "plausible"
+tr = "akla yatkın, makul"
+example = "That's a plausible explanation."
+example_tr = "Bu akla yatkın bir açıklama."
+
+[[words]]
+en = "assumption"
+tr = "varsayım"
+example = "Your assumption is wrong."
+example_tr = "Varsayımın yanlış."
+
+[grammar]
+title = "Kaynak gösterme ve eleştiri dili"
+text = """
+Başkasının fikrini aktarırken aktarma fiilleri kullanılır ve bu fiiller bir tavır taşır:
+
+Nötr: states, notes, reports, describes: Smith (2020) states that...
+
+Güçlü destek: demonstrates, shows, proves: The study demonstrates that...
+
+Görüş: argues, claims, suggests, believes: Brown argues that...
+
+According to Smith (2020), ... ve As Smith (2020) points out, ... da çok yaygındır.
+
+Akademik eleştiri kibar ve temkinlidir:
+
+The study does not take into account...
+
+One limitation of this research is that...
+
+The sample size may not be large enough to...
+
+While the argument is plausible, it is based on the assumption that...
+
+Kaynak göstermemek intihal (plagiarism) sayılır; her alıntıya bir referans eklenir.
+"""
+examples = [
+  { en = "As Smith (2020) points out, the problem is complex.", tr = "Smith'in (2020) belirttiği gibi sorun karmaşıktır." },
+  { en = "The study demonstrates a clear link between sleep and memory.", tr = "Çalışma uyku ile hafıza arasında açık bir bağlantı gösteriyor." },
+  { en = "One limitation of this research is the small sample.", tr = "Bu araştırmanın bir sınırlılığı küçük örneklemdir." },
+  { en = "While the theory is plausible, it lacks evidence.", tr = "Teori akla yatkın olsa da kanıttan yoksun." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ to Smith (2019), the results are reliable."
+options = ["According", "As", "Referring"]
+answer = "According"
+tr = "Smith'e (2019) göre sonuçlar güvenilir."
+
+[[exercises]]
+kind = "gap"
+sentence = "As Brown points ___, the sample was small."
+options = ["out", "at", "up"]
+answer = "out"
+tr = "Brown'un belirttiği gibi örneklem küçüktü."
+
+[[exercises]]
+kind = "gap"
+sentence = "One ___ of the study is the short time period."
+options = ["limitation", "limit to", "limiting"]
+answer = "limitation"
+tr = "Çalışmanın bir sınırlılığı kısa zaman aralığıdır."
+
+[[exercises]]
+kind = "gap"
+sentence = "You must ___ all your sources."
+options = ["cite", "conclude", "publish"]
+answer = "cite"
+tr = "Bütün kaynaklarını göstermelisin."
+
+[[exercises]]
+kind = "gap"
+sentence = "Read the ___ before the full article."
+options = ["abstract", "thesis", "journal"]
+answer = "abstract"
+tr = "Tam makaleden önce özeti oku."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangi fiil yazarın fikre güçlü destek verdiğini gösterir?"
+options = ["demonstrates", "claims", "suggests"]
+answer = "demonstrates"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"plausible\" ne demek?"
+options = ["akla yatkın", "kanıtlanmış", "yayımlanmış"]
+answer = "akla yatkın"
+
+[[exercises]]
+kind = "order"
+answer = "The authors conclude that more research is needed."
+tr = "Yazarlar daha fazla araştırma gerektiği sonucuna varıyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Varsayımın yanlış."
+answers = ["Your assumption is wrong", "Your assumption is incorrect"]
+
+[[exercises]]
+kind = "translate"
+tr = "Tezini yazıyor."
+answers = ["She is writing her thesis", "He is writing his thesis", "She's writing her thesis", "He's writing his thesis"]

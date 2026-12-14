@@ -1,0 +1,156 @@
+id = "c1.konusma.belirsiz"
+title = "Aşağı yukarı: Belirsiz ve yumuşak dil"
+topics = ["Belirsiz dil", "Yumuşatma"]
+fox = "Kaç fındığım var? Aşağı yukarı yüz falan... Doğal konuşmada her şey kesin söylenmez! Bu derste belirsiz ve yumuşak dili öğreneceksin."
+
+[[words]]
+en = "sort of"
+tr = "bir bakıma, biraz, gibi"
+example = "I'm sort of tired."
+example_tr = "Biraz yorgunum."
+
+[[words]]
+en = "kind of"
+tr = "biraz, bir nevi"
+example = "It was kind of strange."
+example_tr = "Biraz tuhaftı."
+
+[[words]]
+en = "or so"
+tr = "kadar, civarında"
+example = "It'll take an hour or so."
+example_tr = "Bir saat kadar sürer."
+
+[[words]]
+en = "and so on"
+tr = "ve benzeri, vesaire"
+example = "We need bread, milk, eggs and so on."
+example_tr = "Ekmek, süt, yumurta vesaire lazım."
+
+[[words]]
+en = "stuff"
+tr = "şey, eşya (günlük dil)"
+example = "There's a lot of stuff in the car."
+example_tr = "Arabada bir sürü eşya var."
+
+[[words]]
+en = "roughly"
+tr = "kabaca, aşağı yukarı"
+example = "It costs roughly fifty pounds."
+example_tr = "Aşağı yukarı elli sterlin tutuyor."
+
+[[words]]
+en = "somewhat"
+tr = "biraz, bir ölçüde"
+example = "I was somewhat surprised."
+example_tr = "Biraz şaşırdım."
+
+[[words]]
+en = "rather"
+tr = "oldukça, epey"
+example = "It's rather cold today."
+example_tr = "Bugün hava epey soğuk."
+
+[[words]]
+en = "more or less"
+tr = "aşağı yukarı, az çok"
+example = "I've more or less finished."
+example_tr = "Aşağı yukarı bitirdim."
+
+[[words]]
+en = "give or take"
+tr = "artı eksi"
+example = "It's three hours, give or take."
+example_tr = "Artı eksi üç saat."
+
+[[words]]
+en = "bunch"
+tr = "demet; bir sürü"
+example = "A bunch of us went to the cinema."
+example_tr = "Bir grup sinemaya gittik."
+
+[grammar]
+title = "Belirsiz dil ve yumuşatma"
+text = """
+Doğal konuşmada her şey kesin söylenmez. Belirsiz dil (vague language) hem kibarlık hem doğallık katar.
+
+Yaklaşık sayılar: about, around, roughly, approximately, or so, give or take, -ish: about fifty people, around six o'clock, sixish (altı gibi), twenty or so.
+
+Liste sonu: and so on, and things like that, and stuff (günlük), etc. (yazıda).
+
+Yumuşatıcılar (hedges): sort of, kind of, a bit, somewhat, rather, quite. It's a bit expensive (Biraz pahalı; "çok pahalı" demek yerine).
+
+Kibar eleştiri: It's not exactly cheap (Pek ucuz sayılmaz = pahalı). I'm not sure that's the best idea.
+
+Güçlü olumsuzluk: whatsoever / at all: I have no interest whatsoever.
+
+rather olumsuz bir şeyle "oldukça" (rather cold), olumlu bir sürprizle "şaşırtıcı biçimde iyi" anlamı katar (rather good).
+"""
+examples = [
+  { en = "Let's meet at sixish.", tr = "Altı gibi buluşalım." },
+  { en = "There were fifty people or so.", tr = "Elli kişi kadar vardı." },
+  { en = "It's not exactly cheap, is it?", tr = "Pek ucuz sayılmaz, değil mi?" },
+  { en = "I sort of understand, but not completely.", tr = "Bir bakıma anlıyorum ama tam değil." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It'll take two hours ___ so."
+options = ["or", "and", "give"]
+answer = "or"
+tr = "İki saat kadar sürer."
+
+[[exercises]]
+kind = "gap"
+sentence = "We bought pens, paper, books and so ___."
+options = ["on", "forth", "much"]
+answer = "on"
+tr = "Kalem, kâğıt, kitap vesaire aldık."
+
+[[exercises]]
+kind = "gap"
+sentence = "I have no idea ___."
+options = ["whatsoever", "somewhat", "roughly"]
+answer = "whatsoever"
+tr = "Hiçbir fikrim yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "The hotel was ___ of strange."
+options = ["kind", "sort", "rather"]
+answer = "kind"
+tr = "Otel biraz tuhaftı."
+
+[[exercises]]
+kind = "gap"
+sentence = "It costs ___ a hundred pounds."
+options = ["roughly", "rather", "somewhat"]
+answer = "roughly"
+tr = "Aşağı yukarı yüz sterlin tutuyor."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's not exactly cheap\" ne anlatır?"
+options = ["Pahalı (kibarca).", "Tam olarak ucuz.", "Fiyatını bilmiyorum."]
+answer = "Pahalı (kibarca)."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Let's meet at sevenish\" ne demek?"
+options = ["Yedi gibi buluşalım.", "Tam yedide buluşalım.", "Yediden sonra buluşmayalım."]
+answer = "Yedi gibi buluşalım."
+
+[[exercises]]
+kind = "order"
+answer = "I have more or less finished the report."
+tr = "Raporu aşağı yukarı bitirdim."
+
+[[exercises]]
+kind = "translate"
+tr = "Bugün hava epey soğuk."
+answers = ["It's rather cold today", "It is rather cold today", "It's quite cold today", "It's pretty cold today"]
+
+[[exercises]]
+kind = "translate"
+tr = "Arabada bir sürü eşya var."
+answers = ["There's a lot of stuff in the car", "There is a lot of stuff in the car", "There are a lot of things in the car"]

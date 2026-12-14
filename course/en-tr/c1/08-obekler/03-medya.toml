@@ -1,0 +1,160 @@
+id = "c1.obekler.medya"
+title = "Medya dili"
+topics = ["Medya", "Haber ve yorum"]
+fox = "Bir haberin nasıl sunulduğu, ne söylediği kadar önemlidir! Bu derste medyayı eleştirel okumak için gereken kelimeleri öğreneceksin."
+
+[[words]]
+en = "coverage"
+tr = "haber kapsamı, yayın"
+example = "The election got a lot of media coverage."
+example_tr = "Seçim medyada çok yer aldı."
+
+[[words]]
+en = "broadcast"
+tr = "yayın; yayınlamak"
+example = "The match will be broadcast live."
+example_tr = "Maç canlı yayınlanacak."
+
+[[words]]
+en = "bias"
+tr = "önyargı, taraflılık"
+example = "The article shows a clear bias."
+example_tr = "Makale açık bir taraflılık gösteriyor."
+
+[[words]]
+en = "editor"
+tr = "editör, yayın yönetmeni"
+example = "She is the editor of a newspaper."
+example_tr = "Bir gazetenin yayın yönetmeni."
+
+[[words]]
+en = "column"
+tr = "köşe yazısı; sütun"
+example = "He writes a weekly column."
+example_tr = "Haftalık bir köşe yazısı yazıyor."
+
+[[words]]
+en = "controversy"
+tr = "tartışma, çekişme"
+example = "The decision caused a lot of controversy."
+example_tr = "Karar büyük tartışmaya yol açtı."
+
+[[words]]
+en = "controversial"
+tr = "tartışmalı"
+example = "It's a controversial topic."
+example_tr = "Tartışmalı bir konu."
+
+[[words]]
+en = "spread"
+tr = "yaymak, yayılmak"
+example = "News can spread very fast online."
+example_tr = "Haberler internette çok hızlı yayılabilir."
+
+[[words]]
+en = "channel"
+tr = "kanal"
+example = "Which channel is the film on?"
+example_tr = "Film hangi kanalda?"
+
+[[words]]
+en = "advertisement"
+tr = "reklam, ilan"
+example = "I saw an advertisement for a new phone."
+example_tr = "Yeni bir telefonun reklamını gördüm."
+
+[[words]]
+en = "commercial"
+tr = "ticari; reklam"
+example = "The film was a commercial success."
+example_tr = "Film ticari bir başarıydı."
+
+[[words]]
+en = "neutral"
+tr = "tarafsız"
+example = "A journalist should stay neutral."
+example_tr = "Bir gazeteci tarafsız kalmalı."
+
+[grammar]
+title = "Haberi eleştirel okumak"
+text = """
+Medya metinlerinde yazarın tavrı kelime seçiminden anlaşılır.
+
+Nötr ve yüklü kelimeler: protesters (göstericiler) / rioters (isyancılar); claimed (iddia etti, şüphe) / stated (belirtti, nötr) / admitted (itiraf etti, olumsuz).
+
+Haber ile yorumu ayırmak: haber (report, article) olguları verir; köşe yazısı (column, opinion piece, editorial) yorum yapar.
+
+Kaynağı sorgulamak: according to unnamed sources (adı verilmeyen kaynaklara göre), allegedly (iddiaya göre), reportedly (bildirildiğine göre).
+
+Taraflılık ifadeleri: one-sided (tek taraflı), biased (taraflı), balanced (dengeli), objective (nesnel).
+
+Sık collocation'lar: make headlines (manşetlere çıkmak), break the news (haberi vermek), go viral (internette yayılmak), hit the headlines.
+"""
+examples = [
+  { en = "The story made headlines around the world.", tr = "Haber dünya çapında manşetlere çıktı." },
+  { en = "The minister reportedly plans to resign.", tr = "Bildirildiğine göre bakan istifa etmeyi planlıyor." },
+  { en = "The video went viral in a few hours.", tr = "Video birkaç saat içinde internette yayıldı." },
+  { en = "This article is very one-sided.", tr = "Bu makale çok tek taraflı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The story ___ headlines all over the world."
+options = ["made", "did", "took"]
+answer = "made"
+tr = "Haber dünyanın her yerinde manşetlere çıktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "The singer ___ plans to retire."
+options = ["reportedly", "report", "reported to"]
+answer = "reportedly"
+tr = "Bildirildiğine göre şarkıcı emekli olmayı planlıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The article shows a clear ___ against the government."
+options = ["bias", "coverage", "column"]
+answer = "bias"
+tr = "Makale hükümete karşı açık bir taraflılık gösteriyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "The concert will be ___ live on TV."
+options = ["broadcast", "spread", "covered of"]
+answer = "broadcast"
+tr = "Konser televizyonda canlı yayınlanacak."
+
+[[exercises]]
+kind = "gap"
+sentence = "Abortion is a very ___ topic."
+options = ["controversial", "controversy", "accurate"]
+answer = "controversial"
+tr = "Kürtaj çok tartışmalı bir konu."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi yazarın şüphesini gösterir?"
+options = ["He claimed that he was innocent.", "He stated that he was innocent.", "He said that he was innocent."]
+answer = "He claimed that he was innocent."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"go viral\" ne demek?"
+options = ["internette hızla yayılmak", "virüs kapmak", "hastalanmak"]
+answer = "internette hızla yayılmak"
+
+[[exercises]]
+kind = "order"
+answer = "The decision caused a lot of controversy."
+tr = "Karar büyük tartışmaya yol açtı."
+
+[[exercises]]
+kind = "translate"
+tr = "Film hangi kanalda?"
+answers = ["Which channel is the film on", "What channel is the film on", "Which channel is the movie on"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu haber doğru mu?"
+answers = ["Is this report accurate", "Is this news accurate", "Is this news true"]

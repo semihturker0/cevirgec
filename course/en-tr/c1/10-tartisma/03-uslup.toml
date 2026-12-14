@@ -1,0 +1,164 @@
+id = "c1.tartisma.uslup"
+title = "Üslup düzeyi: resmî mi, günlük mü?"
+topics = ["Üslup (register)", "Dil ve iletişim"]
+fox = "Patrona \"Selam, napıyon?\" yazmazsın, değil mi? Aynı şey İngilizce için de geçerli! Bu derste duruma uygun üslubu seçmeyi öğreneceksin."
+
+[[words]]
+en = "formal"
+tr = "resmî"
+example = "This letter is too formal."
+example_tr = "Bu mektup fazla resmî."
+
+[[words]]
+en = "informal"
+tr = "günlük, resmî olmayan"
+example = "You can use informal language with friends."
+example_tr = "Arkadaşlarla günlük dil kullanabilirsin."
+
+[[words]]
+en = "vocabulary"
+tr = "kelime hazinesi"
+example = "Reading improves your vocabulary."
+example_tr = "Okumak kelime hazineni geliştirir."
+
+[[words]]
+en = "grammar"
+tr = "dilbilgisi"
+example = "His grammar is excellent."
+example_tr = "Dilbilgisi mükemmel."
+
+[[words]]
+en = "register"
+tr = "üslup düzeyi; kayıt; kaydolmak"
+example = "Did you register for the course?"
+example_tr = "Kursa kaydoldun mu?"
+
+[[words]]
+en = "dialect"
+tr = "lehçe, ağız"
+example = "They speak a local dialect."
+example_tr = "Yerel bir ağızla konuşuyorlar."
+
+[[words]]
+en = "pronounce"
+tr = "telaffuz etmek"
+example = "How do you pronounce this word?"
+example_tr = "Bu kelimeyi nasıl telaffuz ediyorsun?"
+
+[[words]]
+en = "translate"
+tr = "çevirmek"
+example = "Can you translate this sentence?"
+example_tr = "Bu cümleyi çevirebilir misin?"
+
+[[words]]
+en = "terminology"
+tr = "terminoloji, terimler"
+example = "Medical terminology is difficult."
+example_tr = "Tıbbi terminoloji zordur."
+
+[[words]]
+en = "usage"
+tr = "kullanım"
+example = "This word is rare in modern usage."
+example_tr = "Bu kelime günümüz kullanımında nadir."
+
+[[words]]
+en = "metaphor"
+tr = "mecaz, eğretileme"
+example = "\"Life is a journey\" is a metaphor."
+example_tr = "\"Hayat bir yolculuktur\" bir mecazdır."
+
+[[words]]
+en = "verbal"
+tr = "sözlü, sözel"
+example = "We only have a verbal agreement."
+example_tr = "Sadece sözlü bir anlaşmamız var."
+
+[grammar]
+title = "Resmî ve günlük üslup"
+text = """
+Aynı şey farklı üsluplarla söylenebilir; doğru üslubu seçmek C1'in temel becerilerinden biridir.
+
+Kelime seçimi: get → obtain / receive, buy → purchase, ask for → request, help → assist, find out → discover, start → commence, need → require.
+
+Kısaltmalar: günlük dilde I'm, don't, can't; resmî yazıda I am, do not, cannot.
+
+Phrasal verbs: günlük dilde daha yaygın (put off), resmî dilde tek kelime (postpone).
+
+Edilgen: resmî metinlerde daha sık (Your application has been received).
+
+Hitap: Hi / Hey (günlük), Dear Sir or Madam (resmî).
+
+Yarı resmî (neutral) dil çoğu iş e-postası için en güvenli seçenektir: Thanks for your email. Could you send me the report by Friday?
+
+Aynı mesajın üç hali: Can't come tomorrow, sorry! (günlük) / I'm afraid I can't come tomorrow. (nötr) / I regret that I will be unable to attend tomorrow. (resmî)
+"""
+examples = [
+  { en = "Formal: We regret to inform you that the event has been cancelled.", tr = "Resmî: Etkinliğin iptal edildiğini üzülerek bildiririz." },
+  { en = "Informal: Sorry, the party's off!", tr = "Günlük: Kusura bakma, parti iptal!" },
+  { en = "Could you send me the report by Friday?", tr = "Raporu bana cumaya kadar gönderebilir misin?" },
+  { en = "Please do not hesitate to contact us.", tr = "Lütfen bizimle iletişime geçmekten çekinmeyin." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "In formal English, \"buy\" often becomes \"___\"."
+options = ["purchase", "get", "take"]
+answer = "purchase"
+tr = "Resmî İngilizcede \"buy\" çoğu zaman \"purchase\" olur."
+
+[[exercises]]
+kind = "gap"
+sentence = "In formal writing, \"can't\" becomes \"___\"."
+options = ["cannot", "can not't", "cant"]
+answer = "cannot"
+tr = "Resmî yazıda \"can't\" \"cannot\" olur."
+
+[[exercises]]
+kind = "gap"
+sentence = "The meeting has been ___ until next week."
+options = ["postponed", "put", "delayed to"]
+answer = "postponed"
+tr = "Toplantı gelecek haftaya ertelendi."
+
+[[exercises]]
+kind = "gap"
+sentence = "How do you ___ your surname?"
+options = ["pronounce", "translate", "register"]
+answer = "pronounce"
+tr = "Soyadını nasıl telaffuz ediyorsun?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Reading improves your ___."
+options = ["vocabulary", "dialect", "usage"]
+answer = "vocabulary"
+tr = "Okumak kelime hazineni geliştirir."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi en resmî?"
+options = ["I regret that I will be unable to attend.", "I'm afraid I can't come.", "Can't come, sorry!"]
+answer = "I regret that I will be unable to attend."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"ask for\" fiilinin resmî karşılığı hangisi?"
+options = ["request", "query", "require"]
+answer = "request"
+
+[[exercises]]
+kind = "order"
+answer = "Please do not hesitate to contact us."
+tr = "Lütfen bizimle iletişime geçmekten çekinmeyin."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu cümleyi çevirebilir misin?"
+answers = ["Can you translate this sentence", "Could you translate this sentence"]
+
+[[exercises]]
+kind = "translate"
+tr = "Sadece sözlü bir anlaşmamız var."
+answers = ["We only have a verbal agreement", "We have only a verbal agreement"]

@@ -460,11 +460,12 @@ sees the same lessons.
   translate. Answers are written out, not numbered, so a reviewer reads them
   and options can move. Words come from openly licensed sources (no Oxford
   3000/5000 or English Vocabulary Profile, which are not): the New General
-  Service List (NGSL 1.2, CC BY-SA 4.0), with a few words a lesson needs
+  Service List (NGSL 1.2, CC BY-SA 4.0) and, from C1, the New Academic Word
+  List by the same authors (NAWL 1.2, CC BY-SA 4.0), with a few words a lesson needs
   that it lacks (country names, goodbye, zero...). Drafts are written with
   help and reviewed by the maintainer.
 - **License:** the course is CC BY-SA 4.0, a separate work shipped with the
-  app like the term pack, so taking words from the NGSL raises no question
+  app like the term pack, so taking words from the NGSL and NAWL raises no question
   of mixing licenses (`course/ATTRIBUTION.md`).
 - **Checked like code:** `course::Course::load` reports every problem with
   its file (unknown fields included, so a misspelt one is never ignored); a

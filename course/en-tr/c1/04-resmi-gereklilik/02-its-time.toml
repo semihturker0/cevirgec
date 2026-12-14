@@ -1,0 +1,160 @@
+id = "c1.gereklilik.its-time"
+title = "Artık zamanı geldi: It's time, would rather"
+topics = ["It's time + past", "would rather + past", "Yönetim"]
+fox = "Artık bu yasağın kaldırılmasının zamanı geldi! Bu derste geçmiş zamanın şimdiki istekleri anlattığı iki kalıbı öğreneceksin."
+
+[[words]]
+en = "administration"
+tr = "yönetim, idare"
+example = "The administration has changed the rules."
+example_tr = "Yönetim kuralları değiştirdi."
+
+[[words]]
+en = "authority"
+tr = "yetki; yetkili makam"
+example = "Who has the authority to decide?"
+example_tr = "Karar verme yetkisi kimde?"
+
+[[words]]
+en = "regulate"
+tr = "düzenlemek, denetlemek"
+example = "The government should regulate prices."
+example_tr = "Hükümet fiyatları düzenlemeli."
+
+[[words]]
+en = "implement"
+tr = "uygulamak"
+example = "When will they implement the new system?"
+example_tr = "Yeni sistemi ne zaman uygulayacaklar?"
+
+[[words]]
+en = "impose"
+tr = "dayatmak, koymak (vergi, ceza)"
+example = "They plan to impose a new tax."
+example_tr = "Yeni bir vergi koymayı planlıyorlar."
+
+[[words]]
+en = "ban"
+tr = "yasak; yasaklamak"
+example = "There is a ban on smoking here."
+example_tr = "Burada sigara yasağı var."
+
+[[words]]
+en = "restrict"
+tr = "sınırlamak"
+example = "They want to restrict the number of cars."
+example_tr = "Araba sayısını sınırlamak istiyorlar."
+
+[[words]]
+en = "restriction"
+tr = "kısıtlama"
+example = "There is no age restriction."
+example_tr = "Yaş kısıtlaması yok."
+
+[[words]]
+en = "welfare"
+tr = "refah; sosyal yardım"
+example = "The welfare of children comes first."
+example_tr = "Çocukların refahı her şeyden önce gelir."
+
+[[words]]
+en = "committee"
+tr = "komite, kurul"
+example = "The committee meets every Monday."
+example_tr = "Kurul her pazartesi toplanıyor."
+
+[[words]]
+en = "agency"
+tr = "ajans, kurum"
+example = "She works for a travel agency."
+example_tr = "Bir seyahat acentesinde çalışıyor."
+
+[[words]]
+en = "institution"
+tr = "kurum, kuruluş"
+example = "The university is an old institution."
+example_tr = "Üniversite köklü bir kurum."
+
+[grammar]
+title = "It's time + past, would rather + past"
+text = """
+Bu iki kalıpta geçmiş zaman, geçmişi değil şimdiki ya da gelecekteki bir isteği anlatır.
+
+It's (high / about) time + özne + past simple: bir şeyin artık yapılması gerektiğini, hatta geciktiğini söyler. It's time we left (Artık gitmemiz gerek). It's high time the government did something (Hükümetin bir şey yapmasının vakti çoktan geldi).
+
+Özne olmadan: It's time to + fiil: It's time to go. Bu daha nötrdür.
+
+would rather + özne + past simple: başkasının bir şey yapmasını tercih etmek. I'd rather you didn't smoke here (Burada sigara içmesen tercih ederim). She'd rather we came tomorrow.
+
+Kendi tercihin için (B1): I'd rather stay at home (yalın fiil).
+
+Geçmişteki bir şey için past perfect: I'd rather you hadn't told him (Ona söylememiş olmanı tercih ederdim).
+"""
+examples = [
+  { en = "It's time we went home.", tr = "Artık eve gitme vaktimiz geldi." },
+  { en = "It's high time the council fixed this road.", tr = "Belediyenin bu yolu onarmasının vakti çoktan geldi." },
+  { en = "I'd rather you didn't tell anyone.", tr = "Kimseye söylemesen tercih ederim." },
+  { en = "She'd rather we met next week.", tr = "Gelecek hafta buluşmamızı tercih eder." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It's time we ___ home."
+options = ["went", "go", "will go"]
+answer = "went"
+tr = "Artık eve gitme vaktimiz geldi."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's high time you ___ a job."
+options = ["found", "find", "have found"]
+answer = "found"
+tr = "Bir iş bulmanın vakti çoktan geldi."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'd rather you ___ smoke in the car."
+options = ["didn't", "don't", "won't"]
+answer = "didn't"
+tr = "Arabada sigara içmesen tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'd rather ___ at home tonight."
+options = ["stay", "stayed", "to stay"]
+answer = "stay"
+tr = "Bu akşam evde kalmayı tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is a ___ on smoking in all public buildings."
+options = ["ban", "restrict", "welfare"]
+answer = "ban"
+tr = "Tüm kamu binalarında sigara yasağı var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's time we left\" ne anlatır?"
+options = ["Artık gitmemiz gerek (şimdi).", "Geçmişte gitmiştik.", "Gitmek zorunda değiliz."]
+answer = "Artık gitmemiz gerek (şimdi)."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I'd rather you came tomorrow.", "I'd rather you come tomorrow will.", "I'd rather you to come tomorrow."]
+answer = "I'd rather you came tomorrow."
+
+[[exercises]]
+kind = "order"
+answer = "It's high time the government did something."
+tr = "Hükümetin bir şey yapmasının vakti çoktan geldi."
+
+[[exercises]]
+kind = "translate"
+tr = "Yaş kısıtlaması yok."
+answers = ["There are no restrictions on age", "There is no age restriction", "There's no age restriction"]
+
+[[exercises]]
+kind = "translate"
+tr = "Kurul her pazartesi toplanıyor."
+answers = ["The committee meets every Monday", "The committee meets on Mondays"]

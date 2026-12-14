@@ -1,0 +1,164 @@
+id = "c1.konusma.soylem"
+title = "Bu arada, yine de: Söylem belirleyicileri"
+topics = ["Söylem belirleyicileri", "Sohbeti yönetmek"]
+fox = "Bu arada, söylemiş miydim? Dün ormanda bir geyik gördüm. Yine de korkmadım! Bu derste sohbeti yönlendiren küçük ifadeleri öğreneceksin."
+
+[[words]]
+en = "by the way"
+tr = "bu arada"
+example = "By the way, did you call your mother?"
+example_tr = "Bu arada annemi aradın mı?"
+
+[[words]]
+en = "mind you"
+tr = "gerçi, yalnız şunu da söyleyeyim"
+example = "It's expensive. Mind you, it's very good."
+example_tr = "Pahalı. Gerçi çok iyi."
+
+[[words]]
+en = "having said that"
+tr = "bununla birlikte, yine de"
+example = "The hotel was old. Having said that, it was clean."
+example_tr = "Otel eskiydi. Bununla birlikte temizdi."
+
+[[words]]
+en = "as for"
+tr = "...'e gelince"
+example = "As for me, I'd rather stay at home."
+example_tr = "Bana gelince, evde kalmayı tercih ederim."
+
+[[words]]
+en = "speaking of"
+tr = "... demişken"
+example = "Speaking of food, I'm hungry."
+example_tr = "Yemek demişken, acıktım."
+
+[[words]]
+en = "in fact"
+tr = "aslında, hatta"
+example = "In fact, I've never been there."
+example_tr = "Aslında oraya hiç gitmedim."
+
+[[words]]
+en = "after all"
+tr = "ne de olsa; sonunda"
+example = "Don't be angry with him. He's only a child, after all."
+example_tr = "Ona kızma. Ne de olsa sadece bir çocuk."
+
+[[words]]
+en = "at least"
+tr = "en azından"
+example = "At least nobody was hurt."
+example_tr = "En azından kimse yaralanmadı."
+
+[[words]]
+en = "all in all"
+tr = "genel olarak, her şey hesaba katılınca"
+example = "All in all, it was a good day."
+example_tr = "Genel olarak iyi bir gündü."
+
+[[words]]
+en = "on the whole"
+tr = "genel olarak"
+example = "On the whole, I agree with you."
+example_tr = "Genel olarak sana katılıyorum."
+
+[[words]]
+en = "then again"
+tr = "öte yandan, gerçi"
+example = "It might rain. Then again, it might not."
+example_tr = "Yağmur yağabilir. Öte yandan yağmayabilir de."
+
+[[words]]
+en = "as I was saying"
+tr = "diyordum ki"
+example = "As I was saying, we need more time."
+example_tr = "Diyordum ki daha fazla zamana ihtiyacımız var."
+
+[grammar]
+title = "Söylem belirleyicileri"
+text = """
+Söylem belirleyicileri (discourse markers) cümlenin anlamını değiştirmez; konuşmanın akışını yönetir.
+
+Konu değiştirmek: By the way..., Speaking of..., Incidentally...
+
+Konuya dönmek: Anyway..., As I was saying..., Where was I?
+
+Önceki söze bir kısıt eklemek: Mind you..., Having said that..., Then again..., Still...
+
+Düzeltmek ya da güçlendirmek: Actually..., In fact..., As a matter of fact...
+
+Özetlemek: All in all..., On the whole..., Basically..., At the end of the day...
+
+Bir şeyi teselli ya da gerekçe olarak sunmak: At least..., After all...
+
+Bu ifadeler genelde cümle başında, virgülle kullanılır. Yazıda çok sık kullanmak metni konuşma diline yaklaştırır.
+"""
+examples = [
+  { en = "The film was long. Having said that, I enjoyed it.", tr = "Film uzundu. Bununla birlikte keyif aldım." },
+  { en = "Speaking of holidays, where are you going this summer?", tr = "Tatil demişken, bu yaz nereye gidiyorsun?" },
+  { en = "We lost the match, but at least we scored a goal.", tr = "Maçı kaybettik ama en azından bir gol attık." },
+  { en = "Anyway, as I was saying, the meeting is at ten.", tr = "Neyse, diyordum ki toplantı saat onda." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ the way, have you seen my keys?"
+options = ["By", "On", "In"]
+answer = "By"
+tr = "Bu arada, anahtarlarımı gördün mü?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We missed the train, but ___ least we didn't miss the flight."
+options = ["at", "in", "for"]
+answer = "at"
+tr = "Treni kaçırdık ama en azından uçağı kaçırmadık."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ of music, have you heard the new album?"
+options = ["Speaking", "Talking about", "Saying"]
+answer = "Speaking"
+tr = "Müzik demişken, yeni albümü dinledin mi?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Be patient with him. He's new, ___ all."
+options = ["after", "at", "in"]
+answer = "after"
+tr = "Ona karşı sabırlı ol. Ne de olsa yeni."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ for the cost, we'll discuss that later."
+options = ["As", "So", "Then"]
+answer = "As"
+tr = "Maliyete gelince, onu sonra konuşuruz."
+
+[[exercises]]
+kind = "choice"
+prompt = "Konuyu değiştirmek için hangisi?"
+options = ["By the way", "All in all", "At least"]
+answer = "By the way"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Having said that\" ne demek?"
+options = ["Bununla birlikte, yine de", "Bunu söyledikten sonra sus", "Söylediğim gibi"]
+answer = "Bununla birlikte, yine de"
+
+[[exercises]]
+kind = "order"
+answer = "All in all, it was a good day."
+tr = "Genel olarak iyi bir gündü."
+
+[[exercises]]
+kind = "translate"
+tr = "Aslında oraya hiç gitmedim."
+answers = ["In fact, I've never been there", "In fact, I have never been there", "Actually, I've never been there", "Actually, I have never been there"]
+
+[[exercises]]
+kind = "translate"
+tr = "En azından kimse yaralanmadı."
+answers = ["At least nobody was hurt", "At least no one was hurt", "At least nobody was injured", "At least no one was injured"]

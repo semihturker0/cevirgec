@@ -1,0 +1,166 @@
+id = "c1.konusma.toplanti"
+title = "Toplantı dili"
+topics = ["Toplantılar", "Söz almak ve yönetmek"]
+fox = "Orman toplantısı başladı! Başkan baykuş gündemi okuyor, sincap söz istiyor. Bu derste toplantılarda kullanılan dili öğreneceksin."
+
+[[words]]
+en = "chairman"
+tr = "başkan (toplantı)"
+example = "The chairman opened the meeting."
+example_tr = "Başkan toplantıyı açtı."
+
+[[words]]
+en = "minutes"
+tr = "tutanak; dakikalar"
+example = "Who is taking the minutes today?"
+example_tr = "Bugün tutanağı kim tutuyor?"
+
+[[words]]
+en = "feedback"
+tr = "geri bildirim"
+example = "Thanks for your feedback."
+example_tr = "Geri bildiriminiz için teşekkürler."
+
+[[words]]
+en = "input"
+tr = "katkı, girdi"
+example = "We'd value your input."
+example_tr = "Katkınıza değer veririz."
+
+[[words]]
+en = "summarize"
+tr = "özetlemek"
+example = "Let me summarize the main points."
+example_tr = "Ana noktaları özetleyeyim."
+
+[[words]]
+en = "wrap up"
+tr = "toparlamak, bitirmek"
+example = "Let's wrap up the meeting."
+example_tr = "Toplantıyı toparlayalım."
+
+[[words]]
+en = "follow up"
+tr = "takip etmek"
+example = "I'll follow up with an email."
+example_tr = "Bir e-postayla takip ederim."
+
+[[words]]
+en = "update"
+tr = "güncelleme; güncellemek"
+example = "Can you give us an update?"
+example_tr = "Bize son durumu anlatır mısın?"
+
+[[words]]
+en = "outline"
+tr = "ana hatlarıyla anlatmak; taslak"
+example = "Let me outline the plan."
+example_tr = "Planı ana hatlarıyla anlatayım."
+
+[[words]]
+en = "overview"
+tr = "genel bakış"
+example = "Here is a brief overview."
+example_tr = "İşte kısa bir genel bakış."
+
+[[words]]
+en = "participate"
+tr = "katılmak"
+example = "Everyone is welcome to participate."
+example_tr = "Herkes katılabilir."
+
+[[words]]
+en = "motion"
+tr = "önerge; hareket"
+example = "The motion was accepted by everyone."
+example_tr = "Önerge herkes tarafından kabul edildi."
+
+[grammar]
+title = "Toplantılarda kibar ifadeler"
+text = """
+Toplantı dili kibar ve dolaylıdır. Sık kullanılan kalıplar:
+
+Başlatmak: Shall we get started? / Let's begin. The aim of today's meeting is to...
+
+Söz almak: Could I just come in here? / If I could just add something...
+
+Sözü kesmek: Sorry to interrupt, but... / Can I just stop you there?
+
+Fikir sormak: What's your view on this? / Any thoughts?
+
+Katılmamak (kibarca): I see your point, but... / I'm not sure I agree with that.
+
+Açıklık istemek: Could you clarify that? / What exactly do you mean by...?
+
+Bitirmek: To sum up... / Let's wrap up here. / I'll follow up with an email.
+
+Konuya dönmek: Let's get back to the main point.
+"""
+examples = [
+  { en = "Shall we get started?", tr = "Başlayalım mı?" },
+  { en = "Sorry to interrupt, but could I just add something?", tr = "Sözünü kestiğim için özür dilerim ama bir şey ekleyebilir miyim?" },
+  { en = "I see your point, but I'm not sure it will work.", tr = "Ne demek istediğini anlıyorum ama işe yarayacağından emin değilim." },
+  { en = "Let's wrap up here and meet again next week.", tr = "Burada toparlayalım ve gelecek hafta yine buluşalım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Shall we get ___?"
+options = ["started", "start", "starting"]
+answer = "started"
+tr = "Başlayalım mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "Sorry to ___, but I have a question."
+options = ["interrupt", "participate", "outline"]
+answer = "interrupt"
+tr = "Sözünüzü kestiğim için özür dilerim ama bir sorum var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Let's ___ up and go home."
+options = ["wrap", "follow", "sum"]
+answer = "wrap"
+tr = "Toparlayıp eve gidelim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Who is taking the ___?"
+options = ["minutes", "feedback", "overview"]
+answer = "minutes"
+tr = "Tutanağı kim tutuyor?"
+
+[[exercises]]
+kind = "gap"
+sentence = "I see your ___, but I disagree."
+options = ["point", "outline", "input"]
+answer = "point"
+tr = "Ne demek istediğini anlıyorum ama katılmıyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "Kibarca söz almak için hangisi?"
+options = ["Could I just come in here?", "Stop talking.", "My turn now!"]
+answer = "Could I just come in here?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"The motion was accepted\" ne demek?"
+options = ["Önerge kabul edildi.", "Hareket kabul edildi.", "Duygu kabul edildi."]
+answer = "Önerge kabul edildi."
+
+[[exercises]]
+kind = "order"
+answer = "Let me summarize the main points."
+tr = "Ana noktaları özetleyeyim."
+
+[[exercises]]
+kind = "translate"
+tr = "Geri bildiriminiz için teşekkürler."
+answers = ["Thanks for your feedback", "Thank you for your feedback"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bize son durumu anlatır mısın?"
+answers = ["Can you give us an update", "Could you give us an update"]

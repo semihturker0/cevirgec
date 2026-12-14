@@ -1,0 +1,170 @@
+id = "c1.gereklilik.standartlar"
+title = "Şartlar ve standartlar"
+topics = ["Gereklilik ifadeleri", "Kurallar ve ölçütler"]
+fox = "Ormanın yeni yuva standartlarına göre her yuva yeterince geniş ve uygun olmalı! Bu derste gereklilikleri resmî dille ifade etmeyi öğreneceksin."
+
+[[words]]
+en = "requirement"
+tr = "gereklilik, şart"
+example = "The main requirement is experience."
+example_tr = "Ana şart deneyim."
+
+[[words]]
+en = "criteria"
+tr = "ölçütler, kriterler"
+example = "What criteria do you use?"
+example_tr = "Hangi ölçütleri kullanıyorsunuz?"
+
+[[words]]
+en = "qualify"
+tr = "hak kazanmak, nitelikli olmak"
+example = "Do I qualify for a discount?"
+example_tr = "İndirim almaya hakkım var mı?"
+
+[[words]]
+en = "standard"
+tr = "standart, ölçü"
+example = "The food was of a high standard."
+example_tr = "Yemekler yüksek standarttaydı."
+
+[[words]]
+en = "adequate"
+tr = "yeterli, uygun"
+example = "Is the heating adequate?"
+example_tr = "Isıtma yeterli mi?"
+
+[[words]]
+en = "sufficient"
+tr = "yeterli"
+example = "We don't have sufficient evidence."
+example_tr = "Yeterli kanıtımız yok."
+
+[[words]]
+en = "appropriate"
+tr = "uygun, yerinde"
+example = "Is this dress appropriate for a wedding?"
+example_tr = "Bu elbise düğün için uygun mu?"
+
+[[words]]
+en = "proper"
+tr = "doğru dürüst, uygun"
+example = "You need proper training."
+example_tr = "Doğru dürüst bir eğitime ihtiyacın var."
+
+[[words]]
+en = "guideline"
+tr = "yönerge, kılavuz"
+example = "Please follow this guideline."
+example_tr = "Lütfen bu yönergeyi izleyin."
+
+[[words]]
+en = "framework"
+tr = "çerçeve"
+example = "We need a clear framework."
+example_tr = "Net bir çerçeveye ihtiyacımız var."
+
+[[words]]
+en = "principle"
+tr = "ilke, prensip"
+example = "It's a matter of principle."
+example_tr = "Bu bir ilke meselesi."
+
+[[words]]
+en = "conduct"
+tr = "davranış; yürütmek"
+example = "They will conduct a survey."
+example_tr = "Bir anket yürütecekler."
+
+[[words]]
+en = "ensure"
+tr = "sağlamak, garantiye almak"
+example = "Please ensure that the door is locked."
+example_tr = "Lütfen kapının kilitli olduğundan emin olun."
+
+[grammar]
+title = "Gerekliliği resmî dille söylemek"
+text = """
+must ve have to dışında resmî metinlerde gereklilik için başka yapılar kullanılır:
+
+be required to / be expected to: All staff are required to wear ID cards (Tüm personelin kimlik kartı takması zorunludur).
+
+be obliged to: You are not obliged to answer.
+
+It is necessary / essential / compulsory + that (subjunctive) ya da to: It is compulsory to wear a helmet.
+
+need not / do not need to (gerek yok): Applicants need not have experience.
+
+be supposed to (beklenen, kural gereği): You're supposed to book in advance.
+
+Yeterlilik: adequate, sufficient (yeterli), meet the requirements / criteria (şartları karşılamak), qualify for (-e hak kazanmak).
+
+ensure that (sağlamak) çok yaygındır: Please ensure that all windows are closed.
+"""
+examples = [
+  { en = "All visitors are required to sign in.", tr = "Tüm ziyaretçilerin giriş kaydı yaptırması zorunludur." },
+  { en = "You are not obliged to buy anything.", tr = "Bir şey satın almak zorunda değilsiniz." },
+  { en = "Applicants must meet the following criteria.", tr = "Başvuranlar aşağıdaki ölçütleri karşılamalıdır." },
+  { en = "Please ensure that you have your passport with you.", tr = "Lütfen pasaportunuzun yanınızda olduğundan emin olun." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "All staff are required ___ wear a uniform."
+options = ["to", "for", "that"]
+answer = "to"
+tr = "Tüm personelin üniforma giymesi zorunludur."
+
+[[exercises]]
+kind = "gap"
+sentence = "You are not ___ to answer these questions."
+options = ["obliged", "obligation", "oblige"]
+answer = "obliged"
+tr = "Bu soruları cevaplamak zorunda değilsiniz."
+
+[[exercises]]
+kind = "gap"
+sentence = "Please ___ that all lights are switched off."
+options = ["ensure", "assure", "insure"]
+answer = "ensure"
+tr = "Lütfen tüm ışıkların kapalı olduğundan emin olun."
+
+[[exercises]]
+kind = "gap"
+sentence = "Do I ___ for a student discount?"
+options = ["qualify", "require", "conduct"]
+answer = "qualify"
+tr = "Öğrenci indirimi almaya hakkım var mı?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We don't have ___ time to finish."
+options = ["sufficient", "appropriate", "proper"]
+answer = "sufficient"
+tr = "Bitirmek için yeterli vaktimiz yok."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Applicants need not have experience\" ne demek?"
+options = ["Başvuranların deneyimli olması gerekmez.", "Başvuranlar deneyimli olmamalı.", "Başvuranlar deneyim kazanmalı."]
+answer = "Başvuranların deneyimli olması gerekmez."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"It's a matter of principle\" ne demek?"
+options = ["Bu bir ilke meselesi.", "Bu bir öncelik.", "Bu bir standart."]
+answer = "Bu bir ilke meselesi."
+
+[[exercises]]
+kind = "order"
+answer = "What are the entry requirements?"
+tr = "Giriş şartları nelerdir?"
+
+[[exercises]]
+kind = "translate"
+tr = "Yeterli kanıtımız yok."
+answers = ["We don't have sufficient evidence", "We do not have sufficient evidence", "We don't have enough evidence"]
+
+[[exercises]]
+kind = "translate"
+tr = "Lütfen bu yönergeyi izleyin."
+answers = ["Please follow this guideline", "Please follow these guidelines"]

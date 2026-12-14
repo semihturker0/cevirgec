@@ -1,0 +1,166 @@
+id = "c1.tartisma.ikna"
+title = "İkna sanatı"
+topics = ["İkna teknikleri", "Retorik"]
+fox = "Sincabı fındıklarını benimle paylaşmaya ikna ettim; mantık, duygu ve biraz da güvenle! Bu derste ikna edici konuşmanın araçlarını öğreneceksin."
+
+[[words]]
+en = "fundamental"
+tr = "temel, esaslı"
+example = "Education is a fundamental right."
+example_tr = "Eğitim temel bir haktır."
+
+[[words]]
+en = "rhetoric"
+tr = "retorik, söz sanatı"
+example = "It was just empty rhetoric."
+example_tr = "Sadece boş bir söz sanatıydı."
+
+[[words]]
+en = "appeal"
+tr = "çağrı; cazip gelmek"
+example = "The idea doesn't appeal to me."
+example_tr = "Fikir bana cazip gelmiyor."
+
+[[words]]
+en = "logic"
+tr = "mantık"
+example = "I don't follow your logic."
+example_tr = "Mantığını takip edemiyorum."
+
+[[words]]
+en = "logical"
+tr = "mantıklı"
+example = "That's a logical conclusion."
+example_tr = "Bu mantıklı bir sonuç."
+
+[[words]]
+en = "significance"
+tr = "önem, anlam"
+example = "Do you understand the significance of this?"
+example_tr = "Bunun önemini anlıyor musun?"
+
+[[words]]
+en = "essence"
+tr = "öz, esas"
+example = "Time is of the essence."
+example_tr = "Zaman çok önemli."
+
+[[words]]
+en = "legitimate"
+tr = "meşru, haklı"
+example = "That's a legitimate question."
+example_tr = "Bu haklı bir soru."
+
+[[words]]
+en = "profound"
+tr = "derin, köklü"
+example = "The book had a profound effect on me."
+example_tr = "Kitabın üzerimde derin bir etkisi oldu."
+
+[[words]]
+en = "coherent"
+tr = "tutarlı"
+example = "Your essay needs a more coherent structure."
+example_tr = "Kompozisyonunun daha tutarlı bir yapıya ihtiyacı var."
+
+[[words]]
+en = "extreme"
+tr = "aşırı, uç"
+example = "That's an extreme view."
+example_tr = "Bu aşırı bir görüş."
+
+[[words]]
+en = "convincing"
+tr = "ikna edici"
+example = "Her argument was very convincing."
+example_tr = "Argümanı çok ikna ediciydi."
+
+[grammar]
+title = "İkna edici dilin araçları"
+text = """
+Klasik retorik üç araçtan söz eder:
+
+Mantık (logos): kanıt ve neden-sonuç. The evidence clearly shows that... It follows that... (Buradan şu çıkar...)
+
+Duygu (pathos): dinleyicinin duygularına seslenmek. Imagine a world where... Think of the children who...
+
+Güvenilirlik (ethos): konuşanın bilgisi ve dürüstlüğü. As a doctor with twenty years' experience, I...
+
+Dil araçları:
+
+Retorik soru: Can we really afford to wait? (Gerçekten bekleyebilir miyiz?)
+
+Üçlü yapı: We need action that is fast, fair and effective.
+
+Kapsayıcı dil: We all know that... Together, we can...
+
+Güçlü ama dengeli kelimeler: clearly, undoubtedly, it is essential that... Ama aşırıya kaçmak (everyone, always, never) inandırıcılığı azaltır.
+"""
+examples = [
+  { en = "Can we really afford to ignore this problem?", tr = "Bu sorunu gerçekten görmezden gelmeyi göze alabilir miyiz?" },
+  { en = "The evidence clearly shows that the plan works.", tr = "Kanıtlar planın işe yaradığını açıkça gösteriyor." },
+  { en = "Imagine a city without traffic or noise.", tr = "Trafiksiz ve gürültüsüz bir şehir hayal edin." },
+  { en = "We need a solution that is simple, cheap and fair.", tr = "Basit, ucuz ve adil bir çözüme ihtiyacımız var." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The idea doesn't ___ to me."
+options = ["appeal", "convince", "logic"]
+answer = "appeal"
+tr = "Fikir bana cazip gelmiyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Education is a ___ right."
+options = ["fundamental", "extreme", "logic"]
+answer = "fundamental"
+tr = "Eğitim temel bir haktır."
+
+[[exercises]]
+kind = "gap"
+sentence = "Her argument was very ___."
+options = ["convincing", "convinced", "convince"]
+answer = "convincing"
+tr = "Argümanı çok ikna ediciydi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Your essay needs a more ___ structure."
+options = ["coherent", "profound", "legitimate"]
+answer = "coherent"
+tr = "Kompozisyonunun daha tutarlı bir yapıya ihtiyacı var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Time is of the ___."
+options = ["essence", "significance", "logic"]
+answer = "essence"
+tr = "Zaman çok önemli."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Can we really afford to wait?\" ne tür bir sorudur?"
+options = ["Retorik soru (cevap beklemez)", "Bilgi sorusu", "Dolaylı soru"]
+answer = "Retorik soru (cevap beklemez)"
+
+[[exercises]]
+kind = "choice"
+prompt = "İnandırıcılığı azaltan ifade hangisi?"
+options = ["Everyone always agrees with me.", "The evidence suggests that...", "Many experts believe that..."]
+answer = "Everyone always agrees with me."
+
+[[exercises]]
+kind = "order"
+answer = "The book had a profound effect on me."
+tr = "Kitabın üzerimde derin bir etkisi oldu."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu haklı bir soru."
+answers = ["That's a legitimate question", "That is a legitimate question", "It's a legitimate question", "That's a fair question"]
+
+[[exercises]]
+kind = "translate"
+tr = "Mantığını takip edemiyorum."
+answers = ["I don't follow your logic", "I can't follow your logic", "I do not follow your logic"]

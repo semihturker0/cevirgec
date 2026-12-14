@@ -1,0 +1,166 @@
+id = "c1.ifsiz.had-i-known"
+title = "Bilseydim: Had I known, Were I"
+topics = ["if'siz koşul (ters çevirme)", "İş dünyası"]
+fox = "Fındık fiyatlarının yükseleceğini bilseydim, ambarı doldururdum! Bu derste if kullanmadan koşul kurmayı öğreneceksin."
+
+[[words]]
+en = "deal"
+tr = "anlaşma; ilgilenmek"
+example = "We signed a deal with a German company."
+example_tr = "Bir Alman şirketiyle anlaşma imzaladık."
+
+[[words]]
+en = "agreement"
+tr = "anlaşma, sözleşme"
+example = "Both sides reached an agreement."
+example_tr = "İki taraf bir anlaşmaya vardı."
+
+[[words]]
+en = "proposal"
+tr = "öneri, teklif"
+example = "They accepted our proposal."
+example_tr = "Teklifimizi kabul ettiler."
+
+[[words]]
+en = "investor"
+tr = "yatırımcı"
+example = "We need to find an investor."
+example_tr = "Bir yatırımcı bulmamız gerek."
+
+[[words]]
+en = "investment"
+tr = "yatırım"
+example = "Education is a good investment."
+example_tr = "Eğitim iyi bir yatırımdır."
+
+[[words]]
+en = "venture"
+tr = "girişim, iş"
+example = "It was a risky venture."
+example_tr = "Riskli bir girişimdi."
+
+[[words]]
+en = "enterprise"
+tr = "işletme, girişim"
+example = "She runs a small enterprise."
+example_tr = "Küçük bir işletme yönetiyor."
+
+[[words]]
+en = "corporation"
+tr = "şirket, kuruluş"
+example = "He works for a large corporation."
+example_tr = "Büyük bir şirkette çalışıyor."
+
+[[words]]
+en = "firm"
+tr = "firma; sıkı, kararlı"
+example = "She works for a law firm."
+example_tr = "Bir hukuk firmasında çalışıyor."
+
+[[words]]
+en = "shareholder"
+tr = "hissedar"
+example = "Every shareholder will receive a report."
+example_tr = "Her hissedar bir rapor alacak."
+
+[[words]]
+en = "acquisition"
+tr = "satın alma, edinim"
+example = "The acquisition cost millions."
+example_tr = "Satın alma milyonlara mal oldu."
+
+[[words]]
+en = "asset"
+tr = "varlık, değer"
+example = "She is a great asset to the team."
+example_tr = "Takım için büyük bir kazanç."
+
+[[words]]
+en = "revenue"
+tr = "gelir, hasılat"
+example = "Revenue increased by 10% last year."
+example_tr = "Gelir geçen yıl %10 arttı."
+
+[grammar]
+title = "Had I known..., Were I..., Should you..."
+text = """
+Resmî dilde if atılıp yardımcı fiil başa getirilerek koşul kurulabilir:
+
+Third conditional: If I had known → Had I known. Had I known about the problem, I would have helped (Sorunu bilseydim yardım ederdim).
+
+Second conditional (be ile): If I were → Were I. Were I in your position, I would accept the offer (Senin yerinde olsaydım teklifi kabul ederdim).
+
+Second conditional (to ile): Were we to lose the contract, the company would close.
+
+First conditional: If you should need → Should you need. Should you need any help, please contact us (Yardıma ihtiyacınız olursa lütfen bize ulaşın). Resmî yazışmalarda çok yaygındır.
+
+Olumsuzda not sonra gelir, kısaltma yapılmaz: Had I not seen it, I wouldn't have believed it ("Hadn't I seen" yanlış).
+"""
+examples = [
+  { en = "Had I known the truth, I would never have signed.", tr = "Gerçeği bilseydim asla imzalamazdım." },
+  { en = "Were I the manager, I would change the rules.", tr = "Müdür ben olsaydım kuralları değiştirirdim." },
+  { en = "Should you have any questions, please call us.", tr = "Herhangi bir sorunuz olursa lütfen bizi arayın." },
+  { en = "Had we not found an investor, the venture would have failed.", tr = "Bir yatırımcı bulamasaydık girişim başarısız olurdu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I known, I would have come earlier."
+options = ["Had", "If", "Have"]
+answer = "Had"
+tr = "Bilseydim daha erken gelirdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I in your position, I would accept."
+options = ["Were", "Was", "If"]
+answer = "Were"
+tr = "Senin yerinde olsaydım kabul ederdim."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you need any help, please call us."
+options = ["Should", "Would", "Had"]
+answer = "Should"
+tr = "Yardıma ihtiyacınız olursa lütfen bizi arayın."
+
+[[exercises]]
+kind = "gap"
+sentence = "Had we ___ left early, we would have missed the flight."
+options = ["not", "n't", "no"]
+answer = "not"
+tr = "Erken çıkmasaydık uçağı kaçırırdık."
+
+[[exercises]]
+kind = "gap"
+sentence = "Both sides finally reached an ___."
+options = ["agreement", "investor", "revenue"]
+answer = "agreement"
+tr = "İki taraf sonunda bir anlaşmaya vardı."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"If I had seen it\" cümlesinin ters çevrilmiş hali hangisi?"
+options = ["Had I seen it", "Have I seen it", "Did I see it"]
+answer = "Had I seen it"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Had I not called, she would have left.", "Hadn't I called, she would have left.", "Had not I called, she would have left."]
+answer = "Had I not called, she would have left."
+
+[[exercises]]
+kind = "order"
+answer = "Should you have any questions, please call us."
+tr = "Herhangi bir sorunuz olursa lütfen bizi arayın."
+
+[[exercises]]
+kind = "translate"
+tr = "Bir yatırımcı bulmamız gerek."
+answers = ["We need to find an investor", "We have to find an investor"]
+
+[[exercises]]
+kind = "translate"
+tr = "Eğitim iyi bir yatırımdır."
+answers = ["Education is a good investment"]

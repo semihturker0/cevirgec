@@ -1,0 +1,67 @@
+id = "c1.ters.tekrar"
+title = "Tekrar: Ters çevirme"
+topics = ["Tekrar"]
+fox = "Hiç bu kadar zor bir üniteyi bu kadar hızlı bitiren görmemiştim! Hadi tekrar edelim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Never ___ I been so nervous."
+options = ["have", "did", "was"]
+answer = "have"
+tr = "Hiç bu kadar gergin olmamıştım."
+
+[[exercises]]
+kind = "gap"
+sentence = "Not only ___ he late, but he also forgot the tickets."
+options = ["was", "did", "he was"]
+answer = "was"
+tr = "Sadece geç kalmadı, biletleri de unuttu."
+
+[[exercises]]
+kind = "gap"
+sentence = "No sooner had I got home ___ the phone rang."
+options = ["than", "when", "then"]
+answer = "than"
+tr = "Daha yeni eve gelmiştim ki telefon çaldı."
+
+[[exercises]]
+kind = "gap"
+sentence = "Hardly had the film started ___ the power went off."
+options = ["when", "than", "that"]
+answer = "when"
+tr = "Film daha yeni başlamıştı ki elektrik kesildi."
+
+[[exercises]]
+kind = "gap"
+sentence = "Little ___ we know how difficult it would be."
+options = ["did", "were", "had"]
+answer = "did"
+tr = "Ne kadar zor olacağını hiç bilmiyorduk."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Rarely do I watch TV.", "Rarely I watch TV do.", "Rarely I do watch TV."]
+answer = "Rarely do I watch TV."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi kesin bir yasak bildirir?"
+options = ["Under no circumstances should you leave.", "Hardly had you left.", "Not only did you leave."]
+answer = "Under no circumstances should you leave."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Only then did I understand\" ne demek?"
+options = ["Ancak o zaman anladım.", "Sadece ben anladım.", "Hemen anladım."]
+answer = "Ancak o zaman anladım."
+
+[[exercises]]
+kind = "order"
+answer = "Never have I read such a moving story."
+tr = "Hiç bu kadar dokunaklı bir hikâye okumamıştım."
+
+[[exercises]]
+kind = "translate"
+tr = "Ücra bir köyde yaşıyorlar."
+answers = ["They live in a remote village", "They live in an isolated village"]

@@ -1,0 +1,168 @@
+id = "c1.vurgu.do-vurgu"
+title = "Gerçekten seviyorum: Vurgulu do ve zarflar"
+topics = ["Vurgulu do / does / did", "Vurgu zarfları"]
+fox = "\"Fındık sevmiyorsun galiba.\" \"Hayır, seviyorum! Hem de çok!\" Bu derste bir şeyi güçlü biçimde onaylamayı öğreneceksin."
+
+[[words]]
+en = "genuine"
+tr = "gerçek, samimi"
+example = "She showed genuine interest."
+example_tr = "Gerçek bir ilgi gösterdi."
+
+[[words]]
+en = "truly"
+tr = "gerçekten, içtenlikle"
+example = "I'm truly sorry."
+example_tr = "Gerçekten üzgünüm."
+
+[[words]]
+en = "indeed"
+tr = "gerçekten, hakikaten"
+example = "It was indeed a difficult time."
+example_tr = "Gerçekten zor bir dönemdi."
+
+[[words]]
+en = "entirely"
+tr = "tamamen"
+example = "I entirely agree with you."
+example_tr = "Sana tamamen katılıyorum."
+
+[[words]]
+en = "deeply"
+tr = "derinden"
+example = "I was deeply moved by the film."
+example_tr = "Film beni derinden etkiledi."
+
+[[words]]
+en = "firmly"
+tr = "kararlılıkla, sıkıca"
+example = "I firmly believe he's innocent."
+example_tr = "Onun masum olduğuna kesinlikle inanıyorum."
+
+[[words]]
+en = "strongly"
+tr = "kuvvetle, şiddetle"
+example = "I strongly recommend this book."
+example_tr = "Bu kitabı şiddetle tavsiye ederim."
+
+[[words]]
+en = "surely"
+tr = "elbette, herhalde"
+example = "Surely you don't believe him?"
+example_tr = "Ona inanmıyorsun herhalde?"
+
+[[words]]
+en = "obviously"
+tr = "açıkça, belli ki"
+example = "Obviously, we need more time."
+example_tr = "Belli ki daha fazla zamana ihtiyacımız var."
+
+[[words]]
+en = "literally"
+tr = "kelimenin tam anlamıyla"
+example = "I literally ran all the way home."
+example_tr = "Kelimenin tam anlamıyla eve kadar koştum."
+
+[[words]]
+en = "actual"
+tr = "gerçek, asıl"
+example = "What was the actual reason?"
+example_tr = "Asıl sebep neydi?"
+
+[[words]]
+en = "precisely"
+tr = "tam olarak, kesin olarak"
+example = "That's precisely what I mean."
+example_tr = "Tam olarak demek istediğim bu."
+
+[[words]]
+en = "exact"
+tr = "tam, kesin"
+example = "What's the exact time?"
+example_tr = "Tam saat kaç?"
+
+[grammar]
+title = "Vurgulu do, does, did"
+text = """
+Olumlu bir cümlede fiilin önüne do / does / did eklemek, ifadeyi güçlendirir. Konuşmada bu yardımcı fiil vurguyla söylenir.
+
+Karşı çıkmak ya da düzeltmek için: "You don't like jazz." "I do like jazz! I just don't listen to it often." (Seviyorum, gerçekten!)
+
+Beklentiye rağmen olanı vurgulamak için: I didn't think I would pass, but I did pass!
+
+Kibar ve sıcak ifade için: Do sit down (Lütfen oturun). I do hope you'll come.
+
+Kuruluş: do / does / did + yalın fiil. She does work hard (o gerçekten çok çalışır). We did enjoy the evening.
+
+Emir kipinde do ricayı içtenleştirir: Do be careful!
+
+Vurgu zarflarıyla birlikte: I truly believe..., I entirely agree, I firmly believe..., I strongly recommend...
+"""
+examples = [
+  { en = "I do like your new haircut.", tr = "Yeni saç kesimini gerçekten beğendim." },
+  { en = "She does work hard, even if it doesn't look like it.", tr = "Öyle görünmese de gerçekten çok çalışıyor." },
+  { en = "We did enjoy the party, thank you.", tr = "Partiden gerçekten çok keyif aldık, teşekkürler." },
+  { en = "Do sit down and make yourself at home.", tr = "Lütfen oturun, kendinizi evinizde hissedin." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"You never listen.\" \"I ___ listen! I just forget.\""
+options = ["do", "am", "did"]
+answer = "do"
+tr = "\"Hiç dinlemiyorsun.\" \"Dinliyorum! Sadece unutuyorum.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "She ___ look tired yesterday."
+options = ["did", "does", "was"]
+answer = "did"
+tr = "Dün gerçekten yorgun görünüyordu."
+
+[[exercises]]
+kind = "gap"
+sentence = "He ___ love his job."
+options = ["does", "do", "is"]
+answer = "does"
+tr = "İşini gerçekten seviyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I ___ agree with you."
+options = ["entirely", "exact", "actual"]
+answer = "entirely"
+tr = "Sana tamamen katılıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "That's ___ what I wanted to say."
+options = ["precisely", "firmly", "deeply"]
+answer = "precisely"
+tr = "Tam olarak söylemek istediğim buydu."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I do hope you can come\" neyi anlatır?"
+options = ["Gelmeni içtenlikle umuyorum.", "Gelmeni umuyor muyum?", "Gelmeni umut ediyordum."]
+answer = "Gelmeni içtenlikle umuyorum."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She does like you.", "She does likes you.", "She do like you."]
+answer = "She does like you."
+
+[[exercises]]
+kind = "order"
+answer = "I strongly recommend this book."
+tr = "Bu kitabı şiddetle tavsiye ederim."
+
+[[exercises]]
+kind = "translate"
+tr = "Gerçekten üzgünüm."
+answers = ["I'm truly sorry", "I am truly sorry", "I'm really sorry", "I am really sorry"]
+
+[[exercises]]
+kind = "translate"
+tr = "Asıl sebep neydi?"
+answers = ["What was the actual reason", "What was the real reason"]

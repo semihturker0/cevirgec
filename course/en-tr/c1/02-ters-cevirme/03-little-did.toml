@@ -1,0 +1,166 @@
+id = "c1.ters.little-did"
+title = "Hiç bilmiyordum ki: Little did I know"
+topics = ["Little did ...", "Under no circumstances", "Gizem"]
+fox = "O gece ormanın derinliklerinde ne beklediğini hiç bilmiyordum... Bu derste anlatıya gerilim katan ters çevirme kalıplarını öğreneceksin."
+
+[[words]]
+en = "twist"
+tr = "ani değişiklik; bükmek"
+example = "The story has a surprising twist at the end."
+example_tr = "Hikâyenin sonunda şaşırtıcı bir dönemeç var."
+
+[[words]]
+en = "remote"
+tr = "uzak, ıssız; kumanda"
+example = "They live in a remote village."
+example_tr = "Ücra bir köyde yaşıyorlar."
+
+[[words]]
+en = "isolate"
+tr = "yalnız bırakmak, ayırmak"
+example = "The snow can isolate the village for weeks."
+example_tr = "Kar köyü haftalarca dünyadan koparabilir."
+
+[[words]]
+en = "darkness"
+tr = "karanlık"
+example = "We walked home in complete darkness."
+example_tr = "Zifiri karanlıkta eve yürüdük."
+
+[[words]]
+en = "silent"
+tr = "sessiz"
+example = "The forest was completely silent."
+example_tr = "Orman tamamen sessizdi."
+
+[[words]]
+en = "rare"
+tr = "nadir, seyrek"
+example = "It's a rare bird."
+example_tr = "Nadir bir kuş."
+
+[[words]]
+en = "odd"
+tr = "tuhaf; tek (sayı)"
+example = "There was something odd about him."
+example_tr = "Onda tuhaf bir şey vardı."
+
+[[words]]
+en = "weird"
+tr = "garip, acayip"
+example = "I had a weird dream last night."
+example_tr = "Dün gece garip bir rüya gördüm."
+
+[[words]]
+en = "curious"
+tr = "meraklı; tuhaf"
+example = "Children are naturally curious."
+example_tr = "Çocuklar doğal olarak meraklıdır."
+
+[[words]]
+en = "creature"
+tr = "yaratık, canlı"
+example = "What a strange creature!"
+example_tr = "Ne garip bir yaratık!"
+
+[[words]]
+en = "evil"
+tr = "kötü, şeytani; kötülük"
+example = "The film is about good and evil."
+example_tr = "Film iyilik ve kötülük hakkında."
+
+[[words]]
+en = "magic"
+tr = "büyü, sihir; sihirli"
+example = "Do you believe in magic?"
+example_tr = "Büyüye inanır mısın?"
+
+[[words]]
+en = "spell"
+tr = "büyü; hecelemek"
+example = "How do you spell your name?"
+example_tr = "Adını nasıl heceliyorsun?"
+
+[grammar]
+title = "Little did..., Under no circumstances..., So ... that"
+text = """
+Little did + özne + yalın fiil: kişinin o anda farkında olmadığı önemli bir şeyi vurgular; hikâyelerde gerilim kurar. Little did I know that my life was about to change (Hayatımın değişmek üzere olduğunu hiç bilmiyordum).
+
+Under no circumstances / On no account + yardımcı fiil + özne: kesin yasak. Under no circumstances should you open this door (Bu kapıyı hiçbir koşulda açmamalısın).
+
+At no time / In no way: At no time did he mention the money.
+
+So + sıfat + be + özne + that: So strange was the noise that we all stopped (Ses o kadar tuhaftı ki hepimiz durduk). Normal düzeni: The noise was so strange that...
+
+Only then / Only later: Only then did I realise the truth.
+
+Bu kalıplar çok resmî ve edebidir; gündelik konuşmada normal düzen tercih edilir.
+"""
+examples = [
+  { en = "Little did she know that he was watching her.", tr = "Onun kendisini izlediğinden haberi yoktu." },
+  { en = "Under no circumstances should you give your password to anyone.", tr = "Şifreni hiçbir koşulda kimseye vermemelisin." },
+  { en = "At no time did I feel afraid.", tr = "Hiçbir an korku duymadım." },
+  { en = "So dark was the night that we couldn't see the path.", tr = "Gece o kadar karanlıktı ki patikayı göremiyorduk." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Little ___ I know what was about to happen."
+options = ["did", "had", "was"]
+answer = "did"
+tr = "Olmak üzere olanı hiç bilmiyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "Under no circumstances ___ you touch this button."
+options = ["should", "you should", "you"]
+answer = "should"
+tr = "Bu düğmeye hiçbir koşulda dokunmamalısın."
+
+[[exercises]]
+kind = "gap"
+sentence = "At no time ___ he apologise."
+options = ["did", "was", "he did"]
+answer = "did"
+tr = "Hiçbir zaman özür dilemedi."
+
+[[exercises]]
+kind = "gap"
+sentence = "So loud ___ the music that I couldn't think."
+options = ["was", "is it", "did"]
+answer = "was"
+tr = "Müzik o kadar yüksekti ki düşünemiyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "How do you ___ your surname?"
+options = ["spell", "magic", "twist"]
+answer = "spell"
+tr = "Soyadını nasıl heceliyorsun?"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Little did they realise the danger.", "Little they did realise the danger.", "Little did they realised the danger."]
+answer = "Little did they realise the danger."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"remote village\" ne demek?"
+options = ["ücra köy", "kumandalı köy", "kalabalık köy"]
+answer = "ücra köy"
+
+[[exercises]]
+kind = "order"
+answer = "Little did I know that my life was about to change."
+tr = "Hayatımın değişmek üzere olduğunu hiç bilmiyordum."
+
+[[exercises]]
+kind = "translate"
+tr = "Dün gece garip bir rüya gördüm."
+answers = ["I had a weird dream last night", "I had a strange dream last night", "Last night I had a weird dream"]
+
+[[exercises]]
+kind = "translate"
+tr = "Büyüye inanır mısın?"
+answers = ["Do you believe in magic"]

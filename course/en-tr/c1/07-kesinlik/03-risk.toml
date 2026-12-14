@@ -1,0 +1,162 @@
+id = "c1.kesinlik.risk"
+title = "Risk ve dayanıklılık"
+topics = ["Risk dili", "Afet ve dayanıklılık"]
+fox = "Ormanda bir felaket olursa kim hayatta kalır? Hazırlıklı olan! Bu derste risk ve dayanıklılık üzerine konuşmayı öğreneceksin."
+
+[[words]]
+en = "disaster"
+tr = "felaket, afet"
+example = "The flood was a disaster for the town."
+example_tr = "Sel kasaba için bir felaketti."
+
+[[words]]
+en = "survive"
+tr = "hayatta kalmak, atlatmak"
+example = "Only three people managed to survive."
+example_tr = "Yalnız üç kişi hayatta kalmayı başardı."
+
+[[words]]
+en = "survival"
+tr = "hayatta kalma"
+example = "Water is essential for survival."
+example_tr = "Su hayatta kalmak için şarttır."
+
+[[words]]
+en = "expose"
+tr = "maruz bırakmak; ifşa etmek"
+example = "Don't expose your skin to the sun for too long."
+example_tr = "Cildini güneşe çok uzun süre maruz bırakma."
+
+[[words]]
+en = "exposure"
+tr = "maruz kalma; ifşa"
+example = "Long exposure to noise is harmful."
+example_tr = "Gürültüye uzun süre maruz kalmak zararlıdır."
+
+[[words]]
+en = "resistant"
+tr = "dayanıklı, dirençli"
+example = "This watch is water resistant."
+example_tr = "Bu saat suya dayanıklı."
+
+[[words]]
+en = "strain"
+tr = "baskı, gerginlik; zorlamak"
+example = "The job put a lot of strain on him."
+example_tr = "İş ona çok baskı yaptı."
+
+[[words]]
+en = "pressure"
+tr = "baskı, basınç"
+example = "I work well under pressure."
+example_tr = "Baskı altında iyi çalışırım."
+
+[[words]]
+en = "minimize"
+tr = "en aza indirmek"
+example = "We must minimize the risk."
+example_tr = "Riski en aza indirmeliyiz."
+
+[[words]]
+en = "reinforce"
+tr = "güçlendirmek, pekiştirmek"
+example = "They had to reinforce the old bridge."
+example_tr = "Eski köprüyü güçlendirmek zorunda kaldılar."
+
+[[words]]
+en = "stability"
+tr = "istikrar, denge"
+example = "The country needs political stability."
+example_tr = "Ülkenin siyasi istikrara ihtiyacı var."
+
+[[words]]
+en = "tolerance"
+tr = "dayanıklılık; hoşgörü"
+example = "This plant has a high tolerance to cold."
+example_tr = "Bu bitkinin soğuğa dayanıklılığı yüksek."
+
+[grammar]
+title = "Risk ve olasılık dili"
+text = """
+Riskten söz ederken olasılığı ve ciddiyeti birlikte anlatırız:
+
+There is a high / low / serious risk of + isim / -ing: There's a high risk of flooding.
+
+be at risk (of): Older people are at risk of heat stroke.
+
+run / take a risk: I don't want to take any risks.
+
+pose a threat / risk (to): Pollution poses a serious threat to health.
+
+Önlem dili: minimize / reduce the risk, take precautions, be prepared for, in the event of (resmî "durumunda"): In the event of a fire, leave the building immediately.
+
+Olasılık + sonuç: If the dam were to break, the city would be flooded (C1 resmî koşul). Should an earthquake occur, ...
+"""
+examples = [
+  { en = "There's a serious risk of flooding this winter.", tr = "Bu kış ciddi bir sel riski var." },
+  { en = "Children are most at risk.", tr = "En büyük risk altında olanlar çocuklar." },
+  { en = "Air pollution poses a threat to public health.", tr = "Hava kirliliği halk sağlığı için bir tehdit oluşturuyor." },
+  { en = "In the event of an emergency, call this number.", tr = "Acil bir durumda bu numarayı arayın." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "There is a high risk ___ fire in summer."
+options = ["of", "for", "to"]
+answer = "of"
+tr = "Yazın yüksek bir yangın riski var."
+
+[[exercises]]
+kind = "gap"
+sentence = "Smoking poses a serious ___ to health."
+options = ["threat", "survival", "stability"]
+answer = "threat"
+tr = "Sigara sağlık için ciddi bir tehdit oluşturur."
+
+[[exercises]]
+kind = "gap"
+sentence = "In the ___ of a fire, use the stairs."
+options = ["event", "case of", "disaster"]
+answer = "event"
+tr = "Yangın durumunda merdivenleri kullanın."
+
+[[exercises]]
+kind = "gap"
+sentence = "We must do everything to ___ the damage."
+options = ["minimize", "expose", "strain"]
+answer = "minimize"
+tr = "Hasarı en aza indirmek için her şeyi yapmalıyız."
+
+[[exercises]]
+kind = "gap"
+sentence = "I work well under ___."
+options = ["pressure", "strain to", "exposure"]
+answer = "pressure"
+tr = "Baskı altında iyi çalışırım."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"water resistant\" ne demek?"
+options = ["suya dayanıklı", "susuz", "suyu sevmeyen"]
+answer = "suya dayanıklı"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Older people are at risk.", "Older people are on risk.", "Older people are in risk of."]
+answer = "Older people are at risk."
+
+[[exercises]]
+kind = "order"
+answer = "The country needs political stability."
+tr = "Ülkenin siyasi istikrara ihtiyacı var."
+
+[[exercises]]
+kind = "translate"
+tr = "Su hayatta kalmak için şarttır."
+answers = ["Water is essential for survival", "Water is necessary for survival", "Water is vital for survival"]
+
+[[exercises]]
+kind = "translate"
+tr = "Riski en aza indirmeliyiz."
+answers = ["We must minimize the risk", "We must minimise the risk", "We have to minimize the risk", "We need to minimize the risk"]

@@ -1,0 +1,162 @@
+id = "c1.ters.never-have-i"
+title = "Hiç böylesini görmemiştim: Never have I"
+topics = ["Ters çevirme (inversion)", "Edebiyat"]
+fox = "Hiç bu kadar güzel bir hikâye okumamıştım! Bu derste, edebi ve resmî dilde vurgu için özne ile yardımcı fiilin yer değiştirmesini öğreneceksin."
+
+[[words]]
+en = "plot"
+tr = "olay örgüsü; arsa"
+example = "The plot of the novel is very complex."
+example_tr = "Romanın olay örgüsü çok karmaşık."
+
+[[words]]
+en = "narrative"
+tr = "anlatı, öykü"
+example = "The narrative moves between past and present."
+example_tr = "Anlatı geçmiş ile şimdi arasında gidip geliyor."
+
+[[words]]
+en = "tale"
+tr = "masal, hikâye"
+example = "My grandmother told us an old tale."
+example_tr = "Büyükannem bize eski bir masal anlattı."
+
+[[words]]
+en = "fiction"
+tr = "kurgu"
+example = "I prefer fiction to biographies."
+example_tr = "Kurguyu biyografilere tercih ederim."
+
+[[words]]
+en = "literary"
+tr = "edebi"
+example = "It won a major literary prize."
+example_tr = "Önemli bir edebiyat ödülü kazandı."
+
+[[words]]
+en = "chapter"
+tr = "bölüm"
+example = "I've just finished the first chapter."
+example_tr = "İlk bölümü daha yeni bitirdim."
+
+[[words]]
+en = "poetry"
+tr = "şiir (genel olarak)"
+example = "She writes poetry in her free time."
+example_tr = "Boş zamanlarında şiir yazar."
+
+[[words]]
+en = "literature"
+tr = "edebiyat"
+example = "He studied English literature."
+example_tr = "İngiliz edebiyatı okudu."
+
+[[words]]
+en = "publisher"
+tr = "yayıncı, yayınevi"
+example = "The publisher rejected her first book."
+example_tr = "Yayınevi ilk kitabını reddetti."
+
+[[words]]
+en = "edition"
+tr = "baskı"
+example = "This is the first edition."
+example_tr = "Bu ilk baskı."
+
+[[words]]
+en = "reader"
+tr = "okur"
+example = "The ending surprised every reader."
+example_tr = "Son her okuru şaşırttı."
+
+[[words]]
+en = "theme"
+tr = "tema, ana konu"
+example = "Love is the main theme of the book."
+example_tr = "Aşk kitabın ana teması."
+
+[grammar]
+title = "Olumsuz zarflardan sonra ters çevirme"
+text = """
+Bazı olumsuz ya da kısıtlayıcı zarflar cümlenin başına gelince, soru düzeni kullanılır (yardımcı fiil + özne). Bu, resmî ve edebi bir vurgu yaratır.
+
+I have never seen such a beautiful place → Never have I seen such a beautiful place (Hiç bu kadar güzel bir yer görmemiştim).
+
+I rarely eat out → Rarely do I eat out.
+
+Not only... but also: Not only did she write the book, but she also designed the cover (Kitabı yazmakla kalmadı, kapağını da tasarladı).
+
+Yardımcı fiil yoksa do / does / did eklenir: Seldom does he complain. Never did I expect this.
+
+Bu yapı konuşmada az, yazıda, konuşmalarda ve edebiyatta daha çok kullanılır.
+
+Zarf başa gelmezse normal düzen kalır: I have never seen... (ters çevirme yok).
+"""
+examples = [
+  { en = "Never have I read such a moving story.", tr = "Hiç bu kadar dokunaklı bir hikâye okumamıştım." },
+  { en = "Rarely do we see such talent.", tr = "Böyle bir yeteneği nadiren görürüz." },
+  { en = "Not only is the book long, but it is also difficult.", tr = "Kitap yalnız uzun değil, aynı zamanda zor." },
+  { en = "Never before had the town seen so many visitors.", tr = "Kasaba daha önce hiç bu kadar çok ziyaretçi görmemişti." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "Never ___ I seen such a beautiful sunset."
+options = ["have", "I have", "did I"]
+answer = "have"
+tr = "Hiç bu kadar güzel bir gün batımı görmemiştim."
+
+[[exercises]]
+kind = "gap"
+sentence = "Rarely ___ he go out at night."
+options = ["does", "is", "do"]
+answer = "does"
+tr = "Geceleri nadiren dışarı çıkar."
+
+[[exercises]]
+kind = "gap"
+sentence = "Not only ___ she sing, but she also plays the piano."
+options = ["does", "is", "she does"]
+answer = "does"
+tr = "Sadece şarkı söylemiyor, piyano da çalıyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "Never ___ I expect such a reply."
+options = ["did", "had I", "was"]
+answer = "did"
+tr = "Böyle bir cevabı hiç beklemiyordum."
+
+[[exercises]]
+kind = "gap"
+sentence = "I've just finished the first ___."
+options = ["chapter", "edition", "theme"]
+answer = "chapter"
+tr = "İlk bölümü daha yeni bitirdim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Never have I felt so happy.", "Never I have felt so happy.", "Never I felt so happy have."]
+answer = "Never have I felt so happy."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"fiction\" ne demek?"
+options = ["kurgu", "gerçek olay", "şiir"]
+answer = "kurgu"
+
+[[exercises]]
+kind = "order"
+answer = "Rarely do we see such talent."
+tr = "Böyle bir yeteneği nadiren görürüz."
+
+[[exercises]]
+kind = "translate"
+tr = "İngiliz edebiyatı okudu."
+answers = ["He studied English literature", "She studied English literature"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu ilk baskı."
+answers = ["This is the first edition", "It's the first edition", "It is the first edition"]

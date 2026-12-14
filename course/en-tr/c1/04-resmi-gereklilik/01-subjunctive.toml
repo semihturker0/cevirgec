@@ -1,0 +1,168 @@
+id = "c1.gereklilik.subjunctive"
+title = "Katılması şart: Subjunctive"
+topics = ["Subjunctive (It is essential that he be ...)", "Siyaset"]
+fox = "Orman meclisi, her hayvanın oy kullanmasının şart olduğuna karar verdi! Bu derste resmî zorunluluk ve öneri cümlelerindeki özel fiil biçimini öğreneceksin."
+
+[[words]]
+en = "vital"
+tr = "hayati, çok önemli"
+example = "It is vital that we act now."
+example_tr = "Şimdi harekete geçmemiz hayati önem taşıyor."
+
+[[words]]
+en = "election"
+tr = "seçim"
+example = "The election will be held in May."
+example_tr = "Seçim mayısta yapılacak."
+
+[[words]]
+en = "vote"
+tr = "oy; oy vermek"
+example = "Did you vote in the last election?"
+example_tr = "Son seçimde oy kullandın mı?"
+
+[[words]]
+en = "democracy"
+tr = "demokrasi"
+example = "Free speech is essential in a democracy."
+example_tr = "Demokraside ifade özgürlüğü şarttır."
+
+[[words]]
+en = "democratic"
+tr = "demokratik"
+example = "It was a democratic decision."
+example_tr = "Demokratik bir karardı."
+
+[[words]]
+en = "political"
+tr = "siyasi"
+example = "I'm not interested in political debates."
+example_tr = "Siyasi tartışmalarla ilgilenmiyorum."
+
+[[words]]
+en = "politician"
+tr = "siyasetçi"
+example = "Few people trust a politician."
+example_tr = "Bir siyasetçiye az kişi güvenir."
+
+[[words]]
+en = "campaign"
+tr = "kampanya"
+example = "The campaign starts next week."
+example_tr = "Kampanya gelecek hafta başlıyor."
+
+[[words]]
+en = "council"
+tr = "konsey, belediye meclisi"
+example = "The city council approved the plan."
+example_tr = "Belediye meclisi planı onayladı."
+
+[[words]]
+en = "legislation"
+tr = "yasa, mevzuat"
+example = "New legislation will protect workers."
+example_tr = "Yeni yasa çalışanları koruyacak."
+
+[[words]]
+en = "reform"
+tr = "reform; düzeltmek"
+example = "The education system needs reform."
+example_tr = "Eğitim sisteminin reforma ihtiyacı var."
+
+[[words]]
+en = "majority"
+tr = "çoğunluk"
+example = "The majority voted against the plan."
+example_tr = "Çoğunluk plana karşı oy verdi."
+
+[[words]]
+en = "minority"
+tr = "azınlık"
+example = "Only a minority agreed."
+example_tr = "Yalnız bir azınlık kabul etti."
+
+[grammar]
+title = "Subjunctive: that + yalın fiil"
+text = """
+Resmî dilde zorunluluk, öneri ya da istek bildiren bazı kelimelerden sonra gelen that cümlesinde fiil yalın haliyle kullanılır; kişiye göre değişmez, -s almaz, geçmişe kaymaz.
+
+Bu kelimeler: essential, vital, crucial, important, necessary (It is essential that...) ve demand, insist, recommend, suggest, propose, request (They demanded that...).
+
+It is essential that every citizen vote (Her vatandaşın oy kullanması şart). "votes" değil.
+
+The committee recommended that he be removed (Kurul onun görevden alınmasını önerdi). be her kişide aynı kalır.
+
+They insisted that she leave immediately. "left" değil.
+
+Olumsuz: not + yalın fiil: It is important that he not be late.
+
+İngiliz İngilizcesinde should de kullanılır ve daha az resmîdir: It is essential that every citizen should vote.
+"""
+examples = [
+  { en = "It is vital that the government act quickly.", tr = "Hükümetin hızla harekete geçmesi hayati önem taşıyor." },
+  { en = "The doctor recommended that she rest for a week.", tr = "Doktor bir hafta dinlenmesini önerdi." },
+  { en = "They demanded that the minister resign.", tr = "Bakanın istifa etmesini talep ettiler." },
+  { en = "It is important that he not be told yet.", tr = "Ona henüz söylenmemesi önemli." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It is essential that he ___ on time."
+options = ["be", "is", "was"]
+answer = "be"
+tr = "Onun zamanında orada olması şart."
+
+[[exercises]]
+kind = "gap"
+sentence = "They insisted that she ___ the contract."
+options = ["sign", "signs", "signed"]
+answer = "sign"
+tr = "Sözleşmeyi imzalamasında ısrar ettiler."
+
+[[exercises]]
+kind = "gap"
+sentence = "The report recommends that the city ___ more parks."
+options = ["build", "builds", "will build"]
+answer = "build"
+tr = "Rapor şehrin daha çok park yapmasını öneriyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "It is important that she ___ be disturbed."
+options = ["not", "doesn't", "won't"]
+answer = "not"
+tr = "Onun rahatsız edilmemesi önemli."
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ voted in favour of the new law."
+options = ["majority", "minority of", "campaign"]
+answer = "majority"
+tr = "Çoğunluk yeni yasanın lehinde oy verdi."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I suggest that he take a break.", "I suggest that he takes a break.", "I suggest him to take a break."]
+answer = "I suggest that he take a break."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"legislation\" ne demek?"
+options = ["yasa, mevzuat", "seçim", "kampanya"]
+answer = "yasa, mevzuat"
+
+[[exercises]]
+kind = "order"
+answer = "It is vital that we act now."
+tr = "Şimdi harekete geçmemiz hayati önem taşıyor."
+
+[[exercises]]
+kind = "translate"
+tr = "Seçim mayısta yapılacak."
+answers = ["The election will be held in May", "The election will take place in May"]
+
+[[exercises]]
+kind = "translate"
+tr = "Son seçimde oy kullandın mı?"
+answers = ["Did you vote in the last election", "Have you voted in the last election"]

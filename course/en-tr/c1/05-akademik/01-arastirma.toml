@@ -1,0 +1,170 @@
+id = "c1.akademik.arastirma"
+title = "Araştırma süreci: İsimleştirme"
+topics = ["İsimleştirme (nominalisation)", "Araştırma"]
+fox = "Bilimsel yazıda fiiller isme dönüşür: \"analyse\" yerine \"analysis\"! Bu derste akademik metinlerin en belirgin özelliğini öğreneceksin."
+
+[[words]]
+en = "hypothesis"
+tr = "hipotez, varsayım"
+example = "The results support our hypothesis."
+example_tr = "Sonuçlar hipotezimizi destekliyor."
+
+[[words]]
+en = "obtain"
+tr = "elde etmek"
+example = "Where did you obtain this information?"
+example_tr = "Bu bilgiyi nereden elde ettiniz?"
+
+[[words]]
+en = "sample"
+tr = "örneklem, numune"
+example = "We took a sample of 500 people."
+example_tr = "500 kişilik bir örneklem aldık."
+
+[[words]]
+en = "methodology"
+tr = "yöntem bilimi, metodoloji"
+example = "The methodology is explained in chapter two."
+example_tr = "Metodoloji ikinci bölümde açıklanıyor."
+
+[[words]]
+en = "empirical"
+tr = "deneysel, gözleme dayalı"
+example = "There is little empirical evidence."
+example_tr = "Gözleme dayalı az kanıt var."
+
+[[words]]
+en = "variable"
+tr = "değişken"
+example = "Age is an important variable."
+example_tr = "Yaş önemli bir değişkendir."
+
+[[words]]
+en = "correlation"
+tr = "ilişki, korelasyon"
+example = "There is a strong correlation between diet and health."
+example_tr = "Beslenme ile sağlık arasında güçlü bir ilişki var."
+
+[[words]]
+en = "statistical"
+tr = "istatistiksel"
+example = "We used statistical methods to analyse the data."
+example_tr = "Verileri analiz etmek için istatistiksel yöntemler kullandık."
+
+[[words]]
+en = "analyse"
+tr = "analiz etmek, çözümlemek"
+example = "We need to analyse the data carefully."
+example_tr = "Verileri dikkatlice analiz etmemiz gerek."
+
+[[words]]
+en = "interpret"
+tr = "yorumlamak"
+example = "How do you interpret these results?"
+example_tr = "Bu sonuçları nasıl yorumluyorsunuz?"
+
+[[words]]
+en = "evaluate"
+tr = "değerlendirmek"
+example = "We will evaluate the project next month."
+example_tr = "Projeyi gelecek ay değerlendireceğiz."
+
+[[words]]
+en = "assess"
+tr = "ölçmek, değerlendirmek"
+example = "It's difficult to assess the damage."
+example_tr = "Hasarı değerlendirmek zor."
+
+[[words]]
+en = "method"
+tr = "yöntem"
+example = "Which method did you use?"
+example_tr = "Hangi yöntemi kullandınız?"
+
+[grammar]
+title = "İsimleştirme: fiilden isme"
+text = """
+Akademik yazıda eylemler çoğu zaman isme dönüştürülür. Bu, metni daha nesnel ve yoğun yapar:
+
+We analysed the data → The analysis of the data showed...
+
+The population grew rapidly → The rapid growth of the population...
+
+Prices increased → There was an increase in prices.
+
+Sık ek kalıpları: -tion / -sion (decide → decision, conclude → conclusion), -ment (develop → development), -ance / -ence (perform → performance, differ → difference), -ity (able → ability), -sis (analyse → analysis, hypothesise → hypothesis).
+
+İsimleştirme genelde of ile kurulur: the evaluation of the results, an assessment of the risks.
+
+Edilgen ve isimleştirme birlikte, akademik metne özneyi geri çeker: It was found that... / The results were analysed using...
+
+Aşırı kullanım metni ağırlaştırır; günlük yazıda fiil daha doğaldır.
+"""
+examples = [
+  { en = "The analysis of the data took three months.", tr = "Verilerin analizi üç ay sürdü." },
+  { en = "There has been a significant increase in prices.", tr = "Fiyatlarda kayda değer bir artış oldu." },
+  { en = "The evaluation of the project is not yet complete.", tr = "Projenin değerlendirmesi henüz tamamlanmadı." },
+  { en = "It was found that sleep affects memory.", tr = "Uykunun hafızayı etkilediği bulundu." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "The ___ of the results took a long time."
+options = ["analysis", "analyse", "analytic"]
+answer = "analysis"
+tr = "Sonuçların analizi uzun sürdü."
+
+[[exercises]]
+kind = "gap"
+sentence = "There was a sharp ___ in unemployment."
+options = ["increase", "increased", "increasing"]
+answer = "increase"
+tr = "İşsizlikte keskin bir artış oldu."
+
+[[exercises]]
+kind = "gap"
+sentence = "The results support our ___."
+options = ["hypothesis", "variable", "sample"]
+answer = "hypothesis"
+tr = "Sonuçlar hipotezimizi destekliyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was ___ that the drug had no side effects."
+options = ["found", "find", "finding"]
+answer = "found"
+tr = "İlacın yan etkisi olmadığı bulundu."
+
+[[exercises]]
+kind = "gap"
+sentence = "We took a ___ of 200 students."
+options = ["sample", "method", "variable"]
+answer = "sample"
+tr = "200 öğrencilik bir örneklem aldık."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"decide\" fiilinin ismi hangisi?"
+options = ["decision", "decidement", "decidance"]
+answer = "decision"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi daha akademik?"
+options = ["The evaluation of the results showed an improvement.", "We looked at the results and they got better.", "Results? Better!"]
+answer = "The evaluation of the results showed an improvement."
+
+[[exercises]]
+kind = "order"
+answer = "There is a strong correlation between diet and health."
+tr = "Beslenme ile sağlık arasında güçlü bir ilişki var."
+
+[[exercises]]
+kind = "translate"
+tr = "Hangi yöntemi kullandınız?"
+answers = ["Which method did you use", "What method did you use"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bu sonuçları nasıl yorumluyorsunuz?"
+answers = ["How do you interpret these results", "How would you interpret these results"]

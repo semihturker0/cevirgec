@@ -1,0 +1,67 @@
+id = "c1.kisaltma.tekrar"
+title = "Tekrar: Kısaltma"
+topics = ["Tekrar"]
+fox = "\"Tekrar yapacak mısın?\" \"Umarım öyle!\" Hadi o zaman."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Is the museum open on Monday?\" \"I don't think ___.\""
+options = ["so", "it", "not"]
+answer = "so"
+tr = "\"Müze pazartesi açık mı?\" \"Sanmıyorum.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Will we be late?\" \"I hope ___.\""
+options = ["not", "no", "so not"]
+answer = "not"
+tr = "\"Geç kalacak mıyız?\" \"Umarım kalmayız.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "These apples are better than the green ___."
+options = ["ones", "one", "it"]
+answer = "ones"
+tr = "Bu elmalar yeşil olanlardan daha iyi."
+
+[[exercises]]
+kind = "gap"
+sentence = "I didn't go to the party, but Ece ___."
+options = ["did", "was", "went it"]
+answer = "did"
+tr = "Ben partiye gitmedim ama Ece gitti."
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Do you want to come?\" \"I'd like ___, but I'm busy.\""
+options = ["to", "so", "it"]
+answer = "to"
+tr = "\"Gelmek ister misin?\" \"İsterdim ama meşgulüm.\""
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["She has finished, but I haven't.", "She has finished, but I don't.", "She has finished, but I didn't."]
+answer = "She has finished, but I haven't."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Whatever happens\" ne demek?"
+options = ["Ne olursa olsun", "Ne zaman olursa", "Nerede olursa"]
+answer = "Ne olursa olsun"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"He promised to apologise but never did so.\" Burada \"did so\" neyin yerine?"
+options = ["apologise", "promised", "never"]
+answer = "apologise"
+
+[[exercises]]
+kind = "order"
+answer = "Call me whenever you want."
+tr = "Ne zaman istersen ara."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu kelimenin Türkçe karşılığı ne?"
+answers = ["What's the Turkish equivalent of this word", "What is the Turkish equivalent of this word", "What's the Turkish for this word"]

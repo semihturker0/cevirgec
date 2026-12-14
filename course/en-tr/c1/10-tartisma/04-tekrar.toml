@@ -1,0 +1,67 @@
+id = "c1.tartisma.tekrar"
+title = "Tekrar: Tartışma ve ikna"
+topics = ["Tekrar"]
+fox = "Kabul, C1 zordu. Öyle bile olsa sonuna geldin! Bu son tekrarı bitirince bir seviye daha tamam. Gerçekten gurur duyuyorum!"
+
+[[exercises]]
+kind = "gap"
+sentence = "___, the job is hard. However, the pay is good."
+options = ["Admittedly", "Despite", "Whereas"]
+answer = "Admittedly"
+tr = "Kabul etmek gerekir ki iş zor. Ancak maaş iyi."
+
+[[exercises]]
+kind = "gap"
+sentence = "While I ___ your point, I still disagree."
+options = ["understand", "understanding", "am understand"]
+answer = "understand"
+tr = "Ne demek istediğini anlasam da hâlâ katılmıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "This argument ___ the fact that costs are rising."
+options = ["ignores", "ignorance", "ignore"]
+answer = "ignores"
+tr = "Bu argüman maliyetlerin arttığı gerçeğini görmezden geliyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "In formal English, we write \"I am\" instead of \"___\"."
+options = ["I'm", "Im", "I'am"]
+answer = "I'm"
+tr = "Resmî İngilizcede \"I'm\" yerine \"I am\" yazarız."
+
+[[exercises]]
+kind = "gap"
+sentence = "His explanation was clear and ___."
+options = ["coherent", "extreme", "dialect"]
+answer = "coherent"
+tr = "Açıklaması net ve tutarlıydı."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi kabul (concession) bildirir?"
+options = ["Granted, it's not perfect.", "Clearly, it's perfect.", "It's perfect, obviously."]
+answer = "Granted, it's not perfect."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"postpone\" fiilinin günlük karşılığı hangisi?"
+options = ["put off", "put on", "put up"]
+answer = "put off"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"ethical\" ne demek?"
+options = ["etik, ahlaki", "etnik", "mantıklı"]
+answer = "etik, ahlaki"
+
+[[exercises]]
+kind = "order"
+answer = "Education is a fundamental right."
+tr = "Eğitim temel bir haktır."
+
+[[exercises]]
+kind = "translate"
+tr = "Bu kelimeyi nasıl telaffuz ediyorsun?"
+answers = ["How do you pronounce this word", "How do you say this word"]

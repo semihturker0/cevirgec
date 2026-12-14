@@ -1,0 +1,156 @@
+id = "c1.kisaltma.eksiltme"
+title = "Ben de isterdim ama...: Eksiltme"
+topics = ["Eksiltme (ellipsis)", "Konuşma ve anlam"]
+fox = "\"Gelmek ister misin?\" \"Çok isterdim ama yapamam.\" İngilizcede de cümleler yarım kalır ama anlam tamamdır! Bu derste eksiltmeyi öğreneceksin."
+
+[[words]]
+en = "clarify"
+tr = "açıklığa kavuşturmak"
+example = "Could you clarify what you mean?"
+example_tr = "Ne demek istediğini açıklar mısın?"
+
+[[words]]
+en = "refer"
+tr = "atıfta bulunmak, kastetmek"
+example = "I didn't refer to you."
+example_tr = "Seni kastetmedim."
+
+[[words]]
+en = "imply"
+tr = "ima etmek"
+example = "What are you trying to imply?"
+example_tr = "Ne ima etmeye çalışıyorsun?"
+
+[[words]]
+en = "hint"
+tr = "ipucu; ima etmek"
+example = "Can you give me a hint?"
+example_tr = "Bana bir ipucu verebilir misin?"
+
+[[words]]
+en = "remark"
+tr = "söz, yorum; demek"
+example = "That was a rude remark."
+example_tr = "Kaba bir sözdü."
+
+[[words]]
+en = "phrase"
+tr = "ifade, deyim, söz öbeği"
+example = "What does this phrase mean?"
+example_tr = "Bu ifade ne anlama geliyor?"
+
+[[words]]
+en = "expression"
+tr = "ifade; yüz ifadesi"
+example = "I didn't like the expression on his face."
+example_tr = "Yüzündeki ifadeyi beğenmedim."
+
+[[words]]
+en = "tone"
+tr = "ton, ses tonu"
+example = "Don't use that tone with me."
+example_tr = "Benimle o tonda konuşma."
+
+[[words]]
+en = "pause"
+tr = "duraklamak; duraklama"
+example = "There was a long pause."
+example_tr = "Uzun bir duraklama oldu."
+
+[[words]]
+en = "mean"
+tr = "kastetmek, demek istemek"
+example = "What do you mean?"
+example_tr = "Ne demek istiyorsun?"
+
+[[words]]
+en = "interrupt"
+tr = "sözünü kesmek"
+example = "Sorry to interrupt, but can I ask something?"
+example_tr = "Sözünüzü kestiğim için özür dilerim ama bir şey sorabilir miyim?"
+
+[grammar]
+title = "Eksiltme: tekrar edileni atmak"
+text = """
+Konuşmada ve yazıda, anlam açıksa tekrar eden kısımlar atılır.
+
+Yardımcı fiilde durmak: "Can you swim?" "Yes, I can." I don't eat meat, but my sister does. She hasn't finished yet, but I have.
+
+to'da durmak: "Do you want to come?" "I'd love to." I meant to call you, but I forgot to.
+
+Bağlaçlardan sonra: I was tired, (and I was) hungry and (I was) bored.
+
+Karşılaştırmada: She's taller than I am. He works harder than he used to.
+
+Günlük konuşmada cümle başı da düşer: (Have you) Seen my keys? (I) Don't know. (Are you) Ready?
+
+Dikkat: eksiltmede yardımcı fiil cümlenin zamanına uyar: I've finished, but he hasn't. She'll come, but I won't.
+"""
+examples = [
+  { en = "\"Are you coming?\" \"I'd like to, but I can't.\"", tr = "\"Geliyor musun?\" \"İsterdim ama gelemem.\"" },
+  { en = "I don't like coffee, but my wife does.", tr = "Ben kahve sevmem ama eşim sever." },
+  { en = "He said he would call, but he didn't.", tr = "Arayacağını söyledi ama aramadı." },
+  { en = "\"Seen my glasses?\" \"No, sorry.\"", tr = "\"Gözlüğümü gördün mü?\" \"Hayır, kusura bakma.\"" },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Do you want to join us?\" \"I'd love ___.\""
+options = ["to", "it", "so"]
+answer = "to"
+tr = "\"Bize katılmak ister misin?\" \"Çok isterim.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "I haven't read the book, but my brother ___."
+options = ["has", "did", "is"]
+answer = "has"
+tr = "Kitabı ben okumadım ama ağabeyim okudu."
+
+[[exercises]]
+kind = "gap"
+sentence = "She can speak French, but I ___."
+options = ["can't", "don't", "am not"]
+answer = "can't"
+tr = "O Fransızca konuşabiliyor ama ben konuşamıyorum."
+
+[[exercises]]
+kind = "gap"
+sentence = "He runs faster than I ___."
+options = ["do", "am", "run it"]
+answer = "do"
+tr = "Benden daha hızlı koşuyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "What does this ___ mean?"
+options = ["phrase", "pause", "tone"]
+answer = "phrase"
+tr = "Bu ifade ne anlama geliyor?"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I meant to call you, but I forgot to.\" Sonda ne eksik?"
+options = ["call you", "meant", "forget"]
+answer = "call you"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"imply\" ne demek?"
+options = ["ima etmek", "açıklamak", "tekrarlamak"]
+answer = "ima etmek"
+
+[[exercises]]
+kind = "order"
+answer = "Could you clarify what you mean?"
+tr = "Ne demek istediğini açıklar mısın?"
+
+[[exercises]]
+kind = "translate"
+tr = "Ne demek istiyorsun?"
+answers = ["What do you mean"]
+
+[[exercises]]
+kind = "translate"
+tr = "Bana bir ipucu verebilir misin?"
+answers = ["Can you give me a hint", "Could you give me a hint"]

@@ -1,0 +1,162 @@
+id = "c1.kisaltma.so-not"
+title = "Sanırım öyle: I think so, I hope not"
+topics = ["so / not ile yerine koyma", "Günlük konuşma"]
+fox = "\"Yarın yağmur yağacak mı?\" \"Umarım yağmaz!\" İngilizcede bütün cümleyi tekrarlamak yerine tek bir kelime yeter. Bu derste nasıl olduğunu öğreneceksin."
+
+[[words]]
+en = "hopefully"
+tr = "umarım, inşallah"
+example = "Hopefully, we'll finish by Friday."
+example_tr = "Umarım cumaya kadar bitiririz."
+
+[[words]]
+en = "presumably"
+tr = "muhtemelen, tahminen"
+example = "Presumably, he's still at work."
+example_tr = "Muhtemelen hâlâ işte."
+
+[[words]]
+en = "basically"
+tr = "temelde, kısacası"
+example = "Basically, we need more money."
+example_tr = "Kısacası daha çok paraya ihtiyacımız var."
+
+[[words]]
+en = "naturally"
+tr = "doğal olarak, tabii ki"
+example = "Naturally, I was disappointed."
+example_tr = "Doğal olarak hayal kırıklığına uğradım."
+
+[[words]]
+en = "reckon"
+tr = "sanmak, tahmin etmek"
+example = "I reckon it'll rain later."
+example_tr = "Bence sonra yağmur yağacak."
+
+[[words]]
+en = "somehow"
+tr = "bir şekilde"
+example = "We'll finish it somehow."
+example_tr = "Bir şekilde bitireceğiz."
+
+[[words]]
+en = "whatever"
+tr = "her ne; ne olursa olsun"
+example = "Whatever happens, I'll support you."
+example_tr = "Ne olursa olsun seni destekleyeceğim."
+
+[[words]]
+en = "whenever"
+tr = "ne zaman ... olursa"
+example = "Call me whenever you want."
+example_tr = "Ne zaman istersen ara."
+
+[[words]]
+en = "wherever"
+tr = "nereye ... olursa"
+example = "I'll follow you wherever you go."
+example_tr = "Nereye gidersen seni takip ederim."
+
+[[words]]
+en = "altogether"
+tr = "tamamen; toplamda"
+example = "That's a different matter altogether."
+example_tr = "Bu tamamen farklı bir konu."
+
+[[words]]
+en = "nowhere"
+tr = "hiçbir yer"
+example = "There was nowhere to sit."
+example_tr = "Oturacak hiçbir yer yoktu."
+
+[[words]]
+en = "elsewhere"
+tr = "başka bir yerde"
+example = "Let's look elsewhere."
+example_tr = "Başka bir yere bakalım."
+
+[grammar]
+title = "so ve not ile cümleyi kısaltmak"
+text = """
+Bir önceki cümleyi tekrarlamamak için think, hope, expect, suppose, guess, imagine, be afraid gibi fiillerden sonra so (olumlu) ya da not (olumsuz) kullanılır.
+
+"Is she coming?" "I think so." (Sanırım geliyor.)
+
+"Will it rain?" "I hope not." (Umarım yağmaz.)
+
+"Did we win?" "I'm afraid not." (Maalesef hayır.)
+
+think, expect, suppose, imagine ile olumsuz için iki yol var: I don't think so (daha yaygın) ya da I think not (resmî).
+
+hope ve be afraid ile yalnız not kullanılır: I hope not ("I don't hope so" yanlış).
+
+Diğer kısa kalıplar: I guess so. So it seems. If so, ... (Eğer öyleyse). If not, ... (Değilse).
+"""
+examples = [
+  { en = "\"Will the shop be open?\" \"I think so.\"", tr = "\"Dükkân açık olacak mı?\" \"Sanırım.\"" },
+  { en = "\"Is it going to rain?\" \"I hope not.\"", tr = "\"Yağmur yağacak mı?\" \"Umarım yağmaz.\"" },
+  { en = "\"Did he pass?\" \"I'm afraid not.\"", tr = "\"Geçti mi?\" \"Maalesef hayır.\"" },
+  { en = "Are you free tomorrow? If so, let's meet.", tr = "Yarın boş musun? Öyleyse buluşalım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Is she at home?\" \"I think ___.\""
+options = ["so", "it", "yes"]
+answer = "so"
+tr = "\"Evde mi?\" \"Sanırım.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Will it snow?\" \"I hope ___.\""
+options = ["not", "no", "don't"]
+answer = "not"
+tr = "\"Kar yağacak mı?\" \"Umarım yağmaz.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "\"Is there any milk left?\" \"I'm afraid ___.\""
+options = ["not", "no", "so not"]
+answer = "not"
+tr = "\"Hiç süt kaldı mı?\" \"Maalesef hayır.\""
+
+[[exercises]]
+kind = "gap"
+sentence = "Do you need help? If ___, just ask."
+options = ["so", "yes", "it"]
+answer = "so"
+tr = "Yardıma ihtiyacın var mı? Öyleyse sor yeter."
+
+[[exercises]]
+kind = "gap"
+sentence = "Call me ___ you need anything."
+options = ["whenever", "wherever", "whatever"]
+answer = "whenever"
+tr = "Bir şeye ihtiyacın olduğunda beni ara."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["I hope not.", "I don't hope so.", "I hope no."]
+answer = "I hope not."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"I reckon\" ne demek?"
+options = ["Bence, sanırım", "Hatırlıyorum", "Hesaplıyorum"]
+answer = "Bence, sanırım"
+
+[[exercises]]
+kind = "order"
+answer = "Whatever happens, I will support you."
+tr = "Ne olursa olsun seni destekleyeceğim."
+
+[[exercises]]
+kind = "translate"
+tr = "Oturacak hiçbir yer yoktu."
+answers = ["There was nowhere to sit", "There wasn't anywhere to sit"]
+
+[[exercises]]
+kind = "translate"
+tr = "Başka bir yere bakalım."
+answers = ["Let's look elsewhere", "Let's look somewhere else", "Let us look elsewhere"]

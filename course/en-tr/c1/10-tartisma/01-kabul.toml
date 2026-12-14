@@ -1,0 +1,156 @@
+id = "c1.tartisma.kabul"
+title = "Kabul etmek gerekir ki: Kabul ve itiraz"
+topics = ["Kabul ve karşı çıkma", "Etik"]
+fox = "Kabul ediyorum, fındıkları paylaşmak zor. Yine de adil olan bu! Bu derste karşı görüşü kabul edip ardından kendi görüşünü savunmayı öğreneceksin."
+
+[[words]]
+en = "granted"
+tr = "kabul, doğru (ki)"
+example = "Granted, it's expensive, but it's worth it."
+example_tr = "Kabul, pahalı ama değer."
+
+[[words]]
+en = "nonetheless"
+tr = "yine de, buna rağmen"
+example = "It was risky. Nonetheless, they went ahead."
+example_tr = "Riskliydi. Yine de devam ettiler."
+
+[[words]]
+en = "even so"
+tr = "öyle bile olsa"
+example = "It was raining. Even so, we went out."
+example_tr = "Yağmur yağıyordu. Öyle bile olsa dışarı çıktık."
+
+[[words]]
+en = "whilst"
+tr = "-iken, oysa (İngiliz, resmî)"
+example = "Whilst I understand your point, I disagree."
+example_tr = "Ne demek istediğini anlasam da katılmıyorum."
+
+[[words]]
+en = "ethical"
+tr = "etik, ahlaki"
+example = "Is it ethical to test on animals?"
+example_tr = "Hayvanlar üzerinde deney yapmak etik mi?"
+
+[[words]]
+en = "ethics"
+tr = "etik, ahlak bilimi"
+example = "She teaches medical ethics."
+example_tr = "Tıp etiği öğretiyor."
+
+[[words]]
+en = "justify"
+tr = "haklı çıkarmak, gerekçelendirmek"
+example = "How can you justify such a high price?"
+example_tr = "Böyle yüksek bir fiyatı nasıl haklı çıkarabilirsin?"
+
+[[words]]
+en = "justification"
+tr = "gerekçe"
+example = "There is no justification for violence."
+example_tr = "Şiddetin hiçbir gerekçesi yoktur."
+
+[[words]]
+en = "dilemma"
+tr = "ikilem"
+example = "I'm facing a real dilemma."
+example_tr = "Gerçek bir ikilemle karşı karşıyayım."
+
+[[words]]
+en = "concern"
+tr = "endişe; ilgilendirmek"
+example = "Safety is our main concern."
+example_tr = "Güvenlik bizim ana kaygımız."
+
+[[words]]
+en = "counter"
+tr = "karşı çıkmak; tezgâh"
+example = "How would you counter this argument?"
+example_tr = "Bu argümana nasıl karşı çıkarsın?"
+
+[grammar]
+title = "Kabul (concession) ve karşı çıkma"
+text = """
+İkna edici bir tartışmada önce karşı görüşü kabul edip sonra kendi görüşünü öne sürersin. Bu, seni adil ve güvenilir gösterir.
+
+Kabul etmek: Granted, ... / Admittedly, ... / It is true that ... / Of course, ... / While / Whilst it may be true that ...
+
+Ardından karşı çıkmak: However, ... / Nevertheless, ... / Nonetheless, ... / Even so, ... / But ...
+
+Örnek kalıp: It is true that technology makes life easier. However, it can also make us lonely.
+
+Tek cümlede: While I accept that the plan is expensive, I believe it is necessary.
+
+Kabulün gücünü ayarlamak: I can see why some people think that... (yumuşak), There is some truth in the claim that... (kısmi).
+
+Karşı argümanı çürütmek: This argument fails to take into account... / This ignores the fact that...
+"""
+examples = [
+  { en = "Granted, the plan is risky. Even so, it's our best option.", tr = "Kabul, plan riskli. Öyle bile olsa en iyi seçeneğimiz." },
+  { en = "While it is true that cars are useful, they cause pollution.", tr = "Arabaların faydalı olduğu doğru olsa da kirliliğe yol açıyorlar." },
+  { en = "I can see why some people disagree. Nonetheless, I believe we should act.", tr = "Bazılarının neden katılmadığını anlıyorum. Yine de harekete geçmemiz gerektiğine inanıyorum." },
+  { en = "This argument ignores the fact that prices are rising.", tr = "Bu argüman fiyatların arttığı gerçeğini görmezden geliyor." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "___, it's a lot of money. But it's worth it."
+options = ["Granted", "Whilst", "Despite"]
+answer = "Granted"
+tr = "Kabul, çok para. Ama değer."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was very cold. ___ so, we went swimming."
+options = ["Even", "Still", "Although"]
+answer = "Even"
+tr = "Çok soğuktu. Öyle bile olsa yüzmeye gittik."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I understand your concern, I can't agree."
+options = ["Whilst", "Granted", "Nonetheless"]
+answer = "Whilst"
+tr = "Kaygını anlasam da katılamam."
+
+[[exercises]]
+kind = "gap"
+sentence = "There is no ___ for such behaviour."
+options = ["justification", "justify", "justified"]
+answer = "justification"
+tr = "Böyle bir davranışın hiçbir gerekçesi yok."
+
+[[exercises]]
+kind = "gap"
+sentence = "Safety is our main ___."
+options = ["concern", "dilemma", "counter"]
+answer = "concern"
+tr = "Güvenlik bizim ana kaygımız."
+
+[[exercises]]
+kind = "choice"
+prompt = "İkna edici bir argümanın sırası hangisi?"
+options = ["Karşı görüşü kabul et, sonra kendi görüşünü savun.", "Karşı görüşü hiç anma.", "Yalnız karşı görüşü anlat."]
+answer = "Karşı görüşü kabul et, sonra kendi görüşünü savun."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"dilemma\" ne demek?"
+options = ["ikilem", "gerekçe", "endişe"]
+answer = "ikilem"
+
+[[exercises]]
+kind = "order"
+answer = "Is it ethical to test on animals?"
+tr = "Hayvanlar üzerinde deney yapmak etik mi?"
+
+[[exercises]]
+kind = "translate"
+tr = "Gerçek bir ikilemle karşı karşıyayım."
+answers = ["I'm facing a real dilemma", "I am facing a real dilemma", "I'm in a real dilemma", "I am in a real dilemma"]
+
+[[exercises]]
+kind = "translate"
+tr = "Şiddetin hiçbir gerekçesi yoktur."
+answers = ["There is no justification for violence", "There's no justification for violence"]

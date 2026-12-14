@@ -1,0 +1,67 @@
+id = "c1.ifsiz.tekrar"
+title = "Tekrar: if'siz koşul"
+topics = ["Tekrar"]
+fox = "Bu tekrarı yapmasaydın bu kadar ilerleyemezdin! Herhangi bir sorunun olursa tilkiye sor."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ I known it was your birthday, I would have bought a gift."
+options = ["Had", "If", "Did"]
+answer = "Had"
+tr = "Doğum günün olduğunu bilseydim hediye alırdım."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ he to resign, the company would be in trouble."
+options = ["Were", "Was", "Had"]
+answer = "Were"
+tr = "İstifa edecek olsa şirket zor durumda kalırdı."
+
+[[exercises]]
+kind = "gap"
+sentence = "___ you wish to cancel, please inform us."
+options = ["Should", "Had", "Would"]
+answer = "Should"
+tr = "İptal etmek isterseniz lütfen bize bildirin."
+
+[[exercises]]
+kind = "gap"
+sentence = "Without your ___, we couldn't have finished."
+options = ["assistance", "liability", "deficit"]
+answer = "assistance"
+tr = "Yardımın olmasaydı bitiremezdik."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'll go ___ if it rains."
+options = ["even", "otherwise", "but"]
+answer = "even"
+tr = "Yağmur yağsa bile gideceğim."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["Had I not seen it, I wouldn't have believed it.", "Hadn't I seen it, I wouldn't have believed it.", "Had not I seen it, I wouldn't believed it."]
+answer = "Had I not seen it, I wouldn't have believed it."
+
+[[exercises]]
+kind = "choice"
+prompt = "Resmî e-posta için uygun kapanış hangisi?"
+options = ["I look forward to hearing from you.", "I look forward to hear from you.", "Waiting your answer."]
+answer = "I look forward to hearing from you."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Supposing\" ne demek?"
+options = ["Farz edelim ki", "Aksi halde", "-se bile"]
+answer = "Farz edelim ki"
+
+[[exercises]]
+kind = "order"
+answer = "Had I known the truth, I would never have signed."
+tr = "Gerçeği bilseydim asla imzalamazdım."
+
+[[exercises]]
+kind = "translate"
+tr = "Sen olmasaydın vazgeçerdim."
+answers = ["If it hadn't been for you, I would have given up", "But for you, I would have given up", "Without you, I would have given up", "If it weren't for you, I would have given up"]

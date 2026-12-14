@@ -1,0 +1,158 @@
+id = "c1.obekler.ileri-phrasal"
+title = "Öne sürmek, ortaya çıkarmak: İleri phrasal verbs"
+topics = ["Phrasal verbs (ileri)", "Resmî ve yarı resmî dil"]
+fox = "Baykuş toplantıda yeni bir fikir öne sürdü, sincap da bir çözüm buldu! Bu derste resmî metinlerde de sık geçen phrasal verbs'leri öğreneceksin."
+
+[[words]]
+en = "bring about"
+tr = "neden olmak, yol açmak"
+example = "Technology can bring about great change."
+example_tr = "Teknoloji büyük bir değişime yol açabilir."
+
+[[words]]
+en = "put forward"
+tr = "öne sürmek, önermek"
+example = "Let me put forward an idea."
+example_tr = "Bir fikir öne süreyim."
+
+[[words]]
+en = "come up with"
+tr = "bulmak (fikir, çözüm)"
+example = "Can you come up with a better idea?"
+example_tr = "Daha iyi bir fikir bulabilir misin?"
+
+[[words]]
+en = "carry out"
+tr = "yürütmek, gerçekleştirmek"
+example = "They will carry out a survey."
+example_tr = "Bir anket yürütecekler."
+
+[[words]]
+en = "account for"
+tr = "açıklamak; oluşturmak (oran)"
+example = "How do you account for the difference?"
+example_tr = "Farkı nasıl açıklıyorsun?"
+
+[[words]]
+en = "rule out"
+tr = "olasılık dışı bırakmak"
+example = "We can't rule out the possibility."
+example_tr = "Bu olasılığı dışlayamayız."
+
+[[words]]
+en = "cut back"
+tr = "kısmak, azaltmak"
+example = "We need to cut back on spending."
+example_tr = "Harcamaları kısmamız gerek."
+
+[[words]]
+en = "set out"
+tr = "ortaya koymak; yola çıkmak"
+example = "The report will set out the main findings."
+example_tr = "Rapor ana bulguları ortaya koyacak."
+
+[[words]]
+en = "draw up"
+tr = "hazırlamak (plan, sözleşme)"
+example = "The lawyer will draw up the contract."
+example_tr = "Avukat sözleşmeyi hazırlayacak."
+
+[[words]]
+en = "back up"
+tr = "desteklemek; yedeklemek"
+example = "Can you back up your claim with evidence?"
+example_tr = "İddianı kanıtla destekleyebilir misin?"
+
+[[words]]
+en = "take over"
+tr = "devralmak, ele geçirmek"
+example = "Who will take over the company?"
+example_tr = "Şirketi kim devralacak?"
+
+[[words]]
+en = "turn out"
+tr = "ortaya çıkmak, ... çıkmak"
+example = "It might turn out to be true."
+example_tr = "Doğru çıkabilir."
+
+[grammar]
+title = "İleri phrasal verbs ve resmî karşılıkları"
+text = """
+Phrasal verbs yalnız günlük dilde değil, iş ve akademik metinlerde de kullanılır. Çoğunun tek kelimelik, daha resmî bir karşılığı vardır:
+
+bring about = cause, put forward = propose, come up with = devise / think of, carry out = conduct / perform, account for = explain, rule out = exclude, cut back (on) = reduce, set out = present, draw up = prepare, take over = acquire.
+
+Resmî yazıda tek kelimelik fiil, konuşmada phrasal verb daha doğaldır; ikisini de tanımak gerekir.
+
+Nesne yerleşimi (B1'deki kural): Ayrılabilenlerde zamir araya girer: carry it out, rule it out, put it forward. Ayrılmayanlarda girmez: account for it, come up with it.
+
+turn out iki yapıyla kullanılır: It turned out that he was right. He turned out to be right (Haklı olduğu ortaya çıktı).
+"""
+examples = [
+  { en = "The scientists carried out several experiments.", tr = "Bilim insanları birkaç deney yürüttü." },
+  { en = "We can't rule out a strike.", tr = "Bir grevi olasılık dışı bırakamayız." },
+  { en = "It turned out that the report was wrong.", tr = "Raporun yanlış olduğu ortaya çıktı." },
+  { en = "The company was taken over by a German firm.", tr = "Şirket bir Alman firması tarafından devralındı." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "They will ___ out a full investigation."
+options = ["carry", "bring", "set up"]
+answer = "carry"
+tr = "Kapsamlı bir soruşturma yürütecekler."
+
+[[exercises]]
+kind = "gap"
+sentence = "Can you come up ___ a solution?"
+options = ["with", "to", "for"]
+answer = "with"
+tr = "Bir çözüm bulabilir misin?"
+
+[[exercises]]
+kind = "gap"
+sentence = "We can't ___ out the possibility of rain."
+options = ["rule", "cut", "set"]
+answer = "rule"
+tr = "Yağmur olasılığını dışlayamayız."
+
+[[exercises]]
+kind = "gap"
+sentence = "It turned ___ that she was right."
+options = ["out", "up", "over"]
+answer = "out"
+tr = "Onun haklı olduğu ortaya çıktı."
+
+[[exercises]]
+kind = "gap"
+sentence = "We need to cut ___ on costs."
+options = ["back", "out", "over"]
+answer = "back"
+tr = "Maliyetleri azaltmamız gerek."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"carry out\" fiilinin resmî karşılığı hangisi?"
+options = ["conduct", "carry", "transport"]
+answer = "conduct"
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["We need to carry it out.", "We need to carry out it.", "We need to it carry out."]
+answer = "We need to carry it out."
+
+[[exercises]]
+kind = "order"
+answer = "Can you back up your claim with evidence?"
+tr = "İddianı kanıtla destekleyebilir misin?"
+
+[[exercises]]
+kind = "translate"
+tr = "Şirketi kim devralacak?"
+answers = ["Who will take over the company", "Who is going to take over the company"]
+
+[[exercises]]
+kind = "translate"
+tr = "Avukat sözleşmeyi hazırlayacak."
+answers = ["The lawyer will draw up the contract", "The lawyer is going to draw up the contract"]

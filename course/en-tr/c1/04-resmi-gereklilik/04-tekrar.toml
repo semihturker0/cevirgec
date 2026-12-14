@@ -1,0 +1,67 @@
+id = "c1.gereklilik.tekrar"
+title = "Tekrar: Resmî gereklilik"
+topics = ["Tekrar"]
+fox = "Bu tekrarı yapmanın vakti geldi! Her öğrencinin bu soruları dikkatle okuması şart."
+
+[[exercises]]
+kind = "gap"
+sentence = "It is essential that everyone ___ the rules."
+options = ["follow", "follows", "followed"]
+answer = "follow"
+tr = "Herkesin kurallara uyması şart."
+
+[[exercises]]
+kind = "gap"
+sentence = "The manager insisted that he ___ the report again."
+options = ["write", "writes", "wrote"]
+answer = "write"
+tr = "Müdür raporu yeniden yazmasında ısrar etti."
+
+[[exercises]]
+kind = "gap"
+sentence = "It's about time you ___ your room."
+options = ["cleaned", "clean", "will clean"]
+answer = "cleaned"
+tr = "Odanı temizlemenin vakti geldi de geçiyor."
+
+[[exercises]]
+kind = "gap"
+sentence = "I'd rather you ___ tell her yet."
+options = ["didn't", "don't", "not"]
+answer = "didn't"
+tr = "Ona henüz söylemesen tercih ederim."
+
+[[exercises]]
+kind = "gap"
+sentence = "All passengers are required ___ show their tickets."
+options = ["to", "for", "that"]
+answer = "to"
+tr = "Tüm yolcuların biletlerini göstermesi zorunludur."
+
+[[exercises]]
+kind = "choice"
+prompt = "Hangisi doğru?"
+options = ["They demanded that he be fired.", "They demanded that he is fired.", "They demanded him to be fire."]
+answer = "They demanded that he be fired."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"welfare\" ne demek?"
+options = ["refah, sosyal yardım", "yönetim", "yasak"]
+answer = "refah, sosyal yardım"
+
+[[exercises]]
+kind = "choice"
+prompt = "\"adequate\" kelimesine en yakın anlamlı kelime hangisi?"
+options = ["sufficient", "vital", "democratic"]
+answer = "sufficient"
+
+[[exercises]]
+kind = "order"
+answer = "It's time we went home."
+tr = "Artık eve gitme vaktimiz geldi."
+
+[[exercises]]
+kind = "translate"
+tr = "Belediye meclisi planı onayladı."
+answers = ["The city council approved the plan", "The council approved the plan", "The town council approved the plan"]

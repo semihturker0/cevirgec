@@ -1,0 +1,164 @@
+id = "c1.vurgu.it-cleft"
+title = "Onu yapan Ali'ydi: It-cleft"
+topics = ["Cleft cümleler (It was ... who/that)", "Başarı ve emek"]
+fox = "Fındık ambarını kuran sincap değildi; bendim! Bu derste \"... olan X'ti\" diye tek bir parçayı vurgulamayı öğreneceksin."
+
+[[words]]
+en = "initiative"
+tr = "girişim, inisiyatif"
+example = "She took the initiative and called them."
+example_tr = "İnisiyatif alıp onları aradı."
+
+[[words]]
+en = "contribution"
+tr = "katkı"
+example = "Thank you for your contribution."
+example_tr = "Katkın için teşekkürler."
+
+[[words]]
+en = "recognition"
+tr = "takdir, tanınma"
+example = "He finally got the recognition he deserved."
+example_tr = "Sonunda hak ettiği takdiri gördü."
+
+[[words]]
+en = "dedicate"
+tr = "adamak, ithaf etmek"
+example = "She wants to dedicate her life to science."
+example_tr = "Hayatını bilime adamak istiyor."
+
+[[words]]
+en = "devote"
+tr = "adamak, ayırmak"
+example = "I can't devote much time to it."
+example_tr = "Ona çok zaman ayıramam."
+
+[[words]]
+en = "ultimately"
+tr = "nihayetinde, sonuçta"
+example = "Ultimately, it's your decision."
+example_tr = "Nihayetinde bu senin kararın."
+
+[[words]]
+en = "essentially"
+tr = "esasen, temelde"
+example = "Essentially, they want the same thing."
+example_tr = "Esasen aynı şeyi istiyorlar."
+
+[[words]]
+en = "commitment"
+tr = "bağlılık, taahhüt"
+example = "This job requires a lot of commitment."
+example_tr = "Bu iş çok bağlılık gerektiriyor."
+
+[[words]]
+en = "leadership"
+tr = "liderlik"
+example = "The team needs strong leadership."
+example_tr = "Takımın güçlü bir liderliğe ihtiyacı var."
+
+[[words]]
+en = "reputation"
+tr = "itibar, ün"
+example = "The hotel has an excellent reputation."
+example_tr = "Otelin mükemmel bir itibarı var."
+
+[[words]]
+en = "hero"
+tr = "kahraman"
+example = "My father is my hero."
+example_tr = "Babam benim kahramanım."
+
+[[words]]
+en = "champion"
+tr = "şampiyon; savunucu"
+example = "She became the world champion."
+example_tr = "Dünya şampiyonu oldu."
+
+[grammar]
+title = "It was ... who / that ...: It-cleft"
+text = """
+It-cleft, cümledeki tek bir öğeyi (kişi, şey, zaman, yer) öne çıkarır, çoğu zaman bir yanlışı düzeltmek ya da bir karşıtlık kurmak için.
+
+Kuruluş: It + is / was + vurgulanan öğe + who / that + cümlenin geri kalanı.
+
+Ali broke the window → It was Ali who broke the window (Camı kıran Ali'ydi; başkası değil).
+
+I met her in Paris → It was in Paris that I met her (Onunla tanıştığım yer Paris'ti).
+
+We only realised the problem yesterday → It was only yesterday that we realised the problem.
+
+Kişiler için who ya da that, diğerleri için that kullanılır.
+
+Olumsuz bir fikri düzeltmek için çok işe yarar: It wasn't the money that mattered; it was the recognition.
+
+Türkçede vurgu çoğu zaman kelime sırası ve sesle yapılır ("Camı Ali kırdı"); İngilizcede kelime sırası sabit olduğu için bu yapıya ihtiyaç vardır.
+"""
+examples = [
+  { en = "It was my mother who taught me to cook.", tr = "Bana yemek yapmayı öğreten annemdi." },
+  { en = "It was in 2010 that they first met.", tr = "İlk kez tanıştıkları yıl 2010'du." },
+  { en = "It isn't the salary that matters to me, it's the people.", tr = "Benim için önemli olan maaş değil, insanlar." },
+  { en = "It was only later that I understood.", tr = "Ancak daha sonra anladım." },
+]
+
+[[exercises]]
+kind = "gap"
+sentence = "It was Ece ___ found the solution."
+options = ["who", "which", "what"]
+answer = "who"
+tr = "Çözümü bulan Ece'ydi."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was in Rome ___ they got married."
+options = ["that", "who", "what"]
+answer = "that"
+tr = "Evlendikleri yer Roma'ydı."
+
+[[exercises]]
+kind = "gap"
+sentence = "It ___ the price that worried me, it was the quality."
+options = ["wasn't", "didn't", "isn't it"]
+answer = "wasn't"
+tr = "Beni endişelendiren fiyat değildi, kaliteydi."
+
+[[exercises]]
+kind = "gap"
+sentence = "It was only yesterday ___ I heard the news."
+options = ["that", "when it", "which"]
+answer = "that"
+tr = "Haberi ancak dün duydum."
+
+[[exercises]]
+kind = "gap"
+sentence = "The hotel has an excellent ___."
+options = ["reputation", "recognition", "contribution"]
+answer = "reputation"
+tr = "Otelin mükemmel bir itibarı var."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Ali broke the window\" cümlesinde Ali'yi vurgulayan hangisi?"
+options = ["It was Ali who broke the window.", "It was the window that Ali broke.", "What Ali broke was the window."]
+answer = "It was Ali who broke the window."
+
+[[exercises]]
+kind = "choice"
+prompt = "\"Ultimately, it's your decision\" ne demek?"
+options = ["Nihayetinde bu senin kararın.", "Sonunda karar verdin.", "Kararın aşırı."]
+answer = "Nihayetinde bu senin kararın."
+
+[[exercises]]
+kind = "order"
+answer = "It was my mother who taught me to cook."
+tr = "Bana yemek yapmayı öğreten annemdi."
+
+[[exercises]]
+kind = "translate"
+tr = "Katkın için teşekkürler."
+answers = ["Thank you for your contribution", "Thanks for your contribution"]
+
+[[exercises]]
+kind = "translate"
+tr = "Babam benim kahramanım."
+answers = ["My father is my hero", "My dad is my hero"]
