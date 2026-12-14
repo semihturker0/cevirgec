@@ -448,8 +448,8 @@ Built 13 Dec 2026. The same app as on the desktop, as an APK.
 
 ### D22. The course
 
-Planned for 1.1 (Dec 2026): an English course for Turkish speakers, A1 to
-C2, with the fox from the app icon keeping the learner company. Written by
+Shipped in 1.1 (Dec 2026): an English course for Turkish speakers, A1 to
+C2 (six levels, 60 units, 250 lessons, about 2,300 words), with the fox from the app icon keeping the learner company. Written by
 the project, not generated at run time, so it works offline and every user
 sees the same lessons.
 
@@ -462,8 +462,13 @@ sees the same lessons.
   3000/5000 or English Vocabulary Profile, which are not): the New General
   Service List (NGSL 1.2, CC BY-SA 4.0) and, from C1, the New Academic Word
   List by the same authors (NAWL 1.2, CC BY-SA 4.0), with a few words a lesson needs
-  that it lacks (country names, goodbye, zero...). Drafts are written with
+  that it lacks (country names, goodbye, zero...) and, at C2, words derived
+  from list words (misunderstand, well-known). Drafts are written with
   help and reviewed by the maintainer.
+- **Shape:** each unit has three or four lessons and ends with a review
+  lesson of exercises only. A lesson's example sentence must contain its
+  word as written (checked), so words are listed in their base form; grammar
+  not yet taught is kept out of a lesson's examples. British spelling.
 - **License:** the course is CC BY-SA 4.0, a separate work shipped with the
   app like the term pack, so taking words from the NGSL and NAWL raises no question
   of mixing licenses (`course/ATTRIBUTION.md`).

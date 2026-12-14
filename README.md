@@ -8,9 +8,11 @@ and keep it with spaced repetition. Written entirely in Rust.
   local model for free.
 - **Term packs first, AI second.** Known terms cost zero tokens.
 - **Sync through storage you already have** (WebDAV, a synced folder).
+- **An English course for Turkish speakers**, A1 to C2: 250 lessons with
+  words, grammar and exercises, and a fox for company. Works offline.
 - Linux, Windows, macOS and Android; iOS later.
 
-> Status: 1.0 for Windows and Linux. Android builds, but is not released
+> Status: 1.1 for Windows and Linux. Android builds, but is not released
 > yet: it still needs a layout for phones.
 
 ## Install
@@ -101,6 +103,27 @@ sentence stay as they were saved. **Share as a term pack** writes your
 words and meanings (not the sentences) to a file others can open under
 **Term packs**; such packs are CC BY-SA 4.0, credited to the name you give.
 
+## Course
+
+**Course** is an English course for Turkish speakers, from A1 (first words)
+to C2 (idioms, irony, academic writing): six levels, 60 units, 250 lessons
+and about 2,300 words. Each lesson shows its words with an example
+sentence, explains one piece of grammar in Turkish, and ends with exercises:
+choose, fill the gap, put the words in order, translate, and practice made
+from the lesson's words. Capitals and punctuation do not matter in a
+translation, and a small typo still counts, with the right spelling shown.
+
+Lessons open one after another on **Path**; **Topics** opens any lesson
+directly (say, *present perfect* or *phrasal verbs*). **I know this level**
+skips a level you have already mastered. At the end of a lesson its words
+are listed, all ticked: untick the ones you know and add the rest to your
+cards, where review takes over. Your progress syncs with the rest (see
+*Sync*).
+
+The lessons live in `course/en-tr/` as plain TOML files, one per lesson;
+their words are chosen from the New General Service List and the New
+Academic Word List (CC BY-SA 4.0, `course/ATTRIBUTION.md`).
+
 ## Term packs
 
 A term pack is a dictionary inside the app: words it knows are answered
@@ -170,7 +193,7 @@ on your computer over the same Wi-Fi.
 
 ## Sync
 
-Keep your cards, reviews, texts and AI answers the same on several devices,
+Keep your cards, reviews, texts, AI answers and course progress the same on several devices,
 through storage you already have. In **Settings → Sync**:
 
 - **WebDAV**: the address, your user name and an *app password* (one made
@@ -269,6 +292,7 @@ crates/cevirgec-app    Slint front end; translations in lang/
 crates/cevirgec-android Android entry point (cargo-apk2) and its Java activity
 crates/cevirgec-packgen Builds term packs from Wiktionary data (docs/term-packs.md)
 packs/                 Term packs built into the app (CC BY-SA, see packs/README.md)
+course/en-tr/          The English course for Turkish speakers, one TOML file per lesson (CC BY-SA)
 packaging/linux/       Desktop entry and user install script for the Linux release
 packaging/android/     Setup for building the APK on GitHub's runners
 ```

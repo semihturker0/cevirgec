@@ -784,7 +784,7 @@ checksum = "6d43a04d8753f35258c91f8ec639f792891f748a1edbd759cf1dcea3382ad83c"
 
 [[package]]
 name = "cevirgec-ai"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "base64",
  "cevirgec-core",
@@ -799,7 +799,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-android"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "cevirgec-app",
  "jni 0.22.4",
@@ -808,7 +808,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-app"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "cevirgec-ai",
  "cevirgec-core",
@@ -827,7 +827,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "argon2",
  "base64",
@@ -849,7 +849,7 @@ dependencies = [
 
 [[package]]
 name = "cevirgec-packgen"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "cevirgec-core",
  "flate2",
